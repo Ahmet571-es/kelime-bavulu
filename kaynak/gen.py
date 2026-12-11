@@ -45,11 +45,13 @@ def word_phon_ok(word, ph, fix=()):
     o = OKU.get(word) or OKU.get(word.lower())
     if not o: return False, 'okunus.json\'da yok'
     got = STRESS.sub('', re.sub(r'[.,!?]', '', ph)).strip()
-    want = genel(o['kokoro'])
+    # phon_final() her kayıtta ɔɪ'yi oɪ olarak ses motoruna veriyor (ses.py render() ile aynı kural); beklenen okunuşa da aynı kural
+    # uygulanır, yoksa ɔɪ'li her kelime (point, boy) sahte uyuşmazlık verir (Gün 13–14'te eklendi; kartın IPA'sı /ɔɪ/ olarak kalır).
+    want = genel(o['kokoro']).replace('ɔɪ', 'oɪ')
     for a, b in fix: want = want.replace(a, b)
     want = STRESS.sub('', want).strip()
     if fix:
-        ipa = STRESS.sub('', o.get('ipa_guclu') or o['ipa']).strip('/ ')
+        ipa = STRESS.sub('', o.get('ipa_guclu') or o['ipa']).strip('/ ').replace('ɔɪ', 'oɪ')
         if want != ipa: return False, '%s / düzeltme kartın IPA\'sıyla uyuşmuyor (%s)' % (want, ipa)
     return got == want, '%s / beklenen %s' % (got, want)
 

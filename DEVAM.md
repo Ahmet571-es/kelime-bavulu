@@ -52,7 +52,8 @@ Kalıp kuralları (öğretmen gözüyle):
 - Kelimenin **kendi kaydı** yanlış okunuyorsa (okunus.json `isaret`: "PHON düzeltmesi gerekir" / "kelime sesi güçlü biçimle üretilmeli")
   anahtar `'w:<kelime>'` olur, kadın ve erkek kaydına uygulanır (Gün 7–8: `'w:use'`, `'w:than'`; gun07_08.py sonu). gen.py düzeltilmiş
   okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Gün 11–12'de `'w:live'` eklendi (gun11_12.py sonu). Sıradaki işaretli kelimeler:
-  close, worry, thirteen–nineteen (bonus).
+  close, worry, thirteen–nineteen (bonus). (ɔɪ'li kelimeler — point, boy — için PHON gerekmez: gen.py Gün 13–14'ten beri denetimde
+  oɪ kuralını uyguluyor.)
 
 **İkinci okuma** (ayrı bir geçiş, bitirmeden önce): her anlam doğru ve en sık anlam mı; kalıp doğal mı, Türkçesi doğru mu; her yanlış
 seçenek gerçekten yanlış mı. Bulduklarını düzelt, sayısını rapora yaz.
@@ -135,3 +136,11 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   uitest, offtest, gecistest, yenikart 151–180, claudetest). gh-pages güncellendi (derleme kb-1040fa5466); canlı sitede sw.js sürümü ve
   a/720.mp3 doğrulandı (a/721.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (16 dosya, p/g11–g12 eklendi; index.html
   sha256 yereldekiyle aynı).
+- 11 Aralık 2026 — Gün 13–14 (181–210. kelimeler), 120 yeni kayıt (721–840; 115'i ilk denemede, 3'ü (Show, School, Own) taşıyıcı cümleden
+  kesilerek, 2'si (End, kadın + erkek) yalnız taşıyıcı cümlede tanındı — tek başına konuşma tanıma "and" yazıyor; bilerek "and" okutulan
+  kontrol kaydı taşıyıcıda "and" çıktığı için test ayırt edici, kayıt doğru kabul edildi; takılan 0, fonem uyuşmayan 0, tıslama şüphelisi 0).
+  İkinci okumada 2 düzeltme + 2 açıklama iyileştirmesi; ekran incelemesinde run biçim satırı düzeltildi. gen.py: kelime fonem denetimi
+  ses motoruna giden ɔɪ → oɪ kuralını beklenen okunuşa da uyguluyor (point sahte uyuşmazlık veriyordu; boy da aynı). Bütün denemeler geçti
+  (motortest 0 hata, uitest, offtest, gecistest, yenikart 181–210, claudetest). gh-pages güncellendi (derleme kb-4e28354611); canlı sitede
+  sw.js sürümü ve a/840.mp3 doğrulandı (a/841.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (18 dosya, p/g13–g14
+  eklendi; index.html sha256 yereldekiyle aynı).
