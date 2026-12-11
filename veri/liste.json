@@ -1,0 +1,7613 @@
+[
+ {
+  "sira": 1,
+  "kelime": "be",
+  "yazim": "be",
+  "gun": 1,
+  "ngsl_sira": 1,
+  "subtlex_sira": 3,
+  "puan": 2.0,
+  "subtlex_milyonda": 46439.4,
+  "ngsl_kelime": "be",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "am",
+   "are",
+   "been",
+   "bein",
+   "being",
+   "beings",
+   "is",
+   "was",
+   "were"
+  ]
+ },
+ {
+  "sira": 2,
+  "kelime": "you",
+  "yazim": "you",
+  "gun": 1,
+  "ngsl_sira": 3,
+  "subtlex_sira": 2,
+  "puan": 2.5,
+  "subtlex_milyonda": 49911.3,
+  "ngsl_kelime": "you",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "yer",
+   "your",
+   "yours"
+  ]
+ },
+ {
+  "sira": 3,
+  "kelime": "the",
+  "yazim": "the",
+  "gun": 1,
+  "ngsl_sira": 2,
+  "subtlex_sira": 4,
+  "puan": 3.0,
+  "subtlex_milyonda": 30207.6,
+  "ngsl_kelime": "the",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 4,
+  "kelime": "to",
+  "yazim": "to",
+  "gun": 1,
+  "ngsl_sira": 6,
+  "subtlex_sira": 5,
+  "puan": 5.5,
+  "subtlex_milyonda": 23261.9,
+  "ngsl_kelime": "to",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 5,
+  "kelime": "a",
+  "yazim": "a",
+  "gun": 1,
+  "ngsl_sira": 7,
+  "subtlex_sira": 6,
+  "puan": 6.5,
+  "subtlex_milyonda": 22853.2,
+  "ngsl_kelime": "a",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "an"
+  ]
+ },
+ {
+  "sira": 6,
+  "kelime": "it",
+  "yazim": "it",
+  "gun": 1,
+  "ngsl_sira": 5,
+  "subtlex_sira": 9,
+  "puan": 7.0,
+  "subtlex_milyonda": 19559.1,
+  "ngsl_kelime": "it",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "its"
+  ]
+ },
+ {
+  "sira": 7,
+  "kelime": "and",
+  "yazim": "and",
+  "gun": 1,
+  "ngsl_sira": 4,
+  "subtlex_sira": 11,
+  "puan": 7.5,
+  "subtlex_milyonda": 13732.6,
+  "ngsl_kelime": "and",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 8,
+  "kelime": "do",
+  "yazim": "do",
+  "gun": 1,
+  "ngsl_sira": 10,
+  "subtlex_sira": 8,
+  "puan": 9.0,
+  "subtlex_milyonda": 19664.8,
+  "ngsl_kelime": "do",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "did",
+   "does",
+   "doing",
+   "doings",
+   "done"
+  ]
+ },
+ {
+  "sira": 9,
+  "kelime": "not",
+  "yazim": "not",
+  "gun": 1,
+  "ngsl_sira": 11,
+  "subtlex_sira": 7,
+  "puan": 9.0,
+  "subtlex_milyonda": 20314.2,
+  "ngsl_kelime": "not",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 10,
+  "kelime": "that",
+  "yazim": "that",
+  "gun": 1,
+  "ngsl_sira": 12,
+  "subtlex_sira": 10,
+  "puan": 11.0,
+  "subtlex_milyonda": 15247.1,
+  "ngsl_kelime": "that",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "those"
+  ]
+ },
+ {
+  "sira": 11,
+  "kelime": "have",
+  "yazim": "have",
+  "gun": 1,
+  "ngsl_sira": 8,
+  "subtlex_sira": 15,
+  "puan": 11.5,
+  "subtlex_milyonda": 10990.4,
+  "ngsl_kelime": "have",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "had",
+   "has",
+   "haves",
+   "having"
+  ]
+ },
+ {
+  "sira": 12,
+  "kelime": "of",
+  "yazim": "of",
+  "gun": 1,
+  "ngsl_sira": 9,
+  "subtlex_sira": 14,
+  "puan": 11.5,
+  "subtlex_milyonda": 11875.4,
+  "ngsl_kelime": "of",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 13,
+  "kelime": "i",
+  "yazim": "I",
+  "gun": 1,
+  "ngsl_sira": 24,
+  "subtlex_sira": 1,
+  "puan": 12.5,
+  "subtlex_milyonda": 57417.4,
+  "ngsl_kelime": "i",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "me",
+   "my"
+  ]
+ },
+ {
+  "sira": 14,
+  "kelime": "we",
+  "yazim": "we",
+  "gun": 1,
+  "ngsl_sira": 14,
+  "subtlex_sira": 13,
+  "puan": 13.5,
+  "subtlex_milyonda": 12456.1,
+  "ngsl_kelime": "we",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "our",
+   "ours",
+   "us"
+  ]
+ },
+ {
+  "sira": 15,
+  "kelime": "he",
+  "yazim": "he",
+  "gun": 1,
+  "ngsl_sira": 16,
+  "subtlex_sira": 12,
+  "puan": 14.0,
+  "subtlex_milyonda": 13587.6,
+  "ngsl_kelime": "he",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "him",
+   "his"
+  ]
+ },
+ {
+  "sira": 16,
+  "kelime": "in",
+  "yazim": "in",
+  "gun": 2,
+  "ngsl_sira": 15,
+  "subtlex_sira": 17,
+  "puan": 16.0,
+  "subtlex_milyonda": 10025.1,
+  "ngsl_kelime": "in",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 17,
+  "kelime": "get",
+  "yazim": "get",
+  "gun": 2,
+  "ngsl_sira": 18,
+  "subtlex_sira": 18,
+  "puan": 18.0,
+  "subtlex_milyonda": 9394.8,
+  "ngsl_kelime": "get",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "gets",
+   "getting",
+   "got",
+   "gotten"
+  ]
+ },
+ {
+  "sira": 18,
+  "kelime": "they",
+  "yazim": "they",
+  "gun": 2,
+  "ngsl_sira": 13,
+  "subtlex_sira": 24,
+  "puan": 18.5,
+  "subtlex_milyonda": 6971.6,
+  "ngsl_kelime": "they",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "em",
+   "their",
+   "theirs",
+   "them"
+  ]
+ },
+ {
+  "sira": 19,
+  "kelime": "go",
+  "yazim": "go",
+  "gun": 2,
+  "ngsl_sira": 19,
+  "subtlex_sira": 20,
+  "puan": 19.5,
+  "subtlex_milyonda": 9066.0,
+  "ngsl_kelime": "go",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "goes",
+   "going",
+   "goings",
+   "gone",
+   "went"
+  ]
+ },
+ {
+  "sira": 20,
+  "kelime": "this",
+  "yazim": "this",
+  "gun": 2,
+  "ngsl_sira": 21,
+  "subtlex_sira": 19,
+  "puan": 20.0,
+  "subtlex_milyonda": 9111.5,
+  "ngsl_kelime": "this",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "these"
+  ]
+ },
+ {
+  "sira": 21,
+  "kelime": "know",
+  "yazim": "know",
+  "gun": 2,
+  "ngsl_sira": 17,
+  "subtlex_sira": 26,
+  "puan": 21.5,
+  "subtlex_milyonda": 6675.5,
+  "ngsl_kelime": "know",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "knew",
+   "knowing",
+   "knowings",
+   "known",
+   "knows"
+  ]
+ },
+ {
+  "sira": 22,
+  "kelime": "on",
+  "yazim": "on",
+  "gun": 2,
+  "ngsl_sira": 23,
+  "subtlex_sira": 22,
+  "puan": 22.5,
+  "subtlex_milyonda": 7134.9,
+  "ngsl_kelime": "on",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 23,
+  "kelime": "for",
+  "yazim": "for",
+  "gun": 2,
+  "ngsl_sira": 25,
+  "subtlex_sira": 23,
+  "puan": 24.0,
+  "subtlex_milyonda": 7072.7,
+  "ngsl_kelime": "for",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 24,
+  "kelime": "what",
+  "yazim": "what",
+  "gun": 2,
+  "ngsl_sira": 32,
+  "subtlex_sira": 16,
+  "puan": 24.0,
+  "subtlex_milyonda": 10095.9,
+  "ngsl_kelime": "what",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 25,
+  "kelime": "will",
+  "yazim": "will",
+  "gun": 2,
+  "ngsl_sira": 29,
+  "subtlex_sira": 21,
+  "puan": 25.0,
+  "subtlex_milyonda": 7515.6,
+  "ngsl_kelime": "will",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "willed",
+   "willing"
+  ]
+ },
+ {
+  "sira": 26,
+  "kelime": "but",
+  "yazim": "but",
+  "gun": 2,
+  "ngsl_sira": 22,
+  "subtlex_sira": 33,
+  "puan": 27.5,
+  "subtlex_milyonda": 4531.2,
+  "ngsl_kelime": "but",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 27,
+  "kelime": "so",
+  "yazim": "so",
+  "gun": 2,
+  "ngsl_sira": 20,
+  "subtlex_sira": 36,
+  "puan": 28.0,
+  "subtlex_milyonda": 4353.5,
+  "ngsl_kelime": "so",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 28,
+  "kelime": "she",
+  "yazim": "she",
+  "gun": 2,
+  "ngsl_sira": 31,
+  "subtlex_sira": 25,
+  "puan": 28.0,
+  "subtlex_milyonda": 6754.0,
+  "ngsl_kelime": "she",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "her",
+   "hers"
+  ]
+ },
+ {
+  "sira": 29,
+  "kelime": "there",
+  "yazim": "there",
+  "gun": 2,
+  "ngsl_sira": 28,
+  "subtlex_sira": 35,
+  "puan": 31.5,
+  "subtlex_milyonda": 4460.1,
+  "ngsl_kelime": "there",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 30,
+  "kelime": "like",
+  "yazim": "like",
+  "gun": 2,
+  "ngsl_sira": 27,
+  "subtlex_sira": 37,
+  "puan": 32.0,
+  "subtlex_milyonda": 4267.4,
+  "ngsl_kelime": "like",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "liked",
+   "likes",
+   "liking"
+  ]
+ },
+ {
+  "sira": 31,
+  "kelime": "just",
+  "yazim": "just",
+  "gun": 3,
+  "ngsl_sira": 33,
+  "subtlex_sira": 31,
+  "puan": 32.0,
+  "subtlex_milyonda": 4871.4,
+  "ngsl_kelime": "just",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 32,
+  "kelime": "with",
+  "yazim": "with",
+  "gun": 3,
+  "ngsl_sira": 36,
+  "subtlex_sira": 30,
+  "puan": 33.0,
+  "subtlex_milyonda": 5178.3,
+  "ngsl_kelime": "with",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 33,
+  "kelime": "think",
+  "yazim": "think",
+  "gun": 3,
+  "ngsl_sira": 26,
+  "subtlex_sira": 41,
+  "puan": 33.5,
+  "subtlex_milyonda": 4018.2,
+  "ngsl_kelime": "think",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "thinking",
+   "thinks",
+   "thought",
+   "thoughts"
+  ]
+ },
+ {
+  "sira": 34,
+  "kelime": "all",
+  "yazim": "all",
+  "gun": 3,
+  "ngsl_sira": 39,
+  "subtlex_sira": 29,
+  "puan": 34.0,
+  "subtlex_milyonda": 5294.8,
+  "ngsl_kelime": "all",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 35,
+  "kelime": "one",
+  "yazim": "one",
+  "gun": 3,
+  "ngsl_sira": 35,
+  "subtlex_sira": 52,
+  "puan": 35,
+  "subtlex_milyonda": 3255.5,
+  "ngsl_kelime": "one",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "ones"
+  ]
+ },
+ {
+  "sira": 36,
+  "kelime": "can",
+  "yazim": "can",
+  "gun": 3,
+  "ngsl_sira": 47,
+  "subtlex_sira": 28,
+  "puan": 37.5,
+  "subtlex_milyonda": 5517.1,
+  "ngsl_kelime": "can",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "canned",
+   "canning",
+   "cannot"
+  ]
+ },
+ {
+  "sira": 37,
+  "kelime": "no",
+  "yazim": "no",
+  "gun": 3,
+  "ngsl_sira": 48,
+  "subtlex_sira": 27,
+  "puan": 37.5,
+  "subtlex_milyonda": 6125.3,
+  "ngsl_kelime": "no",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 38,
+  "kelime": "say",
+  "yazim": "say",
+  "gun": 3,
+  "ngsl_sira": 30,
+  "subtlex_sira": 47,
+  "puan": 38.5,
+  "subtlex_milyonda": 3447.9,
+  "ngsl_kelime": "say",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "said",
+   "saying",
+   "sayings",
+   "says"
+  ]
+ },
+ {
+  "sira": 39,
+  "kelime": "if",
+  "yazim": "if",
+  "gun": 3,
+  "ngsl_sira": 37,
+  "subtlex_sira": 45,
+  "puan": 41.0,
+  "subtlex_milyonda": 3632.6,
+  "ngsl_kelime": "if",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 40,
+  "kelime": "about",
+  "yazim": "about",
+  "gun": 3,
+  "ngsl_sira": 40,
+  "subtlex_sira": 44,
+  "puan": 42.0,
+  "subtlex_milyonda": 3725.0,
+  "ngsl_kelime": "about",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 41,
+  "kelime": "right",
+  "yazim": "right",
+  "gun": 3,
+  "ngsl_sira": 46,
+  "subtlex_sira": 39,
+  "puan": 42.5,
+  "subtlex_milyonda": 4142.4,
+  "ngsl_kelime": "right",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "righted",
+   "righter",
+   "rightest",
+   "righting",
+   "rights"
+  ]
+ },
+ {
+  "sira": 42,
+  "kelime": "well",
+  "yazim": "well",
+  "gun": 3,
+  "ngsl_sira": 34,
+  "subtlex_sira": 54,
+  "puan": 44.0,
+  "subtlex_milyonda": 3078.0,
+  "ngsl_kelime": "well",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "welled",
+   "welling",
+   "wells"
+  ]
+ },
+ {
+  "sira": 43,
+  "kelime": "at",
+  "yazim": "at",
+  "gun": 3,
+  "ngsl_sira": 38,
+  "subtlex_sira": 50,
+  "puan": 44.0,
+  "subtlex_milyonda": 3299.9,
+  "ngsl_kelime": "at",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 44,
+  "kelime": "out",
+  "yazim": "out",
+  "gun": 3,
+  "ngsl_sira": 51,
+  "subtlex_sira": 40,
+  "puan": 45.5,
+  "subtlex_milyonda": 4032.4,
+  "ngsl_kelime": "out",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "outed",
+   "outing",
+   "outings",
+   "outs"
+  ]
+ },
+ {
+  "sira": 45,
+  "kelime": "would",
+  "yazim": "would",
+  "gun": 3,
+  "ngsl_sira": 43,
+  "subtlex_sira": 49,
+  "puan": 46.0,
+  "subtlex_milyonda": 3307.7,
+  "ngsl_kelime": "would",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 46,
+  "kelime": "up",
+  "yazim": "up",
+  "gun": 4,
+  "ngsl_sira": 49,
+  "subtlex_sira": 43,
+  "puan": 46.0,
+  "subtlex_milyonda": 3768.3,
+  "ngsl_kelime": "up",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "upped",
+   "upping",
+   "ups"
+  ]
+ },
+ {
+  "sira": 47,
+  "kelime": "come",
+  "yazim": "come",
+  "gun": 4,
+  "ngsl_sira": 58,
+  "subtlex_sira": 34,
+  "puan": 46.0,
+  "subtlex_milyonda": 4473.8,
+  "ngsl_kelime": "come",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "came",
+   "comes",
+   "cometh",
+   "coming",
+   "comings"
+  ]
+ },
+ {
+  "sira": 48,
+  "kelime": "want",
+  "yazim": "want",
+  "gun": 4,
+  "ngsl_sira": 57,
+  "subtlex_sira": 38,
+  "puan": 47.5,
+  "subtlex_milyonda": 4204.3,
+  "ngsl_kelime": "want",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "wanted",
+   "wanting",
+   "wants"
+  ]
+ },
+ {
+  "sira": 49,
+  "kelime": "oh",
+  "yazim": "oh",
+  "gun": 4,
+  "ngsl_sira": null,
+  "subtlex_sira": 48,
+  "puan": 48.0,
+  "subtlex_milyonda": 3374.5,
+  "ngsl_kelime": null,
+  "ek_aday": true,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 50,
+  "kelime": "see",
+  "yazim": "see",
+  "gun": 4,
+  "ngsl_sira": 52,
+  "subtlex_sira": 46,
+  "puan": 49.0,
+  "subtlex_milyonda": 3580.9,
+  "ngsl_kelime": "see",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "saw",
+   "seeing",
+   "seen",
+   "sees"
+  ]
+ },
+ {
+  "sira": 51,
+  "kelime": "good",
+  "yazim": "good",
+  "gun": 4,
+  "ngsl_sira": 61,
+  "subtlex_sira": 42,
+  "puan": 51.5,
+  "subtlex_milyonda": 3919.2,
+  "ngsl_kelime": "good",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "best",
+   "better",
+   "goods"
+  ]
+ },
+ {
+  "sira": 52,
+  "kelime": "here",
+  "yazim": "here",
+  "gun": 4,
+  "ngsl_sira": 71,
+  "subtlex_sira": 32,
+  "puan": 51.5,
+  "subtlex_milyonda": 4641.8,
+  "ngsl_kelime": "here",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 53,
+  "kelime": "as",
+  "yazim": "as",
+  "gun": 4,
+  "ngsl_sira": 42,
+  "subtlex_sira": 65,
+  "puan": 53.5,
+  "subtlex_milyonda": 2274.1,
+  "ngsl_kelime": "as",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 54,
+  "kelime": "now",
+  "yazim": "now",
+  "gun": 4,
+  "ngsl_sira": 59,
+  "subtlex_sira": 51,
+  "puan": 55.0,
+  "subtlex_milyonda": 3285.1,
+  "ngsl_kelime": "now",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 55,
+  "kelime": "or",
+  "yazim": "or",
+  "gun": 4,
+  "ngsl_sira": 41,
+  "subtlex_sira": 77,
+  "puan": 59.0,
+  "subtlex_milyonda": 1749.2,
+  "ngsl_kelime": "or",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 56,
+  "kelime": "yeah",
+  "yazim": "yeah",
+  "gun": 4,
+  "ngsl_sira": 66,
+  "subtlex_sira": 55,
+  "puan": 60.5,
+  "subtlex_milyonda": 3062.4,
+  "ngsl_kelime": "yeah",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 57,
+  "kelime": "when",
+  "yazim": "when",
+  "gun": 4,
+  "ngsl_sira": 55,
+  "subtlex_sira": 68,
+  "puan": 61.5,
+  "subtlex_milyonda": 2086.5,
+  "ngsl_kelime": "when",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 58,
+  "kelime": "yes",
+  "yazim": "yes",
+  "gun": 4,
+  "ngsl_sira": 54,
+  "subtlex_sira": 70,
+  "puan": 62.0,
+  "subtlex_milyonda": 2048.2,
+  "ngsl_kelime": "yes",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "yeses"
+  ]
+ },
+ {
+  "sira": 59,
+  "kelime": "look",
+  "yazim": "look",
+  "gun": 4,
+  "ngsl_sira": 68,
+  "subtlex_sira": 56,
+  "puan": 62.0,
+  "subtlex_milyonda": 2884.8,
+  "ngsl_kelime": "look",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "looked",
+   "looking",
+   "looks"
+  ]
+ },
+ {
+  "sira": 60,
+  "kelime": "thing",
+  "yazim": "thing",
+  "gun": 4,
+  "ngsl_sira": 53,
+  "subtlex_sira": 73,
+  "puan": 63.0,
+  "subtlex_milyonda": 1827.4,
+  "ngsl_kelime": "thing",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "things"
+  ]
+ },
+ {
+  "sira": 61,
+  "kelime": "take",
+  "yazim": "take",
+  "gun": 5,
+  "ngsl_sira": 70,
+  "subtlex_sira": 57,
+  "puan": 63.5,
+  "subtlex_milyonda": 2800.2,
+  "ngsl_kelime": "take",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "taken",
+   "takes",
+   "taking",
+   "takings",
+   "took"
+  ]
+ },
+ {
+  "sira": 62,
+  "kelime": "then",
+  "yazim": "then",
+  "gun": 5,
+  "ngsl_sira": 44,
+  "subtlex_sira": 84,
+  "puan": 64.0,
+  "subtlex_milyonda": 1527.9,
+  "ngsl_kelime": "then",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 63,
+  "kelime": "make",
+  "yazim": "make",
+  "gun": 5,
+  "ngsl_sira": 67,
+  "subtlex_sira": 61,
+  "puan": 64.0,
+  "subtlex_milyonda": 2475.8,
+  "ngsl_kelime": "make",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "made",
+   "makes",
+   "making",
+   "makings"
+  ]
+ },
+ {
+  "sira": 64,
+  "kelime": "mean",
+  "yazim": "mean",
+  "gun": 5,
+  "ngsl_sira": 50,
+  "subtlex_sira": 79,
+  "puan": 64.5,
+  "subtlex_milyonda": 1649.0,
+  "ngsl_kelime": "mean",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "meaned",
+   "meaner",
+   "meanest",
+   "meaning",
+   "meanings",
+   "means",
+   "meant"
+  ]
+ },
+ {
+  "sira": 65,
+  "kelime": "from",
+  "yazim": "from",
+  "gun": 5,
+  "ngsl_sira": 62,
+  "subtlex_sira": 67,
+  "puan": 64.5,
+  "subtlex_milyonda": 2091.6,
+  "ngsl_kelime": "from",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 66,
+  "kelime": "time",
+  "yazim": "time",
+  "gun": 5,
+  "ngsl_sira": 63,
+  "subtlex_sira": 66,
+  "puan": 64.5,
+  "subtlex_milyonda": 2251.9,
+  "ngsl_kelime": "time",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "timed",
+   "times",
+   "timing",
+   "timings"
+  ]
+ },
+ {
+  "sira": 67,
+  "kelime": "how",
+  "yazim": "how",
+  "gun": 5,
+  "ngsl_sira": 81,
+  "subtlex_sira": 53,
+  "puan": 67.0,
+  "subtlex_milyonda": 3135.1,
+  "ngsl_kelime": "how",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "hows"
+  ]
+ },
+ {
+  "sira": 68,
+  "kelime": "some",
+  "yazim": "some",
+  "gun": 5,
+  "ngsl_sira": 60,
+  "subtlex_sira": 75,
+  "puan": 67.5,
+  "subtlex_milyonda": 1771.7,
+  "ngsl_kelime": "some",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 69,
+  "kelime": "because",
+  "yazim": "because",
+  "gun": 5,
+  "ngsl_sira": 45,
+  "subtlex_sira": 91,
+  "puan": 68.0,
+  "subtlex_milyonda": 1402.4,
+  "ngsl_kelime": "because",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 70,
+  "kelime": "really",
+  "yazim": "really",
+  "gun": 5,
+  "ngsl_sira": 56,
+  "subtlex_sira": 81,
+  "puan": 68.5,
+  "subtlex_milyonda": 1538.8,
+  "ngsl_kelime": "really",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 71,
+  "kelime": "two",
+  "yazim": "two",
+  "gun": 5,
+  "ngsl_sira": 69,
+  "subtlex_sira": 111,
+  "puan": 69,
+  "subtlex_milyonda": 1095.4,
+  "ngsl_kelime": "two",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "twos"
+  ]
+ },
+ {
+  "sira": 72,
+  "kelime": "who",
+  "yazim": "who",
+  "gun": 5,
+  "ngsl_sira": 76,
+  "subtlex_sira": 62,
+  "puan": 69.0,
+  "subtlex_milyonda": 2344.3,
+  "ngsl_kelime": "who",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "whose"
+  ]
+ },
+ {
+  "sira": 73,
+  "kelime": "could",
+  "yazim": "could",
+  "gun": 5,
+  "ngsl_sira": 73,
+  "subtlex_sira": 71,
+  "puan": 72.0,
+  "subtlex_milyonda": 2020.2,
+  "ngsl_kelime": "could",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 74,
+  "kelime": "where",
+  "yazim": "where",
+  "gun": 5,
+  "ngsl_sira": 78,
+  "subtlex_sira": 72,
+  "puan": 75.0,
+  "subtlex_milyonda": 1877.7,
+  "ngsl_kelime": "where",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "wheres"
+  ]
+ },
+ {
+  "sira": 75,
+  "kelime": "back",
+  "yazim": "back",
+  "gun": 5,
+  "ngsl_sira": 82,
+  "subtlex_sira": 69,
+  "puan": 75.5,
+  "subtlex_milyonda": 2083.1,
+  "ngsl_kelime": "back",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "backed",
+   "backing",
+   "backs"
+  ]
+ },
+ {
+  "sira": 76,
+  "kelime": "hey",
+  "yazim": "hey",
+  "gun": 6,
+  "ngsl_sira": null,
+  "subtlex_sira": 76,
+  "puan": 76.0,
+  "subtlex_milyonda": 1771.5,
+  "ngsl_kelime": null,
+  "ek_aday": true,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 77,
+  "kelime": "tell",
+  "yazim": "tell",
+  "gun": 6,
+  "ngsl_sira": 98,
+  "subtlex_sira": 58,
+  "puan": 78.0,
+  "subtlex_milyonda": 2746.5,
+  "ngsl_kelime": "tell",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "tellin",
+   "telling",
+   "tells",
+   "told"
+  ]
+ },
+ {
+  "sira": 78,
+  "kelime": "something",
+  "yazim": "something",
+  "gun": 6,
+  "ngsl_sira": 80,
+  "subtlex_sira": 82,
+  "puan": 81.0,
+  "subtlex_milyonda": 1538.8,
+  "ngsl_kelime": "something",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 79,
+  "kelime": "very",
+  "yazim": "very",
+  "gun": 6,
+  "ngsl_sira": 65,
+  "subtlex_sira": 99,
+  "puan": 82.0,
+  "subtlex_milyonda": 1273.2,
+  "ngsl_kelime": "very",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 80,
+  "kelime": "okay",
+  "yazim": "okay",
+  "gun": 6,
+  "ngsl_sira": 108,
+  "subtlex_sira": 59,
+  "puan": 83.5,
+  "subtlex_milyonda": 2580.3,
+  "ngsl_kelime": "okay",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "ok",
+   "okayed",
+   "okaying",
+   "okays"
+  ]
+ },
+ {
+  "sira": 81,
+  "kelime": "give",
+  "yazim": "give",
+  "gun": 6,
+  "ngsl_sira": 90,
+  "subtlex_sira": 78,
+  "puan": 84.0,
+  "subtlex_milyonda": 1744.6,
+  "ngsl_kelime": "give",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "gave",
+   "given",
+   "gives",
+   "giveth",
+   "giving"
+  ]
+ },
+ {
+  "sira": 82,
+  "kelime": "people",
+  "yazim": "people",
+  "gun": 6,
+  "ngsl_sira": 64,
+  "subtlex_sira": 106,
+  "puan": 85.0,
+  "subtlex_milyonda": 1134.2,
+  "ngsl_kelime": "people",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "peopled",
+   "peoples"
+  ]
+ },
+ {
+  "sira": 83,
+  "kelime": "why",
+  "yazim": "why",
+  "gun": 6,
+  "ngsl_sira": 107,
+  "subtlex_sira": 63,
+  "puan": 85.0,
+  "subtlex_milyonda": 2306.7,
+  "ngsl_kelime": "why",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 84,
+  "kelime": "more",
+  "yazim": "more",
+  "gun": 6,
+  "ngsl_sira": 75,
+  "subtlex_sira": 96,
+  "puan": 85.5,
+  "subtlex_milyonda": 1332.0,
+  "ngsl_kelime": "more",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 85,
+  "kelime": "work",
+  "yazim": "work",
+  "gun": 6,
+  "ngsl_sira": 74,
+  "subtlex_sira": 98,
+  "puan": 86.0,
+  "subtlex_milyonda": 1302.3,
+  "ngsl_kelime": "work",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "worked",
+   "working",
+   "workings",
+   "works"
+  ]
+ },
+ {
+  "sira": 86,
+  "kelime": "down",
+  "yazim": "down",
+  "gun": 6,
+  "ngsl_sira": 89,
+  "subtlex_sira": 83,
+  "puan": 86.0,
+  "subtlex_milyonda": 1532.4,
+  "ngsl_kelime": "down",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "downed",
+   "downing",
+   "downs"
+  ]
+ },
+ {
+  "sira": 87,
+  "kelime": "way",
+  "yazim": "way",
+  "gun": 6,
+  "ngsl_sira": 87,
+  "subtlex_sira": 86,
+  "puan": 86.5,
+  "subtlex_milyonda": 1514.4,
+  "ngsl_kelime": "way",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "ways"
+  ]
+ },
+ {
+  "sira": 88,
+  "kelime": "let",
+  "yazim": "let",
+  "gun": 6,
+  "ngsl_sira": 114,
+  "subtlex_sira": 60,
+  "puan": 87.0,
+  "subtlex_milyonda": 2540.1,
+  "ngsl_kelime": "let",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "lets",
+   "letting"
+  ]
+ },
+ {
+  "sira": 89,
+  "kelime": "need",
+  "yazim": "need",
+  "gun": 6,
+  "ngsl_sira": 95,
+  "subtlex_sira": 80,
+  "puan": 87.5,
+  "subtlex_milyonda": 1605.0,
+  "ngsl_kelime": "need",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "needed",
+   "needing",
+   "needs"
+  ]
+ },
+ {
+  "sira": 90,
+  "kelime": "by",
+  "yazim": "by",
+  "gun": 6,
+  "ngsl_sira": 84,
+  "subtlex_sira": 93,
+  "puan": 88.5,
+  "subtlex_milyonda": 1375.0,
+  "ngsl_kelime": "by",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 91,
+  "kelime": "talk",
+  "yazim": "talk",
+  "gun": 7,
+  "ngsl_sira": 96,
+  "subtlex_sira": 85,
+  "puan": 90.5,
+  "subtlex_milyonda": 1517.1,
+  "ngsl_kelime": "talk",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "talked",
+   "talking",
+   "talks"
+  ]
+ },
+ {
+  "sira": 92,
+  "kelime": "three",
+  "yazim": "three",
+  "gun": 7,
+  "ngsl_sira": 92,
+  "subtlex_sira": 177,
+  "puan": 92,
+  "subtlex_milyonda": 634.7,
+  "ngsl_kelime": "three",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "third",
+   "thirds",
+   "threes"
+  ]
+ },
+ {
+  "sira": 93,
+  "kelime": "little",
+  "yazim": "little",
+  "gun": 7,
+  "ngsl_sira": 102,
+  "subtlex_sira": 87,
+  "puan": 94.5,
+  "subtlex_milyonda": 1484.6,
+  "ngsl_kelime": "little",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "littler",
+   "littlest"
+  ]
+ },
+ {
+  "sira": 94,
+  "kelime": "any",
+  "yazim": "any",
+  "gun": 7,
+  "ngsl_sira": 85,
+  "subtlex_sira": 108,
+  "puan": 96.5,
+  "subtlex_milyonda": 1127.7,
+  "ngsl_kelime": "any",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 95,
+  "kelime": "over",
+  "yazim": "over",
+  "gun": 7,
+  "ngsl_sira": 101,
+  "subtlex_sira": 94,
+  "puan": 97.5,
+  "subtlex_milyonda": 1357.5,
+  "ngsl_kelime": "over",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "overs"
+  ]
+ },
+ {
+  "sira": 96,
+  "kelime": "should",
+  "yazim": "should",
+  "gun": 7,
+  "ngsl_sira": 100,
+  "subtlex_sira": 100,
+  "puan": 100.0,
+  "subtlex_milyonda": 1251.9,
+  "ngsl_kelime": "should",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 97,
+  "kelime": "too",
+  "yazim": "too",
+  "gun": 7,
+  "ngsl_sira": 112,
+  "subtlex_sira": 90,
+  "puan": 101.0,
+  "subtlex_milyonda": 1406.9,
+  "ngsl_kelime": "too",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 98,
+  "kelime": "call",
+  "yazim": "call",
+  "gun": 7,
+  "ngsl_sira": 115,
+  "subtlex_sira": 88,
+  "puan": 101.5,
+  "subtlex_milyonda": 1441.7,
+  "ngsl_kelime": "call",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "called",
+   "calling",
+   "callings",
+   "calls"
+  ]
+ },
+ {
+  "sira": 99,
+  "kelime": "put",
+  "yazim": "put",
+  "gun": 7,
+  "ngsl_sira": 88,
+  "subtlex_sira": 118,
+  "puan": 103.0,
+  "subtlex_milyonda": 944.2,
+  "ngsl_kelime": "put",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "puts",
+   "putted",
+   "putting"
+  ]
+ },
+ {
+  "sira": 100,
+  "kelime": "other",
+  "yazim": "other",
+  "gun": 7,
+  "ngsl_sira": 77,
+  "subtlex_sira": 131,
+  "puan": 104.0,
+  "subtlex_milyonda": 856.1,
+  "ngsl_kelime": "other",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "others"
+  ]
+ },
+ {
+  "sira": 101,
+  "kelime": "much",
+  "yazim": "much",
+  "gun": 7,
+  "ngsl_sira": 93,
+  "subtlex_sira": 115,
+  "puan": 104.0,
+  "subtlex_milyonda": 998.3,
+  "ngsl_kelime": "much",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 102,
+  "kelime": "only",
+  "yazim": "only",
+  "gun": 7,
+  "ngsl_sira": 99,
+  "subtlex_sira": 109,
+  "puan": 104.0,
+  "subtlex_milyonda": 1111.6,
+  "ngsl_kelime": "only",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 103,
+  "kelime": "day",
+  "yazim": "day",
+  "gun": 7,
+  "ngsl_sira": 103,
+  "subtlex_sira": 105,
+  "puan": 104.0,
+  "subtlex_milyonda": 1136.1,
+  "ngsl_kelime": "day",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "days"
+  ]
+ },
+ {
+  "sira": 104,
+  "kelime": "year",
+  "yazim": "year",
+  "gun": 7,
+  "ngsl_sira": 83,
+  "subtlex_sira": 126,
+  "puan": 104.5,
+  "subtlex_milyonda": 868.4,
+  "ngsl_kelime": "year",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "years"
+  ]
+ },
+ {
+  "sira": 105,
+  "kelime": "try",
+  "yazim": "try",
+  "gun": 7,
+  "ngsl_sira": 106,
+  "subtlex_sira": 104,
+  "puan": 105.0,
+  "subtlex_milyonda": 1156.5,
+  "ngsl_kelime": "try",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "tried",
+   "tries",
+   "trying"
+  ]
+ },
+ {
+  "sira": 106,
+  "kelime": "off",
+  "yazim": "off",
+  "gun": 8,
+  "ngsl_sira": 109,
+  "subtlex_sira": 101,
+  "puan": 105.0,
+  "subtlex_milyonda": 1210.8,
+  "ngsl_kelime": "off",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "offed",
+   "offing"
+  ]
+ },
+ {
+  "sira": 107,
+  "kelime": "find",
+  "yazim": "find",
+  "gun": 8,
+  "ngsl_sira": 121,
+  "subtlex_sira": 97,
+  "puan": 109.0,
+  "subtlex_milyonda": 1330.2,
+  "ngsl_kelime": "find",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "finding",
+   "findings",
+   "finds",
+   "found"
+  ]
+ },
+ {
+  "sira": 108,
+  "kelime": "use",
+  "yazim": "use",
+  "gun": 8,
+  "ngsl_sira": 79,
+  "subtlex_sira": 140,
+  "puan": 109.5,
+  "subtlex_milyonda": 792.1,
+  "ngsl_kelime": "use",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "used",
+   "uses",
+   "using"
+  ]
+ },
+ {
+  "sira": 109,
+  "kelime": "never",
+  "yazim": "never",
+  "gun": 8,
+  "ngsl_sira": 132,
+  "subtlex_sira": 92,
+  "puan": 112.0,
+  "subtlex_milyonda": 1397.6,
+  "ngsl_kelime": "never",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 110,
+  "kelime": "five",
+  "yazim": "five",
+  "gun": 8,
+  "ngsl_sira": 113,
+  "subtlex_sira": 291,
+  "puan": 113,
+  "subtlex_milyonda": 314.0,
+  "ngsl_kelime": "five",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "fifth",
+   "fifths",
+   "fives"
+  ]
+ },
+ {
+  "sira": 111,
+  "kelime": "thank",
+  "yazim": "thank",
+  "gun": 8,
+  "ngsl_sira": 154,
+  "subtlex_sira": 74,
+  "puan": 114.0,
+  "subtlex_milyonda": 1790.3,
+  "ngsl_kelime": "thank",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "thanked",
+   "thanking",
+   "thanks"
+  ]
+ },
+ {
+  "sira": 112,
+  "kelime": "into",
+  "yazim": "into",
+  "gun": 8,
+  "ngsl_sira": 104,
+  "subtlex_sira": 127,
+  "puan": 115.5,
+  "subtlex_milyonda": 866.3,
+  "ngsl_kelime": "into",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 113,
+  "kelime": "four",
+  "yazim": "four",
+  "gun": 8,
+  "ngsl_sira": 116,
+  "subtlex_sira": 302,
+  "puan": 116,
+  "subtlex_milyonda": 291.7,
+  "ngsl_kelime": "four",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "fours",
+   "fourth",
+   "fourths"
+  ]
+ },
+ {
+  "sira": 114,
+  "kelime": "first",
+  "yazim": "first",
+  "gun": 8,
+  "ngsl_sira": 110,
+  "subtlex_sira": 130,
+  "puan": 120.0,
+  "subtlex_milyonda": 862.7,
+  "ngsl_kelime": "first",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "firsts"
+  ]
+ },
+ {
+  "sira": 115,
+  "kelime": "even",
+  "yazim": "even",
+  "gun": 8,
+  "ngsl_sira": 123,
+  "subtlex_sira": 123,
+  "puan": 123.0,
+  "subtlex_milyonda": 899.2,
+  "ngsl_kelime": "even",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "evened",
+   "evens"
+  ]
+ },
+ {
+  "sira": 116,
+  "kelime": "anything",
+  "yazim": "anything",
+  "gun": 8,
+  "ngsl_sira": 127,
+  "subtlex_sira": 119,
+  "puan": 123.0,
+  "subtlex_milyonda": 930.6,
+  "ngsl_kelime": "anything",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 117,
+  "kelime": "feel",
+  "yazim": "feel",
+  "gun": 8,
+  "ngsl_sira": 135,
+  "subtlex_sira": 112,
+  "puan": 123.5,
+  "subtlex_milyonda": 1069.7,
+  "ngsl_kelime": "feel",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "feeling",
+   "feelings",
+   "feels",
+   "felt"
+  ]
+ },
+ {
+  "sira": 118,
+  "kelime": "sure",
+  "yazim": "sure",
+  "gun": 8,
+  "ngsl_sira": 140,
+  "subtlex_sira": 107,
+  "puan": 123.5,
+  "subtlex_milyonda": 1128.7,
+  "ngsl_kelime": "sure",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "surer",
+   "surest"
+  ]
+ },
+ {
+  "sira": 119,
+  "kelime": "than",
+  "yazim": "than",
+  "gun": 8,
+  "ngsl_sira": 111,
+  "subtlex_sira": 145,
+  "puan": 128.0,
+  "subtlex_milyonda": 757.8,
+  "ngsl_kelime": "than",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 120,
+  "kelime": "still",
+  "yazim": "still",
+  "gun": 8,
+  "ngsl_sira": 120,
+  "subtlex_sira": 136,
+  "puan": 128.0,
+  "subtlex_milyonda": 810.1,
+  "ngsl_kelime": "still",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "stilled",
+   "stiller",
+   "stilling",
+   "stills"
+  ]
+ },
+ {
+  "sira": 121,
+  "kelime": "lot",
+  "yazim": "lot",
+  "gun": 9,
+  "ngsl_sira": 86,
+  "subtlex_sira": 171,
+  "puan": 128.5,
+  "subtlex_milyonda": 646.3,
+  "ngsl_kelime": "lot",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "lots"
+  ]
+ },
+ {
+  "sira": 122,
+  "kelime": "kind",
+  "yazim": "kind",
+  "gun": 9,
+  "ngsl_sira": 97,
+  "subtlex_sira": 161,
+  "puan": 129.0,
+  "subtlex_milyonda": 674.5,
+  "ngsl_kelime": "kind",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "kinder",
+   "kindest",
+   "kinds"
+  ]
+ },
+ {
+  "sira": 123,
+  "kelime": "man",
+  "yazim": "man",
+  "gun": 9,
+  "ngsl_sira": 194,
+  "subtlex_sira": 64,
+  "puan": 129.0,
+  "subtlex_milyonda": 2282.6,
+  "ngsl_kelime": "man",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "manned",
+   "manning",
+   "mans",
+   "men",
+   "mens"
+  ]
+ },
+ {
+  "sira": 124,
+  "kelime": "happen",
+  "yazim": "happen",
+  "gun": 9,
+  "ngsl_sira": 144,
+  "subtlex_sira": 116,
+  "puan": 130.0,
+  "subtlex_milyonda": 997.5,
+  "ngsl_kelime": "happen",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "happened",
+   "happening",
+   "happenings",
+   "happens"
+  ]
+ },
+ {
+  "sira": 125,
+  "kelime": "before",
+  "yazim": "before",
+  "gun": 9,
+  "ngsl_sira": 129,
+  "subtlex_sira": 133,
+  "puan": 131.0,
+  "subtlex_milyonda": 814.6,
+  "ngsl_kelime": "before",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 126,
+  "kelime": "last",
+  "yazim": "last",
+  "gun": 9,
+  "ngsl_sira": 117,
+  "subtlex_sira": 147,
+  "puan": 132.0,
+  "subtlex_milyonda": 755.5,
+  "ngsl_kelime": "last",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "lasted",
+   "lasting",
+   "lasts"
+  ]
+ },
+ {
+  "sira": 127,
+  "kelime": "again",
+  "yazim": "again",
+  "gun": 9,
+  "ngsl_sira": 130,
+  "subtlex_sira": 134,
+  "puan": 132.0,
+  "subtlex_milyonda": 813.1,
+  "ngsl_kelime": "again",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 128,
+  "kelime": "ask",
+  "yazim": "ask",
+  "gun": 9,
+  "ngsl_sira": 136,
+  "subtlex_sira": 128,
+  "puan": 132.0,
+  "subtlex_milyonda": 866.2,
+  "ngsl_kelime": "ask",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "asked",
+   "asking",
+   "askings",
+   "asks"
+  ]
+ },
+ {
+  "sira": 129,
+  "kelime": "keep",
+  "yazim": "keep",
+  "gun": 9,
+  "ngsl_sira": 146,
+  "subtlex_sira": 121,
+  "puan": 133.5,
+  "subtlex_milyonda": 919.0,
+  "ngsl_kelime": "keep",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "keeping",
+   "keeps",
+   "kept"
+  ]
+ },
+ {
+  "sira": 130,
+  "kelime": "big",
+  "yazim": "big",
+  "gun": 9,
+  "ngsl_sira": 134,
+  "subtlex_sira": 138,
+  "puan": 136.0,
+  "subtlex_milyonda": 798.0,
+  "ngsl_kelime": "big",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "bigger",
+   "biggest"
+  ]
+ },
+ {
+  "sira": 131,
+  "kelime": "hear",
+  "yazim": "hear",
+  "gun": 9,
+  "ngsl_sira": 159,
+  "subtlex_sira": 114,
+  "puan": 136.5,
+  "subtlex_milyonda": 1024.1,
+  "ngsl_kelime": "hear",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "heard",
+   "hearing",
+   "hearings",
+   "hears"
+  ]
+ },
+ {
+  "sira": 132,
+  "kelime": "long",
+  "yazim": "long",
+  "gun": 9,
+  "ngsl_sira": 141,
+  "subtlex_sira": 137,
+  "puan": 139.0,
+  "subtlex_milyonda": 804.3,
+  "ngsl_kelime": "long",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "longed",
+   "longer",
+   "longest",
+   "longing",
+   "longings",
+   "longs"
+  ]
+ },
+ {
+  "sira": 133,
+  "kelime": "which",
+  "yazim": "which",
+  "gun": 9,
+  "ngsl_sira": 72,
+  "subtlex_sira": 208,
+  "puan": 140.0,
+  "subtlex_milyonda": 489.5,
+  "ngsl_kelime": "which",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 134,
+  "kelime": "maybe",
+  "yazim": "maybe",
+  "gun": 9,
+  "ngsl_sira": 166,
+  "subtlex_sira": 117,
+  "puan": 141.5,
+  "subtlex_milyonda": 950.3,
+  "ngsl_kelime": "maybe",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 135,
+  "kelime": "start",
+  "yazim": "start",
+  "gun": 9,
+  "ngsl_sira": 118,
+  "subtlex_sira": 166,
+  "puan": 142.0,
+  "subtlex_milyonda": 659.8,
+  "ngsl_kelime": "start",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "started",
+   "starting",
+   "starts"
+  ]
+ },
+ {
+  "sira": 136,
+  "kelime": "leave",
+  "yazim": "leave",
+  "gun": 10,
+  "ngsl_sira": 151,
+  "subtlex_sira": 144,
+  "puan": 147.5,
+  "subtlex_milyonda": 767.0,
+  "ngsl_kelime": "leave",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "leaved",
+   "leaves",
+   "leaving",
+   "leavings"
+  ]
+ },
+ {
+  "sira": 137,
+  "kelime": "hundred",
+  "yazim": "hundred",
+  "gun": 10,
+  "ngsl_sira": 150,
+  "subtlex_sira": 510,
+  "puan": 150,
+  "subtlex_milyonda": 103.6,
+  "ngsl_kelime": "hundred",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "hundreds",
+   "hundredth",
+   "hundredths"
+  ]
+ },
+ {
+  "sira": 138,
+  "kelime": "always",
+  "yazim": "always",
+  "gun": 10,
+  "ngsl_sira": 142,
+  "subtlex_sira": 162,
+  "puan": 152.0,
+  "subtlex_milyonda": 672.1,
+  "ngsl_kelime": "always",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 139,
+  "kelime": "home",
+  "yazim": "home",
+  "gun": 10,
+  "ngsl_sira": 169,
+  "subtlex_sira": 135,
+  "puan": 152.0,
+  "subtlex_milyonda": 810.3,
+  "ngsl_kelime": "home",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "homed",
+   "homes",
+   "homing"
+  ]
+ },
+ {
+  "sira": 140,
+  "kelime": "nice",
+  "yazim": "nice",
+  "gun": 10,
+  "ngsl_sira": 148,
+  "subtlex_sira": 160,
+  "puan": 154.0,
+  "subtlex_milyonda": 679.8,
+  "ngsl_kelime": "nice",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "nicer",
+   "nicest"
+  ]
+ },
+ {
+  "sira": 141,
+  "kelime": "after",
+  "yazim": "after",
+  "gun": 10,
+  "ngsl_sira": 153,
+  "subtlex_sira": 157,
+  "puan": 155.0,
+  "subtlex_milyonda": 700.2,
+  "ngsl_kelime": "after",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 142,
+  "kelime": "meet",
+  "yazim": "meet",
+  "gun": 10,
+  "ngsl_sira": 155,
+  "subtlex_sira": 155,
+  "puan": 155.0,
+  "subtlex_milyonda": 713.6,
+  "ngsl_kelime": "meet",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "meeting",
+   "meetings",
+   "meets",
+   "met"
+  ]
+ },
+ {
+  "sira": 143,
+  "kelime": "through",
+  "yazim": "through",
+  "gun": 10,
+  "ngsl_sira": 125,
+  "subtlex_sira": 187,
+  "puan": 156.0,
+  "subtlex_milyonda": 563.7,
+  "ngsl_kelime": "through",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 144,
+  "kelime": "great",
+  "yazim": "great",
+  "gun": 10,
+  "ngsl_sira": 191,
+  "subtlex_sira": 122,
+  "puan": 156.5,
+  "subtlex_milyonda": 908.7,
+  "ngsl_kelime": "great",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "greater",
+   "greatest",
+   "greats"
+  ]
+ },
+ {
+  "sira": 145,
+  "kelime": "kid",
+  "yazim": "kid",
+  "gun": 10,
+  "ngsl_sira": 176,
+  "subtlex_sira": 139,
+  "puan": 157.5,
+  "subtlex_milyonda": 794.3,
+  "ngsl_kelime": "kid",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "kidded",
+   "kidding",
+   "kids"
+  ]
+ },
+ {
+  "sira": 146,
+  "kelime": "night",
+  "yazim": "night",
+  "gun": 10,
+  "ngsl_sira": 195,
+  "subtlex_sira": 120,
+  "puan": 157.5,
+  "subtlex_milyonda": 924.0,
+  "ngsl_kelime": "night",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "nights",
+   "nite"
+  ]
+ },
+ {
+  "sira": 147,
+  "kelime": "help",
+  "yazim": "help",
+  "gun": 10,
+  "ngsl_sira": 205,
+  "subtlex_sira": 113,
+  "puan": 159.0,
+  "subtlex_milyonda": 1066.9,
+  "ngsl_kelime": "help",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "helped",
+   "helping",
+   "helpings",
+   "helps"
+  ]
+ },
+ {
+  "sira": 148,
+  "kelime": "might",
+  "yazim": "might",
+  "gun": 10,
+  "ngsl_sira": 124,
+  "subtlex_sira": 197,
+  "puan": 160.5,
+  "subtlex_milyonda": 529.7,
+  "ngsl_kelime": "might",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 149,
+  "kelime": "six",
+  "yazim": "six",
+  "gun": 10,
+  "ngsl_sira": 161,
+  "subtlex_sira": 362,
+  "puan": 161,
+  "subtlex_milyonda": 215.8,
+  "ngsl_kelime": "six",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "sixth",
+   "sixths"
+  ]
+ },
+ {
+  "sira": 150,
+  "kelime": "place",
+  "yazim": "place",
+  "gun": 10,
+  "ngsl_sira": 164,
+  "subtlex_sira": 158,
+  "puan": 161.0,
+  "subtlex_milyonda": 688.1,
+  "ngsl_kelime": "place",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "placed",
+   "places",
+   "placing"
+  ]
+ },
+ {
+  "sira": 151,
+  "kelime": "new",
+  "yazim": "new",
+  "gun": 11,
+  "ngsl_sira": 173,
+  "subtlex_sira": 149,
+  "puan": 161.0,
+  "subtlex_milyonda": 747.5,
+  "ngsl_kelime": "new",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "newer",
+   "newest"
+  ]
+ },
+ {
+  "sira": 152,
+  "kelime": "around",
+  "yazim": "around",
+  "gun": 11,
+  "ngsl_sira": 178,
+  "subtlex_sira": 146,
+  "puan": 162.0,
+  "subtlex_milyonda": 755.7,
+  "ngsl_kelime": "around",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 153,
+  "kelime": "old",
+  "yazim": "old",
+  "gun": 11,
+  "ngsl_sira": 167,
+  "subtlex_sira": 159,
+  "puan": 163.0,
+  "subtlex_milyonda": 686.4,
+  "ngsl_kelime": "old",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "elder",
+   "eldest",
+   "older",
+   "oldest",
+   "olds"
+  ]
+ },
+ {
+  "sira": 154,
+  "kelime": "money",
+  "yazim": "money",
+  "gun": 11,
+  "ngsl_sira": 163,
+  "subtlex_sira": 167,
+  "puan": 165.0,
+  "subtlex_milyonda": 658.2,
+  "ngsl_kelime": "money",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "moneyed",
+   "moneys",
+   "monies"
+  ]
+ },
+ {
+  "sira": 155,
+  "kelime": "live",
+  "yazim": "live",
+  "gun": 11,
+  "ngsl_sira": 174,
+  "subtlex_sira": 168,
+  "puan": 171.0,
+  "subtlex_milyonda": 653.5,
+  "ngsl_kelime": "live",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "lived",
+   "lives",
+   "living",
+   "livings"
+  ]
+ },
+ {
+  "sira": 156,
+  "kelime": "away",
+  "yazim": "away",
+  "gun": 11,
+  "ngsl_sira": 196,
+  "subtlex_sira": 148,
+  "puan": 172.0,
+  "subtlex_milyonda": 749.7,
+  "ngsl_kelime": "away",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 157,
+  "kelime": "another",
+  "yazim": "another",
+  "gun": 11,
+  "ngsl_sira": 147,
+  "subtlex_sira": 200,
+  "puan": 173.5,
+  "subtlex_milyonda": 522.3,
+  "ngsl_kelime": "another",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 158,
+  "kelime": "remember",
+  "yazim": "remember",
+  "gun": 11,
+  "ngsl_sira": 165,
+  "subtlex_sira": 183,
+  "puan": 174.0,
+  "subtlex_milyonda": 593.3,
+  "ngsl_kelime": "remember",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "remembered",
+   "remembering",
+   "remembers"
+  ]
+ },
+ {
+  "sira": 159,
+  "kelime": "guy",
+  "yazim": "guy",
+  "gun": 11,
+  "ngsl_sira": 259,
+  "subtlex_sira": 89,
+  "puan": 174.0,
+  "subtlex_milyonda": 1429.8,
+  "ngsl_kelime": "guy",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "guys"
+  ]
+ },
+ {
+  "sira": 160,
+  "kelime": "move",
+  "yazim": "move",
+  "gun": 11,
+  "ngsl_sira": 181,
+  "subtlex_sira": 169,
+  "puan": 175.0,
+  "subtlex_milyonda": 651.4,
+  "ngsl_kelime": "move",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "moved",
+   "moves",
+   "moving"
+  ]
+ },
+ {
+  "sira": 161,
+  "kelime": "course",
+  "yazim": "course",
+  "gun": 11,
+  "ngsl_sira": 145,
+  "subtlex_sira": 206,
+  "puan": 175.5,
+  "subtlex_milyonda": 504.2,
+  "ngsl_kelime": "course",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "coursed",
+   "courses",
+   "coursing"
+  ]
+ },
+ {
+  "sira": 162,
+  "kelime": "sorry",
+  "yazim": "sorry",
+  "gun": 11,
+  "ngsl_sira": 250,
+  "subtlex_sira": 102,
+  "puan": 176.0,
+  "subtlex_milyonda": 1198.9,
+  "ngsl_kelime": "sorry",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sorrier",
+   "sorriest"
+  ]
+ },
+ {
+  "sira": 163,
+  "kelime": "bad",
+  "yazim": "bad",
+  "gun": 11,
+  "ngsl_sira": 202,
+  "subtlex_sira": 152,
+  "puan": 177.0,
+  "subtlex_milyonda": 719.3,
+  "ngsl_kelime": "bad",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "badder",
+   "baddest",
+   "worse",
+   "worst"
+  ]
+ },
+ {
+  "sira": 164,
+  "kelime": "same",
+  "yazim": "same",
+  "gun": 11,
+  "ngsl_sira": 133,
+  "subtlex_sira": 225,
+  "puan": 179.0,
+  "subtlex_milyonda": 427.9,
+  "ngsl_kelime": "same",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 165,
+  "kelime": "love",
+  "yazim": "love",
+  "gun": 11,
+  "ngsl_sira": 263,
+  "subtlex_sira": 95,
+  "puan": 179.0,
+  "subtlex_milyonda": 1356.8,
+  "ngsl_kelime": "love",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "loved",
+   "loves",
+   "loving"
+  ]
+ },
+ {
+  "sira": 166,
+  "kelime": "hello",
+  "yazim": "hello",
+  "gun": 12,
+  "ngsl_sira": null,
+  "subtlex_sira": 180,
+  "puan": 180.0,
+  "subtlex_milyonda": 600.8,
+  "ngsl_kelime": null,
+  "ek_aday": true,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "hellos"
+  ]
+ },
+ {
+  "sira": 167,
+  "kelime": "name",
+  "yazim": "name",
+  "gun": 12,
+  "ngsl_sira": 219,
+  "subtlex_sira": 141,
+  "puan": 180.0,
+  "subtlex_milyonda": 787.5,
+  "ngsl_kelime": "name",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "named",
+   "names",
+   "naming"
+  ]
+ },
+ {
+  "sira": 168,
+  "kelime": "problem",
+  "yazim": "problem",
+  "gun": 12,
+  "ngsl_sira": 131,
+  "subtlex_sira": 230,
+  "puan": 180.5,
+  "subtlex_milyonda": 417.6,
+  "ngsl_kelime": "problem",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "problems"
+  ]
+ },
+ {
+  "sira": 169,
+  "kelime": "house",
+  "yazim": "house",
+  "gun": 12,
+  "ngsl_sira": 172,
+  "subtlex_sira": 192,
+  "puan": 182.0,
+  "subtlex_milyonda": 551.9,
+  "ngsl_kelime": "house",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "housed",
+   "houses",
+   "housing",
+   "housings"
+  ]
+ },
+ {
+  "sira": 170,
+  "kelime": "twenty",
+  "yazim": "twenty",
+  "gun": 12,
+  "ngsl_sira": 184,
+  "subtlex_sira": 667,
+  "puan": 184,
+  "subtlex_milyonda": 29.7,
+  "ngsl_kelime": "twenty",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "twenties",
+   "twentieth"
+  ]
+ },
+ {
+  "sira": 171,
+  "kelime": "play",
+  "yazim": "play",
+  "gun": 12,
+  "ngsl_sira": 190,
+  "subtlex_sira": 179,
+  "puan": 184.5,
+  "subtlex_milyonda": 603.1,
+  "ngsl_kelime": "play",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "played",
+   "playing",
+   "plays"
+  ]
+ },
+ {
+  "sira": 172,
+  "kelime": "every",
+  "yazim": "every",
+  "gun": 12,
+  "ngsl_sira": 182,
+  "subtlex_sira": 188,
+  "puan": 185.0,
+  "subtlex_milyonda": 563.3,
+  "ngsl_kelime": "every",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 173,
+  "kelime": "life",
+  "yazim": "life",
+  "gun": 12,
+  "ngsl_sira": 246,
+  "subtlex_sira": 124,
+  "puan": 185.0,
+  "subtlex_milyonda": 888.8,
+  "ngsl_kelime": "life",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "lives"
+  ]
+ },
+ {
+  "sira": 174,
+  "kelime": "everything",
+  "yazim": "everything",
+  "gun": 12,
+  "ngsl_sira": 208,
+  "subtlex_sira": 163,
+  "puan": 185.5,
+  "subtlex_milyonda": 671.7,
+  "ngsl_kelime": "everything",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 175,
+  "kelime": "hi",
+  "yazim": "hi",
+  "gun": 12,
+  "ngsl_sira": null,
+  "subtlex_sira": 186,
+  "puan": 186.0,
+  "subtlex_milyonda": 572.5,
+  "ngsl_kelime": null,
+  "ek_aday": true,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 176,
+  "kelime": "actually",
+  "yazim": "actually",
+  "gun": 12,
+  "ngsl_sira": 94,
+  "subtlex_sira": 279,
+  "puan": 186.5,
+  "subtlex_milyonda": 330.6,
+  "ngsl_kelime": "actually",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 177,
+  "kelime": "week",
+  "yazim": "week",
+  "gun": 12,
+  "ngsl_sira": 128,
+  "subtlex_sira": 245,
+  "puan": 186.5,
+  "subtlex_milyonda": 378.1,
+  "ngsl_kelime": "week",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "weeks"
+  ]
+ },
+ {
+  "sira": 178,
+  "kelime": "next",
+  "yazim": "next",
+  "gun": 12,
+  "ngsl_sira": 160,
+  "subtlex_sira": 214,
+  "puan": 187.0,
+  "subtlex_milyonda": 464.4,
+  "ngsl_kelime": "next",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 179,
+  "kelime": "minute",
+  "yazim": "minute",
+  "gun": 12,
+  "ngsl_sira": 209,
+  "subtlex_sira": 165,
+  "puan": 187.0,
+  "subtlex_milyonda": 667.3,
+  "ngsl_kelime": "minute",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "minutes"
+  ]
+ },
+ {
+  "sira": 180,
+  "kelime": "must",
+  "yazim": "must",
+  "gun": 12,
+  "ngsl_sira": 225,
+  "subtlex_sira": 153,
+  "puan": 189.0,
+  "subtlex_milyonda": 717.2,
+  "ngsl_kelime": "must",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 181,
+  "kelime": "nothing",
+  "yazim": "nothing",
+  "gun": 13,
+  "ngsl_sira": 253,
+  "subtlex_sira": 125,
+  "puan": 189.0,
+  "subtlex_milyonda": 876.0,
+  "ngsl_kelime": "nothing",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "nothings"
+  ]
+ },
+ {
+  "sira": 182,
+  "kelime": "ever",
+  "yazim": "ever",
+  "gun": 13,
+  "ngsl_sira": 238,
+  "subtlex_sira": 151,
+  "puan": 194.5,
+  "subtlex_milyonda": 727.5,
+  "ngsl_kelime": "ever",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 183,
+  "kelime": "wait",
+  "yazim": "wait",
+  "gun": 13,
+  "ngsl_sira": 281,
+  "subtlex_sira": 110,
+  "puan": 195.5,
+  "subtlex_milyonda": 1104.2,
+  "ngsl_kelime": "wait",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "waited",
+   "waiting",
+   "waits"
+  ]
+ },
+ {
+  "sira": 184,
+  "kelime": "run",
+  "yazim": "run",
+  "gun": 13,
+  "ngsl_sira": 220,
+  "subtlex_sira": 174,
+  "puan": 197.0,
+  "subtlex_milyonda": 641.3,
+  "ngsl_kelime": "run",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "ran",
+   "runneth",
+   "running",
+   "runs"
+  ]
+ },
+ {
+  "sira": 185,
+  "kelime": "pay",
+  "yazim": "pay",
+  "gun": 13,
+  "ngsl_sira": 162,
+  "subtlex_sira": 234,
+  "puan": 198.0,
+  "subtlex_milyonda": 408.0,
+  "ngsl_kelime": "pay",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "paid",
+   "payed",
+   "paying",
+   "pays"
+  ]
+ },
+ {
+  "sira": 186,
+  "kelime": "show",
+  "yazim": "show",
+  "gun": 13,
+  "ngsl_sira": 221,
+  "subtlex_sira": 175,
+  "puan": 198.0,
+  "subtlex_milyonda": 638.8,
+  "ngsl_kelime": "show",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "showed",
+   "showing",
+   "showings",
+   "shown",
+   "shows"
+  ]
+ },
+ {
+  "sira": 187,
+  "kelime": "please",
+  "yazim": "please",
+  "gun": 13,
+  "ngsl_sira": 294,
+  "subtlex_sira": 103,
+  "puan": 198.5,
+  "subtlex_milyonda": 1163.6,
+  "ngsl_kelime": "please",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "pleased",
+   "pleases",
+   "pleasing"
+  ]
+ },
+ {
+  "sira": 188,
+  "kelime": "bring",
+  "yazim": "bring",
+  "gun": 13,
+  "ngsl_sira": 217,
+  "subtlex_sira": 182,
+  "puan": 199.5,
+  "subtlex_milyonda": 594.2,
+  "ngsl_kelime": "bring",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "bringing",
+   "brings",
+   "brought"
+  ]
+ },
+ {
+  "sira": 189,
+  "kelime": "else",
+  "yazim": "else",
+  "gun": 13,
+  "ngsl_sira": 185,
+  "subtlex_sira": 215,
+  "puan": 200.0,
+  "subtlex_milyonda": 460.7,
+  "ngsl_kelime": "else",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 190,
+  "kelime": "school",
+  "yazim": "school",
+  "gun": 13,
+  "ngsl_sira": 143,
+  "subtlex_sira": 260,
+  "puan": 201.5,
+  "subtlex_milyonda": 358.0,
+  "ngsl_kelime": "school",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "schooled",
+   "schooling",
+   "schools"
+  ]
+ },
+ {
+  "sira": 191,
+  "kelime": "many",
+  "yazim": "many",
+  "gun": 13,
+  "ngsl_sira": 152,
+  "subtlex_sira": 252,
+  "puan": 202.0,
+  "subtlex_milyonda": 368.7,
+  "ngsl_kelime": "many",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 192,
+  "kelime": "own",
+  "yazim": "own",
+  "gun": 13,
+  "ngsl_sira": 199,
+  "subtlex_sira": 205,
+  "puan": 202.0,
+  "subtlex_milyonda": 504.8,
+  "ngsl_kelime": "own",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "owned",
+   "owning",
+   "owns"
+  ]
+ },
+ {
+  "sira": 193,
+  "kelime": "believe",
+  "yazim": "believe",
+  "gun": 13,
+  "ngsl_sira": 248,
+  "subtlex_sira": 156,
+  "puan": 202.0,
+  "subtlex_milyonda": 705.7,
+  "ngsl_kelime": "believe",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "believed",
+   "believes",
+   "believing"
+  ]
+ },
+ {
+  "sira": 194,
+  "kelime": "change",
+  "yazim": "change",
+  "gun": 13,
+  "ngsl_sira": 170,
+  "subtlex_sira": 235,
+  "puan": 202.5,
+  "subtlex_milyonda": 406.8,
+  "ngsl_kelime": "change",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "changed",
+   "changes",
+   "changing"
+  ]
+ },
+ {
+  "sira": 195,
+  "kelime": "today",
+  "yazim": "today",
+  "gun": 13,
+  "ngsl_sira": 183,
+  "subtlex_sira": 222,
+  "puan": 202.5,
+  "subtlex_milyonda": 445.1,
+  "ngsl_kelime": "today",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "todays"
+  ]
+ },
+ {
+  "sira": 196,
+  "kelime": "eight",
+  "yazim": "eight",
+  "gun": 14,
+  "ngsl_sira": 204,
+  "subtlex_sira": 504,
+  "puan": 204,
+  "subtlex_milyonda": 109.2,
+  "ngsl_kelime": "eight",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "eighth",
+   "eighths",
+   "eights"
+  ]
+ },
+ {
+  "sira": 197,
+  "kelime": "may",
+  "yazim": "may",
+  "gun": 14,
+  "ngsl_sira": 210,
+  "subtlex_sira": 198,
+  "puan": 204.0,
+  "subtlex_milyonda": 525.1,
+  "ngsl_kelime": "may",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "mays"
+  ]
+ },
+ {
+  "sira": 198,
+  "kelime": "car",
+  "yazim": "car",
+  "gun": 14,
+  "ngsl_sira": 215,
+  "subtlex_sira": 194,
+  "puan": 204.5,
+  "subtlex_milyonda": 542.3,
+  "ngsl_kelime": "car",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "cars"
+  ]
+ },
+ {
+  "sira": 199,
+  "kelime": "question",
+  "yazim": "question",
+  "gun": 14,
+  "ngsl_sira": 137,
+  "subtlex_sira": 273,
+  "puan": 205.0,
+  "subtlex_milyonda": 340.8,
+  "ngsl_kelime": "question",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "questioned",
+   "questioning",
+   "questionings",
+   "questions"
+  ]
+ },
+ {
+  "sira": 200,
+  "kelime": "job",
+  "yazim": "job",
+  "gun": 14,
+  "ngsl_sira": 192,
+  "subtlex_sira": 220,
+  "puan": 206.0,
+  "subtlex_milyonda": 452.0,
+  "ngsl_kelime": "job",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "jobbed",
+   "jobs"
+  ]
+ },
+ {
+  "sira": 201,
+  "kelime": "ten",
+  "yazim": "ten",
+  "gun": 14,
+  "ngsl_sira": 206,
+  "subtlex_sira": 440,
+  "puan": 206,
+  "subtlex_milyonda": 155.5,
+  "ngsl_kelime": "ten",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "tens",
+   "tenth",
+   "tenths"
+  ]
+ },
+ {
+  "sira": 202,
+  "kelime": "understand",
+  "yazim": "understand",
+  "gun": 14,
+  "ngsl_sira": 226,
+  "subtlex_sira": 189,
+  "puan": 207.5,
+  "subtlex_milyonda": 561.4,
+  "ngsl_kelime": "understand",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "understanding",
+   "understandings",
+   "understands",
+   "understood"
+  ]
+ },
+ {
+  "sira": 203,
+  "kelime": "friend",
+  "yazim": "friend",
+  "gun": 14,
+  "ngsl_sira": 268,
+  "subtlex_sira": 150,
+  "puan": 209.0,
+  "subtlex_milyonda": 743.4,
+  "ngsl_kelime": "friend",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "friends"
+  ]
+ },
+ {
+  "sira": 204,
+  "kelime": "stop",
+  "yazim": "stop",
+  "gun": 14,
+  "ngsl_sira": 288,
+  "subtlex_sira": 132,
+  "puan": 210.0,
+  "subtlex_milyonda": 846.6,
+  "ngsl_kelime": "stop",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "stopped",
+   "stopping",
+   "stops"
+  ]
+ },
+ {
+  "sira": 205,
+  "kelime": "late",
+  "yazim": "late",
+  "gun": 14,
+  "ngsl_sira": 240,
+  "subtlex_sira": 181,
+  "puan": 210.5,
+  "subtlex_milyonda": 595.3,
+  "ngsl_kelime": "late",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "later",
+   "latest"
+  ]
+ },
+ {
+  "sira": 206,
+  "kelime": "end",
+  "yazim": "end",
+  "gun": 14,
+  "ngsl_sira": 157,
+  "subtlex_sira": 265,
+  "puan": 211.0,
+  "subtlex_milyonda": 353.0,
+  "ngsl_kelime": "end",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "ended",
+   "ending",
+   "endings",
+   "ends"
+  ]
+ },
+ {
+  "sira": 207,
+  "kelime": "guess",
+  "yazim": "guess",
+  "gun": 14,
+  "ngsl_sira": 213,
+  "subtlex_sira": 209,
+  "puan": 211.0,
+  "subtlex_milyonda": 485.8,
+  "ngsl_kelime": "guess",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "guessed",
+   "guesses",
+   "guessing"
+  ]
+ },
+ {
+  "sira": 208,
+  "kelime": "point",
+  "yazim": "point",
+  "gun": 14,
+  "ngsl_sira": 126,
+  "subtlex_sira": 301,
+  "puan": 213.5,
+  "subtlex_milyonda": 292.0,
+  "ngsl_kelime": "point",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "pointed",
+   "pointing",
+   "points"
+  ]
+ },
+ {
+  "sira": 209,
+  "kelime": "probably",
+  "yazim": "probably",
+  "gun": 14,
+  "ngsl_sira": 122,
+  "subtlex_sira": 306,
+  "puan": 214.0,
+  "subtlex_milyonda": 288.1,
+  "ngsl_kelime": "probably",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 210,
+  "kelime": "woman",
+  "yazim": "woman",
+  "gun": 14,
+  "ngsl_sira": 258,
+  "subtlex_sira": 170,
+  "puan": 214.0,
+  "subtlex_milyonda": 646.6,
+  "ngsl_kelime": "woman",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "womans",
+   "women"
+  ]
+ },
+ {
+  "sira": 211,
+  "kelime": "sit",
+  "yazim": "sit",
+  "gun": 15,
+  "ngsl_sira": 216,
+  "subtlex_sira": 217,
+  "puan": 216.5,
+  "subtlex_milyonda": 455.8,
+  "ngsl_kelime": "sit",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sat",
+   "sits",
+   "sitting",
+   "sittings"
+  ]
+ },
+ {
+  "sira": 212,
+  "kelime": "read",
+  "yazim": "read",
+  "gun": 15,
+  "ngsl_sira": 149,
+  "subtlex_sira": 285,
+  "puan": 217.0,
+  "subtlex_milyonda": 322.2,
+  "ngsl_kelime": "read",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "reading",
+   "readings",
+   "reads"
+  ]
+ },
+ {
+  "sira": 213,
+  "kelime": "stuff",
+  "yazim": "stuff",
+  "gun": 15,
+  "ngsl_sira": 156,
+  "subtlex_sira": 280,
+  "puan": 218.0,
+  "subtlex_milyonda": 327.8,
+  "ngsl_kelime": "stuff",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "stuffed",
+   "stuffing",
+   "stuffings",
+   "stuffs"
+  ]
+ },
+ {
+  "sira": 214,
+  "kelime": "most",
+  "yazim": "most",
+  "gun": 15,
+  "ngsl_sira": 180,
+  "subtlex_sira": 258,
+  "puan": 219.0,
+  "subtlex_milyonda": 359.8,
+  "ngsl_kelime": "most",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 215,
+  "kelime": "bit",
+  "yazim": "bit",
+  "gun": 15,
+  "ngsl_sira": 105,
+  "subtlex_sira": 334,
+  "puan": 219.5,
+  "subtlex_milyonda": 252.2,
+  "ngsl_kelime": "bit",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "bits",
+   "bitting"
+  ]
+ },
+ {
+  "sira": 216,
+  "kelime": "enough",
+  "yazim": "enough",
+  "gun": 15,
+  "ngsl_sira": 237,
+  "subtlex_sira": 202,
+  "puan": 219.5,
+  "subtlex_milyonda": 514.2,
+  "ngsl_kelime": "enough",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 217,
+  "kelime": "seem",
+  "yazim": "seem",
+  "gun": 15,
+  "ngsl_sira": 193,
+  "subtlex_sira": 249,
+  "puan": 221.0,
+  "subtlex_milyonda": 372.0,
+  "ngsl_kelime": "seem",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "seemed",
+   "seeming",
+   "seems"
+  ]
+ },
+ {
+  "sira": 218,
+  "kelime": "turn",
+  "yazim": "turn",
+  "gun": 15,
+  "ngsl_sira": 241,
+  "subtlex_sira": 201,
+  "puan": 221.0,
+  "subtlex_milyonda": 515.5,
+  "ngsl_kelime": "turn",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "turned",
+   "turning",
+   "turns"
+  ]
+ },
+ {
+  "sira": 219,
+  "kelime": "morning",
+  "yazim": "morning",
+  "gun": 15,
+  "ngsl_sira": 224,
+  "subtlex_sira": 219,
+  "puan": 221.5,
+  "subtlex_milyonda": 453.7,
+  "ngsl_kelime": "morning",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "mornings"
+  ]
+ },
+ {
+  "sira": 220,
+  "kelime": "whole",
+  "yazim": "whole",
+  "gun": 15,
+  "ngsl_sira": 207,
+  "subtlex_sira": 237,
+  "puan": 222.0,
+  "subtlex_milyonda": 395.4,
+  "ngsl_kelime": "whole",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 221,
+  "kelime": "mind",
+  "yazim": "mind",
+  "gun": 15,
+  "ngsl_sira": 257,
+  "subtlex_sira": 199,
+  "puan": 228.0,
+  "subtlex_milyonda": 522.7,
+  "ngsl_kelime": "mind",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "minded",
+   "minding",
+   "minds"
+  ]
+ },
+ {
+  "sira": 222,
+  "kelime": "child",
+  "yazim": "child",
+  "gun": 15,
+  "ngsl_sira": 187,
+  "subtlex_sira": 272,
+  "puan": 229.5,
+  "subtlex_milyonda": 341.3,
+  "ngsl_kelime": "child",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "children"
+  ]
+ },
+ {
+  "sira": 223,
+  "kelime": "seven",
+  "yazim": "seven",
+  "gun": 15,
+  "ngsl_sira": 230,
+  "subtlex_sira": 484,
+  "puan": 230,
+  "subtlex_milyonda": 118.2,
+  "ngsl_kelime": "seven",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "sevens",
+   "seventh",
+   "sevenths"
+  ]
+ },
+ {
+  "sira": 224,
+  "kelime": "number",
+  "yazim": "number",
+  "gun": 15,
+  "ngsl_sira": 158,
+  "subtlex_sira": 303,
+  "puan": 230.5,
+  "subtlex_milyonda": 289.7,
+  "ngsl_kelime": "number",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "numbered",
+   "numbering",
+   "numbers"
+  ]
+ },
+ {
+  "sira": 225,
+  "kelime": "suppose",
+  "yazim": "suppose",
+  "gun": 15,
+  "ngsl_sira": 223,
+  "subtlex_sira": 239,
+  "puan": 231.0,
+  "subtlex_milyonda": 391.9,
+  "ngsl_kelime": "suppose",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "supposed",
+   "supposes",
+   "supposing"
+  ]
+ },
+ {
+  "sira": 226,
+  "kelime": "idea",
+  "yazim": "idea",
+  "gun": 16,
+  "ngsl_sira": 229,
+  "subtlex_sira": 233,
+  "puan": 231.0,
+  "subtlex_milyonda": 408.2,
+  "ngsl_kelime": "idea",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "ideas"
+  ]
+ },
+ {
+  "sira": 227,
+  "kelime": "pretty",
+  "yazim": "pretty",
+  "gun": 16,
+  "ngsl_sira": 231,
+  "subtlex_sira": 231,
+  "puan": 231.0,
+  "subtlex_milyonda": 413.1,
+  "ngsl_kelime": "pretty",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "prettier",
+   "prettiest",
+   "prettying"
+  ]
+ },
+ {
+  "sira": 228,
+  "kelime": "write",
+  "yazim": "write",
+  "gun": 16,
+  "ngsl_sira": 179,
+  "subtlex_sira": 290,
+  "puan": 234.5,
+  "subtlex_milyonda": 315.2,
+  "ngsl_kelime": "write",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "writes",
+   "writing",
+   "writings",
+   "written",
+   "wrote"
+  ]
+ },
+ {
+  "sira": 229,
+  "kelime": "part",
+  "yazim": "part",
+  "gun": 16,
+  "ngsl_sira": 175,
+  "subtlex_sira": 296,
+  "puan": 235.5,
+  "subtlex_milyonda": 302.8,
+  "ngsl_kelime": "part",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "parted",
+   "parting",
+   "partings",
+   "parts"
+  ]
+ },
+ {
+  "sira": 230,
+  "kelime": "buy",
+  "yazim": "buy",
+  "gun": 16,
+  "ngsl_sira": 188,
+  "subtlex_sira": 283,
+  "puan": 235.5,
+  "subtlex_milyonda": 326.1,
+  "ngsl_kelime": "buy",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "bought",
+   "buying",
+   "buys"
+  ]
+ },
+ {
+  "sira": 231,
+  "kelime": "real",
+  "yazim": "real",
+  "gun": 16,
+  "ngsl_sira": 255,
+  "subtlex_sira": 218,
+  "puan": 236.5,
+  "subtlex_milyonda": 454.8,
+  "ngsl_kelime": "real",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "realer",
+   "realest",
+   "reals",
+   "reis"
+  ]
+ },
+ {
+  "sira": 232,
+  "kelime": "stay",
+  "yazim": "stay",
+  "gun": 16,
+  "ngsl_sira": 300,
+  "subtlex_sira": 173,
+  "puan": 236.5,
+  "subtlex_milyonda": 643.3,
+  "ngsl_kelime": "stay",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "staid",
+   "stayed",
+   "staying",
+   "stays"
+  ]
+ },
+ {
+  "sira": 233,
+  "kelime": "word",
+  "yazim": "word",
+  "gun": 16,
+  "ngsl_sira": 222,
+  "subtlex_sira": 253,
+  "puan": 237.5,
+  "subtlex_milyonda": 367.4,
+  "ngsl_kelime": "word",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "worded",
+   "wording",
+   "wordings",
+   "words"
+  ]
+ },
+ {
+  "sira": 234,
+  "kelime": "hour",
+  "yazim": "hour",
+  "gun": 16,
+  "ngsl_sira": 235,
+  "subtlex_sira": 241,
+  "puan": 238.0,
+  "subtlex_milyonda": 386.9,
+  "ngsl_kelime": "hour",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "hours"
+  ]
+ },
+ {
+  "sira": 235,
+  "kelime": "watch",
+  "yazim": "watch",
+  "gun": 16,
+  "ngsl_sira": 271,
+  "subtlex_sira": 211,
+  "puan": 241.0,
+  "subtlex_milyonda": 476.1,
+  "ngsl_kelime": "watch",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "watched",
+   "watches",
+   "watching",
+   "watchings"
+  ]
+ },
+ {
+  "sira": 236,
+  "kelime": "hand",
+  "yazim": "hand",
+  "gun": 16,
+  "ngsl_sira": 289,
+  "subtlex_sira": 193,
+  "puan": 241.0,
+  "subtlex_milyonda": 543.8,
+  "ngsl_kelime": "hand",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "handed",
+   "handing",
+   "hands"
+  ]
+ },
+ {
+  "sira": 237,
+  "kelime": "thousand",
+  "yazim": "thousand",
+  "gun": 16,
+  "ngsl_sira": 243,
+  "subtlex_sira": 515,
+  "puan": 243,
+  "subtlex_milyonda": 99.7,
+  "ngsl_kelime": "thousand",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "thousands",
+   "thousandth",
+   "thousandths"
+  ]
+ },
+ {
+  "sira": 238,
+  "kelime": "nine",
+  "yazim": "nine",
+  "gun": 16,
+  "ngsl_sira": 247,
+  "subtlex_sira": 566,
+  "puan": 247,
+  "subtlex_milyonda": 77.0,
+  "ngsl_kelime": "nine",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "nines",
+   "ninth",
+   "ninths"
+  ]
+ },
+ {
+  "sira": 239,
+  "kelime": "quite",
+  "yazim": "quite",
+  "gun": 16,
+  "ngsl_sira": 119,
+  "subtlex_sira": 376,
+  "puan": 247.5,
+  "subtlex_milyonda": 207.8,
+  "ngsl_kelime": "quite",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 240,
+  "kelime": "somebody",
+  "yazim": "somebody",
+  "gun": 16,
+  "ngsl_sira": 232,
+  "subtlex_sira": 263,
+  "puan": 247.5,
+  "subtlex_milyonda": 353.4,
+  "ngsl_kelime": "somebody",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 241,
+  "kelime": "care",
+  "yazim": "care",
+  "gun": 17,
+  "ngsl_sira": 309,
+  "subtlex_sira": 190,
+  "puan": 249.5,
+  "subtlex_milyonda": 560.2,
+  "ngsl_kelime": "care",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "cared",
+   "cares",
+   "caring"
+  ]
+ },
+ {
+  "sira": 242,
+  "kelime": "girl",
+  "yazim": "girl",
+  "gun": 17,
+  "ngsl_sira": 357,
+  "subtlex_sira": 142,
+  "puan": 249.5,
+  "subtlex_milyonda": 785.2,
+  "ngsl_kelime": "girl",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "girls"
+  ]
+ },
+ {
+  "sira": 243,
+  "kelime": "second",
+  "yazim": "second",
+  "gun": 17,
+  "ngsl_sira": 256,
+  "subtlex_sira": 244,
+  "puan": 250.0,
+  "subtlex_milyonda": 382.4,
+  "ngsl_kelime": "second",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sec",
+   "seconded",
+   "seconds"
+  ]
+ },
+ {
+  "sira": 244,
+  "kelime": "different",
+  "yazim": "different",
+  "gun": 17,
+  "ngsl_sira": 139,
+  "subtlex_sira": 365,
+  "puan": 252.0,
+  "subtlex_milyonda": 214.9,
+  "ngsl_kelime": "different",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 245,
+  "kelime": "thirty",
+  "yazim": "thirty",
+  "gun": 17,
+  "ngsl_sira": 252,
+  "subtlex_sira": 700,
+  "puan": 252,
+  "subtlex_milyonda": 18.2,
+  "ngsl_kelime": "thirty",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "thirties",
+   "thirtieth"
+  ]
+ },
+ {
+  "sira": 246,
+  "kelime": "together",
+  "yazim": "together",
+  "gun": 17,
+  "ngsl_sira": 266,
+  "subtlex_sira": 238,
+  "puan": 252.0,
+  "subtlex_milyonda": 393.3,
+  "ngsl_kelime": "together",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 247,
+  "kelime": "room",
+  "yazim": "room",
+  "gun": 17,
+  "ngsl_sira": 297,
+  "subtlex_sira": 210,
+  "puan": 253.5,
+  "subtlex_milyonda": 478.4,
+  "ngsl_kelime": "room",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "roomed",
+   "rooming",
+   "rooms"
+  ]
+ },
+ {
+  "sira": 248,
+  "kelime": "also",
+  "yazim": "also",
+  "gun": 17,
+  "ngsl_sira": 138,
+  "subtlex_sira": 372,
+  "puan": 255.0,
+  "subtlex_milyonda": 211.7,
+  "ngsl_kelime": "also",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 249,
+  "kelime": "open",
+  "yazim": "open",
+  "gun": 17,
+  "ngsl_sira": 284,
+  "subtlex_sira": 227,
+  "puan": 255.5,
+  "subtlex_milyonda": 421.4,
+  "ngsl_kelime": "open",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "opened",
+   "opening",
+   "openings",
+   "opens"
+  ]
+ },
+ {
+  "sira": 250,
+  "kelime": "family",
+  "yazim": "family",
+  "gun": 17,
+  "ngsl_sira": 270,
+  "subtlex_sira": 242,
+  "puan": 256.0,
+  "subtlex_milyonda": 386.3,
+  "ngsl_kelime": "family",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "families"
+  ]
+ },
+ {
+  "sira": 251,
+  "kelime": "sort",
+  "yazim": "sort",
+  "gun": 17,
+  "ngsl_sira": 91,
+  "subtlex_sira": 422,
+  "puan": 256.5,
+  "subtlex_milyonda": 169.0,
+  "ngsl_kelime": "sort",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sorted",
+   "sorting",
+   "sorts"
+  ]
+ },
+ {
+  "sira": 252,
+  "kelime": "interest",
+  "yazim": "interest",
+  "gun": 17,
+  "ngsl_sira": 177,
+  "subtlex_sira": 342,
+  "puan": 259.5,
+  "subtlex_milyonda": 242.8,
+  "ngsl_kelime": "interest",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "interested",
+   "interesting",
+   "interests"
+  ]
+ },
+ {
+  "sira": 253,
+  "kelime": "send",
+  "yazim": "send",
+  "gun": 17,
+  "ngsl_sira": 275,
+  "subtlex_sira": 247,
+  "puan": 261.0,
+  "subtlex_milyonda": 373.7,
+  "ngsl_kelime": "send",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sending",
+   "sends",
+   "sent"
+  ]
+ },
+ {
+  "sira": 254,
+  "kelime": "both",
+  "yazim": "both",
+  "gun": 17,
+  "ngsl_sira": 228,
+  "subtlex_sira": 295,
+  "puan": 261.5,
+  "subtlex_milyonda": 302.9,
+  "ngsl_kelime": "both",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 255,
+  "kelime": "hard",
+  "yazim": "hard",
+  "gun": 17,
+  "ngsl_sira": 261,
+  "subtlex_sira": 262,
+  "puan": 261.5,
+  "subtlex_milyonda": 353.7,
+  "ngsl_kelime": "hard",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "harder",
+   "hardest"
+  ]
+ },
+ {
+  "sira": 256,
+  "kelime": "anyway",
+  "yazim": "anyway",
+  "gun": 18,
+  "ngsl_sira": 186,
+  "subtlex_sira": 340,
+  "puan": 263.0,
+  "subtlex_milyonda": 244.7,
+  "ngsl_kelime": "anyway",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 257,
+  "kelime": "walk",
+  "yazim": "walk",
+  "gun": 18,
+  "ngsl_sira": 279,
+  "subtlex_sira": 248,
+  "puan": 263.5,
+  "subtlex_milyonda": 372.2,
+  "ngsl_kelime": "walk",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "walked",
+   "walking",
+   "walks"
+  ]
+ },
+ {
+  "sira": 258,
+  "kelime": "dad",
+  "yazim": "dad",
+  "gun": 18,
+  "ngsl_sira": 376,
+  "subtlex_sira": 154,
+  "puan": 265.0,
+  "subtlex_milyonda": 713.6,
+  "ngsl_kelime": "dad",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "daddies",
+   "daddy",
+   "dads"
+  ]
+ },
+ {
+  "sira": 259,
+  "kelime": "speak",
+  "yazim": "speak",
+  "gun": 18,
+  "ngsl_sira": 264,
+  "subtlex_sira": 269,
+  "puan": 266.5,
+  "subtlex_milyonda": 345.2,
+  "ngsl_kelime": "speak",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "speaking",
+   "speaks",
+   "spoke",
+   "spoken"
+  ]
+ },
+ {
+  "sira": 260,
+  "kelime": "wrong",
+  "yazim": "wrong",
+  "gun": 18,
+  "ngsl_sira": 338,
+  "subtlex_sira": 195,
+  "puan": 266.5,
+  "subtlex_milyonda": 539.0,
+  "ngsl_kelime": "wrong",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "wronged",
+   "wronger",
+   "wrongest",
+   "wrongs"
+  ]
+ },
+ {
+  "sira": 261,
+  "kelime": "few",
+  "yazim": "few",
+  "gun": 18,
+  "ngsl_sira": 244,
+  "subtlex_sira": 293,
+  "puan": 268.5,
+  "subtlex_milyonda": 312.8,
+  "ngsl_kelime": "few",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "fewer",
+   "fewest"
+  ]
+ },
+ {
+  "sira": 262,
+  "kelime": "someone",
+  "yazim": "someone",
+  "gun": 18,
+  "ngsl_sira": 323,
+  "subtlex_sira": 216,
+  "puan": 269.5,
+  "subtlex_milyonda": 457.6,
+  "ngsl_kelime": "someone",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 263,
+  "kelime": "hold",
+  "yazim": "hold",
+  "gun": 18,
+  "ngsl_sira": 354,
+  "subtlex_sira": 185,
+  "puan": 269.5,
+  "subtlex_milyonda": 578.7,
+  "ngsl_kelime": "hold",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "held",
+   "holding",
+   "holdings",
+   "holds"
+  ]
+ },
+ {
+  "sira": 264,
+  "kelime": "case",
+  "yazim": "case",
+  "gun": 18,
+  "ngsl_sira": 254,
+  "subtlex_sira": 286,
+  "puan": 270.0,
+  "subtlex_milyonda": 322.0,
+  "ngsl_kelime": "case",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "cased",
+   "cases",
+   "casing",
+   "casings"
+  ]
+ },
+ {
+  "sira": 265,
+  "kelime": "book",
+  "yazim": "book",
+  "gun": 18,
+  "ngsl_sira": 218,
+  "subtlex_sira": 323,
+  "puan": 270.5,
+  "subtlex_milyonda": 264.5,
+  "ngsl_kelime": "book",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "booked",
+   "booking",
+   "bookings",
+   "books"
+  ]
+ },
+ {
+  "sira": 266,
+  "kelime": "matter",
+  "yazim": "matter",
+  "gun": 18,
+  "ngsl_sira": 312,
+  "subtlex_sira": 229,
+  "puan": 270.5,
+  "subtlex_milyonda": 417.8,
+  "ngsl_kelime": "matter",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "mattered",
+   "mattering",
+   "matters"
+  ]
+ },
+ {
+  "sira": 267,
+  "kelime": "boy",
+  "yazim": "boy",
+  "gun": 18,
+  "ngsl_sira": 398,
+  "subtlex_sira": 143,
+  "puan": 270.5,
+  "subtlex_milyonda": 773.4,
+  "ngsl_kelime": "boy",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "boys"
+  ]
+ },
+ {
+  "sira": 268,
+  "kelime": "lose",
+  "yazim": "lose",
+  "gun": 18,
+  "ngsl_sira": 339,
+  "subtlex_sira": 203,
+  "puan": 271.0,
+  "subtlex_milyonda": 514.1,
+  "ngsl_kelime": "lose",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "loses",
+   "losing",
+   "lost"
+  ]
+ },
+ {
+  "sira": 269,
+  "kelime": "yet",
+  "yazim": "yet",
+  "gun": 18,
+  "ngsl_sira": 278,
+  "subtlex_sira": 267,
+  "puan": 272.5,
+  "subtlex_milyonda": 350.5,
+  "ngsl_kelime": "yet",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 270,
+  "kelime": "once",
+  "yazim": "once",
+  "gun": 18,
+  "ngsl_sira": 285,
+  "subtlex_sira": 261,
+  "puan": 273.0,
+  "subtlex_milyonda": 353.8,
+  "ngsl_kelime": "once",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 271,
+  "kelime": "eat",
+  "yazim": "eat",
+  "gun": 19,
+  "ngsl_sira": 306,
+  "subtlex_sira": 240,
+  "puan": 273.0,
+  "subtlex_milyonda": 387.0,
+  "ngsl_kelime": "eat",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "ate",
+   "eaten",
+   "eating",
+   "eats"
+  ]
+ },
+ {
+  "sira": 272,
+  "kelime": "whatever",
+  "yazim": "whatever",
+  "gun": 19,
+  "ngsl_sira": 214,
+  "subtlex_sira": 333,
+  "puan": 273.5,
+  "subtlex_milyonda": 253.1,
+  "ngsl_kelime": "whatever",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 273,
+  "kelime": "hope",
+  "yazim": "hope",
+  "gun": 19,
+  "ngsl_sira": 315,
+  "subtlex_sira": 232,
+  "puan": 273.5,
+  "subtlex_milyonda": 412.2,
+  "ngsl_kelime": "hope",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "hoped",
+   "hopes",
+   "hoping"
+  ]
+ },
+ {
+  "sira": 274,
+  "kelime": "fine",
+  "yazim": "fine",
+  "gun": 19,
+  "ngsl_sira": 371,
+  "subtlex_sira": 176,
+  "puan": 273.5,
+  "subtlex_milyonda": 634.9,
+  "ngsl_kelime": "fine",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "fined",
+   "finer",
+   "fines",
+   "finest",
+   "fining"
+  ]
+ },
+ {
+  "sira": 275,
+  "kelime": "fifty",
+  "yazim": "fifty",
+  "gun": 19,
+  "ngsl_sira": 274,
+  "subtlex_sira": 693,
+  "puan": 274,
+  "subtlex_milyonda": 20.1,
+  "ngsl_kelime": "fifty",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "fifties",
+   "fiftieth"
+  ]
+ },
+ {
+  "sira": 276,
+  "kelime": "month",
+  "yazim": "month",
+  "gun": 19,
+  "ngsl_sira": 227,
+  "subtlex_sira": 322,
+  "puan": 274.5,
+  "subtlex_milyonda": 264.8,
+  "ngsl_kelime": "month",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "months"
+  ]
+ },
+ {
+  "sira": 277,
+  "kelime": "break",
+  "yazim": "break",
+  "gun": 19,
+  "ngsl_sira": 344,
+  "subtlex_sira": 213,
+  "puan": 278.5,
+  "subtlex_milyonda": 470.2,
+  "ngsl_kelime": "break",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "breaking",
+   "breaks",
+   "broke",
+   "broken"
+  ]
+ },
+ {
+  "sira": 278,
+  "kelime": "while",
+  "yazim": "while",
+  "gun": 19,
+  "ngsl_sira": 303,
+  "subtlex_sira": 259,
+  "puan": 281.0,
+  "subtlex_milyonda": 358.5,
+  "ngsl_kelime": "while",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "whiles",
+   "whiling"
+  ]
+ },
+ {
+  "sira": 279,
+  "kelime": "already",
+  "yazim": "already",
+  "gun": 19,
+  "ngsl_sira": 282,
+  "subtlex_sira": 281,
+  "puan": 281.5,
+  "subtlex_milyonda": 326.8,
+  "ngsl_kelime": "already",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 280,
+  "kelime": "set",
+  "yazim": "set",
+  "gun": 19,
+  "ngsl_sira": 251,
+  "subtlex_sira": 313,
+  "puan": 282.0,
+  "subtlex_milyonda": 275.8,
+  "ngsl_kelime": "set",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sets",
+   "setting",
+   "settings"
+  ]
+ },
+ {
+  "sira": 281,
+  "kelime": "everybody",
+  "yazim": "everybody",
+  "gun": 19,
+  "ngsl_sira": 304,
+  "subtlex_sira": 264,
+  "puan": 284.0,
+  "subtlex_milyonda": 353.1,
+  "ngsl_kelime": "everybody",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 282,
+  "kelime": "close",
+  "yazim": "close",
+  "gun": 19,
+  "ngsl_sira": 319,
+  "subtlex_sira": 251,
+  "puan": 285.0,
+  "subtlex_milyonda": 370.9,
+  "ngsl_kelime": "close",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "closed",
+   "closer",
+   "closes",
+   "closest",
+   "closing",
+   "closings"
+  ]
+ },
+ {
+  "sira": 283,
+  "kelime": "fact",
+  "yazim": "fact",
+  "gun": 19,
+  "ngsl_sira": 189,
+  "subtlex_sira": 384,
+  "puan": 286.5,
+  "subtlex_milyonda": 205.0,
+  "ngsl_kelime": "fact",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "facts"
+  ]
+ },
+ {
+  "sira": 284,
+  "kelime": "though",
+  "yazim": "though",
+  "gun": 19,
+  "ngsl_sira": 171,
+  "subtlex_sira": 403,
+  "puan": 287.0,
+  "subtlex_milyonda": 186.6,
+  "ngsl_kelime": "though",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 285,
+  "kelime": "deal",
+  "yazim": "deal",
+  "gun": 19,
+  "ngsl_sira": 286,
+  "subtlex_sira": 289,
+  "puan": 287.5,
+  "subtlex_milyonda": 316.6,
+  "ngsl_kelime": "deal",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "dealing",
+   "dealings",
+   "deals",
+   "dealt"
+  ]
+ },
+ {
+  "sira": 286,
+  "kelime": "head",
+  "yazim": "head",
+  "gun": 20,
+  "ngsl_sira": 373,
+  "subtlex_sira": 207,
+  "puan": 290.0,
+  "subtlex_milyonda": 490.9,
+  "ngsl_kelime": "head",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "headed",
+   "heading",
+   "headings",
+   "heads"
+  ]
+ },
+ {
+  "sira": 287,
+  "kelime": "plan",
+  "yazim": "plan",
+  "gun": 20,
+  "ngsl_sira": 273,
+  "subtlex_sira": 310,
+  "puan": 291.5,
+  "subtlex_milyonda": 278.1,
+  "ngsl_kelime": "plan",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "planned",
+   "planning",
+   "plans"
+  ]
+ },
+ {
+  "sira": 288,
+  "kelime": "half",
+  "yazim": "half",
+  "gun": 20,
+  "ngsl_sira": 201,
+  "subtlex_sira": 383,
+  "puan": 292.0,
+  "subtlex_milyonda": 205.4,
+  "ngsl_kelime": "half",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "halved",
+   "halves"
+  ]
+ },
+ {
+  "sira": 289,
+  "kelime": "world",
+  "yazim": "world",
+  "gun": 20,
+  "ngsl_sira": 374,
+  "subtlex_sira": 212,
+  "puan": 293.0,
+  "subtlex_milyonda": 476.1,
+  "ngsl_kelime": "world",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "worlds"
+  ]
+ },
+ {
+  "sira": 290,
+  "kelime": "each",
+  "yazim": "each",
+  "gun": 20,
+  "ngsl_sira": 260,
+  "subtlex_sira": 328,
+  "puan": 294.0,
+  "subtlex_milyonda": 259.8,
+  "ngsl_kelime": "each",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 291,
+  "kelime": "side",
+  "yazim": "side",
+  "gun": 20,
+  "ngsl_sira": 236,
+  "subtlex_sira": 358,
+  "puan": 297.0,
+  "subtlex_milyonda": 224.3,
+  "ngsl_kelime": "side",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sided",
+   "sides",
+   "siding",
+   "sidings"
+  ]
+ },
+ {
+  "sira": 292,
+  "kelime": "ago",
+  "yazim": "ago",
+  "gun": 20,
+  "ngsl_sira": 296,
+  "subtlex_sira": 300,
+  "puan": 298.0,
+  "subtlex_milyonda": 293.5,
+  "ngsl_kelime": "ago",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 293,
+  "kelime": "pick",
+  "yazim": "pick",
+  "gun": 20,
+  "ngsl_sira": 310,
+  "subtlex_sira": 287,
+  "puan": 298.5,
+  "subtlex_milyonda": 318.2,
+  "ngsl_kelime": "pick",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "picked",
+   "picking",
+   "pickings",
+   "picks"
+  ]
+ },
+ {
+  "sira": 294,
+  "kelime": "far",
+  "yazim": "far",
+  "gun": 20,
+  "ngsl_sira": 249,
+  "subtlex_sira": 352,
+  "puan": 300.5,
+  "subtlex_milyonda": 233.7,
+  "ngsl_kelime": "far",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "farther",
+   "farthest",
+   "furthest"
+  ]
+ },
+ {
+  "sira": 295,
+  "kelime": "tomorrow",
+  "yazim": "tomorrow",
+  "gun": 20,
+  "ngsl_sira": 336,
+  "subtlex_sira": 268,
+  "puan": 302.0,
+  "subtlex_milyonda": 345.3,
+  "ngsl_kelime": "tomorrow",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "tomorrows"
+  ]
+ },
+ {
+  "sira": 296,
+  "kelime": "important",
+  "yazim": "important",
+  "gun": 20,
+  "ngsl_sira": 239,
+  "subtlex_sira": 369,
+  "puan": 304.0,
+  "subtlex_milyonda": 212.9,
+  "ngsl_kelime": "important",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 297,
+  "kelime": "couple",
+  "yazim": "couple",
+  "gun": 20,
+  "ngsl_sira": 262,
+  "subtlex_sira": 346,
+  "puan": 304.0,
+  "subtlex_milyonda": 238.9,
+  "ngsl_kelime": "couple",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "coupled",
+   "couples",
+   "coupling",
+   "couplings"
+  ]
+ },
+ {
+  "sira": 298,
+  "kelime": "until",
+  "yazim": "until",
+  "gun": 20,
+  "ngsl_sira": 314,
+  "subtlex_sira": 294,
+  "puan": 304.0,
+  "subtlex_milyonda": 310.3,
+  "ngsl_kelime": "until",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 299,
+  "kelime": "stand",
+  "yazim": "stand",
+  "gun": 20,
+  "ngsl_sira": 351,
+  "subtlex_sira": 257,
+  "puan": 304.0,
+  "subtlex_milyonda": 361.0,
+  "ngsl_kelime": "stand",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "standing",
+   "standings",
+   "stands",
+   "stood"
+  ]
+ },
+ {
+  "sira": 300,
+  "kelime": "high",
+  "yazim": "high",
+  "gun": 20,
+  "ngsl_sira": 267,
+  "subtlex_sira": 343,
+  "puan": 305.0,
+  "subtlex_milyonda": 242.3,
+  "ngsl_kelime": "high",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "higher",
+   "highest",
+   "highs"
+  ]
+ },
+ {
+  "sira": 301,
+  "kelime": "such",
+  "yazim": "such",
+  "gun": 21,
+  "ngsl_sira": 313,
+  "subtlex_sira": 298,
+  "puan": 305.5,
+  "subtlex_milyonda": 298.7,
+  "ngsl_kelime": "such",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 302,
+  "kelime": "listen",
+  "yazim": "listen",
+  "gun": 21,
+  "ngsl_sira": 440,
+  "subtlex_sira": 172,
+  "puan": 306.0,
+  "subtlex_milyonda": 643.9,
+  "ngsl_kelime": "listen",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "listened",
+   "listening",
+   "listenings",
+   "listens"
+  ]
+ },
+ {
+  "sira": 303,
+  "kelime": "sound",
+  "yazim": "sound",
+  "gun": 21,
+  "ngsl_sira": 335,
+  "subtlex_sira": 278,
+  "puan": 306.5,
+  "subtlex_milyonda": 330.9,
+  "ngsl_kelime": "sound",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sounded",
+   "sounder",
+   "soundest",
+   "sounding",
+   "soundings",
+   "sounds"
+  ]
+ },
+ {
+  "sira": 304,
+  "kelime": "without",
+  "yazim": "without",
+  "gun": 21,
+  "ngsl_sira": 359,
+  "subtlex_sira": 255,
+  "puan": 307.0,
+  "subtlex_milyonda": 363.8,
+  "ngsl_kelime": "without",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 305,
+  "kelime": "since",
+  "yazim": "since",
+  "gun": 21,
+  "ngsl_sira": 331,
+  "subtlex_sira": 284,
+  "puan": 307.5,
+  "subtlex_milyonda": 323.1,
+  "ngsl_kelime": "since",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 306,
+  "kelime": "phone",
+  "yazim": "phone",
+  "gun": 21,
+  "ngsl_sira": 320,
+  "subtlex_sira": 299,
+  "puan": 309.5,
+  "subtlex_milyonda": 297.9,
+  "ngsl_kelime": "phone",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "phoned",
+   "phones",
+   "phoning"
+  ]
+ },
+ {
+  "sira": 307,
+  "kelime": "business",
+  "yazim": "business",
+  "gun": 21,
+  "ngsl_sira": 346,
+  "subtlex_sira": 277,
+  "puan": 311.5,
+  "subtlex_milyonda": 332.4,
+  "ngsl_kelime": "business",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "businesses"
+  ]
+ },
+ {
+  "sira": 308,
+  "kelime": "door",
+  "yazim": "door",
+  "gun": 21,
+  "ngsl_sira": 348,
+  "subtlex_sira": 276,
+  "puan": 312.0,
+  "subtlex_milyonda": 334.9,
+  "ngsl_kelime": "door",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "doors"
+  ]
+ },
+ {
+  "sira": 309,
+  "kelime": "mother",
+  "yazim": "mother",
+  "gun": 21,
+  "ngsl_sira": 420,
+  "subtlex_sira": 204,
+  "puan": 312.0,
+  "subtlex_milyonda": 505.4,
+  "ngsl_kelime": "mother",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "mothered",
+   "mothering",
+   "mothers"
+  ]
+ },
+ {
+  "sira": 310,
+  "kelime": "exactly",
+  "yazim": "exactly",
+  "gun": 21,
+  "ngsl_sira": 295,
+  "subtlex_sira": 331,
+  "puan": 313.0,
+  "subtlex_milyonda": 253.6,
+  "ngsl_kelime": "exactly",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 311,
+  "kelime": "reason",
+  "yazim": "reason",
+  "gun": 21,
+  "ngsl_sira": 277,
+  "subtlex_sira": 351,
+  "puan": 314.0,
+  "subtlex_milyonda": 234.0,
+  "ngsl_kelime": "reason",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "reasoned",
+   "reasoning",
+   "reasons"
+  ]
+ },
+ {
+  "sira": 312,
+  "kelime": "easy",
+  "yazim": "easy",
+  "gun": 21,
+  "ngsl_sira": 340,
+  "subtlex_sira": 288,
+  "puan": 314.0,
+  "subtlex_milyonda": 317.1,
+  "ngsl_kelime": "easy",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "easier",
+   "easiest"
+  ]
+ },
+ {
+  "sira": 313,
+  "kelime": "check",
+  "yazim": "check",
+  "gun": 21,
+  "ngsl_sira": 386,
+  "subtlex_sira": 243,
+  "puan": 314.5,
+  "subtlex_milyonda": 382.6,
+  "ngsl_kelime": "check",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "checked",
+   "checking",
+   "checks"
+  ]
+ },
+ {
+  "sira": 314,
+  "kelime": "worry",
+  "yazim": "worry",
+  "gun": 21,
+  "ngsl_sira": 402,
+  "subtlex_sira": 228,
+  "puan": 315.0,
+  "subtlex_milyonda": 419.1,
+  "ngsl_kelime": "worry",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "worried",
+   "worries",
+   "worrying"
+  ]
+ },
+ {
+  "sira": 315,
+  "kelime": "test",
+  "yazim": "test",
+  "gun": 21,
+  "ngsl_sira": 168,
+  "subtlex_sira": 465,
+  "puan": 316.5,
+  "subtlex_milyonda": 136.6,
+  "ngsl_kelime": "test",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "tested",
+   "testing",
+   "testings",
+   "tests"
+  ]
+ },
+ {
+  "sira": 316,
+  "kelime": "person",
+  "yazim": "person",
+  "gun": 22,
+  "ngsl_sira": 283,
+  "subtlex_sira": 357,
+  "puan": 320.0,
+  "subtlex_milyonda": 226.3,
+  "ngsl_kelime": "person",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "persons"
+  ]
+ },
+ {
+  "sira": 317,
+  "kelime": "under",
+  "yazim": "under",
+  "gun": 22,
+  "ngsl_sira": 322,
+  "subtlex_sira": 319,
+  "puan": 320.5,
+  "subtlex_milyonda": 268.7,
+  "ngsl_kelime": "under",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 318,
+  "kelime": "line",
+  "yazim": "line",
+  "gun": 22,
+  "ngsl_sira": 318,
+  "subtlex_sira": 324,
+  "puan": 321.0,
+  "subtlex_milyonda": 262.4,
+  "ngsl_kelime": "line",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "lined",
+   "lines",
+   "lining",
+   "linings"
+  ]
+ },
+ {
+  "sira": 319,
+  "kelime": "answer",
+  "yazim": "answer",
+  "gun": 22,
+  "ngsl_sira": 298,
+  "subtlex_sira": 345,
+  "puan": 321.5,
+  "subtlex_milyonda": 241.4,
+  "ngsl_kelime": "answer",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "answered",
+   "answering",
+   "answers"
+  ]
+ },
+ {
+  "sira": 320,
+  "kelime": "build",
+  "yazim": "build",
+  "gun": 22,
+  "ngsl_sira": 269,
+  "subtlex_sira": 378,
+  "puan": 323.5,
+  "subtlex_milyonda": 207.6,
+  "ngsl_kelime": "build",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "builded",
+   "building",
+   "buildings",
+   "builds",
+   "built"
+  ]
+ },
+ {
+  "sira": 321,
+  "kelime": "forget",
+  "yazim": "forget",
+  "gun": 22,
+  "ngsl_sira": 426,
+  "subtlex_sira": 223,
+  "puan": 324.5,
+  "subtlex_milyonda": 437.9,
+  "ngsl_kelime": "forget",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "forgets",
+   "forgetting",
+   "forgot",
+   "forgotten"
+  ]
+ },
+ {
+  "sira": 322,
+  "kelime": "order",
+  "yazim": "order",
+  "gun": 22,
+  "ngsl_sira": 333,
+  "subtlex_sira": 318,
+  "puan": 325.5,
+  "subtlex_milyonda": 268.9,
+  "ngsl_kelime": "order",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "ordered",
+   "ordering",
+   "orders"
+  ]
+ },
+ {
+  "sira": 323,
+  "kelime": "yourself",
+  "yazim": "yourself",
+  "gun": 22,
+  "ngsl_sira": 430,
+  "subtlex_sira": 221,
+  "puan": 325.5,
+  "subtlex_milyonda": 445.5,
+  "ngsl_kelime": "yourself",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 324,
+  "kelime": "between",
+  "yazim": "between",
+  "gun": 22,
+  "ngsl_sira": 242,
+  "subtlex_sira": 412,
+  "puan": 327.0,
+  "subtlex_milyonda": 179.6,
+  "ngsl_kelime": "between",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 325,
+  "kelime": "drive",
+  "yazim": "drive",
+  "gun": 22,
+  "ngsl_sira": 349,
+  "subtlex_sira": 305,
+  "puan": 327.0,
+  "subtlex_milyonda": 288.2,
+  "ngsl_kelime": "drive",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "driven",
+   "drives",
+   "driving",
+   "drove",
+   "droves"
+  ]
+ },
+ {
+  "sira": 326,
+  "kelime": "true",
+  "yazim": "true",
+  "gun": 22,
+  "ngsl_sira": 332,
+  "subtlex_sira": 326,
+  "puan": 329.0,
+  "subtlex_milyonda": 260.8,
+  "ngsl_kelime": "true",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "truer",
+   "truest"
+  ]
+ },
+ {
+  "sira": 327,
+  "kelime": "able",
+  "yazim": "able",
+  "gun": 22,
+  "ngsl_sira": 233,
+  "subtlex_sira": 430,
+  "puan": 331.5,
+  "subtlex_milyonda": 164.1,
+  "ngsl_kelime": "able",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "abler",
+   "ablest"
+  ]
+ },
+ {
+  "sira": 328,
+  "kelime": "miss",
+  "yazim": "miss",
+  "gun": 22,
+  "ngsl_sira": 499,
+  "subtlex_sira": 164,
+  "puan": 331.5,
+  "subtlex_milyonda": 669.3,
+  "ngsl_kelime": "miss",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "missed",
+   "misses",
+   "missing"
+  ]
+ },
+ {
+  "sira": 329,
+  "kelime": "young",
+  "yazim": "young",
+  "gun": 22,
+  "ngsl_sira": 361,
+  "subtlex_sira": 309,
+  "puan": 335.0,
+  "subtlex_milyonda": 279.8,
+  "ngsl_kelime": "young",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "younger",
+   "youngest"
+  ]
+ },
+ {
+  "sira": 330,
+  "kelime": "cut",
+  "yazim": "cut",
+  "gun": 22,
+  "ngsl_sira": 355,
+  "subtlex_sira": 317,
+  "puan": 336.0,
+  "subtlex_milyonda": 270.2,
+  "ngsl_kelime": "cut",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "cuts",
+   "cutted",
+   "cutting",
+   "cuttings"
+  ]
+ },
+ {
+  "sira": 331,
+  "kelime": "clear",
+  "yazim": "clear",
+  "gun": 23,
+  "ngsl_sira": 305,
+  "subtlex_sira": 373,
+  "puan": 339.0,
+  "subtlex_milyonda": 210.5,
+  "ngsl_kelime": "clear",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "cleared",
+   "clearer",
+   "clearest",
+   "clearing",
+   "clearings",
+   "clears"
+  ]
+ },
+ {
+  "sira": 332,
+  "kelime": "water",
+  "yazim": "water",
+  "gun": 23,
+  "ngsl_sira": 341,
+  "subtlex_sira": 339,
+  "puan": 340.0,
+  "subtlex_milyonda": 245.2,
+  "ngsl_kelime": "water",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "watered",
+   "watering",
+   "waters"
+  ]
+ },
+ {
+  "sira": 333,
+  "kelime": "either",
+  "yazim": "either",
+  "gun": 23,
+  "ngsl_sira": 280,
+  "subtlex_sira": 402,
+  "puan": 341.0,
+  "subtlex_milyonda": 187.2,
+  "ngsl_kelime": "either",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 334,
+  "kelime": "happy",
+  "yazim": "happy",
+  "gun": 23,
+  "ngsl_sira": 429,
+  "subtlex_sira": 256,
+  "puan": 342.5,
+  "subtlex_milyonda": 361.2,
+  "ngsl_kelime": "happy",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "happier",
+   "happiest"
+  ]
+ },
+ {
+  "sira": 335,
+  "kelime": "country",
+  "yazim": "country",
+  "gun": 23,
+  "ngsl_sira": 272,
+  "subtlex_sira": 416,
+  "puan": 344.0,
+  "subtlex_milyonda": 176.8,
+  "ngsl_kelime": "country",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "countries"
+  ]
+ },
+ {
+  "sira": 336,
+  "kelime": "spend",
+  "yazim": "spend",
+  "gun": 23,
+  "ngsl_sira": 299,
+  "subtlex_sira": 389,
+  "puan": 344.0,
+  "subtlex_milyonda": 199.0,
+  "ngsl_kelime": "spend",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "spending",
+   "spends",
+   "spent"
+  ]
+ },
+ {
+  "sira": 337,
+  "kelime": "least",
+  "yazim": "least",
+  "gun": 23,
+  "ngsl_sira": 321,
+  "subtlex_sira": 368,
+  "puan": 344.5,
+  "subtlex_milyonda": 213.1,
+  "ngsl_kelime": "least",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 338,
+  "kelime": "drink",
+  "yazim": "drink",
+  "gun": 23,
+  "ngsl_sira": 466,
+  "subtlex_sira": 224,
+  "puan": 345.0,
+  "subtlex_milyonda": 434.6,
+  "ngsl_kelime": "drink",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "drank",
+   "drinking",
+   "drinks",
+   "drunk"
+  ]
+ },
+ {
+  "sira": 339,
+  "kelime": "die",
+  "yazim": "die",
+  "gun": 23,
+  "ngsl_sira": 494,
+  "subtlex_sira": 196,
+  "puan": 345.0,
+  "subtlex_milyonda": 534.2,
+  "ngsl_kelime": "die",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "dice",
+   "died",
+   "dieing",
+   "dies",
+   "dying"
+  ]
+ },
+ {
+  "sira": 340,
+  "kelime": "myself",
+  "yazim": "myself",
+  "gun": 23,
+  "ngsl_sira": 431,
+  "subtlex_sira": 266,
+  "puan": 348.5,
+  "subtlex_milyonda": 351.4,
+  "ngsl_kelime": "myself",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 341,
+  "kelime": "story",
+  "yazim": "story",
+  "gun": 23,
+  "ngsl_sira": 391,
+  "subtlex_sira": 316,
+  "puan": 353.5,
+  "subtlex_milyonda": 271.7,
+  "ngsl_kelime": "story",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "storey",
+   "storeys",
+   "storied",
+   "stories"
+  ]
+ },
+ {
+  "sira": 342,
+  "kelime": "anybody",
+  "yazim": "anybody",
+  "gun": 23,
+  "ngsl_sira": 362,
+  "subtlex_sira": 353,
+  "puan": 357.5,
+  "subtlex_milyonda": 232.8,
+  "ngsl_kelime": "anybody",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 343,
+  "kelime": "baby",
+  "yazim": "baby",
+  "gun": 23,
+  "ngsl_sira": 524,
+  "subtlex_sira": 191,
+  "puan": 357.5,
+  "subtlex_milyonda": 557.0,
+  "ngsl_kelime": "baby",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "babied",
+   "babies",
+   "babying"
+  ]
+ },
+ {
+  "sira": 344,
+  "kelime": "report",
+  "yazim": "report",
+  "gun": 23,
+  "ngsl_sira": 287,
+  "subtlex_sira": 429,
+  "puan": 358.0,
+  "subtlex_milyonda": 164.2,
+  "ngsl_kelime": "report",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "reported",
+   "reporting",
+   "reports"
+  ]
+ },
+ {
+  "sira": 345,
+  "kelime": "moment",
+  "yazim": "moment",
+  "gun": 23,
+  "ngsl_sira": 356,
+  "subtlex_sira": 366,
+  "puan": 361.0,
+  "subtlex_milyonda": 214.0,
+  "ngsl_kelime": "moment",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "moments"
+  ]
+ },
+ {
+  "sira": 346,
+  "kelime": "become",
+  "yazim": "become",
+  "gun": 24,
+  "ngsl_sira": 364,
+  "subtlex_sira": 363,
+  "puan": 363.5,
+  "subtlex_milyonda": 215.8,
+  "ngsl_kelime": "become",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "became",
+   "becomes",
+   "becoming"
+  ]
+ },
+ {
+  "sira": 347,
+  "kelime": "ready",
+  "yazim": "ready",
+  "gun": 24,
+  "ngsl_sira": 492,
+  "subtlex_sira": 236,
+  "puan": 364.0,
+  "subtlex_milyonda": 398.2,
+  "ngsl_kelime": "ready",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "readied",
+   "readier",
+   "readies",
+   "readiest",
+   "readying"
+  ]
+ },
+ {
+  "sira": 348,
+  "kelime": "sometimes",
+  "yazim": "sometimes",
+  "gun": 24,
+  "ngsl_sira": 327,
+  "subtlex_sira": 408,
+  "puan": 367.5,
+  "subtlex_milyonda": 183.6,
+  "ngsl_kelime": "sometimes",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 349,
+  "kelime": "learn",
+  "yazim": "learn",
+  "gun": 24,
+  "ngsl_sira": 360,
+  "subtlex_sira": 375,
+  "puan": 367.5,
+  "subtlex_milyonda": 208.3,
+  "ngsl_kelime": "learn",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "learned",
+   "learning",
+   "learnings",
+   "learns",
+   "learnt"
+  ]
+ },
+ {
+  "sira": 350,
+  "kelime": "mine",
+  "yazim": "mine",
+  "gun": 24,
+  "ngsl_sira": 415,
+  "subtlex_sira": 320,
+  "puan": 367.5,
+  "subtlex_milyonda": 267.8,
+  "ngsl_kelime": "mine",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "mined",
+   "mines",
+   "mining"
+  ]
+ },
+ {
+  "sira": 351,
+  "kelime": "forty",
+  "yazim": "forty",
+  "gun": 24,
+  "ngsl_sira": 368,
+  "subtlex_sira": 710,
+  "puan": 368,
+  "subtlex_milyonda": 11.5,
+  "ngsl_kelime": "forty",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "forties",
+   "fortieth"
+  ]
+ },
+ {
+  "sira": 352,
+  "kelime": "figure",
+  "yazim": "figure",
+  "gun": 24,
+  "ngsl_sira": 395,
+  "subtlex_sira": 349,
+  "puan": 372.0,
+  "subtlex_milyonda": 236.5,
+  "ngsl_kelime": "figure",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "figured",
+   "figures",
+   "figuring"
+  ]
+ },
+ {
+  "sira": 353,
+  "kelime": "area",
+  "yazim": "area",
+  "gun": 24,
+  "ngsl_sira": 200,
+  "subtlex_sira": 545,
+  "puan": 372.5,
+  "subtlex_milyonda": 86.0,
+  "ngsl_kelime": "area",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "areas"
+  ]
+ },
+ {
+  "sira": 354,
+  "kelime": "doctor",
+  "yazim": "doctor",
+  "gun": 24,
+  "ngsl_sira": 567,
+  "subtlex_sira": 178,
+  "puan": 372.5,
+  "subtlex_milyonda": 614.7,
+  "ngsl_kelime": "doctor",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "doctored",
+   "doctoring",
+   "doctors",
+   "dr"
+  ]
+ },
+ {
+  "sira": 355,
+  "kelime": "state",
+  "yazim": "state",
+  "gun": 24,
+  "ngsl_sira": 326,
+  "subtlex_sira": 420,
+  "puan": 373.0,
+  "subtlex_milyonda": 171.7,
+  "ngsl_kelime": "state",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "stated",
+   "states",
+   "stating"
+  ]
+ },
+ {
+  "sira": 356,
+  "kelime": "tonight",
+  "yazim": "tonight",
+  "gun": 24,
+  "ngsl_sira": 520,
+  "subtlex_sira": 226,
+  "puan": 373.0,
+  "subtlex_milyonda": 423.3,
+  "ngsl_kelime": "tonight",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 357,
+  "kelime": "nineteen",
+  "yazim": "nineteen",
+  "gun": 24,
+  "ngsl_sira": 375,
+  "subtlex_sira": 716,
+  "puan": 375,
+  "subtlex_milyonda": 3.8,
+  "ngsl_kelime": "nineteen",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "nineteenth",
+   "nineteenths"
+  ]
+ },
+ {
+  "sira": 358,
+  "kelime": "face",
+  "yazim": "face",
+  "gun": 24,
+  "ngsl_sira": 479,
+  "subtlex_sira": 271,
+  "puan": 375.0,
+  "subtlex_milyonda": 341.5,
+  "ngsl_kelime": "face",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "faced",
+   "faces",
+   "facing"
+  ]
+ },
+ {
+  "sira": 359,
+  "kelime": "early",
+  "yazim": "early",
+  "gun": 24,
+  "ngsl_sira": 308,
+  "subtlex_sira": 446,
+  "puan": 377.0,
+  "subtlex_milyonda": 153.6,
+  "ngsl_kelime": "early",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "earlier",
+   "earliest"
+  ]
+ },
+ {
+  "sira": 360,
+  "kelime": "round",
+  "yazim": "round",
+  "gun": 24,
+  "ngsl_sira": 203,
+  "subtlex_sira": 555,
+  "puan": 379.0,
+  "subtlex_milyonda": 83.4,
+  "ngsl_kelime": "round",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "rounded",
+   "rounder",
+   "rounders",
+   "rounding",
+   "rounds"
+  ]
+ },
+ {
+  "sira": 361,
+  "kelime": "light",
+  "yazim": "light",
+  "gun": 25,
+  "ngsl_sira": 428,
+  "subtlex_sira": 330,
+  "puan": 379.0,
+  "subtlex_milyonda": 254.3,
+  "ngsl_kelime": "light",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "lighted",
+   "lighter",
+   "lightest",
+   "lighting",
+   "lights",
+   "lit"
+  ]
+ },
+ {
+  "sira": 362,
+  "kelime": "funny",
+  "yazim": "funny",
+  "gun": 25,
+  "ngsl_sira": 403,
+  "subtlex_sira": 356,
+  "puan": 379.5,
+  "subtlex_milyonda": 229.3,
+  "ngsl_kelime": "funny",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "funnier",
+   "funniest"
+  ]
+ },
+ {
+  "sira": 363,
+  "kelime": "percent",
+  "yazim": "percent",
+  "gun": 25,
+  "ngsl_sira": 382,
+  "subtlex_sira": 672,
+  "puan": 382,
+  "subtlex_milyonda": 26.4,
+  "ngsl_kelime": "percent",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "percents"
+  ]
+ },
+ {
+  "sira": 364,
+  "kelime": "paper",
+  "yazim": "paper",
+  "gun": 25,
+  "ngsl_sira": 328,
+  "subtlex_sira": 437,
+  "puan": 382.5,
+  "subtlex_milyonda": 159.3,
+  "ngsl_kelime": "paper",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "papered",
+   "papering",
+   "papers"
+  ]
+ },
+ {
+  "sira": 365,
+  "kelime": "perhaps",
+  "yazim": "perhaps",
+  "gun": 25,
+  "ngsl_sira": 307,
+  "subtlex_sira": 460,
+  "puan": 383.5,
+  "subtlex_milyonda": 139.6,
+  "ngsl_kelime": "perhaps",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 366,
+  "kelime": "finish",
+  "yazim": "finish",
+  "gun": 25,
+  "ngsl_sira": 379,
+  "subtlex_sira": 388,
+  "puan": 383.5,
+  "subtlex_milyonda": 199.1,
+  "ngsl_kelime": "finish",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "finished",
+   "finishes",
+   "finishing"
+  ]
+ },
+ {
+  "sira": 367,
+  "kelime": "soon",
+  "yazim": "soon",
+  "gun": 25,
+  "ngsl_sira": 473,
+  "subtlex_sira": 297,
+  "puan": 385.0,
+  "subtlex_milyonda": 302.5,
+  "ngsl_kelime": "soon",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sooner",
+   "soonest"
+  ]
+ },
+ {
+  "sira": 368,
+  "kelime": "father",
+  "yazim": "father",
+  "gun": 25,
+  "ngsl_sira": 587,
+  "subtlex_sira": 184,
+  "puan": 385.5,
+  "subtlex_milyonda": 579.2,
+  "ngsl_kelime": "father",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "fathered",
+   "fathering",
+   "fathers"
+  ]
+ },
+ {
+  "sira": 369,
+  "kelime": "small",
+  "yazim": "small",
+  "gun": 25,
+  "ngsl_sira": 317,
+  "subtlex_sira": 455,
+  "puan": 386.0,
+  "subtlex_milyonda": 146.4,
+  "ngsl_kelime": "small",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "smaller",
+   "smallest",
+   "smalls"
+  ]
+ },
+ {
+  "sira": 370,
+  "kelime": "kill",
+  "yazim": "kill",
+  "gun": 25,
+  "ngsl_sira": 643,
+  "subtlex_sira": 129,
+  "puan": 386.0,
+  "subtlex_milyonda": 865.6,
+  "ngsl_kelime": "kill",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "killed",
+   "killing",
+   "killings",
+   "kills"
+  ]
+ },
+ {
+  "sira": 371,
+  "kelime": "wear",
+  "yazim": "wear",
+  "gun": 25,
+  "ngsl_sira": 435,
+  "subtlex_sira": 338,
+  "puan": 386.5,
+  "subtlex_milyonda": 246.0,
+  "ngsl_kelime": "wear",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "wearing",
+   "wears",
+   "wore",
+   "worn"
+  ]
+ },
+ {
+  "sira": 372,
+  "kelime": "begin",
+  "yazim": "begin",
+  "gun": 25,
+  "ngsl_sira": 370,
+  "subtlex_sira": 404,
+  "puan": 387.0,
+  "subtlex_milyonda": 185.6,
+  "ngsl_kelime": "begin",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "began",
+   "beginning",
+   "beginnings",
+   "begins",
+   "begun"
+  ]
+ },
+ {
+  "sira": 373,
+  "kelime": "fall",
+  "yazim": "fall",
+  "gun": 25,
+  "ngsl_sira": 463,
+  "subtlex_sira": 312,
+  "puan": 387.5,
+  "subtlex_milyonda": 276.9,
+  "ngsl_kelime": "fall",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "fallen",
+   "falling",
+   "falls",
+   "fell"
+  ]
+ },
+ {
+  "sira": 374,
+  "kelime": "party",
+  "yazim": "party",
+  "gun": 25,
+  "ngsl_sira": 457,
+  "subtlex_sira": 321,
+  "puan": 389.0,
+  "subtlex_milyonda": 266.5,
+  "ngsl_kelime": "party",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "partied",
+   "parties",
+   "partying"
+  ]
+ },
+ {
+  "sira": 375,
+  "kelime": "parent",
+  "yazim": "parent",
+  "gun": 25,
+  "ngsl_sira": 343,
+  "subtlex_sira": 436,
+  "puan": 389.5,
+  "subtlex_milyonda": 160.5,
+  "ngsl_kelime": "parent",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "parented",
+   "parenting",
+   "parents"
+  ]
+ },
+ {
+  "sira": 376,
+  "kelime": "wonder",
+  "yazim": "wonder",
+  "gun": 26,
+  "ngsl_sira": 397,
+  "subtlex_sira": 382,
+  "puan": 389.5,
+  "subtlex_milyonda": 206.2,
+  "ngsl_kelime": "wonder",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "wondered",
+   "wondering",
+   "wonders"
+  ]
+ },
+ {
+  "sira": 377,
+  "kelime": "student",
+  "yazim": "student",
+  "gun": 26,
+  "ngsl_sira": 212,
+  "subtlex_sira": 569,
+  "puan": 390.5,
+  "subtlex_milyonda": 75.6,
+  "ngsl_kelime": "student",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "students"
+  ]
+ },
+ {
+  "sira": 378,
+  "kelime": "certainly",
+  "yazim": "certainly",
+  "gun": 26,
+  "ngsl_sira": 302,
+  "subtlex_sira": 480,
+  "puan": 391.0,
+  "subtlex_milyonda": 122.0,
+  "ngsl_kelime": "certainly",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 379,
+  "kelime": "top",
+  "yazim": "top",
+  "gun": 26,
+  "ngsl_sira": 329,
+  "subtlex_sira": 454,
+  "puan": 391.5,
+  "subtlex_milyonda": 146.7,
+  "ngsl_kelime": "top",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "topped",
+   "topping",
+   "toppings",
+   "tops"
+  ]
+ },
+ {
+  "sira": 380,
+  "kelime": "sell",
+  "yazim": "sell",
+  "gun": 26,
+  "ngsl_sira": 390,
+  "subtlex_sira": 393,
+  "puan": 391.5,
+  "subtlex_milyonda": 193.9,
+  "ngsl_kelime": "sell",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "selling",
+   "sells",
+   "sold"
+  ]
+ },
+ {
+  "sira": 381,
+  "kelime": "rather",
+  "yazim": "rather",
+  "gun": 26,
+  "ngsl_sira": 301,
+  "subtlex_sira": 486,
+  "puan": 393.5,
+  "subtlex_milyonda": 117.2,
+  "ngsl_kelime": "rather",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 382,
+  "kelime": "along",
+  "yazim": "along",
+  "gun": 26,
+  "ngsl_sira": 387,
+  "subtlex_sira": 401,
+  "puan": 394.0,
+  "subtlex_milyonda": 187.7,
+  "ngsl_kelime": "along",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 383,
+  "kelime": "expect",
+  "yazim": "expect",
+  "gun": 26,
+  "ngsl_sira": 380,
+  "subtlex_sira": 409,
+  "puan": 394.5,
+  "subtlex_milyonda": 182.6,
+  "ngsl_kelime": "expect",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "expected",
+   "expecting",
+   "expects"
+  ]
+ },
+ {
+  "sira": 384,
+  "kelime": "whether",
+  "yazim": "whether",
+  "gun": 26,
+  "ngsl_sira": 211,
+  "subtlex_sira": 581,
+  "puan": 396.0,
+  "subtlex_milyonda": 68.9,
+  "ngsl_kelime": "whether",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 385,
+  "kelime": "twelve",
+  "yazim": "twelve",
+  "gun": 26,
+  "ngsl_sira": 396,
+  "subtlex_sira": 690,
+  "puan": 396,
+  "subtlex_milyonda": 20.5,
+  "ngsl_kelime": "twelve",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "twelfth",
+   "twelfths",
+   "twelves"
+  ]
+ },
+ {
+  "sira": 386,
+  "kelime": "game",
+  "yazim": "game",
+  "gun": 26,
+  "ngsl_sira": 489,
+  "subtlex_sira": 304,
+  "puan": 396.5,
+  "subtlex_milyonda": 288.6,
+  "ngsl_kelime": "game",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "gamed",
+   "gamer",
+   "games",
+   "gaming"
+  ]
+ },
+ {
+  "sira": 387,
+  "kelime": "save",
+  "yazim": "save",
+  "gun": 26,
+  "ngsl_sira": 488,
+  "subtlex_sira": 307,
+  "puan": 397.5,
+  "subtlex_milyonda": 282.0,
+  "ngsl_kelime": "save",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "saved",
+   "saves",
+   "saving",
+   "savings"
+  ]
+ },
+ {
+  "sira": 388,
+  "kelime": "sense",
+  "yazim": "sense",
+  "gun": 26,
+  "ngsl_sira": 350,
+  "subtlex_sira": 450,
+  "puan": 400.0,
+  "subtlex_milyonda": 148.8,
+  "ngsl_kelime": "sense",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sensed",
+   "senses",
+   "sensing"
+  ]
+ },
+ {
+  "sira": 389,
+  "kelime": "issue",
+  "yazim": "issue",
+  "gun": 26,
+  "ngsl_sira": 198,
+  "subtlex_sira": 603,
+  "puan": 400.5,
+  "subtlex_milyonda": 60.8,
+  "ngsl_kelime": "issue",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "issued",
+   "issues",
+   "issuing"
+  ]
+ },
+ {
+  "sira": 390,
+  "kelime": "train",
+  "yazim": "train",
+  "gun": 26,
+  "ngsl_sira": 366,
+  "subtlex_sira": 435,
+  "puan": 400.5,
+  "subtlex_milyonda": 161.3,
+  "ngsl_kelime": "train",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "trained",
+   "training",
+   "trainings",
+   "trains"
+  ]
+ },
+ {
+  "sira": 391,
+  "kelime": "follow",
+  "yazim": "follow",
+  "gun": 27,
+  "ngsl_sira": 437,
+  "subtlex_sira": 364,
+  "puan": 400.5,
+  "subtlex_milyonda": 215.3,
+  "ngsl_kelime": "follow",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "followed",
+   "following",
+   "followings",
+   "follows"
+  ]
+ },
+ {
+  "sira": 392,
+  "kelime": "company",
+  "yazim": "company",
+  "gun": 27,
+  "ngsl_sira": 369,
+  "subtlex_sira": 433,
+  "puan": 401.0,
+  "subtlex_milyonda": 162.7,
+  "ngsl_kelime": "company",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "companies"
+  ]
+ },
+ {
+  "sira": 393,
+  "kelime": "full",
+  "yazim": "full",
+  "gun": 27,
+  "ngsl_sira": 388,
+  "subtlex_sira": 414,
+  "puan": 401.0,
+  "subtlex_milyonda": 177.1,
+  "ngsl_kelime": "full",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "fuller",
+   "fullest"
+  ]
+ },
+ {
+  "sira": 394,
+  "kelime": "against",
+  "yazim": "against",
+  "gun": 27,
+  "ngsl_sira": 425,
+  "subtlex_sira": 380,
+  "puan": 402.5,
+  "subtlex_milyonda": 206.9,
+  "ngsl_kelime": "against",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 395,
+  "kelime": "front",
+  "yazim": "front",
+  "gun": 27,
+  "ngsl_sira": 407,
+  "subtlex_sira": 399,
+  "puan": 403.0,
+  "subtlex_milyonda": 188.3,
+  "ngsl_kelime": "front",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "fronted",
+   "fronting",
+   "fronts"
+  ]
+ },
+ {
+  "sira": 396,
+  "kelime": "bye",
+  "yazim": "bye",
+  "gun": 27,
+  "ngsl_sira": null,
+  "subtlex_sira": 405,
+  "puan": 405.0,
+  "subtlex_milyonda": 184.7,
+  "ngsl_kelime": null,
+  "ek_aday": true,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 397,
+  "kelime": "group",
+  "yazim": "group",
+  "gun": 27,
+  "ngsl_sira": 265,
+  "subtlex_sira": 546,
+  "puan": 405.5,
+  "subtlex_milyonda": 85.7,
+  "ngsl_kelime": "group",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "grouped",
+   "grouping",
+   "groupings",
+   "groups"
+  ]
+ },
+ {
+  "sira": 398,
+  "kelime": "almost",
+  "yazim": "almost",
+  "gun": 27,
+  "ngsl_sira": 421,
+  "subtlex_sira": 390,
+  "puan": 405.5,
+  "subtlex_milyonda": 198.3,
+  "ngsl_kelime": "almost",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 399,
+  "kelime": "pound",
+  "yazim": "pound",
+  "gun": 27,
+  "ngsl_sira": 197,
+  "subtlex_sira": 618,
+  "puan": 407.5,
+  "subtlex_milyonda": 53.4,
+  "ngsl_kelime": "pound",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "pounded",
+   "pounding",
+   "pounds"
+  ]
+ },
+ {
+  "sira": 400,
+  "kelime": "picture",
+  "yazim": "picture",
+  "gun": 27,
+  "ngsl_sira": 454,
+  "subtlex_sira": 361,
+  "puan": 407.5,
+  "subtlex_milyonda": 215.8,
+  "ngsl_kelime": "picture",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "pictured",
+   "pictures",
+   "picturing"
+  ]
+ },
+ {
+  "sira": 401,
+  "kelime": "dog",
+  "yazim": "dog",
+  "gun": 27,
+  "ngsl_sira": 483,
+  "subtlex_sira": 332,
+  "puan": 407.5,
+  "subtlex_milyonda": 253.2,
+  "ngsl_kelime": "dog",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "dogged",
+   "dogging",
+   "dogs"
+  ]
+ },
+ {
+  "sira": 402,
+  "kelime": "decide",
+  "yazim": "decide",
+  "gun": 27,
+  "ngsl_sira": 378,
+  "subtlex_sira": 444,
+  "puan": 411.0,
+  "subtlex_milyonda": 154.1,
+  "ngsl_kelime": "decide",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "decided",
+   "decides",
+   "deciding"
+  ]
+ },
+ {
+  "sira": 403,
+  "kelime": "information",
+  "yazim": "information",
+  "gun": 27,
+  "ngsl_sira": 293,
+  "subtlex_sira": 532,
+  "puan": 412.5,
+  "subtlex_milyonda": 91.7,
+  "ngsl_kelime": "information",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 404,
+  "kelime": "system",
+  "yazim": "system",
+  "gun": 27,
+  "ngsl_sira": 324,
+  "subtlex_sira": 501,
+  "puan": 412.5,
+  "subtlex_milyonda": 110.9,
+  "ngsl_kelime": "system",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "systems"
+  ]
+ },
+ {
+  "sira": 405,
+  "kelime": "town",
+  "yazim": "town",
+  "gun": 27,
+  "ngsl_sira": 501,
+  "subtlex_sira": 327,
+  "puan": 414.0,
+  "subtlex_milyonda": 260.2,
+  "ngsl_kelime": "town",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "towns"
+  ]
+ },
+ {
+  "sira": 406,
+  "kelime": "nobody",
+  "yazim": "nobody",
+  "gun": 28,
+  "ngsl_sira": 513,
+  "subtlex_sira": 315,
+  "puan": 414.0,
+  "subtlex_milyonda": 274.1,
+  "ngsl_kelime": "nobody",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "nobodies"
+  ]
+ },
+ {
+  "sira": 407,
+  "kelime": "past",
+  "yazim": "past",
+  "gun": 28,
+  "ngsl_sira": 358,
+  "subtlex_sira": 471,
+  "puan": 414.5,
+  "subtlex_milyonda": 127.2,
+  "ngsl_kelime": "past",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "pasts"
+  ]
+ },
+ {
+  "sira": 408,
+  "kelime": "class",
+  "yazim": "class",
+  "gun": 28,
+  "ngsl_sira": 367,
+  "subtlex_sira": 463,
+  "puan": 415.0,
+  "subtlex_milyonda": 136.8,
+  "ngsl_kelime": "class",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "classed",
+   "classes"
+  ]
+ },
+ {
+  "sira": 409,
+  "kelime": "office",
+  "yazim": "office",
+  "gun": 28,
+  "ngsl_sira": 475,
+  "subtlex_sira": 360,
+  "puan": 417.5,
+  "subtlex_milyonda": 215.9,
+  "ngsl_kelime": "office",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "offices"
+  ]
+ },
+ {
+  "sira": 410,
+  "kelime": "chance",
+  "yazim": "chance",
+  "gun": 28,
+  "ngsl_sira": 525,
+  "subtlex_sira": 311,
+  "puan": 418.0,
+  "subtlex_milyonda": 277.5,
+  "ngsl_kelime": "chance",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "chanced",
+   "chances",
+   "chancing"
+  ]
+ },
+ {
+  "sira": 411,
+  "kelime": "ring",
+  "yazim": "ring",
+  "gun": 28,
+  "ngsl_sira": 394,
+  "subtlex_sira": 449,
+  "puan": 421.5,
+  "subtlex_milyonda": 151.0,
+  "ngsl_kelime": "ring",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "rang",
+   "ringed",
+   "ringing",
+   "rings",
+   "rung"
+  ]
+ },
+ {
+  "sira": 412,
+  "kelime": "stick",
+  "yazim": "stick",
+  "gun": 28,
+  "ngsl_sira": 452,
+  "subtlex_sira": 391,
+  "puan": 421.5,
+  "subtlex_milyonda": 196.9,
+  "ngsl_kelime": "stick",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sticked",
+   "sticking",
+   "sticks",
+   "stuck"
+  ]
+ },
+ {
+  "sira": 413,
+  "kelime": "piece",
+  "yazim": "piece",
+  "gun": 28,
+  "ngsl_sira": 416,
+  "subtlex_sira": 428,
+  "puan": 422.0,
+  "subtlex_milyonda": 164.3,
+  "ngsl_kelime": "piece",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "pieced",
+   "pieces",
+   "piecing"
+  ]
+ },
+ {
+  "sira": 414,
+  "kelime": "pass",
+  "yazim": "pass",
+  "gun": 28,
+  "ngsl_sira": 459,
+  "subtlex_sira": 385,
+  "puan": 422.0,
+  "subtlex_milyonda": 203.4,
+  "ngsl_kelime": "pass",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "passed",
+   "passes",
+   "passing",
+   "passings"
+  ]
+ },
+ {
+  "sira": 415,
+  "kelime": "service",
+  "yazim": "service",
+  "gun": 28,
+  "ngsl_sira": 337,
+  "subtlex_sira": 509,
+  "puan": 423.0,
+  "subtlex_milyonda": 104.5,
+  "ngsl_kelime": "service",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "serviced",
+   "services",
+   "servicing"
+  ]
+ },
+ {
+  "sira": 416,
+  "kelime": "alright",
+  "yazim": "alright",
+  "gun": 28,
+  "ngsl_sira": 290,
+  "subtlex_sira": 558,
+  "puan": 424.0,
+  "subtlex_milyonda": 81.3,
+  "ngsl_kelime": "alright",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 417,
+  "kelime": "agree",
+  "yazim": "agree",
+  "gun": 28,
+  "ngsl_sira": 345,
+  "subtlex_sira": 503,
+  "puan": 424.0,
+  "subtlex_milyonda": 109.7,
+  "ngsl_kelime": "agree",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "agreed",
+   "agreeing",
+   "agrees"
+  ]
+ },
+ {
+  "sira": 418,
+  "kelime": "ninety",
+  "yazim": "ninety",
+  "gun": 28,
+  "ngsl_sira": 424,
+  "subtlex_sira": 717,
+  "puan": 424,
+  "subtlex_milyonda": 3.4,
+  "ngsl_kelime": "ninety",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "nineties",
+   "ninetieth"
+  ]
+ },
+ {
+  "sira": 419,
+  "kelime": "wife",
+  "yazim": "wife",
+  "gun": 28,
+  "ngsl_sira": 602,
+  "subtlex_sira": 246,
+  "puan": 424.0,
+  "subtlex_milyonda": 373.8,
+  "ngsl_kelime": "wife",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "wifes",
+   "wives"
+  ]
+ },
+ {
+  "sira": 420,
+  "kelime": "record",
+  "yazim": "record",
+  "gun": 28,
+  "ngsl_sira": 408,
+  "subtlex_sira": 442,
+  "puan": 425.0,
+  "subtlex_milyonda": 154.8,
+  "ngsl_kelime": "record",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "recorded",
+   "recording",
+   "recordings",
+   "records"
+  ]
+ },
+ {
+  "sira": 421,
+  "kelime": "pull",
+  "yazim": "pull",
+  "gun": 29,
+  "ngsl_sira": 507,
+  "subtlex_sira": 348,
+  "puan": 427.5,
+  "subtlex_milyonda": 236.6,
+  "ngsl_kelime": "pull",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "pulled",
+   "pulling",
+   "pullings",
+   "pulls"
+  ]
+ },
+ {
+  "sira": 422,
+  "kelime": "dear",
+  "yazim": "dear",
+  "gun": 29,
+  "ngsl_sira": 509,
+  "subtlex_sira": 347,
+  "puan": 428.0,
+  "subtlex_milyonda": 238.3,
+  "ngsl_kelime": "dear",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "dearer",
+   "dearest",
+   "dears"
+  ]
+ },
+ {
+  "sira": 423,
+  "kelime": "everyone",
+  "yazim": "everyone",
+  "gun": 29,
+  "ngsl_sira": 521,
+  "subtlex_sira": 336,
+  "puan": 428.5,
+  "subtlex_milyonda": 247.9,
+  "ngsl_kelime": "everyone",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 424,
+  "kelime": "bed",
+  "yazim": "bed",
+  "gun": 29,
+  "ngsl_sira": 471,
+  "subtlex_sira": 387,
+  "puan": 429.0,
+  "subtlex_milyonda": 201.9,
+  "ngsl_kelime": "bed",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "bedded",
+   "bedding",
+   "beds"
+  ]
+ },
+ {
+  "sira": 425,
+  "kelime": "sign",
+  "yazim": "sign",
+  "gun": 29,
+  "ngsl_sira": 478,
+  "subtlex_sira": 381,
+  "puan": 429.5,
+  "subtlex_milyonda": 206.7,
+  "ngsl_kelime": "sign",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "signed",
+   "signing",
+   "signings",
+   "signs"
+  ]
+ },
+ {
+  "sira": 426,
+  "kelime": "fun",
+  "yazim": "fun",
+  "gun": 29,
+  "ngsl_sira": 516,
+  "subtlex_sira": 344,
+  "puan": 430.0,
+  "subtlex_milyonda": 241.6,
+  "ngsl_kelime": "fun",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 427,
+  "kelime": "marry",
+  "yazim": "marry",
+  "gun": 29,
+  "ngsl_sira": 611,
+  "subtlex_sira": 250,
+  "puan": 430.5,
+  "subtlex_milyonda": 371.1,
+  "ngsl_kelime": "marry",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "married",
+   "marries",
+   "marrying"
+  ]
+ },
+ {
+  "sira": 428,
+  "kelime": "dollar",
+  "yazim": "dollar",
+  "gun": 29,
+  "ngsl_sira": 432,
+  "subtlex_sira": 505,
+  "puan": 432,
+  "subtlex_milyonda": 108.8,
+  "ngsl_kelime": "dollar",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "dollars"
+  ]
+ },
+ {
+  "sira": 429,
+  "kelime": "outside",
+  "yazim": "outside",
+  "gun": 29,
+  "ngsl_sira": 446,
+  "subtlex_sira": 418,
+  "puan": 432.0,
+  "subtlex_milyonda": 174.6,
+  "ngsl_kelime": "outside",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "outsides"
+  ]
+ },
+ {
+  "sira": 430,
+  "kelime": "sleep",
+  "yazim": "sleep",
+  "gun": 29,
+  "ngsl_sira": 590,
+  "subtlex_sira": 275,
+  "puan": 432.5,
+  "subtlex_milyonda": 339.4,
+  "ngsl_kelime": "sleep",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "sleeping",
+   "sleeps",
+   "slept"
+  ]
+ },
+ {
+  "sira": 431,
+  "kelime": "rest",
+  "yazim": "rest",
+  "gun": 29,
+  "ngsl_sira": 511,
+  "subtlex_sira": 355,
+  "puan": 433.0,
+  "subtlex_milyonda": 230.7,
+  "ngsl_kelime": "rest",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "rested",
+   "resting",
+   "rests"
+  ]
+ },
+ {
+  "sira": 432,
+  "kelime": "teach",
+  "yazim": "teach",
+  "gun": 29,
+  "ngsl_sira": 414,
+  "subtlex_sira": 453,
+  "puan": 433.5,
+  "subtlex_milyonda": 146.8,
+  "ngsl_kelime": "teach",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "taught",
+   "teaches",
+   "teaching",
+   "teachings"
+  ]
+ },
+ {
+  "sira": 433,
+  "kelime": "cover",
+  "yazim": "cover",
+  "gun": 29,
+  "ngsl_sira": 419,
+  "subtlex_sira": 448,
+  "puan": 433.5,
+  "subtlex_milyonda": 151.6,
+  "ngsl_kelime": "cover",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "covered",
+   "covering",
+   "coverings",
+   "covers"
+  ]
+ },
+ {
+  "sira": 434,
+  "kelime": "concern",
+  "yazim": "concern",
+  "gun": 29,
+  "ngsl_sira": 330,
+  "subtlex_sira": 539,
+  "puan": 434.5,
+  "subtlex_milyonda": 87.8,
+  "ngsl_kelime": "concern",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "concerned",
+   "concerning",
+   "concerns"
+  ]
+ },
+ {
+  "sira": 435,
+  "kelime": "obviously",
+  "yazim": "obviously",
+  "gun": 29,
+  "ngsl_sira": 276,
+  "subtlex_sira": 599,
+  "puan": 437.5,
+  "subtlex_milyonda": 62.0,
+  "ngsl_kelime": "obviously",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 436,
+  "kelime": "hit",
+  "yazim": "hit",
+  "gun": 30,
+  "ngsl_sira": 593,
+  "subtlex_sira": 282,
+  "puan": 437.5,
+  "subtlex_milyonda": 326.7,
+  "ngsl_kelime": "hit",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "hits",
+   "hitting"
+  ]
+ },
+ {
+  "sira": 437,
+  "kelime": "type",
+  "yazim": "type",
+  "gun": 30,
+  "ngsl_sira": 311,
+  "subtlex_sira": 567,
+  "puan": 439.0,
+  "subtlex_milyonda": 77.0,
+  "ngsl_kelime": "type",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "typed",
+   "types",
+   "typing"
+  ]
+ },
+ {
+  "sira": 438,
+  "kelime": "road",
+  "yazim": "road",
+  "gun": 30,
+  "ngsl_sira": 405,
+  "subtlex_sira": 475,
+  "puan": 440.0,
+  "subtlex_milyonda": 124.1,
+  "ngsl_kelime": "road",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "roads"
+  ]
+ },
+ {
+  "sira": 439,
+  "kelime": "wish",
+  "yazim": "wish",
+  "gun": 30,
+  "ngsl_sira": 572,
+  "subtlex_sira": 314,
+  "puan": 443.0,
+  "subtlex_milyonda": 275.3,
+  "ngsl_kelime": "wish",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "wished",
+   "wishes",
+   "wishing"
+  ]
+ },
+ {
+  "sira": 440,
+  "kelime": "term",
+  "yazim": "term",
+  "gun": 30,
+  "ngsl_sira": 245,
+  "subtlex_sira": 642,
+  "puan": 443.5,
+  "subtlex_milyonda": 41.1,
+  "ngsl_kelime": "term",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "termed",
+   "terming",
+   "terms"
+  ]
+ },
+ {
+  "sira": 441,
+  "kelime": "eighty",
+  "yazim": "eighty",
+  "gun": 30,
+  "ngsl_sira": 444,
+  "subtlex_sira": 718,
+  "puan": 444,
+  "subtlex_milyonda": 3.2,
+  "ngsl_kelime": "eighty",
+  "ek_aday": false,
+  "yalniz_ngsl": true,
+  "bicimler": [
+   "eighties",
+   "eightieth"
+  ]
+ },
+ {
+  "sira": 442,
+  "kelime": "less",
+  "yazim": "less",
+  "gun": 30,
+  "ngsl_sira": 401,
+  "subtlex_sira": 493,
+  "puan": 447.0,
+  "subtlex_milyonda": 114.0,
+  "ngsl_kelime": "less",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 443,
+  "kelime": "cost",
+  "yazim": "cost",
+  "gun": 30,
+  "ngsl_sira": 325,
+  "subtlex_sira": 572,
+  "puan": 448.5,
+  "subtlex_milyonda": 75.0,
+  "ngsl_kelime": "cost",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "costed",
+   "costing",
+   "costs"
+  ]
+ },
+ {
+  "sira": 444,
+  "kelime": "foot",
+  "yazim": "foot",
+  "gun": 30,
+  "ngsl_sira": 503,
+  "subtlex_sira": 396,
+  "puan": 449.5,
+  "subtlex_milyonda": 191.7,
+  "ngsl_kelime": "foot",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "feet",
+   "footed",
+   "footing",
+   "footings",
+   "foots"
+  ]
+ },
+ {
+  "sira": 445,
+  "kelime": "absolutely",
+  "yazim": "absolutely",
+  "gun": 30,
+  "ngsl_sira": 410,
+  "subtlex_sira": 490,
+  "puan": 450.0,
+  "subtlex_milyonda": 116.0,
+  "ngsl_kelime": "absolutely",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": []
+ },
+ {
+  "sira": 446,
+  "kelime": "grow",
+  "yazim": "grow",
+  "gun": 30,
+  "ngsl_sira": 464,
+  "subtlex_sira": 438,
+  "puan": 451.0,
+  "subtlex_milyonda": 157.9,
+  "ngsl_kelime": "grow",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "grew",
+   "growed",
+   "growing",
+   "grown",
+   "grows"
+  ]
+ },
+ {
+  "sira": 447,
+  "kelime": "level",
+  "yazim": "level",
+  "gun": 30,
+  "ngsl_sira": 316,
+  "subtlex_sira": 588,
+  "puan": 452.0,
+  "subtlex_milyonda": 65.1,
+  "ngsl_kelime": "level",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "leveled",
+   "leveling",
+   "levelled",
+   "levelling",
+   "levels"
+  ]
+ },
+ {
+  "sira": 448,
+  "kelime": "brother",
+  "yazim": "brother",
+  "gun": 30,
+  "ngsl_sira": 633,
+  "subtlex_sira": 274,
+  "puan": 453.5,
+  "subtlex_milyonda": 339.5,
+  "ngsl_kelime": "brother",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "brothers"
+  ]
+ },
+ {
+  "sira": 449,
+  "kelime": "win",
+  "yazim": "win",
+  "gun": 30,
+  "ngsl_sira": 502,
+  "subtlex_sira": 407,
+  "puan": 454.5,
+  "subtlex_milyonda": 183.8,
+  "ngsl_kelime": "win",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "winning",
+   "winnings",
+   "wins"
+  ]
+ },
+ {
+  "sira": 450,
+  "kelime": "card",
+  "yazim": "card",
+  "gun": 30,
+  "ngsl_sira": 450,
+  "subtlex_sira": 462,
+  "puan": 456.0,
+  "subtlex_milyonda": 137.1,
+  "ngsl_kelime": "card",
+  "ek_aday": false,
+  "yalniz_ngsl": false,
+  "bicimler": [
+   "carded",
+   "carding",
+   "cards"
+  ]
+ }
+]

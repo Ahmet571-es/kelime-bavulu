@@ -103,12 +103,12 @@ TR_C = {'p': 'p', 'b': 'b', 't': 't', 'd': 'd', 'k': 'k', 'ɡ': 'g', 'g': 'g', '
 
 # Uyarılar: (kod, ses, etiket, ipucu) — önem sırasıyla; bir kartta en çok iki tanesi gösterilir.
 UYARI = [
-    ('θ', 'th', 'Türkçede yok', 'Dilinin ucunu üst dişlerinin arasına koy ve üfleyerek “t” de.'),
-    ('ð', 'th', 'Türkçede yok', 'Dilinin ucunu dişlerinin arasına koy ve titreterek “d” de.'),
+    ('θ', 'th (θ)', 'Türkçede yok', 'Dilinin ucunu üst dişlerinin arasına koy ve üfleyerek “t” de.'),
+    ('ð', 'th (ð)', 'Türkçede yok', 'Dilinin ucunu dişlerinin arasına koy ve titreterek “d” de.'),
     ('w', 'w', 'Türkçede yok', 'Dudaklarını “u” der gibi öne yuvarla; alt dudağın dişine değmesin, “v” deme.'),
-    ('æ', 'e', 'Türkçede yok', 'Bu “e”yi ağzını iyice açarak söyle: e ile a arası bir ses.'),
-    ('r', 'r', 'Türkçede yok', 'Dilinin ucunu geriye kıvır; damağa değdirme, titretme.'),
-    ('ŋ', 'ng', 'Türkçede yok', 'Sondaki “g”yi neredeyse hiç söyleme; ses burundan çıkar.'),
+    ('æ', 'geniş e (æ)', 'Türkçede yok', 'Bu “e”yi ağzını iyice açarak söyle: e ile a arası bir ses.'),
+    ('r', 'Amerikan r', 'Türkçede yok', 'Dilinin ucunu geriye kıvır; damağa değdirme, titretme.'),
+    ('ŋ', 'ng (ŋ)', 'Türkçede yok', 'Sondaki “g”yi neredeyse hiç söyleme; ses burundan çıkar.'),
     ('ɾ', 't', 'ipucu', 'İki ünlü arasındaki “t”, Amerikan konuşmasında hızlı ve hafif bir “d” gibi çıkar.'),
 ]
 _UYARI_SIRA = {u[0]: n for n, u in enumerate(UYARI)}
@@ -116,9 +116,15 @@ _UYARI_SIRA = {u[0]: n for n, u in enumerate(UYARI)}
 def tr_from_espeak(ph):
     return tr_from_toks(parse_espeak(ph))
 
+_R_UNLU = ('ɚ', 'ɜː', 'ɜ', 'ɝː', 'ɝ')
 def tr_from_toks(toks):
     """toks: [(ses, vurgu|None)]. Dönüş: (heceler, vurgulu_hece_sırası ya da None, uyarı_kodları)"""
     is_v = lambda t: t[1] is not None
+    yeni = []
+    for k, t in enumerate(toks):                            # worry wˈɝːi: r sonraki ünlünün hecesine geçer (uö-ri)
+        yeni.append(t)
+        if t[0] in _R_UNLU and k + 1 < len(toks) and is_v(toks[k + 1]): yeni.append(('ɹ', None))
+    toks = yeni
     # birincil vurgu: ˈ varsa o; yoksa ilk ˌ
     prim = next((i for i, t in enumerate(toks) if t[1] == 1), None)
     if prim is None: prim = next((i for i, t in enumerate(toks) if t[1] == 2), None)
@@ -134,7 +140,7 @@ def tr_from_toks(toks):
             if s is None: s = '?'
             if t in ('iː', 'uː') and i != prim: s = s[0]    # uzunluk yalnız vurgulu hecede
             if t == 'ɐ' and i == prim: s = 'a'
-            if t in ('ɚ', 'ɜː', 'ɜ', 'ɝː', 'ɝ'):
+            if t in _R_UNLU:
                 codes.add('r')
                 if nxt in ('ɹ', 'r') and i + 2 < n and is_v(toks[i + 2]):
                     s = s[:-1]                              # around ɚɹˈaʊnd: r sonraki hecenin başına geçer (ı-raund)
@@ -188,6 +194,8 @@ def _avowel(p):
 def arpa_to_ipa_toks(arpa):
     """ARPAbet -> [(ipa, vurgu|None)]; r'li ünlüler ve Amerikan hızlı t (t̬) uygulanır."""
     arpa = list(arpa)
+    birler = [i for i, p in enumerate(arpa) if p.endswith('1')]
+    for i in birler[:-1]: arpa[i] = arpa[i][:-1] + '2'           # outside: /ˌaʊtˈsaɪd/
     prim = next((i for i, p in enumerate(arpa) if p.endswith('1')), None)
     if prim is not None:                                   # ana vurgudan sonraki ikincil vurgu sözlüklerde gösterilmez
         for i in range(prim + 1, len(arpa)):
@@ -246,16 +254,18 @@ def dist(a, b):
     return d[m][n]
 
 def _stress_vowel_class(toks):
-    v = [K_V.get(t, '?') for t, st in toks if st is not None]
-    p = [K_V.get(t, '?') for t, st in toks if st == 1]
-    return (v.index(p[0]) if p and p[0] in v else None), len(v)
+    """Dönüş: (birincil vurgulu ünlünün sırası ya da None, ünlü sayısı) — sıra ünlüler arasındaki konumdur."""
+    vs = [st for t, st in toks if st is not None]
+    p = [k for k, st in enumerate(vs) if st == 1]
+    if not p: p = [k for k, st in enumerate(vs) if st == 2]
+    return (p[-1] if p else None), len(vs)
 
 # ----------------------------------------------------------------------------------------------------------
 # 4) Küçük kelimeler: güçlü ve zayıf okunuş   (tr güçlü, tr zayıf, ipa güçlü, ipa zayıf)
 # ----------------------------------------------------------------------------------------------------------
 ZAYIF = {
     'a': ('ey', 'ı', '/eɪ/', '/ə/'), 'an': ('en', 'ın', '/æn/', '/ən/'),
-    'the': ('dii', 'dı (ünlüden önce: di)', '/ðiː/', '/ðə/'), 'to': ('tuu', 'tı', '/tuː/', '/tə/'),
+    'the': ('dı', 'dı (ünlüden önce: di)', '/ðə/', '/ðə/, ünlüden önce /ði/'), 'to': ('tuu', 'tı', '/tuː/', '/tə/'),
     'of': ('av', 'ıv', '/ʌv/', '/əv/'), 'and': ('end', 'ın', '/ænd/', '/ən/'), 'for': ('for', 'fır', '/fɔːr/', '/fɚ/'),
     'from': ('fram', 'frım', '/frʌm/', '/frəm/'), 'at': ('et', 'ıt', '/æt/', '/ət/'), 'can': ('ken', 'kın', '/kæn/', '/kən/'),
     'was': ('uaz', 'uız', '/wʌz/', '/wəz/'), 'were': ('uör', 'uır', '/wɝː/', '/wɚ/'),
@@ -286,16 +296,25 @@ HOMOGRAF = {
     'record': ('R EH1 K ER0 D', 'isim: kayıt'), 'object': ('AA1 B JH EH0 K T', 'isim: nesne'),
     'used': ('Y UW1 Z D', 'fiil: kullandı (used to = juːst ayrı öğretilir)'), 'house': ('HH AW1 S', 'isim: ev'),
     'does': ('D AH1 Z', 'fiil: yapar'), 'row': ('R OW1', 'isim: sıra'), 'bow': ('B AW1', 'fiil: eğilmek'),
+    'worry': ('W ER1 IY0', 'Amerikan okunuşu; ses motoru İngiliz okuyuşu /ˈwʌri/ veriyor'),
+    'nineteen': ('N AY2 N T IY1 N', 'tek başına -teen vurgulu (nayn-TİİN); ses motoru ilk heceyi vurguluyor, ninety ile karışır'),
+    'thirteen': ('TH ER2 T IY1 N', '-teen vurgulu; thirty ile karışmasın'), 'fourteen': ('F AO2 R T IY1 N', '-teen vurgulu; forty ile karışmasın'),
+    'fifteen': ('F IH2 F T IY1 N', '-teen vurgulu; fifty ile karışmasın'), 'sixteen': ('S IH2 K S T IY1 N', '-teen vurgulu; sixty ile karışmasın'),
+    'seventeen': ('S EH2 V AH0 N T IY1 N', '-teen vurgulu; seventy ile karışmasın'), 'eighteen': ('EY2 T IY1 N', '-teen vurgulu; eighty ile karışmasın'),
 }
 
 # ----------------------------------------------------------------------------------------------------------
 # 5) Elle düzeltmeler: kelime -> (heceler, vurgulu hece sırası ya da None, neden)
 # ----------------------------------------------------------------------------------------------------------
-ELLE = {
-    'yeah': (['yea'], None, 'ses motoru jˈɛh; konuşmada "yea" gibi duyulur'),
-    'really': (['ri', 'li'], 0, 'ses motoru ɹˈiəli: "riıli" yerine doğal okuyuş'),
-    'actually': (['ek', 'çı', 'li'], 0, 'hızlı konuşmadaki yaygın okuyuş ("ekçuıli" yerine)'),
-    'usually': (['yuu', 'jı', 'li'], 0, 'hızlı konuşmadaki yaygın okuyuş'),
+ELLE = {   # yalnız ses motorunun okuyuşu Türkçe harflerle yanıltıcı olacaksa; okunuş kayıtla aynı kalmalı
+    'yeah': (['yea'], None, 'ses motoru jˈɛh; sondaki h duyulmaz, "yea" gibi duyulur'),
+}
+ELLE_IPA = {   # CMU sözlüğünün okunuşu öğrenci sözlüklerinden farklıysa (Cambridge Amerikan)
+    'yeah': ('/jeə/', 'CMU /jæ/; Cambridge /jeə/'),
+    'around': ('/əˈraʊnd/', 'CMU /ɚˈaʊnd/; Cambridge /əˈraʊnd/'),
+    'yourself': ('/jɔːrˈself/', 'CMU vurguyu ilk heceye koyuyor; kayıt ve Cambridge ikinci hecede'),
+    'anybody': ('/ˈenibɑːdi/', 'kayıttaki okuyuş (ɑː); Cambridge /ˈen.iˌbɑː.di/'),
+    'saturday': ('/ˈsæt̬ɚdeɪ/', 'kayıttaki okuyuş (-deɪ), öbür günlerle aynı'),
 }
 
 # ----------------------------------------------------------------------------------------------------------
@@ -321,11 +340,16 @@ def analiz(word):
             def exact(c):
                 cv = [K_FINE.get(t, t) for t, st in c if st is not None]
                 return sum(1 for x, y in zip(cv, kv) if x == y)
-            scored = sorted(((dist(coarse(c), kc), -exact(c), i) for i, c in enumerate(cand)))
+            ks0, kn0 = _stress_vowel_class(ktoks)
+            def vurgu_ceza(c):
+                cs0, cn0 = _stress_vowel_class(c)
+                return 1.0 if (cn0 == kn0 and cn0 > 1 and ks0 is not None and cs0 is not None and cs0 != ks0) else 0.0
+            scored = sorted(((dist(coarse(c), kc) + vurgu_ceza(c), -exact(c), i) for i, c in enumerate(cand)))
             best_d, _, best_i = scored[0]
+            best_d = dist(coarse(cand[best_i]), kc)
             r['mesafe'] = round(best_d, 2)
             ks, kn = _stress_vowel_class(ktoks)
-            cs, cn = _stress_vowel_class(cand[best_i])
+            cs, cn = _stress_vowel_class(arpa_to_ipa_toks(variants[best_i]))
             if best_d >= 1: r['isaret'].append('sözlük ile ses motoru farklı (uzaklık %.1f)' % best_d)
             if kn == cn and kn > 1 and ks is not None and cs is not None and ks != cs:
                 r['isaret'].append('vurgu farklı: sözlükte %d., ses motorunda %d. hece' % (cs + 1, ks + 1))
@@ -343,12 +367,19 @@ def analiz(word):
         arpa, anlam = HOMOGRAF[lw]
         it = arpa_to_ipa_toks(arpa.split())
         r['ipa'], r['cmu'] = ipa_string(it), arpa
-        if not kph or dist(coarse(it), coarse(parse_espeak(kph))) >= 1:
+        kt = parse_espeak(kph) if kph else None
+        farkli = (not kph) or dist(coarse(it), coarse(kt)) >= 1
+        if kph and not farkli:                                       # sesler aynı olsa da vurgu yeri farklı olabilir
+            (a1, n1), (a2, n2) = _stress_vowel_class(it), _stress_vowel_class(kt)
+            farkli = n1 == n2 and n1 > 1 and a1 is not None and a2 is not None and a1 != a2
+        if farkli:
             if kph:
                 r['isaret'].append('eş yazımlı: ses motoru %s okuyor, öğretilecek okunuş %s (%s) — seste PHON düzeltmesi gerekir'
                                    % (kph, r['ipa'], anlam))
             hec, vur, codes = tr_from_toks(it)                 # kayıt düzeltilmiş okunuşla üretilecek
             r['heceler'], r['vurgu'], r['uyari'] = hec, vur, codes
+    if lw in ELLE_IPA:
+        r['ipa'] = ELLE_IPA[lw][0]; r['bilgi'].append('IPA elle: ' + ELLE_IPA[lw][1])
     if lw in ELLE:
         h, v, why = ELLE[lw]
         r['heceler'], r['vurgu'] = h, v
@@ -356,6 +387,11 @@ def analiz(word):
     if lw in ZAYIF:
         g, z, ig, iz = ZAYIF[lw]
         r['guclu'], r['zayif'], r['ipa_guclu'], r['ipa_zayif'] = g, z, ig, iz
+        r['heceler'], r['vurgu'] = [g], None                         # kartın ana okunuşu = tek başına (kelime sesiyle aynı)
+        r['ipa'] = ig.split(',')[0].strip()                          # IPA da tek başına biçimi gösterir
+        guclu_toks = parse_espeak(ig.split(',')[0].strip().strip('/'))
+        if kph and dist(coarse(guclu_toks), coarse(parse_espeak(kph))) >= 1:
+            r['isaret'].append('küçük kelime: ses motoru tek başına %s okuyor; kelime sesi güçlü biçimle (%s) üretilmeli — PHON' % (kph, ig))
     if 'heceler' in r:
         r['tr'] = ''.join(r['heceler'])
         r['tr_md'] = ''.join(('**%s**' % h if k == r['vurgu'] else h) for k, h in enumerate(r['heceler']))
@@ -374,9 +410,10 @@ BEKLENEN = {
     'would': ('uud', '/wʊd/'), 'you': ('yuu', '/juː/'), 'see': ('sii', '/siː/'), 'she': ('şii', '/ʃiː/'),
     'much': ('maç', '/mʌtʃ/'), 'just': ('cast', '/dʒʌst/'), 'here': ('hir', '/hɪr/'), 'there': ('der', '/ðer/'),
     'sorry': ('**sa**ri', '/ˈsɑːri/'), 'together': ('tı**ge**dır', '/təˈɡeðɚ/'), 'something': ('**sam**ting', '/ˈsʌmθɪŋ/'),
-    'really': ('**ri**li', None), 'yeah': ('yea', None), 'remember': ('ri**mem**bır', '/rɪˈmembɚ/'),
+    'really': ('**ri**ıli', '/ˈriːli/'), 'actually': ('**ek**çuıli', '/ˈæktʃuəli/'), 'outside': ('aut**sayd**', '/ˌaʊtˈsaɪd/'),
+    'expect': ('eks**pekt**', '/ɪkˈspekt/'), 'worry': ('**uö**ri', '/ˈwɝːi/'), 'around': ('ı**raund**', '/əˈraʊnd/'), 'yeah': ('yea', None), 'remember': ('ri**mem**bır', '/rɪˈmembɚ/'),
     'button': ('**ba**tın', '/ˈbʌtən/'), 'everything': ('**ev**riting', '/ˈevriθɪŋ/'), 'probably': ('**pra**bıbli', '/ˈprɑːbəbli/'),
-    'live': ('liv', '/lɪv/'), 'during': ('**du**ring', None), 'around': ('ı**raund**', None), 'excuse': ('iks**kyuuz**', '/ɪkˈskjuːz/'), 'minute': ('**mi**nit', '/ˈmɪnət/'), 'use': ('yuuz', '/juːz/'), 'want': ('uont', '/wɔːnt/'), 'family': ('**fe**mili', None),
+    'live': ('liv', '/lɪv/'), 'thirteen': ('tör**tiin**', '/ˌθɝːˈtiːn/'), 'eighteen': ('ey**tiin**', '/ˌeɪˈtiːn/'), 'nineteen': ('nayn**tiin**', '/ˌnaɪnˈtiːn/'), 'than': ('den', '/ðæn/'), 'yourself': ('yor**self**', '/jɔːrˈself/'), 'during': ('**du**ring', None), 'around': ('ı**raund**', None), 'excuse': ('iks**kyuuz**', '/ɪkˈskjuːz/'), 'minute': ('**mi**nit', '/ˈmɪnət/'), 'use': ('yuuz', '/juːz/'), 'want': ('uont', '/wɔːnt/'), 'family': ('**fe**mili', None),
 }
 def _test():
     bad = 0

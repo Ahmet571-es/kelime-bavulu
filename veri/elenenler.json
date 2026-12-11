@@ -1,0 +1,37 @@
+[
+ {
+  "kelime": "pause",
+  "neden": "döküm işareti ([duraklama], [anlaşılmıyor], [gülüşme] gibi): konuşmanın kendisi değil",
+  "ngsl_sira": 24
+ },
+ {
+  "kelime": "unclear",
+  "neden": "döküm işareti ([duraklama], [anlaşılmıyor], [gülüşme] gibi): konuşmanın kendisi değil",
+  "ngsl_sira": 26
+ },
+ {
+  "kelime": "laugh",
+  "neden": "döküm işareti ([duraklama], [anlaşılmıyor], [gülüşme] gibi): konuşmanın kendisi değil",
+  "ngsl_sira": 80
+ },
+ {
+  "kelime": "laughter",
+  "neden": "döküm işareti ([duraklama], [anlaşılmıyor], [gülüşme] gibi): konuşmanın kendisi değil",
+  "ngsl_sira": 131
+ },
+ {
+  "kelime": "breath",
+  "neden": "döküm işareti ([duraklama], [anlaşılmıyor], [gülüşme] gibi): konuşmanın kendisi değil",
+  "ngsl_sira": 307
+ },
+ {
+  "kelime": "cough",
+  "neden": "döküm işareti ([duraklama], [anlaşılmıyor], [gülüşme] gibi): konuşmanın kendisi değil",
+  "ngsl_sira": 438
+ },
+ {
+  "kelime": "bloody",
+  "neden": "küfür / kaba söz",
+  "ngsl_sira": 451
+ }
+]

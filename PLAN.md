@@ -32,15 +32,17 @@ Mehmet yeni bir sohbette **"450 Kelime uygulaması"** (ya da "Kelime Bavulu") ya
 | Aşama | İş | Durum |
 |---|---|---|
 | 0 | Plan, seçimler, depo, PLAN.md | ✅ Bitti (11 Aralık 2026) |
-| 1 | 450 kelimelik liste, 30 güne bölme, KAYNAK.md, fonetik yazım (IPA) | ⏳ Yarım: araçlar hazır ve sınandı (`kaynak/liste.py`, `kaynak/okunus.py`); **kaynak dosyaları bekleniyor** |
-| 2 | Uygulama iskeleti + ilk 30 kelime (Gün 1–2) + sesler + deneme yayını | Bekliyor |
-| 3 | Gün 3–10 (120 kelime) | Bekliyor |
+| 1 | 450 kelimelik liste, 30 güne bölme, KAYNAK.md, fonetik yazım (IPA) | ✅ Bitti (11 Aralık 2026): `LISTE.md`, `KAYNAK.md`, `veri/` |
+| 2 | Uygulama iskeleti + ilk 30 kelime (Gün 1–2) + sesler + deneme yayını | ⏳ **Sıradaki** |
+| 3 | Gün 3–10 (120 kelime) + bonus bölümler (30 kelime: sayılar, günler, aylar) | Bekliyor |
 | 4 | Gün 11–20 (150 kelime) | Bekliyor |
 | 5 | Gün 21–30 (150 kelime) | Bekliyor |
 | 6 | Genel denetim ve yayın sürümü | Bekliyor |
 
-**Aşama 1'in ön koşulu (Mehmet'e düşen):** Kaynak dosyalarına erişim. Çalışma ortamının internet erişimi bir izin listesiyle sınırlı;
-bu kaynakların siteleri listede yok (11 Aralık 2026'da denendi: bağlantı reddedildi). İki yoldan biri gerekir:
+**Kaynak dosyaları (Aşama 1'de kullanıldı):** Mehmet 11 Aralık 2026'da üç dosyayı sohbete ekledi. Ham dosyalar depoda yok
+(`ham/`, `.gitignore`); türetilmiş bütün veriler depoda (`veri/`), sonraki aşamalar için ham dosyaya gerek yok. Listeyi yeniden
+üretmek gerekirse (KAYNAK.md bölüm 11) dosyalar yine aşağıdaki iki yoldan biriyle alınır. Çalışma ortamının internet erişimi
+bir izin listesiyle sınırlı; bu kaynakların siteleri listede yok:
 - **Yol A — izin vermek (önerilen):** claude.ai'yi bir web tarayıcısında aç → Settings (Ayarlar) → Capabilities (Yetenekler) →
   izin verilen alan adlarına (allowed domains) şu üçünü ekle: `newgeneralservicelist.com`, `static1.squarespace.com`, `ugent.be`
   (NGSL dosyaları newgeneralservicelist.com'dan static1.squarespace.com'a yönlendiriyor.)
@@ -65,6 +67,7 @@ Aşama 2'nin motor iskeletine başla), Mehmet'e erişimi tek cümleyle hatırlat
 | Aksan | **Amerikan** (ses kayıtları ve Türkçe harfli okunuşlar Amerikan İngilizcesine göre) |
 | Tempo | **Esnek, günde 15 yeni kelime:** tekrar birikince yeni kelime azalır, ders ~15 dakikayı geçmez |
 | Aşamalar | Önce iskelet + ilk 30 kelime (deneme), sonra kalan kelimeler gruplar hâlinde, en sonda genel deneme ve yayın |
+| Bonus bölümler (11 Aralık, Aşama 1 sonunda) | 450'ye dokunmadan üç bonus bölüm: **eksik sayılar** (zero, eleven, thirteen–eighteen, sixty, seventy, million), **haftanın günleri**, **aylar** — 30 kelime, `veri/bonus.json` |
 
 ---
 
@@ -94,9 +97,9 @@ Konuşma için yazılı sıklık yanıltıcıdır (örneğin "yeah, okay, gonna,
 1. Aday kümesi: NGSL-Spoken 1.2'nin 721 kelimesi (stats dosyasındaki sıra = **NGSL sırası**).
 2. Kök birleştirme: NGSL "lemmatized_for_research" dosyasındaki biçim listesiyle SUBTLEX-US'teki biçimlerin sıklıkları
    köke toplanır (go = go + goes + went + gone + going). Böylece iki kaynakta "kelime" tanımı aynı olur.
-   - SUBTLEX'te kesme işaretinden bölünmüş parçalar kurala göre dağıtılır: `t` (n't) → not; `ll` → will; `re`, `m` → be;
-     `ve` → have; `d` → would (had ile paylaşımı yazılır); `s` → be (is), has ve iyelik eki arasında belirsiz — KAYNAK.md'de
-     nasıl dağıtıldığı yazılır. (Bu kelimeler zaten en üst sıralarda; sıralamayı pratikte etkilemez.)
+   - SUBTLEX'te kesme işaretinden bölünmüş parçalar kurala göre dağıtılır (son hâli KAYNAK.md bölüm 3): `t` → not;
+     `ll`, `won` → will; `re`, `m` → be; `d` → would ile have'e yarı yarıya; `s` (is / has / iyelik) hiçbir köke sayılmaz.
+     (Bu kelimeler zaten en üst sıralarda; sıralamayı pratikte etkilemez.)
    - "gonna, wanna, gotta" → go / want / get (have got) altında sayılır; uygulamada kalıp olarak öğretilir.
 3. **SUBTLEX sırası:** adaylar köke toplanmış SUBTLEX sıklığına göre sıralanır.
 4. **Ortak puan** = (NGSL sırası + SUBTLEX sırası) / 2. Eşitlikte NGSL sırası öne geçer. En küçük puanlı 450 kelime seçilir.
@@ -125,7 +128,14 @@ Kurulum: `pip install --break-system-packages cmudict kokoro-onnx` (kokoro-onnx 
 - Elle karar: "Büyük harfle yazılmış adaylar" (özel isim mi?) → özel isimler `calistir(..., ozel_isim={...})` ile elenir;
   günler, aylar, English, Christmas kalır (OZEL_IZIN). "Sınırdakiler" ve "sırası 300'den çok farklı olanlar" tek tek okunur,
   kararlar KAYNAK.md'ye yazılır.
-- Sınama: `python3 kaynak/liste.py --test` (uydurma küçük dosyalarla 18 denetim; hepsi geçti).
+- Gerçek dosyalarda bulunan sorunlar için eklenen kurallar (ayrıntı ve kanıtlar KAYNAK.md bölüm 3–4):
+  `ETIKET` (döküm işaretleri: pause, unclear, laugh, laughter, breath, cough), Excel "TRUE" düzeltmesi, `EK_BICIM`
+  (an, these, those, zamir biçimleri) + LemmInflect çekimleri (`pip install --break-system-packages lemminflect`),
+  `CIKAR_BICIM` (left ≠ leave, won → will, better/best yalnız good), `SIMGE` (sayılar, dollar, percent: SUBTLEX rakamları
+  saymamış → iki sıradan iyisi), `OZEL_PAY` + `GUVENSIZ_NGSL` ('cause = because: cause'a yalnız çekim oranı kadar, NGSL sırası
+  kullanılmaz), `EK_ADAY` (oh, hey, hello, hi, bye: yalnız SUBTLEX sırası).
+- Sınama: `python3 kaynak/liste.py --test` (uydurma küçük dosyalarla 25 denetim; hepsi geçti).
+- `kaynak/liste_md.py` → `LISTE.md` (30 gün + bonus; okunuş, IPA, notlar). Liste ya da okunuş değişince yeniden çalıştırılır.
 
 **`kaynak/okunus.py`** — her kelime için Türkçe harfli okunuş, IPA, uyarılar.
 - Türkçe okunuş **ses motorunun (Kokoro / espeak-ng en-us) okuyuşundan** üretilir: kartta yazan, öğrencinin duyduğu kayıtla aynı olur.
@@ -136,11 +146,21 @@ Kurulum: `pip install --break-system-packages cmudict kokoro-onnx` (kokoro-onnx 
   ses kaydının erken haberidir. `HOMOGRAF` tablosu: yazılışı aynı, okunuşu anlama göre değişen kelimelerde (live, use, close, read,
   excuse, minute…) öğretilecek anlamın okunuşu; ses motoru farklı okuyorsa "PHON düzeltmesi gerekir" diye işaretler
   (11 Aralık denemesinde live → layv, use → yuus, close → klous, excuse → ekskyuus yakalandı).
-- `ZAYIF` tablosu: 45 küçük kelimenin güçlü (tek başına) ve zayıf (cümle içinde) okunuşu. `ELLE` tablosu: elle düzeltmeler
-  (yeah → yea, really → **ri**li, actually → **ek**çıli, usually → **yuu**jıli).
+- `ZAYIF` tablosu: 45 küçük kelime ve biçimin tek başına ve cümle içindeki (zayıf) okunuşu. Bu kelimelerde kartın ana okunuşu
+  ve IPA'sı **tek başına** biçimdir (kelime sesiyle aynı); ses motoru tek başına zayıf okuyorsa (than) PHON işareti konur.
+- `ELLE` (yalnız yeah → yea) ve `ELLE_IPA` (yeah, around, yourself, anybody, Saturday). Kural: okunuş **kayıtta duyulanla aynı**
+  olmalı; "daha doğal" diye kayıttan farklı okunuş yazılmaz (really → **ri**ıli, actually → **ek**çuıli, kayıt böyle okuyor).
+- `HOMOGRAF` tablosunda öğretilecek okunuşlar ve PHON gerektirenler: live, use, close, worry (Amerikan /ˈwɝːi/), than,
+  thirteen–nineteen (vurgu -teen'de; ses motoru ilk heceyi vurguluyor, thirteen/thirty karışır).
 - Çalıştır: `python3 kaynak/okunus.py kelime …` (tablo) ya da `python3 kaynak/okunus.py --json kelimeler.txt > veri/okunus.json`.
-- Sınama: `python3 kaynak/okunus.py --test` (43 kelimede beklenen okunuş ve IPA; hepsi tuttu). 288 sık kelimelik denemede
-  tanınmayan ses yok; 12 kelime işaretlendi (%4).
+- Sınama: `python3 kaynak/okunus.py --test` (52 kelimede beklenen okunuş ve IPA; hepsi tuttu).
+
+### 3.4 Sonuç (11 Aralık 2026) — ayrıntı KAYNAK.md, liste LISTE.md
+- 719 aday → 450 kelime, 30 gün × 15. Kapsama (yaklaşık): film/dizi konuşmalarının %79,9'u, NGSL konuşma derleminin %78,2'si.
+- `veri/liste.json`: sıra, kelime, yazım (I), gün, NGSL / SUBTLEX sırası, puan, sayılan biçimler.
+  `veri/okunus.json`: 450 + 30 bonus kelimenin okunuşu (heceler, vurgu, tr, tr_md), IPA, uyarılar, işaretler, güçlü/zayıf biçim.
+  `veri/bonus.json`: 30 bonus kelime (sayılar 11, günler 7, aylar 12). `veri/elenenler.json`, `veri/liste_rapor.md`.
+- Okunuş denetimi: 450 kelimenin 14'ü işaretlendi, hepsi karara bağlandı; 12 kelimede (6'sı bonus) seste PHON düzeltmesi gerekecek.
 
 ---
 
@@ -219,6 +239,11 @@ us → ıs, some → sım, than → dın, that (bağlaç) → dıt, but → bıt
     by/buy/bye, one/won, would/wood, our/hour, see/sea, be/bee, new/knew, son/sun, week/weak, wait/weight…
   - tek başına okunan küçük kelimeler (a, the, of): motor bozuk okuyorsa "taşıyıcı cümle" yöntemi (ingilizce gen.py letter():
     kelime bir cümle içinde üretilip kesilir) ve iki denetimden de geçirilir.
+- **Okunuşu düzeltilerek üretilecek kayıtlar** (`veri/okunus.json`'da "PHON" işaretli, 12 kelime): live /lɪv/, use /juːz/,
+  close /kloʊz/, worry /ˈwɝːi/, than /ðæn/ (kelime sesi güçlü biçim), thirteen, fourteen, fifteen, sixteen, seventeen, eighteen,
+  nineteen (vurgu -teen hecesinde: /ˌθɝːˈtiːn/ …). Fonemler `veri/okunus.json`'daki `ipa` / `cmu` alanından alınır; üretimden sonra
+  phoncheck ile motora giden fonemlerin bu okunuşla aynı olduğu doğrulanır. Bu kelimeler kalıp içinde de geçerse aynı düzeltme kalıba da uygulanır.
+- **Küçük kelimelerin kelime sesi** = tek başına (güçlü) biçim; kartta "tek başına: … · cümlede: …" yazar; zayıf biçim kalıp seslerinde duyulur.
 - Kayıt numaraları kalıcıdır (`audiomap.json`: ad → numara; var olan numara değişmez, yeni kayıt sondan numara alır).
   Dosya adı metinden türetilir; aynı ada düşen farklı metinler (were / we're, its / it's, well / we'll) adlı kayıtla çözülür (ingilizce README'deki DIALOGS notu).
 - Tahmini: ~900 kelime kaydı + ~700 kalıp kaydı ≈ 1.600 kayıt, 48 kbps mono mp3, toplam ~15–20 MB.
@@ -302,6 +327,13 @@ Bir kelime şu dördü **birlikte** sağlanınca ezberlenmiş sayılır:
 - Sayaç: "Ezberlediğim kelime: 120 / 450".
 - Rozetler: her 50 ezberlenmiş kelimede bir; sınavı %80 ve üstüyle geçmek.
 
+### 6.7 Bonus bölümler (Mehmet'in seçimi, 11 Aralık 2026)
+- Üç bölüm: **Sayılar** (11), **Haftanın günleri** (7), **Aylar** (12) — `veri/bonus.json`. 450 sayacına girmez; ayrı sayaç
+  ("Bonus: 12 / 30"). Aynı kutu sistemi ve "ezberlendi" kuralı; günlük derse, kişi bölümü başlattıktan sonra tekrarları girer.
+- Bölüm, kişi isteyince başlar (Kelimelerim → Bonus). Öneri satırı: Sayılar, listedeki sayılar tanıtıldıktan sonra (Gün 10'dan sonra);
+  günler ve aylar her zaman. Bir bölümün yeni kelimeleri günlük 15 yeni kelime sınırına sayılmaz ama esnek tempo süre sınırına sayılır.
+- -teen / -ty farkı (thirteen / thirty) dinleme sorularında ayrıca çalıştırılır (fiyat ve saat dinlerken en sık karışan çift).
+
 ---
 
 ## 7. Ekranlar (hepsi Türkçe)
@@ -313,7 +345,8 @@ Bir kelime şu dördü **birlikte** sağlanınca ezberlenmiş sayılır:
    gizli IPA satırı, çekimler.
 4. **Gün sonu:** puan, seri, bugün ezberlenenler, yarın kaç tekrar.
 5. **Sınav** ve sonuç ekranı.
-6. **Kelimelerim:** 30 gün; her kelimenin durumu (yeni / öğreniliyor / ezberlendi); dokununca kart.
+6. **Kelimelerim:** 30 gün; her kelimenin durumu (yeni / öğreniliyor / ezberlendi); dokununca kart. Altta **Bonus** bölümleri
+   (Sayılar, Günler, Aylar) ve kendi sayaçları.
 7. **Araçlar:** "Sesleri telefona indir", "İlerleme yedeği" (yedek al / geri yükle), "Ana ekrana ekle" anlatımı (Android ve iPhone),
    "Nasıl çalışır?" (ezber kuralı, kaynaklar ve atıf, hiçbir veri toplanmadığı).
 
@@ -357,16 +390,20 @@ Kurulum notları: ingilizce/kaynak/README.txt.
 
 ## 9. Aşama ayrıntıları
 
-**Aşama 1 — Liste.** Ön koşul (bölüm 1) → kaynak dosyalarını indir → kök birleştirme → eleme → ortak puan → elle denetim
-(ilk 600) → 450 kelime, 30 gün → `veri/liste.json`, `KAYNAK.md` → 450 kelimenin IPA'sı → Mehmet'e özet (ilk 30 kelime,
-elenen örnekler, sınırdaki kararlar) → PLAN.md güncelle.
+**Aşama 1 — Liste.** ✅ 11 Aralık 2026 (bölüm 3.4, KAYNAK.md, LISTE.md).
 
-**Aşama 2 — İskelet + Gün 1–2.** Araçları kur (bölüm 8.1) → erkek sesi seç → motor (kutu sistemi, soru türleri, esnek tempo,
-ezberlendi kuralı, sınav altyapısı, puan/seri/sayaç) → bütün ekranlar → internetsiz çalışma + yedek → kapak resmi ve og etiketleri
-→ ilk 30 kelimenin içeriği (anlam, okunuş, uyarı, IPA, kalıplar) ve ikinci okuma → sesler + iki denetim → bütün denemeler →
-GitHub Pages'te deneme yayını → Mehmet telefonda dener, geri bildirimi Aşama 3'ün başında uygulanır.
+**Aşama 2 — İskelet + Gün 1–2.** Girdi: `veri/liste.json` (Gün 1–2 = sıra 1–30), `veri/okunus.json` (okunuş, IPA, uyarı, güçlü/zayıf,
+PHON işaretleri; elle yeniden üretme yok). Yazılacak içerik: her kelimeye Türkçe anlam (bölüm 4.2), 1–2 kalıp + Türkçesi
+(bölüm 4.3), gerekirse çekimler (veri/liste.json `bicimler` alanı yalnız sayılanları gösterir; kartta gösterilecek çekimler elle seçilir:
+be → am, is, are, was, were, been; I → me, my; go → goes, went, gone …). Gün 1–3 küçük kelimelerden oluşur; kalıplar burada çok önemli
+(örneğin I kartında "Excuse me.", "Thank you." gibi yolcu ifadeleri).
+Sıra: araçları kur (bölüm 8.1) → erkek sesi seç → motor (kutu sistemi, soru türleri, esnek tempo, ezberlendi kuralı, sınav altyapısı,
+puan/seri/sayaç, bonus bölüm desteği) → bütün ekranlar → internetsiz çalışma + yedek → kapak resmi ve og etiketleri → ilk 30 kelimenin
+içeriği ve ikinci okuma → sesler + iki denetim (PHON listesi bölüm 5) → bütün denemeler → GitHub Pages'te deneme yayını →
+Mehmet telefonda dener, geri bildirimi Aşama 3'ün başında uygulanır.
 
-**Aşama 3 / 4 / 5 — İçerik grupları.** Gün 3–10, 11–20, 21–30: içerik → ikinci okuma → sesler + denetim → denemeler → yayın.
+**Aşama 3 / 4 / 5 — İçerik grupları.** Aşama 3: Gün 3–10 (120 kelime) + **bonus bölümler** (30 kelime). Aşama 4: Gün 11–20.
+Aşama 5: Gün 21–30. Her biri: içerik → ikinci okuma → sesler + denetim → denemeler → yayın.
 Her biri yayındaki kayıt numaralarını ve önceki kelimelerin verisini değiştirmez (yalnız ekler).
 
 **Aşama 6 — Genel denetim.** Bütün kayıtların yeniden konuşma tanıma + fonem denetimi; bütün okunuş ve anlamların son okuması;
@@ -385,5 +422,13 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   (yeniden denendi: newgeneralservicelist.com, static1.squarespace.com, ugent.be reddedildi), sohbete dosya eklenmemişti.
   Kaynak gerektirmeyen işler yapıldı: `kaynak/liste.py` (liste çıkarma; uydurma verilerle 18 denetim geçti) ve `kaynak/okunus.py`
   (Türkçe okunuş + IPA + uyarılar + işaretler; 43 kelimelik beklenen değer sınaması geçti, 288 kelimelik denemede tanınmayan ses yok).
-  Mehmet'ten üç dosyayı sohbete eklemesi istendi (bölüm 1). Liste henüz çıkarılmadı — **sıradaki iş: dosyalarla `liste.py`'yi
-  çalıştırmak, raporu elle denetlemek, KAYNAK.md'yi yazmak, 450 kelimenin okunuşunu üretip işaretlileri karara bağlamak.**
+  Mehmet'ten üç dosyayı sohbete eklemesi istendi (bölüm 1).
+- **11 Aralık 2026 — Aşama 1 bitti.** Mehmet üç kaynak dosyasını sohbete ekledi. Gerçek dosyalarda bulunan ve düzeltilen sorunlar:
+  Excel "TRUE" bozulması; NGSL'de döküm işaretleri (pause 24., unclear 26., laughter 131. …: elendi); NGSL biçim dosyasında
+  eksik -s çekimleri ve zamir biçimleri (eklendi); SUBTLEX'te rakamla yazılan sayıların hiç sayılmaması (sayılar, dollar,
+  percent için iki sıradan iyisi); 'cause = because karışıklığı (çekim oranıyla ayrıştırıldı, cause 557. sıraya düştü);
+  NGSL'nin ünlem almaması (oh, hey, hello, hi, bye film sırasıyla eklendi — hepsi listeye girdi). Sonuç: 719 aday → 450 kelime;
+  kapsama ~%80 (filmler) / ~%78 (NGSL). Okunuş: 450 kelimede 14 işaret, hepsi karara bağlandı; ses motorunun -teen'li sayıları
+  ilk heceden vurguladığı ve worry'yi İngiliz okuduğu yakalandı (PHON listesine girdi). Mehmet, 450'nin dışında üç bonus bölüm
+  seçti: eksik sayılar, günler, aylar (30 kelime). Denemeler: liste.py 25/25, okunus.py 52/52.
+  **Sıradaki iş: Aşama 2.**

@@ -1,0 +1,212 @@
+[
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 1,
+  "kelime": "zero",
+  "yazim": "zero"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 2,
+  "kelime": "eleven",
+  "yazim": "eleven"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 3,
+  "kelime": "thirteen",
+  "yazim": "thirteen"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 4,
+  "kelime": "fourteen",
+  "yazim": "fourteen"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 5,
+  "kelime": "fifteen",
+  "yazim": "fifteen"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 6,
+  "kelime": "sixteen",
+  "yazim": "sixteen"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 7,
+  "kelime": "seventeen",
+  "yazim": "seventeen"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 8,
+  "kelime": "eighteen",
+  "yazim": "eighteen"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 9,
+  "kelime": "sixty",
+  "yazim": "sixty"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 10,
+  "kelime": "seventy",
+  "yazim": "seventy"
+ },
+ {
+  "bolum": "sayilar",
+  "bolum_adi": "Sayılar",
+  "sira": 11,
+  "kelime": "million",
+  "yazim": "million"
+ },
+ {
+  "bolum": "gunler",
+  "bolum_adi": "Haftanın günleri",
+  "sira": 1,
+  "kelime": "monday",
+  "yazim": "Monday"
+ },
+ {
+  "bolum": "gunler",
+  "bolum_adi": "Haftanın günleri",
+  "sira": 2,
+  "kelime": "tuesday",
+  "yazim": "Tuesday"
+ },
+ {
+  "bolum": "gunler",
+  "bolum_adi": "Haftanın günleri",
+  "sira": 3,
+  "kelime": "wednesday",
+  "yazim": "Wednesday"
+ },
+ {
+  "bolum": "gunler",
+  "bolum_adi": "Haftanın günleri",
+  "sira": 4,
+  "kelime": "thursday",
+  "yazim": "Thursday"
+ },
+ {
+  "bolum": "gunler",
+  "bolum_adi": "Haftanın günleri",
+  "sira": 5,
+  "kelime": "friday",
+  "yazim": "Friday"
+ },
+ {
+  "bolum": "gunler",
+  "bolum_adi": "Haftanın günleri",
+  "sira": 6,
+  "kelime": "saturday",
+  "yazim": "Saturday"
+ },
+ {
+  "bolum": "gunler",
+  "bolum_adi": "Haftanın günleri",
+  "sira": 7,
+  "kelime": "sunday",
+  "yazim": "Sunday"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 1,
+  "kelime": "january",
+  "yazim": "January"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 2,
+  "kelime": "february",
+  "yazim": "February"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 3,
+  "kelime": "march",
+  "yazim": "March"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 4,
+  "kelime": "april",
+  "yazim": "April"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 5,
+  "kelime": "may",
+  "yazim": "May"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 6,
+  "kelime": "june",
+  "yazim": "June"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 7,
+  "kelime": "july",
+  "yazim": "July"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 8,
+  "kelime": "august",
+  "yazim": "August"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 9,
+  "kelime": "september",
+  "yazim": "September"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 10,
+  "kelime": "october",
+  "yazim": "October"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 11,
+  "kelime": "november",
+  "yazim": "November"
+ },
+ {
+  "bolum": "aylar",
+  "bolum_adi": "Aylar",
+  "sira": 12,
+  "kelime": "december",
+  "yazim": "December"
+ }
+]
