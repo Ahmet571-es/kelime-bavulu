@@ -32,7 +32,7 @@ Mehmet yeni bir sohbette **"450 Kelime uygulaması"** (ya da "Kelime Bavulu") ya
 | Aşama | İş | Durum |
 |---|---|---|
 | 0 | Plan, seçimler, depo, PLAN.md | ✅ Bitti (11 Aralık 2026) |
-| 1 | 450 kelimelik liste, 30 güne bölme, KAYNAK.md, fonetik yazım (IPA) | ⏳ Sıradaki |
+| 1 | 450 kelimelik liste, 30 güne bölme, KAYNAK.md, fonetik yazım (IPA) | ⏳ Yarım: araçlar hazır ve sınandı (`kaynak/liste.py`, `kaynak/okunus.py`); **kaynak dosyaları bekleniyor** |
 | 2 | Uygulama iskeleti + ilk 30 kelime (Gün 1–2) + sesler + deneme yayını | Bekliyor |
 | 3 | Gün 3–10 (120 kelime) | Bekliyor |
 | 4 | Gün 11–20 (150 kelime) | Bekliyor |
@@ -51,6 +51,7 @@ bu kaynakların siteleri listede yok (11 Aralık 2026'da denendi: bağlantı red
 
 Aşama 1 başlarken ikisi de yoksa: kaynak gerektirmeyen hazırlıkları yap (araçları kur, okunuş kurallarını ve IPA aracını hazırla,
 Aşama 2'nin motor iskeletine başla), Mehmet'e erişimi tek cümleyle hatırlat. Kaynaksız liste uydurma.
+(11 Aralık 2026: araçlar hazırlandı, bkz. bölüm 3.3. Erişim hâlâ kapalıydı; Mehmet'ten üç dosyayı sohbete eklemesi istendi.)
 
 ---
 
@@ -108,8 +109,38 @@ Konuşma için yazılı sıklık yanıltıcıdır (örneğin "yeah, okay, gonna,
    Not: Gün 1–3 neredeyse tamamen küçük kelimelerden (the, be, to, of, and, a, I, you…) oluşur; bunlar kalıp içinde öğretilir.
 8. Çıktılar: `veri/liste.json` (sıra, kök, çekimli biçimler, iki kaynaktaki sıra, ortak puan, gün), `KAYNAK.md` (Türkçe,
    sade: hangi kaynak, neden, nasıl, elenenler ve gerekçeleri, lisans ve atıf). Uygulamanın "Nasıl çalışır?" ekranında kısa atıf.
-9. IPA (fonetik yazım): CMU Pronouncing Dictionary (Amerikan, `pip install cmudict`) → IPA'ya çevrilir; ses motorunun
-   (Kokoro/misaki) kendi fonemleriyle karşılaştırılır, uyuşmayanlar elle karara bağlanır. Aşama 1'de 450 kelimenin hepsi için hazırlanır.
+9. Okunuş ve IPA (`kaynak/okunus.py`, bölüm 3.3): 450 kelimenin hepsi için `veri/okunus.json` üretilir; işaretlenenler elle karara bağlanır.
+
+### 3.3 Aşama 1'in araçları (11 Aralık 2026'da yazıldı ve sınandı) — kaldığı yerden devam
+Kurulum: `pip install --break-system-packages cmudict kokoro-onnx` (kokoro-onnx yalnız ses motorunun okuyuşunu çözmek için; model gerekmez).
+
+**`kaynak/liste.py`** — listeyi çıkarır (bölüm 3.2'deki yöntem).
+- Kaynak dosyaları depo kökündeki `ham/` klasörüne konur (`.gitignore`'da; ham kaynaklar depoya girmez — SUBTLEX yalnız araştırma
+  amacıyla dağıtılıyor, depoya yalnız türetilmiş liste girer). Dosya adları: `NGSL-Spoken_12_stats.csv`,
+  `NGSL-Spoken_12_lemmatized_for_research.csv`, `subtlexus2.zip`.
+- Çalıştır: `python3 kaynak/liste.py` → `veri/liste.json`, `veri/elenenler.json`, `veri/liste_rapor.md`.
+- Sütun adları kaynak dosyadan kendiliğinden bulunur ve rapora yazılır; **önce raporun "Dosyalar ve sütunlar" bölümü okunur**
+  (yanlış sütun seçilmişse düzeltilir). SUBTLEX'in kesme işaretli kelimeleri nasıl saydığı (don't tek simge mi, "don" + "t" mi)
+  dosyada görülüp doğrulanır.
+- Elle karar: "Büyük harfle yazılmış adaylar" (özel isim mi?) → özel isimler `calistir(..., ozel_isim={...})` ile elenir;
+  günler, aylar, English, Christmas kalır (OZEL_IZIN). "Sınırdakiler" ve "sırası 300'den çok farklı olanlar" tek tek okunur,
+  kararlar KAYNAK.md'ye yazılır.
+- Sınama: `python3 kaynak/liste.py --test` (uydurma küçük dosyalarla 18 denetim; hepsi geçti).
+
+**`kaynak/okunus.py`** — her kelime için Türkçe harfli okunuş, IPA, uyarılar.
+- Türkçe okunuş **ses motorunun (Kokoro / espeak-ng en-us) okuyuşundan** üretilir: kartta yazan, öğrencinin duyduğu kayıtla aynı olur.
+  Uzun ii / uu yalnız vurgulu hecede yazılır; Türkçe hecelemede kelime içinde "s + ünsüz" hece başı yapılmaz (excuse: iks**kyuuz**).
+- IPA **CMU sözlüğünden** gelir (Cambridge Amerikan yazımı: iː, uː, ɑː, ɔː, ɝː, ɚ, t̬); sözlükte birden çok okunuş varsa ses motorunun
+  okuyuşuna en yakını seçilir; ana vurgudan sonraki ikincil vurgu gösterilmez.
+- **İşaretler (elle denetim):** sözlük ile ses motoru farklıysa, vurgu farklıysa, sözlükte yoksa. Bu işaretler yanlış okunacak
+  ses kaydının erken haberidir. `HOMOGRAF` tablosu: yazılışı aynı, okunuşu anlama göre değişen kelimelerde (live, use, close, read,
+  excuse, minute…) öğretilecek anlamın okunuşu; ses motoru farklı okuyorsa "PHON düzeltmesi gerekir" diye işaretler
+  (11 Aralık denemesinde live → layv, use → yuus, close → klous, excuse → ekskyuus yakalandı).
+- `ZAYIF` tablosu: 45 küçük kelimenin güçlü (tek başına) ve zayıf (cümle içinde) okunuşu. `ELLE` tablosu: elle düzeltmeler
+  (yeah → yea, really → **ri**li, actually → **ek**çıli, usually → **yuu**jıli).
+- Çalıştır: `python3 kaynak/okunus.py kelime …` (tablo) ya da `python3 kaynak/okunus.py --json kelimeler.txt > veri/okunus.json`.
+- Sınama: `python3 kaynak/okunus.py --test` (43 kelimede beklenen okunuş ve IPA; hepsi tuttu). 288 sık kelimelik denemede
+  tanınmayan ses yok; 12 kelime işaretlendi (%4).
 
 ---
 
@@ -129,6 +160,8 @@ ses           kelime: kadın + erkek ses     kalıp: tek ses
 
 ### 4.1 Türkçe harfli okunuş kuralları (Amerikan)
 Vurgulu hece **kalın** yazılır (ı**baut**). Okunuşun yaklaşık olduğu her kartta yazar.
+Kurallar `kaynak/okunus.py` içinde uygulanır (TR_V, TR_C, UYARI); okunuş ses motorunun okuyuşundan üretilir (bölüm 3.3).
+Bir kartta en çok iki uyarı gösterilir, önem sırası: θ, ð, w, æ, r, ŋ, hızlı t.
 
 | Ses (IPA) | Okunuşta | Uyarı / ipucu | Örnek |
 |---|---|---|---|
@@ -348,3 +381,9 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   github.com/new sayfasından açıldı: Public, boş. Sonra oturuma yazma izniyle bağlandı (add_repo, push).
   Kaynak sitelerine çalışma ortamından erişim denendi: kapalı (bölüm 1'deki ön koşul).
   ingilizce/kaynak incelendi: Kokoro + Whisper araçları, internetsiz çalışma, yedek, denemeler hazır ve belgeli.
+- **11 Aralık 2026 — Aşama 1 (yarım).** Mehmet "Bismillah ile 450 Kelime uygulaması" yazdı. Kaynak sitelerine erişim hâlâ kapalıydı
+  (yeniden denendi: newgeneralservicelist.com, static1.squarespace.com, ugent.be reddedildi), sohbete dosya eklenmemişti.
+  Kaynak gerektirmeyen işler yapıldı: `kaynak/liste.py` (liste çıkarma; uydurma verilerle 18 denetim geçti) ve `kaynak/okunus.py`
+  (Türkçe okunuş + IPA + uyarılar + işaretler; 43 kelimelik beklenen değer sınaması geçti, 288 kelimelik denemede tanınmayan ses yok).
+  Mehmet'ten üç dosyayı sohbete eklemesi istendi (bölüm 1). Liste henüz çıkarılmadı — **sıradaki iş: dosyalarla `liste.py`'yi
+  çalıştırmak, raporu elle denetlemek, KAYNAK.md'yi yazmak, 450 kelimenin okunuşunu üretip işaretlileri karara bağlamak.**
