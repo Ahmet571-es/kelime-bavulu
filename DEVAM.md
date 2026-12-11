@@ -61,6 +61,9 @@ python3 kaynak/build.py && python3 kaynak/sescheck.py
 ```
 `gen.py` sonunda "takılan 0 · fonem uyuşmayan 0" olmalı. Takılan kalıp varsa kalıbı başka doğal bir kalıpla değiştir ya da PHON yaz, sonra
 `python3 kaynak/gen.py <numara>`. Takılan kelime kaydı varsa raporda açıkça yaz. (Yollar: doğrudan, vurgulu, taşıyıcı cümleden kesme — ayrıntı gen.py.)
+Ardından `python3 kaynak/tislama.py <ilk yeni numara> <son yeni numara>` → "şüpheli 0" olmalı. Ses motoru bazen soru sonuna tıslama ekliyor;
+konuşma tanıma bunu her zaman yakalamıyor (Gün 5–6'da "What do you mean?" böyle çıktı). Şüpheli kayıtta PHON ile okunuşu düzelt
+(gun05_06.py sonundaki iki örnek), `gen.py <numara>` ile yeniden üret, taramayı tekrarla.
 
 ## 5. Denemeler (hepsi geçmeden yayın yok)
 ```
@@ -94,3 +97,8 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   kelimeler için `kar` alanı (motor + build + motortest), motortest 450'ye kadar her içerik boyuna uyarlandı, yeni `gecistest.py`
   (eski sürümden geçiş). Bütün denemeler geçti. Claude bağlantısı ve gh-pages güncellendi (derleme kb-786590ed9e); canlı sitede sw.js
   sürümü ve yeni ses dosyası (a/240.mp3) okunarak doğrulandı.
+- 11 Aralık 2026 — Gün 5–6 (61–90. kelimeler), 120 yeni kayıt (241–360; 115'i ilk denemede, 4'ü ikinci yolla, 1'i takıldı → PHON ile
+  geçti; takılan 0, fonem uyuşmayan 0). İkinci okumada 8 düzeltme. Yeni `kaynak/tislama.py` (kayıt sonunda tıslama taraması): yeni
+  kayıtlarda 1 şüpheli (279 "What do you mean?") PHON ile düzeltildi → şüpheli 0. Eski kayıtlarda 2 şüpheli var, dokunulmadı:
+  47 "Where are we?" (0,51) ve 129 "One." (0,23) — istenirse ayrı bir sohbette dinlenip yenilenebilir (numara aynı kalır, ilerleme bozulmaz).
+  Bütün denemeler geçti. gh-pages ve Claude bağlantısı güncellendi (derleme kb-427a26e1ca); canlı sitede sw.js sürümü ve a/360.mp3 doğrulandı.

@@ -1,0 +1,146 @@
+"""Gün 5–6 (sıra 61–90) içeriği — tek sohbet dalı, 11 Aralık 2026.
+
+Biçim gun01_02.py ve gun03_04.py ile aynı (tr, ac, cek, bic, kal, kar).
+SIRA: gün içindeki tanıtım sırası. Soru kelimeleri (how, who, where) başa alındı: hem yurt dışında ilk lazım olanlar, hem de sonraki
+kalıplarda yanlış seçenek olarak kullanılabiliyorlar. very, more'dan önce gelir ("[More] water" sorusunda "Very" seçeneği için).
+Boşluk sorularının yanlış seçenekleri yalnız Gün 1–4'ten, aynı günde daha önce tanıtılan kelimelerden ya da kartın kendi biçimlerinden
+seçildi. Motor ilk iki geçerli seçeneği kullanır; really'de "very" (Gün 6) bilerek başa yazıldı: Gün 5'te atılır (well, good kalır),
+Gün 6'dan sonraki tekrarlarda Türklerin en sık yaptığı "I very like it" hatası seçenek olarak çıkar.
+kar: Türkçesi eski bir kelimeyle çok yakın olanlar (make/do, take/get, tell/say, very/so/really, by/with, could/can/would, need/have,
+work/on "açık (çalışıyor)", okay/good/well, something/thing, from/of, mean/say).
+İkinci okuma (ayrı geçiş): 8 düzeltme — 4 yanlış seçenek (Where are you "to" → "for": İngiliz ağzında doğru sayılabiliyor;
+"Oh, [really]?" için "very" eklendi; How many "peoples" → "them": ulus anlamında doğru okunabiliyor; "Here, what's up?" → "Our"),
+1 yakın anlam koruması (very/really), 3 açıklama metni (then, time, who).
+"""
+
+SIRA = {
+    5: ['how', 'who', 'where', 'from', 'time', 'take', 'two', 'some', 'make', 'mean', 'then', 'back', 'really', 'could', 'because'],
+    6: ['hey', 'okay', 'tell', 'something', 'very', 'more', 'people', 'why', 'give', 'need', 'work', 'way', 'by', 'down', 'let'],
+}
+
+K = {
+    # ---------------- Gün 5 ----------------
+    'how': dict(tr='nasıl', ac='How much? = Ne kadar? (fiyat) · How many? = Kaç tane? · How long? = Ne kadar sürer?',
+                kal=[('[How] much is this?', 'Bu ne kadar?', ['What', 'So']),
+                     ('[How] long does it take?', 'Ne kadar sürer?', ['What', 'So'])]),
+    'who': dict(tr='kim', ac='Kişiyi sorar: Who is it? = Kim o? (kapı çalınınca)',
+                cek='whose (kimin)', bic='whose',
+                kal=[('[Who] is it?', 'Kim o?', ['Him', 'Of']),
+                     ('[Who] is next?', 'Sıradaki kim?', ['Him', 'Our'])]),
+    'where': dict(tr='nerede, nereye', ac='Where is …? = … nerede? · Where are you from? = Nerelisin?',
+                  kal=[('[Where] are you going?', 'Nereye gidiyorsun?', ['What', 'Who']),
+                       ('[Where] is the bus stop?', 'Otobüs durağı nerede?', ['When', 'Who'])]),
+    'from': dict(tr='-den, -dan (yer, kaynak)', ac="Nereden geldiğini anlatır: from Turkey = Türkiye'den. Where are you from? = Nerelisin?",
+                 kar=['of'],
+                 kal=[('Where are you [from]?', 'Nerelisiniz?', ['of', 'for']),
+                      ("I'm [from] Turkey.", 'Türkiyeliyim.', ['of', 'to'])]),
+    'time': dict(tr='zaman / kez', ac='What time is it? = Saat kaç? · first time = ilk kez.',
+                 cek='times (kez: three times = üç kez)', bic='times',
+                 kal=[('What [time] does it open?', 'Saat kaçta açılıyor?', ['now', 'up']),
+                      ('Take your [time].', 'Acele etme. / Rahatına bak.', ['times', 'now'])]),
+    'take': dict(tr='almak, götürmek / sürmek (zaman)',
+                 ac="I'll take it = Alıyorum (alışverişte). take a taxi = taksiye binmek. It takes ten minutes = On dakika sürer.",
+                 cek='takes · took · taken', bic='takes took taken taking', kar=['get'],
+                 kal=[("I'll [take] it.", 'Bunu alıyorum. (alışverişte)', ['takes', 'took']),
+                      ('[Take] care!', 'Kendine iyi bak!', ['Takes', 'Took'])]),
+    'two': dict(tr='iki', ac='too (de, da) ve to ile aynı okunur; hangisi olduğu cümleden anlaşılır.',
+                kal=[('[Two] tickets, please.', 'İki bilet, lütfen.', ['One', 'A']),
+                     ('For [two] nights.', 'İki gece için. (otelde)', ['one', 'a'])]),
+    'some': dict(tr='biraz / bazı', ac='some water = biraz su · some people = bazı insanlar. Kibar istek ve ikramda da some denir: Would you like some tea?',
+                 kal=[('Can I have [some] water?', 'Biraz su alabilir miyim?', ['so', 'of']),
+                      ('Maybe [some] other time.', 'Belki başka zaman.', ['so', 'of'])]),
+    'make': dict(tr='yapmak, hazırlamak',
+                 ac='Bir şey ortaya çıkarmayı anlatır: make coffee = kahve yapmak, make a reservation = rezervasyon yaptırmak. "Bir iş yapmak" için çoğu zaman do denir.',
+                 cek='makes · made', bic='makes made making', kar=['do'],
+                 kal=[("I'd like to [make] a reservation.", 'Rezervasyon yaptırmak istiyorum.', ['do', 'makes']),
+                      ('I [made] a mistake.', 'Bir hata yaptım.', ['did', 'makes'])]),
+    'mean': dict(tr='demek istemek / anlamına gelmek',
+                 ac='What do you mean? = Ne demek istiyorsun? · What does this mean? = Bu ne demek?',
+                 cek='means · meant', bic='means meant meaning', kar=['say'],
+                 kal=[('What do you [mean]?', 'Ne demek istiyorsun?', ['means', 'meant']),
+                      ('What does this [mean]?', 'Bu ne demek?', ['means', 'meant'])]),
+    'then': dict(tr='sonra / o zaman', ac='Sırayı anlatır: first … then … = önce … sonra … Sonuç çıkarırken: OK, then = Tamam, o zaman.',
+                 kal=[('Turn left, [then] right.', 'Sola dön, sonra sağa.', ['them', 'of']),
+                      ('See you [then].', 'O zaman görüşürüz.', ['them', 'so'])]),
+    'back': dict(tr='geri / sırt', ac='come back = geri gelmek · call back = geri aramak. Vücutta: sırt, bel.',
+                 kal=[('My [back] hurts.', 'Sırtım ağrıyor.', ['up', 'out']),
+                      ("I'll call you [back].", 'Seni geri ararım.', ['of', 'so'])]),
+    'really': dict(tr='gerçekten', ac='Really? = Sahi mi? / Gerçekten mi? Sözü güçlendirir: I really like it = Gerçekten çok beğendim.',
+                   kal=[('I [really] like it.', 'Gerçekten çok beğendim.', ['very', 'well', 'good']),
+                        ('Oh, [really]?', 'Aa, sahi mi?', ['very', 'of', 'the'])]),
+    'could': dict(tr='-ebildi / -ebilir misiniz? (kibar)',
+                  ac="can'in geçmişi: I could = -ebildim. Could you …? = …-ebilir misiniz? (Can you …? demekten daha kibar.)",
+                  cek="couldn't (-emedi, -amadı)", bic="couldn't", kar=['can', 'would'],
+                  kal=[('[Could] you help me?', 'Bana yardım edebilir misiniz?', ['Is', 'Are']),
+                       ('[Could] you speak more slowly?', 'Daha yavaş konuşabilir misiniz?', ['Are', 'Have'])]),
+    'because': dict(tr='çünkü', ac="because of … = … yüzünden: because of the traffic = trafik yüzünden. Konuşmada 'cause diye kısalır.",
+                    kal=[("I'm late [because] of the traffic.", 'Trafik yüzünden geç kaldım.', ['but', 'so']),
+                         ('[Because] of the weather.', 'Hava yüzünden.', ['But', 'So'])]),
+
+    # ---------------- Gün 6 ----------------
+    'hey': dict(tr='hey! / selam (samimi)', ac='Tanıdıklara selam vermek ya da dikkat çekmek için. Yabancıya "Excuse me" demek daha kibardır.',
+                kal=[('[Hey], how are you?', 'Selam, nasılsın?', ['He', 'Of']),
+                     ("[Hey], what's up?", 'Selam, naber?', ['He', 'Our'])]),
+    'okay': dict(tr='tamam / iyi', ac="OK diye de yazılır. Are you okay? = İyi misin? · That's okay = Önemli değil.",
+                 cek='OK (kısa yazılışı)', bic='ok', kar=['good', 'well'],
+                 kal=[('Are you [okay]?', 'İyi misin? (bir şey oldu mu?)', ['yes', 'okays']),
+                      ("That's [okay].", 'Önemli değil.', ['yes', 'okays'])]),
+    'tell': dict(tr='anlatmak / (birine) söylemek', ac='Kime söylendiği hemen arkasından gelir: tell me = bana söyle. say ile kişi gelmez: "say me" denmez.',
+                 cek='tells · told', bic='tells told telling', kar=['say'],
+                 kal=[('Can you [tell] me where it is?', 'Nerede olduğunu söyler misiniz?', ['say', 'told']),
+                      ("I'll [tell] him.", 'Ona söylerim.', ['say', 'tells'])]),
+    'something': dict(tr='bir şey', ac='some + thing birleşimi. Something else? = Başka bir şey?', kar=['thing'],
+                      kal=[('Can I ask you [something]?', 'Size bir şey sorabilir miyim?', ['thing', 'of']),
+                           ('Is [something] wrong?', 'Bir sorun mu var?', ['thing', 'some'])]),
+    'very': dict(tr='çok', ac='Sıfatın önüne gelir: very good = çok iyi. Fiilin önüne gelmez: "I very like it" denmez; I really like it ya da I like it very much denir.',
+                 kar=['so', 'really'],
+                 kal=[('Thank you [very] much.', 'Çok teşekkürler.', ['really', 'well']),
+                      ('[Very] nice to meet you.', 'Tanıştığımıza çok memnun oldum.', ['Good', 'More', 'Of'])]),
+    'more': dict(tr='daha (fazla)', ac='one more = bir tane daha · more water = biraz daha su · more slowly = daha yavaş.',
+                 kal=[('[More] water, please.', 'Biraz daha su, lütfen.', ['Very', 'So']),
+                      ('No [more], thanks.', 'Yeter, teşekkürler.', ['very', 'so'])]),
+    'people': dict(tr='insanlar, kişiler', ac='Çoğuldur, -s almaz: people are … Kişi sayısında da kullanılır: two people = iki kişi. (Tek kişi: person.)',
+                   bic='peoples',
+                   kal=[('How many [people]?', 'Kaç kişisiniz?', ['thing', 'them']),
+                        ('[People] are very nice here.', 'Buranın insanları çok iyi.', ['Peoples', 'Thing'])]),
+    'why': dict(tr='neden, niçin', ac='Why not? = Neden olmasın? Cevap çoğu zaman because ile başlar.',
+                kal=[('[Why] not?', 'Neden olmasın?', ['What', 'Who']),
+                     ('[Why] is it closed?', 'Neden kapalı?', ['What', 'Who'])]),
+    'give': dict(tr='vermek', ac='give me … = bana … ver. Kime verildiği arkasından gelir: give him the key = anahtarı ona ver.',
+                 cek='gives · gave · given', bic='gives gave given giving',
+                 kal=[("I'll [give] you my number.", 'Sana numaramı vereyim.', ['gave', 'gives']),
+                      ('Can you [give] me a receipt?', 'Fiş verebilir misiniz?', ['take', 'gives'])]),
+    'need': dict(tr='ihtiyacı olmak / gerekmek', ac='I need … = …-e ihtiyacım var. I need to … = …-mem gerek: I need to go = Gitmem gerek.',
+                 cek='needs · needed', bic='needs needed needing', kar=['have'],
+                 kal=[('I [need] help.', 'Yardıma ihtiyacım var.', ['needs', 'is']),
+                      ('I [need] a doctor.', 'Doktora ihtiyacım var.', ['needs', 'are'])]),
+    'work': dict(tr='çalışmak / iş', ac="Makine için de: It doesn't work = Çalışmıyor (bozuk). İş anlamında: at work = işte.",
+                 cek='works · worked', bic='works worked working', kar=['on'],
+                 kal=[("It doesn't [work].", 'Çalışmıyor. (bozuk)', ['works', 'worked']),
+                      ("I'm here for [work].", 'İş için buradayım.', ['working', 'worked'])]),
+    'way': dict(tr='yol, yön / şekil', ac='this way = bu taraftan · by the way = bu arada · No way! = Olamaz! / Yok artık!',
+                cek='ways (çoğul)', bic='ways',
+                kal=[("I'm on my [way].", 'Yoldayım, geliyorum.', ['ways', 'thing']),
+                     ('Is this the [way] to the station?', 'İstasyona bu yoldan mı gidiliyor?', ['ways', 'time'])]),
+    'by': dict(tr='-le, -la (taşıtla) / yanında', ac='by bus = otobüsle, by card = kartla. Yer için: by the window = pencerenin yanında. by Friday = cumaya kadar.',
+               kar=['with'],
+               kal=[('Can I pay [by] card?', 'Kartla ödeyebilir miyim?', ['of', 'in']),
+                    ("I'll go [by] bus.", 'Otobüsle gideceğim.', ['with', 'in'])]),
+    'down': dict(tr='aşağı', ac='sit down = oturmak · slow down = yavaşlamak · calm down = sakinleşmek. Tersi up.',
+                 kal=[('Slow [down], please.', 'Yavaşlayın, lütfen.', ['in', 'out']),
+                      ('Calm [down].', 'Sakin ol.', ['up', 'out'])]),
+    'let': dict(tr='izin vermek, bırakmak', ac="Let me … = …-eyim: Let me check = Bir bakayım. Let's … = Hadi …-elim.",
+                cek="lets · let's (hadi …-elim)", bic="lets letting let's",
+                kal=[('[Let] me check.', 'Bir bakayım. / Kontrol edeyim.', ['Lets', 'Get']),
+                     ('[Let] me know.', 'Bana haber ver.', ['Lets', 'Get'])]),
+}
+
+# Okunuşu düzeltilerek üretilecek kayıtlar (ses motoru yanlış okuyor). Anahtar: kalıbın tam metni.
+# "How many people?": soru sonunda ses motoru "pˈiːpəl" kelimesinin ardına tıslama ekliyor; konuşma tanıma üç hızda da "peoples" yazdı
+# (son 0,18 sn'de 4 kHz üstü enerji oranı 0,46; gerçek "peoples" 0,99). Heceli l ile (/ˈpiːpl̩/, Amerikan okunuşu) tıslama yok (0,004).
+# "What do you mean?": konuşma tanıma geçirdi ama ek taramada sonda tıslama çıktı (0,89; "n" ile biten kayıtta 0,05'in altı beklenir).
+# Ses motoru do'yu vurgulu "dˈuː" okuyor; günlük konuşmadaki zayıf okunuşla (/də/) hem doğal hem tıslamasız (0,004).
+PHON = {
+    'How many people?': [('pˈiːpəl?', 'pˈiːpl̩?')],
+    'What do you mean?': [('dˈuː juː mˈiːn', 'də juː mˈiːn')],
+}
