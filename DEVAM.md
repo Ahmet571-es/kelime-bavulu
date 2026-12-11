@@ -4,8 +4,8 @@ Bu dal, Mehmet'in telefonda denediği çalışan uygulamadır (Claude bağlantı
 https://claude.ai/artifact/NJAkACnqqwK5C5X9y7f2a3). Her sohbet sıradaki **30 kelimeyi (2 gün)** ekler. Bu dosya o sohbetin iş tarifidir.
 
 **Kesin kurallar**
-- Yalnız `asama-2-tek-sohbet` dalına yazılır. `main`, `grup-*`, `gh-pages` dallarına, PARALEL.md'ye ve ana daldaki dosyalara dokunulmaz;
-  GitHub Pages açılmaz. (Ana dalda başka sohbetin paralel planı duruyor; Mehmet bu dalla devam etmeyi seçti.)
+- Kaynaklar yalnız `asama-2-tek-sohbet` dalına, derlenmiş site yalnız `gh-pages` dalına yazılır (Mehmet 11 Aralık'ta siteyi GitHub'da yayınlamak istedi).
+  `main`, `grup-*` dallarına, PARALEL.md'ye ve ana daldaki dosyalara dokunulmaz. (Ana dalda başka sohbetin paralel planı duruyor; Mehmet bu dalla devam etmeyi seçti.)
 - **Ahmet571-es/ingilizce deposuna asla yazılmaz.**
 - Mehmet İngilizce ve yazılım bilmez: her şey sade Türkçe. Bitmeyen işe "bitti", denenmeyene "denendi" denmez.
 - Önce çalış, sonda tek rapor ver; her adımda onay sorma.
@@ -68,6 +68,10 @@ Ekran görüntülerinden (/home/claude/work/shots) yeni kelimelerin kartlarında
 ## 6. Yayın (aynı link kalır)
 Claude bağlantısını **güncelle**, yeni bağlantı açma: artifact slug `ac758f9b-ff4b-456b-85ca-24eb014e2ef0`.
 `get_artifact` → `list_files` → `publish_files` (slug + base_version; dosyalar: index.html ve **yeni** `a/<numara>.mp3`'ler, mode patch).
+**GitHub sitesi (Mehmet'in WhatsApp'ta paylaştığı link: https://ahmet571-es.github.io/kelime-bavulu/)** da güncellenir: `gh-pages` dalı
+yalnız derlenmiş siteyi tutar (index.html, sw.js, manifest.json, simgeler, kapak.jpg, a/, .nojekyll). Dalı ayrı bir klasöre indir
+(`git clone --depth 1 -b gh-pages … /home/claude/site`), bu dosyaları üstüne kopyala, commit → `git push origin gh-pages`.
+index.html ile sw.js her zaman aynı derlemeden birlikte gönderilir. Var olan ses numaraları değişmediği için eski kullanıcıların ilerlemesi korunur.
 Sonra depoya: `git add -A && git commit` (sonuna oturumun attribution satırları) → `git push origin asama-2-tek-sohbet`.
 Bu dosyanın sonundaki günlüğe bir satır ekle.
 
@@ -77,3 +81,6 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
 
 ## Günlük
 - 11 Aralık 2026 — Gün 1–2 (1–30. kelimeler), uygulama, 120 kayıt; bütün denemeler geçti; Claude bağlantısı açıldı.
+- 11 Aralık 2026 — Mehmet'in isteğiyle site `gh-pages` dalına gönderildi (derleme kb-7f80a94a07). GitHub Pages ayarının açık olup olmadığı
+  bu sohbetten görülemedi (çalışma ortamı github.io'ya ve GitHub ayar API'sine erişemiyor, Mehmet'in Chrome'u bağlı değildi); Mehmet'e
+  Settings → Pages → Branch: gh-pages → Save adımları anlatıldı.
