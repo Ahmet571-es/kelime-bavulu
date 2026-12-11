@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Kelime Bavulu derlemesi (Aşama 2, 11 Aralık 2026).
+
+Girdi:  veri/liste.json, veri/okunus.json, veri/bonus.json, kaynak/icerik/*.py (içerik), kaynak/motor.js, kaynak/app.js, kaynak/style.css
+Çıktı:  index.html, sw.js, manifest.json (depo kökü) · kaynak/clips.json (gen.py için) · kaynak/audiomap.json (kalıcı ses numaraları)
+Kullanım: python3 kaynak/build.py            (doğrular ve derler)
+
+Ses numaraları kalıcıdır: audiomap.json'da "w:<kelime>:f|m" (kelime, kadın / erkek sesi) ve "k:<kalıbın tam metni>" anahtarları vardır;
+var olan numara asla değişmez, yeni kayıt sondan numara alır. Kalıp metni değişirse yeni numara alır (eski kaydın numarası boşta kalır).
+"""
+import sys, os, re, json, glob, hashlib, importlib.util, html
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+ERKEK = 'am_michael'      # erkek ses (Aşama 2'de konuşma tanıma denemesiyle seçildi; PLAN.md bölüm 5)
+SITE = 'https://ahmet571-es.github.io/kelime-bavulu/'
+TITLE = 'Kelime Bavulu'
+DESC = 'Konuşmada en çok kullanılan 450 İngilizce kelime — sesli, Türkçe okunuşlu, aralıklı tekrarla. Ücretsiz, internetsiz de çalışır.'
+WARN_ORDER = ['θ', 'ð', 'w', 'æ', 'r', 'ŋ', 't']      # bir kartta en çok iki uyarı; önem sırası (PLAN 4.1)
+
+def die(msg): print('HATA:', msg); sys.exit(1)
+
+LISTE = json.load(open(ROOT + '/veri/liste.json'))
+OKU = {o['kelime']: o for o in json.load(open(ROOT + '/veri/okunus.json'))}
+BONUS = json.load(open(ROOT + '/veri/bonus.json'))
+BYW = {x['yazim']: x for x in LISTE}
+
+def load_content():
+    K, SIRA, PHON = {}, {}, {}
+    for p in sorted(glob.glob(HERE + '/icerik/*.py')):
+        spec = importlib.util.spec_from_file_location(os.path.basename(p)[:-3], p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        for w in m.K:
+            if w in K: die('kelime iki içerik dosyasında: ' + w)
+        K.update(m.K); SIRA.update(m.SIRA); PHON.update(getattr(m, 'PHON', {}))
+    return K, SIRA, PHON
+
+def oku(w): return OKU.get(w) or OKU.get(w.lower())
+def md(s): return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(s))
+
+def main():
+    K, SIRA, PHON = load_content()
+    # ---- doğrulama ----
+    days = sorted(SIRA)
+    if days != list(range(1, len(days) + 1)): die('günler 1\'den başlayıp kesintisiz olmalı: %s' % days)
+    order = []
+    for g in days:
+        want = sorted(x['yazim'] for x in LISTE if x['gun'] == g)
+        if sorted(SIRA[g]) != want: die('Gün %d tanıtım sırası listedeki kelimelerle aynı değil: fazla %s eksik %s' % (g, set(SIRA[g]) - set(want), set(want) - set(SIRA[g])))
+        order += SIRA[g]
+    if set(order) != set(K): die('SIRA ile K aynı kelimeleri içermeli: %s' % (set(order) ^ set(K)))
+    forms = {}      # biçim → kelime (boşluk seçeneklerinin hangi kelimeye ait olduğu)
+    for x in LISTE:
+        forms.setdefault(x['yazim'].lower(), x['yazim'])
+    for w, c in K.items():
+        for f in c.get('bic', '').split(): forms[f.lower()] = w
+    for x in LISTE:
+        for f in x['bicimler']: forms.setdefault(f.lower(), x['yazim'])
+    trs = {}
+    for w in order:
+        c = K[w]
+        if not c.get('tr'): die('Türkçe anlam yok: ' + w)
+        if c['tr'].count('/') > 1: die('en çok iki anlam: ' + w)
+        if c['tr'] in trs: die('aynı Türkçe anlam iki kelimede: %s, %s' % (w, trs[c['tr']]))
+        trs[c['tr']] = w
+        if not 1 <= len(c['kal']) <= 2: die('1–2 kalıp olmalı: ' + w)
+        if not oku(w): die('okunus.json\'da yok: ' + w)
+        for e, t, alt in c['kal']:
+            n = e.count('[')
+            if n > 1 or e.count(']') != n: die('kalıpta en çok bir boşluk: ' + e)
+            words = len(re.findall(r"[A-Za-z']+", e.replace('[', '').replace(']', '')))
+            if not 2 <= words <= 7: die('kalıp 2–7 kelime olmalı: ' + e)
+            if n:
+                bl = re.search(r'\[([^\]]+)\]', e).group(1)
+                lem = forms.get(bl.lower())
+                if lem != w: die('boşluktaki biçim (%s) kartın kelimesine (%s) ait değil: %s' % (bl, w, e))
+                if len(alt) < 2: die('boşluk için en az iki yanlış seçenek: ' + e)
+                for a in alt:
+                    if a == bl: die('yanlış seçenek doğru cevapla aynı: ' + e)
+                    if a.lower() not in forms: die('yanlış seçenek listede yok (%s): %s' % (a, e))
+                    if 'I' not in (a, bl) and bl[0].isupper() != a[0].isupper(): die('seçeneğin büyük/küçük harfi boşlukla uyuşmuyor (%s): %s' % (a, e))
+            if not t.strip(): die('kalıbın Türkçesi yok: ' + e)
+    texts = [e.replace('[', '').replace(']', '') for w in order for e, t, a in K[w]['kal']]
+    if len(texts) != len(set(texts)): die('aynı kalıp iki kez: %s' % [x for x in texts if texts.count(x) > 1])
+    for k in PHON:
+        if k not in texts: die('PHON anahtarı hiçbir kalıpla eşleşmiyor: ' + k)
+
+    # ---- ses numaraları ----
+    amp = HERE + '/audiomap.json'
+    AM = json.load(open(amp)) if os.path.exists(amp) else {}
+    nxt = max(AM.values(), default=0) + 1
+    def num(key):
+        nonlocal nxt
+        if key not in AM: AM[key] = nxt; nxt += 1
+        return AM[key]
+    clips = {}
+    W = []; ki = 0
+    for w in order:
+        c = K[w]; o = oku(w); x = BYW[w]
+        af = num('w:%s:f' % w); am = num('w:%s:m' % w)
+        say = w if w == 'I' else w[0].upper() + w[1:]
+        clips[str(af)] = {'text': say + '.', 'voice': 'f', 'kind': 'w', 'word': w, 'phon': []}
+        clips[str(am)] = {'text': say + '.', 'voice': 'm', 'kind': 'w', 'word': w, 'phon': []}
+        ks = []
+        for e, t, alt in c['kal']:
+            full = e.replace('[', '').replace(']', '')
+            a = num('k:' + full)
+            clips[str(a)] = {'text': full, 'voice': 'f' if ki % 2 == 0 else 'm', 'kind': 'k', 'word': w, 'phon': PHON.get(full, [])}
+            ki += 1
+            m = re.search(r'\[([^\]]+)\]', e)
+            if m: ks.append({'e': full, 'pre': e[:m.start()], 'bl': m.group(1), 'post': e[m.end():], 't': t, 'alt': alt, 'altl': [forms[z.lower()] for z in alt], 'a': a})
+            else: ks.append({'e': full, 'pre': '', 'bl': '', 'post': '', 't': t, 'alt': [], 'altl': [], 'a': a})
+        us = sorted(o.get('uyari_metin', []), key=lambda u: WARN_ORDER.index(u['kod']) if u['kod'] in WARN_ORDER else 99)[:2]
+        ipa = o['ipa']
+        if o.get('ipa_zayif') and o.get('ipa_guclu'): ipa = '%s (tek başına) · %s (cümlede)' % (o['ipa_guclu'], o['ipa_zayif'])
+        W.append({'w': w, 's': x['sira'], 'g': x['gun'], 'tr': c['tr'], 'ac': c.get('ac', ''), 'cek': c.get('cek', ''),
+                  'o': o['tr'], 'oh': md(o['tr_md']), 'z': o.get('zayif') if o.get('zayif') and o.get('guclu') else '',
+                  'ipa': ipa, 'u': [{'s': u['ses'], 'e': u['etiket'], 'i': u['ipucu']} for u in us], 'k': ks, 'af': af, 'am': am})
+    json.dump(AM, open(amp, 'w'), ensure_ascii=False, indent=0)
+    json.dump({'male': ERKEK, 'clips': clips}, open(HERE + '/clips.json', 'w'), ensure_ascii=False, indent=0)
+
+    secs = []
+    for b in BONUS:
+        if not any(s['id'] == b['bolum'] for s in secs): secs.append({'id': b['bolum'], 'ad': b['bolum_adi'], 'n': 0})
+        next(s for s in secs if s['id'] == b['bolum'])['n'] += 1
+    D = {'W': W, 'B': secs, 'N': len(LISTE), 'ALL': [[x['yazim'], x['gun']] for x in LISTE]}
+
+    # ---- sayfa ----
+    nums = sorted({n for x in W for n in [x['af'], x['am']] + [k['a'] for k in x['k']]})
+    have = [ROOT + '/a/%d.mp3' % n for n in nums if os.path.exists(ROOT + '/a/%d.mp3' % n)]
+    amb = round(sum(os.path.getsize(p) for p in have) / 1e6, 1) if len(have) == len(nums) else 0
+    if len(have) < len(nums): print('uyarı: %d sesin %d tanesi a/ altında yok (gen.py çalıştırılmalı)' % (len(nums), len(nums) - len(have)))
+    data = json.dumps(D, ensure_ascii=False, separators=(',', ':'))
+    build = hashlib.sha256((data + open(HERE + '/app.js').read() + open(HERE + '/motor.js').read() + open(HERE + '/style.css').read()).encode()).hexdigest()[:8]
+    js = 'const D = ' + data + ';\nconst AMB = ' + json.dumps(amb) + ';\nconst BUILD = "' + build + '";\n' + open(HERE + '/motor.js').read() + '\n' + open(HERE + '/app.js').read()
+    js = js.replace('</script', '<\\/script')
+    og = ('<meta property="og:type" content="website">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
+          '<meta property="og:url" content="%s">\n<meta property="og:image" content="%skapak.jpg">\n<meta property="og:image:width" content="1200">\n'
+          '<meta property="og:image:height" content="630">\n<meta property="og:locale" content="tr_TR">\n<meta name="twitter:card" content="summary_large_image">\n') % (TITLE, html.escape(DESC), SITE, SITE)
+    page = ('<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            '<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#1f3a5f">\n<link rel="manifest" href="manifest.json">\n'
+            '<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
+            '<meta name="apple-mobile-web-app-title" content="Kelime Bavulu">\n%s<style>\n%s</style>\n</head>\n<body>\n<div id="app"><p style="padding:20px">Yükleniyor…</p></div>\n'
+            '<noscript><p style="padding:20px">Kelime Bavulu için tarayıcıda JavaScript açık olmalı.</p></noscript>\n<script>\n%s\n</script>\n</body>\n</html>\n') % (
+            TITLE, html.escape(DESC), og, open(HERE + '/style.css').read(), js)
+    open(ROOT + '/index.html', 'w').write(page)
+    h = hashlib.sha256(page.encode()).hexdigest()[:10]
+    sw = open(HERE + '/sw.js').read()
+    sw = re.sub(r'^const V = "kb-[0-9a-f]*";', 'const V = "kb-%s";' % h, sw, count=1, flags=re.M)
+    open(ROOT + '/sw.js', 'w').write(sw)
+    json.dump({'name': 'Kelime Bavulu', 'short_name': 'Kelime Bavulu', 'description': DESC, 'lang': 'tr', 'start_url': './', 'scope': './', 'display': 'standalone',
+               'background_color': '#f5efe4', 'theme_color': '#1f3a5f',
+               'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},
+                         {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]},
+              open(ROOT + '/manifest.json', 'w'), ensure_ascii=False)
+    print('derlendi: %d kelime, %d kalıp, %d ses (%d var, %.1f MB), sayfa %d KB, sürüm kb-%s'
+          % (len(W), sum(len(x['k']) for x in W), len(nums), len(have), amb, len(page) // 1024, h))
+
+if __name__ == '__main__':
+    main()

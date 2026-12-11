@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Kelime Bavulu ses üretimi ve denetimi (Aşama 2, 11 Aralık 2026).
+
+Girdi: kaynak/clips.json (build.py yazar): {"clips": {numara: {"text", "voice" ("f"/"m"), "kind" ("w" kelime / "k" kalıp), "word", "phon"}}}
+Çıktı: a/<numara>.mp3 (depo kökü), kaynak/ses_rapor.json
+
+Her kayıt iki denetimden geçer (PLAN.md bölüm 5):
+  1. Konuşma tanıma (Whisper small.en): tanınan metin beklenenle aynı mı (ses.same: eş sesliler, sayılar, yazım farkları).
+     Tek kelimelik kayıtlarda Whisper bağlamsız kısa sesi sık sık yanlış yazıyor ("be" → "B", "have" → "halves"). Bu yüzden kelime kaydı
+     ayrıca bir TAŞIYICI cümlenin sonunda dinlenir: aynı sesle üretilmiş "The word is" + yayınlanacak dosyanın kendisi → "the word is have".
+     İkisinden biri tutarsa geçer; ikisi de tutmazsa başka hızla yeniden üretilir (ses değişmez: kartta "kadın / erkek sesi" yazıyor).
+  2. Fonem denetimi: ses motoruna giden fonemler (PHON düzeltmesi uygulanmış) beklenen okunuşla aynı mı. Kelimede beklenen okunuş
+     veri/okunus.json "kokoro" alanıdır (kartta yazan okunuş bundan üretildi). Kalıplarda tools/phoncheck mantığı: eş yazımlı kelimeler.
+Kullanım: python3 kaynak/gen.py [numara …] [--hepsi]   (numara verilirse yalnız onlar yeniden üretilir)
+"""
+import sys, os, json, re, time
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import numpy as np
+import tts, asr, ses
+
+VOICE = {'f': 'af_heart', 'm': None}      # erkek ses build.py'deki ERKEK sabitinden gelir (clips.json "male")
+SPEEDS = [.92, 1.0, .85]
+OKU = {o['kelime']: o for o in json.load(open(ROOT + '/veri/okunus.json'))}
+STRESS = re.compile(r'[ˈˌ]')
+_car = {}
+
+def carrier(voice, speed):
+    k = (voice, speed)
+    if k not in _car: _car[k] = ses.render('The word is', voice, speed)[0]
+    return _car[k]
+
+def phon_final(text, fix):
+    ph = ses.phon(text).replace('ɔɪ', 'oɪ').replace('lˈaɪv', 'lˈɪv').replace('klˈoʊs', 'klˈoʊz')
+    for a, b in fix: ph = ph.replace(a, b)
+    return ph
+
+def word_phon_ok(word, ph):
+    o = OKU.get(word) or OKU.get(word.lower())
+    if not o: return False, 'okunus.json\'da yok'
+    got = STRESS.sub('', re.sub(r'[.,!?]', '', ph)).strip()
+    want = STRESS.sub('', o['kokoro']).strip()
+    return got == want, '%s / beklenen %s' % (got, want)
+
+LEADS = ['lˈɪsən. ', 'ðə nˈɛkst wˈɜːd ɪz. ']      # taşıyıcı cümle: kelime bu cümleden sonra söylenir, son duraktan kesilir
+
+def lastcut(x, sr, thr=.02):
+    """Taşıyıcı cümleden sonraki kelimeyi ayırır: en az 0,08 sn süren SON sessizlikten sonrası (ingilizce gen.py letter() yöntemi)."""
+    fr = int(.01 * sr); n = len(x) // fr
+    sil = np.array([np.sqrt(np.mean(x[i * fr:(i + 1) * fr] ** 2)) for i in range(n)]) < thr
+    runs = []; i = 5
+    while i < n:
+        if sil[i]:
+            j = i
+            while j < n and sil[j]: j += 1
+            if j - i >= 8 and j < n - 8: runs.append((i, j))
+            i = j
+        else: i += 1
+    return x[max(0, runs[-1][1] * fr - int(.02 * sr)):] if runs else None
+
+def check(x, sr, c, voice, sp):
+    tts.save_mp3(tts.pad(x, sr), sr, '/tmp/_kb.mp3')
+    got = asr.transcribe('/tmp/_kb.mp3')
+    if ses.same(got, c['text']): return 2, got
+    if c['kind'] != 'w': return 0, got
+    z = asr.load('/tmp/_kb.mp3', sr)      # yayınlanacak dosyanın çözülmüş hâli taşıyıcının sonuna eklenir
+    tts.save_mp3(np.concatenate([tts.pad(carrier(voice, sp), sr, .3, .0), np.zeros(int(.12 * sr), np.float32), z]), sr, '/tmp/_kbc.mp3')
+    got2 = asr.transcribe('/tmp/_kbc.mp3')
+    return (1 if ses.same(got2, 'The word is ' + c['text']) else 0), got + ' | taşıyıcı: ' + got2
+
+def make(n, c, male):
+    """Kelime: önce doğrudan üretilir; tek başına dinlenince tanınmazsa taşıyıcı cümle içinden kesilmiş hâli denenir (tek kelimelik kayıtta
+    ses motoru bazen kelimenin başına ses ekliyor: erkek seste "it" → "wid", "on" → "lawn"). Tek başına tanınan ilk aday seçilir; hiçbiri
+    tek başına tanınmazsa taşıyıcı cümlede tanınan ilk aday. Kalıp: doğrudan, üç hızla."""
+    voice = VOICE['f'] if c['voice'] == 'f' else male
+    fix = [tuple(x) for x in c.get('phon', [])]
+    ph = phon_final(c['text'], fix)
+    pok, pinfo = (word_phon_ok(c['word'], ph) if c['kind'] == 'w' else (True, ph))
+    tried = []; fallback = None
+    # vurgusuz okunan tek kelime ("hiː") ses motorunda zayıf çıkabiliyor; vurgu eklenmiş hâli de denenir ("hˈiː"; fonem denetimi vurguya bakmaz)
+    vph = re.sub(r'^([^aeiouæɑɐɔəɛɜɪʊʌ]*)', r'\1ˈ', ph, count=1) if c['kind'] == 'w' and not STRESS.search(ph) else None
+    plan = [('doğrudan', .92, None)] + ([('vurgulu', .92, None)] if vph else []) + ([('kesme', .92, L) for L in LEADS] if c['kind'] == 'w' else []) + [('doğrudan', 1.0, None), ('doğrudan', .85, None)]
+    for how, sp, lead in plan:
+        if how == 'vurgulu': x, sr = tts.synth(vph, voice=voice, speed=sp, phon=True)
+        elif lead:
+            x, sr = tts.synth(lead + ph, voice=voice, speed=sp, phon=True); x = lastcut(x, sr)
+            if x is None or len(x) / sr < .15: tried.append((how, sp, 'kesilemedi')); continue
+        else: x, sr = tts.synth(ph, voice=voice, speed=sp, phon=True)
+        x = tts.peaknorm(tts.trim(x, sr))
+        lvl, got = check(x, sr, c, voice, sp); tried.append((how, sp, got))
+        if lvl == 2:
+            os.replace('/tmp/_kb.mp3', ROOT + '/a/%s.mp3' % n)
+            return {'ok': True, 'phon_ok': pok, 'phon': pinfo, 'voice': voice, 'speed': sp, 'got': got, 'how': how + ', tek başına tanındı', 'n': len(tried), 'text': c['text']}
+        if lvl == 1 and fallback is None:
+            fallback = (how, sp, got); os.replace('/tmp/_kb.mp3', '/tmp/_kb_fb.mp3')
+    if fallback:
+        os.replace('/tmp/_kb_fb.mp3', ROOT + '/a/%s.mp3' % n)
+        return {'ok': True, 'phon_ok': pok, 'phon': pinfo, 'voice': voice, 'speed': fallback[1], 'got': fallback[2], 'how': fallback[0] + ', taşıyıcı cümlede tanındı', 'n': len(tried), 'text': c['text']}
+    return {'ok': False, 'phon_ok': pok, 'phon': pinfo, 'voice': voice, 'tried': tried, 'text': c['text']}
+
+if __name__ == '__main__':
+    C = json.load(open(HERE + '/clips.json')); male = C['male']
+    os.makedirs(ROOT + '/a', exist_ok=True)
+    regen = set(a for a in sys.argv[1:] if not a.startswith('--'))
+    rp = HERE + '/ses_rapor.json'; rep = json.load(open(rp)) if os.path.exists(rp) else {}
+    todo = [(n, c) for n, c in C['clips'].items() if n in regen or '--hepsi' in sys.argv or not os.path.exists(ROOT + '/a/%s.mp3' % n)]
+    t0 = time.time(); print('üretilecek:', len(todo), flush=True)
+    for i, (n, c) in enumerate(todo):
+        rep[n] = make(n, c, male)
+        r = rep[n]
+        if not r['ok']: print('TAKILDI', n, c['text'], r['tried'], flush=True)
+        if not r['phon_ok']: print('FONEM', n, c['text'], r['phon'], flush=True)
+        if i % 20 == 19: print(i + 1, '/', len(todo), round(time.time() - t0), 's', flush=True); json.dump(rep, open(rp, 'w'), ensure_ascii=False, indent=0)
+    json.dump(rep, open(rp, 'w'), ensure_ascii=False, indent=0)
+    cur = {n: rep[n] for n in C['clips'] if n in rep}
+    bad = [n for n, r in cur.items() if not r['ok']]; pb = [n for n, r in cur.items() if not r['phon_ok']]
+    first = sum(1 for r in cur.values() if r['ok'] and r['n'] == 1)
+    import collections; hw = collections.Counter(r['how'] for r in cur.values() if r['ok'])
+    print('bitti %ds | kayıt %d | geçen %d (ilk denemede %d) | yollar %s | takılan %d %s | fonem uyuşmayan %d %s'
+          % (time.time() - t0, len(cur), len(cur) - len(bad), first, dict(hw), len(bad), bad, len(pb), pb), flush=True)
