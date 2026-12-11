@@ -10,7 +10,12 @@ Bu dosya projenin tek doğru kaynağıdır. Her aşamanın sonunda güncellenir.
 
 ## 0. Yeni sohbette nasıl devam edilir
 
-Mehmet yeni bir sohbette **"450 Kelime uygulaması"** (ya da "Kelime Bavulu") yazınca:
+**11 Aralık 2026'dan beri kalan iş 5 paralel sohbette yürüyor (PARALEL.md).** İstemi "Kelime Bavulu — GRUP N" ile başlayan sohbet
+yalnız kendi grubunun işini yapar (PARALEL.md); "Kelime Bavulu — BİRLEŞTİRME" ile başlayan sohbet PARALEL.md bölüm 8'i yapar.
+Mehmet bu dönemde "450 Kelime uygulaması" yazarsa: grupların durumunu dallardaki `rapor/grup-N.md` dosyalarından okuyup bildir;
+hepsi bittiyse Birleştirme'yi öner, kendiliğinden bir grubun işine girme.
+
+Mehmet yeni bir sohbette **"450 Kelime uygulaması"** (ya da "Kelime Bavulu") yazınca (paralel dönem dışında):
 1. Bu depoyu (Ahmet571-es/kelime-bavulu) aç, bu dosyayı baştan sona oku.
 2. Aşağıdaki **Durum** tablosunda sıradaki aşamayı bul.
 3. **Soru sormadan** o aşamayı yap. Mehmet'in kararları aşağıda yazılı, yeniden sorma.
@@ -33,11 +38,8 @@ Mehmet yeni bir sohbette **"450 Kelime uygulaması"** (ya da "Kelime Bavulu") ya
 |---|---|---|
 | 0 | Plan, seçimler, depo, PLAN.md | ✅ Bitti (11 Aralık 2026) |
 | 1 | 450 kelimelik liste, 30 güne bölme, KAYNAK.md, fonetik yazım (IPA) | ✅ Bitti (11 Aralık 2026): `LISTE.md`, `KAYNAK.md`, `veri/` |
-| 2 | Uygulama iskeleti + ilk 30 kelime (Gün 1–2) + sesler + deneme yayını | ⏳ **Sıradaki** |
-| 3 | Gün 3–10 (120 kelime) + bonus bölümler (30 kelime: sayılar, günler, aylar) | Bekliyor |
-| 4 | Gün 11–20 (150 kelime) | Bekliyor |
-| 5 | Gün 21–30 (150 kelime) | Bekliyor |
-| 6 | Genel denetim ve yayın sürümü | Bekliyor |
+| 2–5 | **Paralel çalışma** (PARALEL.md): Gün 1 hazır (örnek gün, 60 kayıt); Grup 1 uygulama + Gün 2; Grup 2 Gün 3–10; Grup 3 Gün 11–17; Grup 4 Gün 18–24; Grup 5 Gün 25–30 + bonus | ⏳ **Sürüyor** — durum dallardaki `rapor/grup-N.md` |
+| 6 | **Birleştirme**, genel denetim ve yayın (PARALEL.md bölüm 8) | Bekliyor (5 grup bitince) |
 
 **Kaynak dosyaları (Aşama 1'de kullanıldı):** Mehmet 11 Aralık 2026'da üç dosyayı sohbete ekledi. Ham dosyalar depoda yok
 (`ham/`, `.gitignore`); türetilmiş bütün veriler depoda (`veri/`), sonraki aşamalar için ham dosyaya gerek yok. Listeyi yeniden
@@ -67,6 +69,7 @@ Aşama 2'nin motor iskeletine başla), Mehmet'e erişimi tek cümleyle hatırlat
 | Aksan | **Amerikan** (ses kayıtları ve Türkçe harfli okunuşlar Amerikan İngilizcesine göre) |
 | Tempo | **Esnek, günde 15 yeni kelime:** tekrar birikince yeni kelime azalır, ders ~15 dakikayı geçmez |
 | Aşamalar | Önce iskelet + ilk 30 kelime (deneme), sonra kalan kelimeler gruplar hâlinde, en sonda genel deneme ve yayın |
+| Çalışma düzeni (11 Aralık, Aşama 1'den sonra) | Kalan iş **5 paralel sohbette** (Grup 1–5) + ayrı **Birleştirme** sohbeti; kurallar PARALEL.md |
 | Bonus bölümler (11 Aralık, Aşama 1 sonunda) | 450'ye dokunmadan üç bonus bölüm: **eksik sayılar** (zero, eleven, thirteen–eighteen, sixty, seventy, million), **haftanın günleri**, **aylar** — 30 kelime, `veri/bonus.json` |
 
 ---
@@ -227,9 +230,12 @@ us → ıs, some → sım, than → dın, that (bağlaç) → dıt, but → bıt
 
 - Ses motoru: **Kokoro** (kokoro-onnx, kokoro-v1.0.onnx + voices-v1.0.bin; GitHub thewh1teagle/kokoro-onnx, model-files-v1.0).
   İnsan kaydı **değil**; Mehmet'e böyle söylendi, uygulamada da gizlenmez.
-- Kelimeler iki sesle: kadın `af_heart` + bir erkek ses (Aşama 2'de am_michael, am_fenrir, am_puck vb. adaylar dinlenir,
-  konuşma tanıma başarısına göre seçilir). Kalıplar tek sesle (kadın/erkek kalıptan kalıba sırayla). Hız 0,92 (ingilizce'deki gibi);
-  uygulamada "Yavaş dinle" (0,8 oynatma hızı).
+- Kelimeler iki sesle: kadın `af_heart` + erkek **`am_michael`** (11 Aralık 2026'da seçildi; 26 örnekte ilk denemede tanınan:
+  af_heart 24, am_michael 22, am_eric 21, am_fenrir 18, am_puck 18). Kalıplar tek sesle (kadın/erkek kalıptan kalıba sırayla).
+  Hız 0,92 (ingilizce'deki gibi); uygulamada "Yavaş dinle" (0,8 oynatma hızı).
+- **Ortak ses aracı `kaynak/ses.py`** (kurulum `kaynak/ses_kur.sh`): üretim + konuşma tanıma denetimi + tek kelimelerde katmanlı yol
+  (vurgu ekleme, taşıyıcı cümle "The word is …", kuyruk kesme, cümle içinden kesme) + 12 kelime düzeltmesi + genel düzeltmeler
+  (yeah → /jeə/: motor "jˈɛh" okuyup h'yi seslendiriyordu). Ayrıntı PARALEL.md bölüm 5. İçerik denetleyicisi `kaynak/icerik_denetle.py`.
 - Denetim 1 — **konuşma tanıma:** Whisper small.en (sherpa-onnx). Tanınan metin beklenen metinle karşılaştırılır
   (ingilizce/kaynak/gen.py same(), variants(), canon()). Geçmeyen kayıt başka ses / hız ile yeniden üretilir; olmazsa raporlanır.
 - Denetim 2 — **fonem denetimi:** konuşma tanımanın yakalayamadığı hatalar için motora giden fonemler sözlükteki okunuşla
@@ -392,6 +398,9 @@ Kurulum notları: ingilizce/kaynak/README.txt.
 
 **Aşama 1 — Liste.** ✅ 11 Aralık 2026 (bölüm 3.4, KAYNAK.md, LISTE.md).
 
+(11 Aralık 2026'dan beri Aşama 2–6 PARALEL.md'ye göre yürüyor; aşağıdaki Aşama 2 ayrıntıları Grup 1'in uygulama işi için de geçerlidir.
+Gün 1 içeriği ve sesleri hazır: `icerik/gun-01.json`.)
+
 **Aşama 2 — İskelet + Gün 1–2.** Girdi: `veri/liste.json` (Gün 1–2 = sıra 1–30), `veri/okunus.json` (okunuş, IPA, uyarı, güçlü/zayıf,
 PHON işaretleri; elle yeniden üretme yok). Yazılacak içerik: her kelimeye Türkçe anlam (bölüm 4.2), 1–2 kalıp + Türkçesi
 (bölüm 4.3), gerekirse çekimler (veri/liste.json `bicimler` alanı yalnız sayılanları gösterir; kartta gösterilecek çekimler elle seçilir:
@@ -431,4 +440,11 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   kapsama ~%80 (filmler) / ~%78 (NGSL). Okunuş: 450 kelimede 14 işaret, hepsi karara bağlandı; ses motorunun -teen'li sayıları
   ilk heceden vurguladığı ve worry'yi İngiliz okuduğu yakalandı (PHON listesine girdi). Mehmet, 450'nin dışında üç bonus bölüm
   seçti: eksik sayılar, günler, aylar (30 kelime). Denemeler: liste.py 26/26, okunus.py 52/52.
-  **Sıradaki iş: Aşama 2.**
+- **11 Aralık 2026 — Paralel çalışmaya hazırlık.** Mehmet kalan işin 5 paralel sohbette yapılıp sonra tek seferde birleştirilmesini
+  istedi. Ortak kural kitabı PARALEL.md yazıldı; ortak araçlar: `kaynak/ses.py` (ses üretimi + denetimi), `kaynak/ses_kur.sh`,
+  `kaynak/icerik_denetle.py` (bilerek bozulmuş dosyada 9 hatanın 9'unu yakaladı). Erkek ses seçildi (am_michael). Gün 1, örnek gün
+  olarak yazıldı ve seslendirildi: 15 kelime, 30 kalıp, 60 kayıt — hepsi konuşma tanıma denetiminden geçti (58 doğrudan, 2 kuyruk kesme),
+  bağımsız yeniden dinlemede de 60/60. Bulunan ses sorunları ve çözümleri: yeah (h seslendiriliyor → genel düzeltme), tek başına vurgusuz
+  küçük kelimeler (vurgu ekleme), kadın sesle have'in sonunda kalıntı ses (kuyruk kesme), erkek sesle it'in başında kayma
+  (vurgu + taşıyıcı; son çare cümle içinden kesme), "Excuse me" kalıbında excuse isim gibi okunuyor (phon).
+  **Sıradaki iş: Grup 1–5 (paralel), sonra Birleştirme.**

@@ -1,0 +1,87 @@
+[
+ {"kelime": "i", "yazim": "I", "tur": "zamir", "anlam": ["ben"],
+  "aciklama": "Her zaman büyük harfle yazılır.",
+  "cekimler": [{"en": "me", "not": "beni, bana"}, {"en": "my", "not": "benim"}],
+  "kaliplar": [
+   {"en": "Excuse me.", "tr": "Affedersiniz.", "hedef": "me", "ses": "k", "phon": [["ɛkskjˈuːs", "ɛkskjˈuːz"]]},
+   {"en": "I'm sorry.", "tr": "Özür dilerim.", "hedef": "I'm", "ses": "e"}]},
+ {"kelime": "you", "yazim": "you", "tur": "zamir", "anlam": ["sen", "siz"],
+  "aciklama": "Hem “sen” hem “siz” demektir; tekili ve çoğulu aynıdır.",
+  "cekimler": [{"en": "your", "not": "senin, sizin"}, {"en": "yours", "not": "seninki"}],
+  "kaliplar": [
+   {"en": "Thank you.", "tr": "Teşekkür ederim.", "hedef": "you", "ses": "k"},
+   {"en": "See you!", "tr": "Görüşürüz!", "hedef": "you", "ses": "e"}]},
+ {"kelime": "he", "yazim": "he", "tur": "zamir", "anlam": ["o (erkek)"],
+  "aciklama": "Erkekler için “o”. Kadınlar için she, eşya ve hayvanlar için it kullanılır.",
+  "cekimler": [{"en": "him", "not": "onu, ona"}, {"en": "his", "not": "onun"}],
+  "kaliplar": [
+   {"en": "He is my friend.", "tr": "O benim arkadaşım.", "hedef": "He", "ses": "k"},
+   {"en": "Where is he?", "tr": "O nerede?", "hedef": "he", "ses": "e"}]},
+ {"kelime": "we", "yazim": "we", "tur": "zamir", "anlam": ["biz"],
+  "cekimler": [{"en": "us", "not": "bizi, bize"}, {"en": "our", "not": "bizim"}],
+  "kaliplar": [
+   {"en": "Can we go?", "tr": "Gidebilir miyiz?", "hedef": "we", "ses": "k"},
+   {"en": "Wait for us.", "tr": "Bizi bekle.", "hedef": "us", "ses": "e"}]},
+ {"kelime": "it", "yazim": "it", "tur": "zamir", "anlam": ["o (şey, hayvan)"],
+  "aciklama": "İnsan dışındaki şeyler için “o”. Hava ve saat cümlelerinde de kullanılır: It's cold. (Hava soğuk.)",
+  "cekimler": [{"en": "its", "not": "onun (şeyin)"}],
+  "kaliplar": [
+   {"en": "I like it.", "tr": "Beğendim.", "hedef": "it", "ses": "k"},
+   {"en": "It's okay.", "tr": "Sorun değil.", "hedef": "It's", "ses": "e"}]},
+ {"kelime": "be", "yazim": "be", "tur": "fiil", "anlam": ["olmak"],
+  "aciklama": "Türkçedeki “-ım, -sın, -dır” eklerinin karşılığı. Hep am / is / are / was / were biçimleriyle geçer.",
+  "cekimler": [{"en": "am", "not": "I ile"}, {"en": "is", "not": "he / she / it ile"}, {"en": "are", "not": "you / we / they ile"},
+               {"en": "was", "not": "geçmiş (I / he / she / it)"}, {"en": "were", "not": "geçmiş (you / we / they)"}],
+  "kaliplar": [
+   {"en": "Are you okay?", "tr": "İyi misin?", "hedef": "Are", "ses": "k"},
+   {"en": "Where are you?", "tr": "Neredesin?", "hedef": "are", "ses": "e"}]},
+ {"kelime": "have", "yazim": "have", "tur": "fiil", "anlam": ["sahip olmak", "zorunda olmak (have to)"],
+  "aciklama": "“Bir şeyim var” demenin yolu. Yardımcı fiil olarak da çok geçer.",
+  "cekimler": [{"en": "has", "not": "he / she / it ile"}, {"en": "had", "not": "geçmiş"}],
+  "kaliplar": [
+   {"en": "Do you have a room?", "tr": "Boş odanız var mı?", "hedef": "have", "ses": "k"},
+   {"en": "Have a nice day!", "tr": "İyi günler!", "hedef": "Have", "ses": "e"}]},
+ {"kelime": "do", "yazim": "do", "tur": "fiil", "anlam": ["yapmak"],
+  "aciklama": "Soru ve olumsuz cümlelerde yardımcı fiildir: Do you…? (…musun?) / I don't… (…mıyorum).",
+  "cekimler": [{"en": "does", "not": "he / she / it ile"}, {"en": "did", "not": "geçmiş"}, {"en": "don't", "not": "olumsuz"}],
+  "kaliplar": [
+   {"en": "Do you speak English?", "tr": "İngilizce konuşuyor musunuz?", "hedef": "Do", "ses": "k"},
+   {"en": "I don't know.", "tr": "Bilmiyorum.", "hedef": "don't", "ses": "e"}]},
+ {"kelime": "not", "yazim": "not", "tur": "zarf", "anlam": ["değil"],
+  "aciklama": "Konuşmada çoğu zaman kısalır: isn't, don't, can't.",
+  "cekimler": [{"en": "n't", "not": "kısa biçim"}],
+  "kaliplar": [
+   {"en": "Not now.", "tr": "Şimdi değil.", "hedef": "Not", "ses": "k"},
+   {"en": "Not bad.", "tr": "Fena değil.", "hedef": "Not", "ses": "e"}]},
+ {"kelime": "a", "yazim": "a", "tur": "tanımlık", "anlam": ["bir"],
+  "aciklama": "Tek bir şeyden önce gelir. Ünlüyle başlayan kelimeden önce an olur: an hour (bir saat).",
+  "cekimler": [{"en": "an", "not": "ünlüden önce"}],
+  "kaliplar": [
+   {"en": "Just a minute.", "tr": "Bir dakika.", "hedef": "a", "ses": "k", "phon_kontrol": true},
+   {"en": "I have a question.", "tr": "Bir sorum var.", "hedef": "a", "ses": "e"}]},
+ {"kelime": "the", "yazim": "the", "tur": "tanımlık", "anlam": ["belirli tanımlık"],
+  "aciklama": "Türkçede karşılığı yok. Bilinen, belli bir şeyden önce gelir: the door = (o bildiğimiz) kapı.",
+  "kaliplar": [
+   {"en": "Open the door.", "tr": "Kapıyı aç.", "hedef": "the", "ses": "k"},
+   {"en": "Where is the bathroom?", "tr": "Tuvalet nerede?", "hedef": "the", "ses": "e"}]},
+ {"kelime": "and", "yazim": "and", "tur": "bağlaç", "anlam": ["ve"],
+  "kaliplar": [
+   {"en": "You and me.", "tr": "Sen ve ben.", "hedef": "and", "ses": "k"},
+   {"en": "Fine, and you?", "tr": "İyiyim, ya sen?", "hedef": "and", "ses": "e"}]},
+ {"kelime": "to", "yazim": "to", "tur": "edat", "anlam": ["-e, -a (yön)", "-mek, -mak (fiilden önce)"],
+  "aciklama": "Hem yön bildirir (to school: okula) hem fiilin önüne gelir (to go: gitmek).",
+  "kaliplar": [
+   {"en": "I have to go.", "tr": "Gitmem lazım.", "hedef": "to", "ses": "k"},
+   {"en": "Nice to meet you.", "tr": "Tanıştığımıza memnun oldum.", "hedef": "to", "ses": "e"}]},
+ {"kelime": "of", "yazim": "of", "tur": "edat", "anlam": ["-in, -ın (aitlik)", "-den (bir kısmı)"],
+  "aciklama": "Türkçede çoğu zaman ek olur: a cup of tea = bir fincan çay; one of them = onlardan biri.",
+  "kaliplar": [
+   {"en": "Of course.", "tr": "Tabii ki.", "hedef": "Of", "ses": "k"},
+   {"en": "A lot of people.", "tr": "Bir sürü insan.", "hedef": "of", "ses": "e"}]},
+ {"kelime": "that", "yazim": "that", "tur": "zamir", "anlam": ["şu, o", "ki"],
+  "aciklama": "Uzaktaki şeyi gösterir (that one: şu). Cümle de bağlar: I know that… (Biliyorum ki…)",
+  "cekimler": [{"en": "those", "not": "şunlar"}],
+  "kaliplar": [
+   {"en": "That's right.", "tr": "Doğru.", "hedef": "That's", "ses": "k"},
+   {"en": "What's that?", "tr": "O ne?", "hedef": "that", "ses": "e"}]}
+]
