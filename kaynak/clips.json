@@ -4254,6 +4254,861 @@
 "kind": "k",
 "word": "place",
 "phon": []
+},
+"601": {
+"text": "New.",
+"voice": "f",
+"kind": "w",
+"word": "new",
+"phon": []
+},
+"602": {
+"text": "New.",
+"voice": "m",
+"kind": "w",
+"word": "new",
+"phon": []
+},
+"603": {
+"text": "What's new?",
+"voice": "f",
+"kind": "k",
+"word": "new",
+"phon": []
+},
+"604": {
+"text": "I'm new here.",
+"voice": "m",
+"kind": "k",
+"word": "new",
+"phon": []
+},
+"605": {
+"text": "Around.",
+"voice": "f",
+"kind": "w",
+"word": "around",
+"phon": []
+},
+"606": {
+"text": "Around.",
+"voice": "m",
+"kind": "w",
+"word": "around",
+"phon": []
+},
+"607": {
+"text": "Is there a pharmacy around here?",
+"voice": "f",
+"kind": "k",
+"word": "around",
+"phon": []
+},
+"608": {
+"text": "Around five o'clock.",
+"voice": "m",
+"kind": "k",
+"word": "around",
+"phon": []
+},
+"609": {
+"text": "Old.",
+"voice": "f",
+"kind": "w",
+"word": "old",
+"phon": []
+},
+"610": {
+"text": "Old.",
+"voice": "m",
+"kind": "w",
+"word": "old",
+"phon": []
+},
+"611": {
+"text": "How old are you?",
+"voice": "f",
+"kind": "k",
+"word": "old",
+"phon": [
+[
+"ɑːɹ juː?",
+"ɚ jˈuː?"
+]
+]
+},
+"612": {
+"text": "I'm too old for this.",
+"voice": "m",
+"kind": "k",
+"word": "old",
+"phon": []
+},
+"613": {
+"text": "Money.",
+"voice": "f",
+"kind": "w",
+"word": "money",
+"phon": []
+},
+"614": {
+"text": "Money.",
+"voice": "m",
+"kind": "w",
+"word": "money",
+"phon": []
+},
+"615": {
+"text": "I have no money.",
+"voice": "f",
+"kind": "k",
+"word": "money",
+"phon": []
+},
+"616": {
+"text": "Where can I change money?",
+"voice": "m",
+"kind": "k",
+"word": "money",
+"phon": []
+},
+"617": {
+"text": "Live.",
+"voice": "f",
+"kind": "w",
+"word": "live",
+"phon": [
+[
+"lˈaɪv",
+"lˈɪv"
+]
+]
+},
+"618": {
+"text": "Live.",
+"voice": "m",
+"kind": "w",
+"word": "live",
+"phon": [
+[
+"lˈaɪv",
+"lˈɪv"
+]
+]
+},
+"619": {
+"text": "Where do you live?",
+"voice": "f",
+"kind": "k",
+"word": "live",
+"phon": []
+},
+"620": {
+"text": "I live in Turkey.",
+"voice": "m",
+"kind": "k",
+"word": "live",
+"phon": []
+},
+"621": {
+"text": "Away.",
+"voice": "f",
+"kind": "w",
+"word": "away",
+"phon": []
+},
+"622": {
+"text": "Away.",
+"voice": "m",
+"kind": "w",
+"word": "away",
+"phon": []
+},
+"623": {
+"text": "Go away!",
+"voice": "f",
+"kind": "k",
+"word": "away",
+"phon": []
+},
+"624": {
+"text": "Is it far away?",
+"voice": "m",
+"kind": "k",
+"word": "away",
+"phon": []
+},
+"625": {
+"text": "Another.",
+"voice": "f",
+"kind": "w",
+"word": "another",
+"phon": []
+},
+"626": {
+"text": "Another.",
+"voice": "m",
+"kind": "w",
+"word": "another",
+"phon": []
+},
+"627": {
+"text": "Another coffee, please.",
+"voice": "f",
+"kind": "k",
+"word": "another",
+"phon": []
+},
+"628": {
+"text": "Do you have another color?",
+"voice": "m",
+"kind": "k",
+"word": "another",
+"phon": []
+},
+"629": {
+"text": "Remember.",
+"voice": "f",
+"kind": "w",
+"word": "remember",
+"phon": []
+},
+"630": {
+"text": "Remember.",
+"voice": "m",
+"kind": "w",
+"word": "remember",
+"phon": []
+},
+"631": {
+"text": "I don't remember.",
+"voice": "f",
+"kind": "k",
+"word": "remember",
+"phon": []
+},
+"632": {
+"text": "Do you remember me?",
+"voice": "m",
+"kind": "k",
+"word": "remember",
+"phon": []
+},
+"633": {
+"text": "Guy.",
+"voice": "f",
+"kind": "w",
+"word": "guy",
+"phon": []
+},
+"634": {
+"text": "Guy.",
+"voice": "m",
+"kind": "w",
+"word": "guy",
+"phon": []
+},
+"635": {
+"text": "Are you guys ready?",
+"voice": "f",
+"kind": "k",
+"word": "guy",
+"phon": []
+},
+"636": {
+"text": "He's a nice guy.",
+"voice": "m",
+"kind": "k",
+"word": "guy",
+"phon": []
+},
+"637": {
+"text": "Move.",
+"voice": "f",
+"kind": "w",
+"word": "move",
+"phon": []
+},
+"638": {
+"text": "Move.",
+"voice": "m",
+"kind": "w",
+"word": "move",
+"phon": []
+},
+"639": {
+"text": "Can you move your car?",
+"voice": "f",
+"kind": "k",
+"word": "move",
+"phon": []
+},
+"640": {
+"text": "We moved here last year.",
+"voice": "m",
+"kind": "k",
+"word": "move",
+"phon": []
+},
+"641": {
+"text": "Course.",
+"voice": "f",
+"kind": "w",
+"word": "course",
+"phon": []
+},
+"642": {
+"text": "Course.",
+"voice": "m",
+"kind": "w",
+"word": "course",
+"phon": []
+},
+"643": {
+"text": "Of course not.",
+"voice": "f",
+"kind": "k",
+"word": "course",
+"phon": []
+},
+"644": {
+"text": "Yes, of course.",
+"voice": "m",
+"kind": "k",
+"word": "course",
+"phon": []
+},
+"645": {
+"text": "Sorry.",
+"voice": "f",
+"kind": "w",
+"word": "sorry",
+"phon": []
+},
+"646": {
+"text": "Sorry.",
+"voice": "m",
+"kind": "w",
+"word": "sorry",
+"phon": []
+},
+"647": {
+"text": "Sorry, I'm late.",
+"voice": "f",
+"kind": "k",
+"word": "sorry",
+"phon": []
+},
+"648": {
+"text": "Sorry, what did you say?",
+"voice": "m",
+"kind": "k",
+"word": "sorry",
+"phon": []
+},
+"649": {
+"text": "Bad.",
+"voice": "f",
+"kind": "w",
+"word": "bad",
+"phon": []
+},
+"650": {
+"text": "Bad.",
+"voice": "m",
+"kind": "w",
+"word": "bad",
+"phon": []
+},
+"651": {
+"text": "That's too bad.",
+"voice": "f",
+"kind": "k",
+"word": "bad",
+"phon": []
+},
+"652": {
+"text": "It's getting worse.",
+"voice": "m",
+"kind": "k",
+"word": "bad",
+"phon": []
+},
+"653": {
+"text": "Same.",
+"voice": "f",
+"kind": "w",
+"word": "same",
+"phon": []
+},
+"654": {
+"text": "Same.",
+"voice": "m",
+"kind": "w",
+"word": "same",
+"phon": []
+},
+"655": {
+"text": "Same here.",
+"voice": "f",
+"kind": "k",
+"word": "same",
+"phon": []
+},
+"656": {
+"text": "Same to you!",
+"voice": "m",
+"kind": "k",
+"word": "same",
+"phon": []
+},
+"657": {
+"text": "Love.",
+"voice": "f",
+"kind": "w",
+"word": "love",
+"phon": []
+},
+"658": {
+"text": "Love.",
+"voice": "m",
+"kind": "w",
+"word": "love",
+"phon": []
+},
+"659": {
+"text": "I love it!",
+"voice": "f",
+"kind": "k",
+"word": "love",
+"phon": []
+},
+"660": {
+"text": "I'd love to.",
+"voice": "m",
+"kind": "k",
+"word": "love",
+"phon": []
+},
+"661": {
+"text": "Hello.",
+"voice": "f",
+"kind": "w",
+"word": "hello",
+"phon": []
+},
+"662": {
+"text": "Hello.",
+"voice": "m",
+"kind": "w",
+"word": "hello",
+"phon": []
+},
+"663": {
+"text": "Hello, is this the front desk?",
+"voice": "f",
+"kind": "k",
+"word": "hello",
+"phon": []
+},
+"664": {
+"text": "Say hello to your family.",
+"voice": "m",
+"kind": "k",
+"word": "hello",
+"phon": []
+},
+"665": {
+"text": "Name.",
+"voice": "f",
+"kind": "w",
+"word": "name",
+"phon": []
+},
+"666": {
+"text": "Name.",
+"voice": "m",
+"kind": "w",
+"word": "name",
+"phon": []
+},
+"667": {
+"text": "Can I have your name, please?",
+"voice": "f",
+"kind": "k",
+"word": "name",
+"phon": []
+},
+"668": {
+"text": "What's your last name?",
+"voice": "m",
+"kind": "k",
+"word": "name",
+"phon": []
+},
+"669": {
+"text": "Problem.",
+"voice": "f",
+"kind": "w",
+"word": "problem",
+"phon": []
+},
+"670": {
+"text": "Problem.",
+"voice": "m",
+"kind": "w",
+"word": "problem",
+"phon": []
+},
+"671": {
+"text": "What's the problem?",
+"voice": "f",
+"kind": "k",
+"word": "problem",
+"phon": []
+},
+"672": {
+"text": "I have a problem with my room.",
+"voice": "m",
+"kind": "k",
+"word": "problem",
+"phon": []
+},
+"673": {
+"text": "House.",
+"voice": "f",
+"kind": "w",
+"word": "house",
+"phon": []
+},
+"674": {
+"text": "House.",
+"voice": "m",
+"kind": "w",
+"word": "house",
+"phon": []
+},
+"675": {
+"text": "Is this your house?",
+"voice": "f",
+"kind": "k",
+"word": "house",
+"phon": []
+},
+"676": {
+"text": "We live in a big house.",
+"voice": "m",
+"kind": "k",
+"word": "house",
+"phon": []
+},
+"677": {
+"text": "Twenty.",
+"voice": "f",
+"kind": "w",
+"word": "twenty",
+"phon": []
+},
+"678": {
+"text": "Twenty.",
+"voice": "m",
+"kind": "w",
+"word": "twenty",
+"phon": []
+},
+"679": {
+"text": "I'm twenty years old.",
+"voice": "f",
+"kind": "k",
+"word": "twenty",
+"phon": []
+},
+"680": {
+"text": "It's about twenty minutes away.",
+"voice": "m",
+"kind": "k",
+"word": "twenty",
+"phon": []
+},
+"681": {
+"text": "Play.",
+"voice": "f",
+"kind": "w",
+"word": "play",
+"phon": []
+},
+"682": {
+"text": "Play.",
+"voice": "m",
+"kind": "w",
+"word": "play",
+"phon": []
+},
+"683": {
+"text": "Where can the kids play?",
+"voice": "f",
+"kind": "k",
+"word": "play",
+"phon": []
+},
+"684": {
+"text": "Do you play any sports?",
+"voice": "m",
+"kind": "k",
+"word": "play",
+"phon": []
+},
+"685": {
+"text": "Every.",
+"voice": "f",
+"kind": "w",
+"word": "every",
+"phon": []
+},
+"686": {
+"text": "Every.",
+"voice": "m",
+"kind": "w",
+"word": "every",
+"phon": []
+},
+"687": {
+"text": "Is it open every day?",
+"voice": "f",
+"kind": "k",
+"word": "every",
+"phon": []
+},
+"688": {
+"text": "The bus comes every ten minutes.",
+"voice": "m",
+"kind": "k",
+"word": "every",
+"phon": []
+},
+"689": {
+"text": "Life.",
+"voice": "f",
+"kind": "w",
+"word": "life",
+"phon": []
+},
+"690": {
+"text": "Life.",
+"voice": "m",
+"kind": "w",
+"word": "life",
+"phon": []
+},
+"691": {
+"text": "How's life?",
+"voice": "f",
+"kind": "k",
+"word": "life",
+"phon": []
+},
+"692": {
+"text": "That's life.",
+"voice": "m",
+"kind": "k",
+"word": "life",
+"phon": []
+},
+"693": {
+"text": "Everything.",
+"voice": "f",
+"kind": "w",
+"word": "everything",
+"phon": []
+},
+"694": {
+"text": "Everything.",
+"voice": "m",
+"kind": "w",
+"word": "everything",
+"phon": []
+},
+"695": {
+"text": "Is everything okay?",
+"voice": "f",
+"kind": "k",
+"word": "everything",
+"phon": []
+},
+"696": {
+"text": "Thanks for everything.",
+"voice": "m",
+"kind": "k",
+"word": "everything",
+"phon": []
+},
+"697": {
+"text": "Hi.",
+"voice": "f",
+"kind": "w",
+"word": "hi",
+"phon": []
+},
+"698": {
+"text": "Hi.",
+"voice": "m",
+"kind": "w",
+"word": "hi",
+"phon": []
+},
+"699": {
+"text": "Hi, how are you?",
+"voice": "f",
+"kind": "k",
+"word": "hi",
+"phon": []
+},
+"700": {
+"text": "Hi there!",
+"voice": "m",
+"kind": "k",
+"word": "hi",
+"phon": []
+},
+"701": {
+"text": "Actually.",
+"voice": "f",
+"kind": "w",
+"word": "actually",
+"phon": []
+},
+"702": {
+"text": "Actually.",
+"voice": "m",
+"kind": "w",
+"word": "actually",
+"phon": []
+},
+"703": {
+"text": "Actually, I changed my mind.",
+"voice": "f",
+"kind": "k",
+"word": "actually",
+"phon": []
+},
+"704": {
+"text": "It's actually not bad.",
+"voice": "m",
+"kind": "k",
+"word": "actually",
+"phon": []
+},
+"705": {
+"text": "Week.",
+"voice": "f",
+"kind": "w",
+"word": "week",
+"phon": []
+},
+"706": {
+"text": "Week.",
+"voice": "m",
+"kind": "w",
+"word": "week",
+"phon": []
+},
+"707": {
+"text": "It's open seven days a week.",
+"voice": "f",
+"kind": "k",
+"word": "week",
+"phon": []
+},
+"708": {
+"text": "I'll be back in a week.",
+"voice": "m",
+"kind": "k",
+"word": "week",
+"phon": []
+},
+"709": {
+"text": "Next.",
+"voice": "f",
+"kind": "w",
+"word": "next",
+"phon": []
+},
+"710": {
+"text": "Next.",
+"voice": "m",
+"kind": "w",
+"word": "next",
+"phon": []
+},
+"711": {
+"text": "See you next week!",
+"voice": "f",
+"kind": "k",
+"word": "next",
+"phon": []
+},
+"712": {
+"text": "It's next to the hotel.",
+"voice": "m",
+"kind": "k",
+"word": "next",
+"phon": []
+},
+"713": {
+"text": "Minute.",
+"voice": "f",
+"kind": "w",
+"word": "minute",
+"phon": []
+},
+"714": {
+"text": "Minute.",
+"voice": "m",
+"kind": "w",
+"word": "minute",
+"phon": []
+},
+"715": {
+"text": "Wait a minute.",
+"voice": "f",
+"kind": "k",
+"word": "minute",
+"phon": []
+},
+"716": {
+"text": "Five more minutes, please.",
+"voice": "m",
+"kind": "k",
+"word": "minute",
+"phon": []
+},
+"717": {
+"text": "Must.",
+"voice": "f",
+"kind": "w",
+"word": "must",
+"phon": []
+},
+"718": {
+"text": "Must.",
+"voice": "m",
+"kind": "w",
+"word": "must",
+"phon": []
+},
+"719": {
+"text": "You must be tired.",
+"voice": "f",
+"kind": "k",
+"word": "must",
+"phon": []
+},
+"720": {
+"text": "It must be here somewhere.",
+"voice": "m",
+"kind": "k",
+"word": "must",
+"phon": []
 }
 }
 }

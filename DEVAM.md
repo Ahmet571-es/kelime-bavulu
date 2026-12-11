@@ -51,7 +51,8 @@ Kalıp kuralları (öğretmen gözüyle):
   (dosyanın sonundaki örneğe bak) ve `python3 -c "import sys;sys.path.insert(0,'kaynak');import gen;print(gen.phon_final('...',[]))"` ile fonemlere bak.
 - Kelimenin **kendi kaydı** yanlış okunuyorsa (okunus.json `isaret`: "PHON düzeltmesi gerekir" / "kelime sesi güçlü biçimle üretilmeli")
   anahtar `'w:<kelime>'` olur, kadın ve erkek kaydına uygulanır (Gün 7–8: `'w:use'`, `'w:than'`; gun07_08.py sonu). gen.py düzeltilmiş
-  okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Sıradaki işaretli kelimeler: live, close, worry, thirteen–nineteen (bonus).
+  okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Gün 11–12'de `'w:live'` eklendi (gun11_12.py sonu). Sıradaki işaretli kelimeler:
+  close, worry, thirteen–nineteen (bonus).
 
 **İkinci okuma** (ayrı bir geçiş, bitirmeden önce): her anlam doğru ve en sık anlam mı; kalıp doğal mı, Türkçesi doğru mu; her yanlış
 seçenek gerçekten yanlış mı. Bulduklarını düzelt, sayısını rapora yaz.
@@ -127,4 +128,10 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   gh-pages güncellendi (derleme kb-5a260d0c7d); canlı sitede sw.js sürümü ve a/600.mp3 doğrulandı (a/601.mp3 yok → kıyas).
   Claude bağlantısı 512 dosya sınırına takıldı ("manifest exceeds 512 entries"): yeni `kaynak/claudepaket.py` sesleri gün başına bir dosyada
   topluyor, sayfa sesi paketten kesip çalıyor; `kaynak/claudetest.py` geçti; bağlantı mode replace ile güncellendi (14 dosya; aynı link).
-
+- 11 Aralık 2026 — Gün 11–12 (151–180. kelimeler), 120 yeni kayıt (601–720; 118'i ilk denemede, 1'i (Bad, kadın) taşıyıcı cümleden kesilerek,
+  1'i (Course, erkek) yalnız taşıyıcı cümlede tanındı — tek başına konuşma tanıma "cores" yazıyor; takılan 0, fonem uyuşmayan 0). İkinci
+  okumada 3 düzeltme + 1 açıklama iyileştirmesi. PHON: `'w:live'` (lˈaɪv → lˈɪv). Tıslama taramasında 1 şüpheli (611 "How old are you?",
+  0,72) → zayıf are + vurgulu you (`ɑːɹ juː?` → `ɚ jˈuː?`) ile yeniden üretildi (0,02) → şüpheli 0. Bütün denemeler geçti (motortest 0 hata,
+  uitest, offtest, gecistest, yenikart 151–180, claudetest). gh-pages güncellendi (derleme kb-1040fa5466); canlı sitede sw.js sürümü ve
+  a/720.mp3 doğrulandı (a/721.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (16 dosya, p/g11–g12 eklendi; index.html
+  sha256 yereldekiyle aynı).
