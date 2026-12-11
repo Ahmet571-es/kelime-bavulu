@@ -15,7 +15,8 @@ for grp in ['two to too', 'four for', 'there their theyre', 'your youre', 'ali o
     for x in w: HOMO[x] = w[0]
 del HOMO['hes'], HOMO['his']
 # Kelime Bavulu: tek kelimelik kayıtlarda konuşma tanımanın yazabileceği eş sesliler (harf adları dahil: "be" → "B")
-for grp in ['a ay', 'be b bee', 'so sew sow', 'we wee', 'in inn', 'but butt', 'you u ewe yew', 'oh o owe', 'are r', 'why y', 'what watt', 'by bye buy', 'hour our', 'or oar ore']:
+for grp in ['a ay', 'be b bee', 'so sew sow', 'we wee', 'in inn', 'but butt', 'you u ewe yew', 'oh o owe', 'are r', 'why y', 'what watt', 'by bye buy', 'hour our', 'or oar ore',
+            'seem seam']:      # Gün 15–16: seem ile seam aynı okunur (konuşma tanıma tek başına "seam" yazıyor)
     w = grp.split()
     for x in w: HOMO[x] = w[0]
 # İngiliz yazımı -> Amerikan yazımı (konuşma tanıma Amerikan yazar; karşılaştırmada iki taraf da buna çevrilir)
@@ -39,7 +40,9 @@ DATE = re.compile(r'\b(?:the )?((?:(?:twenty|thirty) )?(?:first|second|third|fou
 # her rakam grubunun olası okunuşları üretilir, beklenen metinle herhangi biri tutuyorsa kayıt doğru sayılır. ----
 ORD1 = 'zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split()
 ORDT = {20: 'twentieth', 30: 'thirtieth', 40: 'fortieth', 50: 'fiftieth', 60: 'sixtieth', 70: 'seventieth', 80: 'eightieth', 90: 'ninetieth'}
-CUR = {'$': ('dollar', 'dollars'), '€': ('euro', 'euros'), '£': ('pound', 'pounds')}
+# PARA: aşağıdaki CUR (üretilen kaydın adı) ile aynı adı taşıyordu; ikinci tanım bunu eziyor, "$2,000" gibi tanınan metinde
+# variants() çöküyordu (Gün 15–16'da "It's two thousand dollars." kaydında görüldü) → adı PARA oldu.
+PARA = {'$': ('dollar', 'dollars'), '€': ('euro', 'euros'), '£': ('pound', 'pounds')}
 def card(n):
     if n < 1000: return asr.num(n)
     if n < 1000000: return card(n // 1000) + ' thousand' + ('' if n % 1000 == 0 else ' ' + card(n % 1000))
@@ -63,8 +66,8 @@ def variants(t, cap=64):
     t = re.sub(r'(\d+)\s*%', r'\1 percent ', t)
     t = re.sub(r'\b(\d+)(st|nd|rd|th)\b', lambda m: ' ' + ordw(int(m.group(1))) + ' ', t, flags=re.I)      # 5th -> fifth
     t = re.sub(r'\b(\d{1,2})\s+(?=(?:of\s+)?(?:%s)\b)' % MONTHS, lambda m: ordw(int(m.group(1))) + ' ', t, flags=re.I)      # 5 June -> fifth June
-    t = re.sub(r'([$€£])\s*(\d+)', lambda m: m.group(2) + ' ' + CUR[m.group(1)][m.group(2) != '1'] + ' ', t)
-    t = re.sub(r'(\d+)\s*([€£])', lambda m: m.group(1) + ' ' + CUR[m.group(2)][m.group(1) != '1'] + ' ', t)
+    t = re.sub(r'([$€£])\s*(\d+)', lambda m: m.group(2) + ' ' + PARA[m.group(1)][m.group(2) != '1'] + ' ', t)
+    t = re.sub(r'(\d+)\s*([€£])', lambda m: m.group(1) + ' ' + PARA[m.group(2)][m.group(1) != '1'] + ' ', t)
     parts = re.split(r'(\d+)', t)
     opts = [[p] if i % 2 == 0 else numforms(p) for i, p in enumerate(parts)]
     return {canon(' '.join(c)) for c in itertools.islice(itertools.product(*opts), cap)}

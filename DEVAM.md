@@ -65,7 +65,11 @@ python3 kaynak/gen.py            # eksik sesleri üretir: kelime başına kadın
 python3 kaynak/build.py && python3 kaynak/sescheck.py
 ```
 `gen.py` sonunda "takılan 0 · fonem uyuşmayan 0" olmalı. Takılan kalıp varsa kalıbı başka doğal bir kalıpla değiştir ya da PHON yaz, sonra
-`python3 kaynak/gen.py <numara>`. Takılan kelime kaydı varsa raporda açıkça yaz. (Yollar: doğrudan, vurgulu, taşıyıcı cümleden kesme — ayrıntı gen.py.)
+`python3 kaynak/gen.py <numara>`. Takılan kelime kaydı varsa raporda açıkça yaz. (Yollar: doğrudan, vurgulu, taşıyıcı cümleden kesme,
+Gün 15–16'dan beri en sonda noktasız — ayrıntı gen.py.) Kelime kaydı yalnız "taşıyıcı cümlede tanındı" ise ve tek başına başka bir kelime
+duyuluyorsa (ör. sit → "set", quite → "quiet") `gen.py <numara>` ile yeniden üret; noktasız yol çoğu zaman tek başına tanınır.
+gen.py yarıda kesilirse son 20'lik grubun kayıtları dosya olarak durur ama raporda yoktur: sonda "kayıt" sayısı istenen sesten azsa
+raporda olmayan numaraları bul ve `gen.py <numaralar>` ile yeniden üret (Gün 15–16'da 6 kayıt böyle bulundu).
 Ardından `python3 kaynak/tislama.py <ilk yeni numara> <son yeni numara>` → "şüpheli 0" olmalı. Ses motoru bazen soru sonuna tıslama ekliyor;
 konuşma tanıma bunu her zaman yakalamıyor (Gün 5–6'da "What do you mean?" böyle çıktı). Şüpheli kayıtta PHON ile okunuşu düzelt
 (gun05_06.py sonundaki iki örnek), `gen.py <numara>` ile yeniden üret, taramayı tekrarla.
@@ -144,3 +148,11 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   (motortest 0 hata, uitest, offtest, gecistest, yenikart 181–210, claudetest). gh-pages güncellendi (derleme kb-4e28354611); canlı sitede
   sw.js sürümü ve a/840.mp3 doğrulandı (a/841.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (18 dosya, p/g13–g14
   eklendi; index.html sha256 yereldekiyle aynı).
+- 11 Aralık 2026 — Gün 15–16 (211–240. kelimeler), 120 yeni kayıt (841–960; 111'i ilk denemede, 6'sı taşıyıcı cümleden kesilerek, 1'i başka
+  hızla, 2'si noktasız yolla; hepsi tek başına konuşma tanımayla tanındı; takılan 0, fonem uyuşmayan 0). İkinci okumada 4 düzeltme + 1 açıklama iyileştirmesi. ses.py hatası düzeltildi: para tablosu
+  ile "üretilen kaydın adı" aynı adı (CUR) taşıyordu, "$2,000" diye tanınan kayıtta denetim çöküyordu → tablo PARA oldu; seem/seam eş
+  sesli olarak eklendi. gen.py'ye son yol olarak "noktasız" eklendi: kadın sesi sit ("set" duyuluyordu) ve erkek sesi quite ("quiet")
+  bu yolla tek başına tanındı. Tıslama taramasında 1 şüpheli (951 "We open at nine.", 0,43) → PHON ile sondaki nokta çıkarıldı → şüpheli 0.
+  Bütün denemeler geçti (motortest 0 hata, uitest, offtest, gecistest, yenikart 211–240, claudetest). gh-pages güncellendi (derleme
+  kb-fb8277f6e2); canlı sitede sw.js sürümü ve a/960.mp3 doğrulandı (a/961.mp3 yok → kıyas). Claude bağlantısı mode replace ile
+  güncellendi (20 dosya, p/g15–g16 eklendi; index.html ve yeni paketlerin sha256'sı yereldekiyle aynı).

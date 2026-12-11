@@ -93,8 +93,12 @@ def make(n, c, male):
     # vurgusuz okunan tek kelime ("hiː") ses motorunda zayıf çıkabiliyor; vurgu eklenmiş hâli de denenir ("hˈiː"; fonem denetimi vurguya bakmaz)
     vph = re.sub(r'^([^aeiouæɑɐɔəɛɜɪʊʌ]*)', r'\1ˈ', ph, count=1) if c['kind'] == 'w' and not STRESS.search(ph) else None
     plan = [('doğrudan', .92, None)] + ([('vurgulu', .92, None)] if vph else []) + ([('kesme', .92, L) for L in LEADS] if c['kind'] == 'w' else []) + [('doğrudan', 1.0, None), ('doğrudan', .85, None)]
+    # Gün 15–16: tek kelimede sondaki nokta olmadan üretilen hâl (ses motoru noktada kelimeyi uzatıp ünlüyü kaydırabiliyor: kadın "sit" → "set",
+    # erkek "quite" → "quiet" duyuldu; noktasız hâl tek başına doğru tanındı). Var olan kayıtların yolu değişmesin diye sona eklendi.
+    if c['kind'] == 'w': plan += [('noktasız', .92, None), ('noktasız', 1.0, None)]
     for how, sp, lead in plan:
         if how == 'vurgulu': x, sr = tts.synth(vph, voice=voice, speed=sp, phon=True)
+        elif how == 'noktasız': x, sr = tts.synth(ph.rstrip('.!?'), voice=voice, speed=sp, phon=True)
         elif lead:
             x, sr = tts.synth(lead + ph, voice=voice, speed=sp, phon=True); x = lastcut(x, sr)
             if x is None or len(x) / sr < .15: tried.append((how, sp, 'kesilemedi')); continue
