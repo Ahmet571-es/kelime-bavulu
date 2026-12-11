@@ -96,6 +96,9 @@ def make(n, c, male):
     # Gün 15–16: tek kelimede sondaki nokta olmadan üretilen hâl (ses motoru noktada kelimeyi uzatıp ünlüyü kaydırabiliyor: kadın "sit" → "set",
     # erkek "quite" → "quiet" duyuldu; noktasız hâl tek başına doğru tanındı). Var olan kayıtların yolu değişmesin diye sona eklendi.
     if c['kind'] == 'w': plan += [('noktasız', .92, None), ('noktasız', 1.0, None)]
+    # Gün 17–18: noktasız hâl iki hızla daha (erkek "Speak." tek başına "speaker", "Once." "want" duyuluyordu; noktasız 1,05 / 0,88 hızda
+    # tek başına doğru tanındı). Yine sona eklendi: önceki yollardan biriyle tanınan kayıtlar değişmez.
+    if c['kind'] == 'w': plan += [('noktasız', .88, None), ('noktasız', 1.05, None)]
     for how, sp, lead in plan:
         if how == 'vurgulu': x, sr = tts.synth(vph, voice=voice, speed=sp, phon=True)
         elif how == 'noktasız': x, sr = tts.synth(ph.rstrip('.!?'), voice=voice, speed=sp, phon=True)

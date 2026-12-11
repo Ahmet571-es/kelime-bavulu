@@ -16,7 +16,7 @@ for grp in ['two to too', 'four for', 'there their theyre', 'your youre', 'ali o
 del HOMO['hes'], HOMO['his']
 # Kelime Bavulu: tek kelimelik kayıtlarda konuşma tanımanın yazabileceği eş sesliler (harf adları dahil: "be" → "B")
 for grp in ['a ay', 'be b bee', 'so sew sow', 'we wee', 'in inn', 'but butt', 'you u ewe yew', 'oh o owe', 'are r', 'why y', 'what watt', 'by bye buy', 'hour our', 'or oar ore',
-            'seem seam']:      # Gün 15–16: seem ile seam aynı okunur (konuşma tanıma tek başına "seam" yazıyor)
+            'seem seam', 'few phew']:      # Gün 15–16: seem ile seam aynı okunur (konuşma tanıma tek başına "seam" yazıyor); Gün 17–18: few ile phew aynı okunur (/fjuː/)
     w = grp.split()
     for x in w: HOMO[x] = w[0]
 # İngiliz yazımı -> Amerikan yazımı (konuşma tanıma Amerikan yazar; karşılaştırmada iki taraf da buna çevrilir)
@@ -58,6 +58,11 @@ def numforms(d):
         f += [asr.num(a) + ' hundred'] if b == 0 else [asr.num(a) + ' oh ' + asr.num(b), asr.num(a) + ' hundred ' + asr.num(b)] if b < 10 else [asr.num(a) + ' ' + asr.num(b)]
     if len(d) == 2 and d[0] == '0': f += ['oh ' + asr.ONES[n], 'zero ' + asr.ONES[n]]      # 9:05 = nine oh five
     if len(d) >= 3: f += [' '.join(asr.ONES[int(c)] for c in d), ' '.join('oh' if c == '0' else asr.ONES[int(c)] for c in d)]      # oda ve telefon numarası: rakam rakam
+    # Gün 17–18: iki noktasız yazılan saat. Konuşma tanıma "three thirty"yi "330" yazdı ("Check-in is at 330."); 330 = three thirty,
+    # 1205 = twelve oh five. Yalnız saat 1–12 ve dakika 01–59 için (dakika 00 zaten "three hundred" okunuşunda).
+    if len(d) in (3, 4) and 1 <= n // 100 <= 12 and 0 < n % 100 < 60:
+        h, mi = n // 100, n % 100
+        f += [asr.num(h) + ' ' + (asr.num(mi) if mi >= 10 else 'oh ' + asr.ONES[mi])]
     return list(dict.fromkeys(f))
 def variants(t, cap=64):
     import itertools

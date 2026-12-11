@@ -156,3 +156,14 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   Bütün denemeler geçti (motortest 0 hata, uitest, offtest, gecistest, yenikart 211–240, claudetest). gh-pages güncellendi (derleme
   kb-fb8277f6e2); canlı sitede sw.js sürümü ve a/960.mp3 doğrulandı (a/961.mp3 yok → kıyas). Claude bağlantısı mode replace ile
   güncellendi (20 dosya, p/g15–g16 eklendi; index.html ve yeni paketlerin sha256'sı yereldekiyle aynı).
+- 12 Aralık 2026 — Gün 17–18 (241–270. kelimeler), 120 yeni kayıt (961–1080; 109'u ilk denemede; 2'si (980 "Check-in is at three thirty.",
+  1041 Few, kadın) ilk yolla üretilen aynı kayıtla, denetim aracı düzeltilince geçti; 7'si taşıyıcı cümleden kesme ya da noktasız yolla
+  tek başına tanındı; 2'si yalnız taşıyıcı cümlede tanındı: Sort (erkek, tek başına "sword") ve Send (kadın, tek başına "sand") — bilerek
+  "sword" / "sand" okutulan kontrol kayıtları taşıyıcıda "sword" / "sand" çıktığı için test ayırt edici, kayıtlar doğru kabul edildi;
+  takılan 0, fonem uyuşmayan 0, tıslama şüphelisi 0). İkinci okumada 4 düzeltme. ses.py: iki noktasız saat ("330" = three thirty,
+  yalnız saat 1–12 / dakika 01–59) ve few/phew eş sesli; gen.py: tek kelimeye en sona iki noktasız yol daha (0,88 / 1,05 hız; Speak
+  erkek, Once erkek bununla tek başına tanındı); offtest.py: ses sayısı 1000'i geçince sayfa "1.080" yazıyor, denetim Türkçe sayı biçimine
+  bakıyor (uygulamada hata yoktu, denemedeki beklenti eskiydi). Bütün denemeler geçti (motortest 0 hata, uitest, offtest, gecistest,
+  yenikart 241–270, claudetest). gh-pages güncellendi (derleme kb-3cbd7e7dcc); canlı sitede sw.js sürümü ve a/1080.mp3 doğrulandı
+  (a/1081.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (22 dosya, p/g17–g18 eklendi; index.html ve yeni paketlerin
+  sha256'sı yereldekiyle aynı).

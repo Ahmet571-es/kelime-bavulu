@@ -6794,6 +6794,846 @@
 "kind": "k",
 "word": "somebody",
 "phon": []
+},
+"961": {
+"text": "Care.",
+"voice": "f",
+"kind": "w",
+"word": "care",
+"phon": []
+},
+"962": {
+"text": "Care.",
+"voice": "m",
+"kind": "w",
+"word": "care",
+"phon": []
+},
+"963": {
+"text": "I'll take care of it.",
+"voice": "f",
+"kind": "k",
+"word": "care",
+"phon": []
+},
+"964": {
+"text": "Be careful!",
+"voice": "m",
+"kind": "k",
+"word": "care",
+"phon": []
+},
+"965": {
+"text": "Girl.",
+"voice": "f",
+"kind": "w",
+"word": "girl",
+"phon": []
+},
+"966": {
+"text": "Girl.",
+"voice": "m",
+"kind": "w",
+"word": "girl",
+"phon": []
+},
+"967": {
+"text": "I have two girls.",
+"voice": "f",
+"kind": "k",
+"word": "girl",
+"phon": []
+},
+"968": {
+"text": "Who is that girl?",
+"voice": "m",
+"kind": "k",
+"word": "girl",
+"phon": []
+},
+"969": {
+"text": "Second.",
+"voice": "f",
+"kind": "w",
+"word": "second",
+"phon": []
+},
+"970": {
+"text": "Second.",
+"voice": "m",
+"kind": "w",
+"word": "second",
+"phon": []
+},
+"971": {
+"text": "Just a second.",
+"voice": "f",
+"kind": "k",
+"word": "second",
+"phon": []
+},
+"972": {
+"text": "It's the second door on the left.",
+"voice": "m",
+"kind": "k",
+"word": "second",
+"phon": []
+},
+"973": {
+"text": "Different.",
+"voice": "f",
+"kind": "w",
+"word": "different",
+"phon": []
+},
+"974": {
+"text": "Different.",
+"voice": "m",
+"kind": "w",
+"word": "different",
+"phon": []
+},
+"975": {
+"text": "Do you have a different size?",
+"voice": "f",
+"kind": "k",
+"word": "different",
+"phon": []
+},
+"976": {
+"text": "The food is very different here.",
+"voice": "m",
+"kind": "k",
+"word": "different",
+"phon": []
+},
+"977": {
+"text": "Thirty.",
+"voice": "f",
+"kind": "w",
+"word": "thirty",
+"phon": []
+},
+"978": {
+"text": "Thirty.",
+"voice": "m",
+"kind": "w",
+"word": "thirty",
+"phon": []
+},
+"979": {
+"text": "It takes thirty minutes.",
+"voice": "f",
+"kind": "k",
+"word": "thirty",
+"phon": []
+},
+"980": {
+"text": "Check-in is at three thirty.",
+"voice": "m",
+"kind": "k",
+"word": "thirty",
+"phon": []
+},
+"981": {
+"text": "Together.",
+"voice": "f",
+"kind": "w",
+"word": "together",
+"phon": []
+},
+"982": {
+"text": "Together.",
+"voice": "m",
+"kind": "w",
+"word": "together",
+"phon": []
+},
+"983": {
+"text": "Together or separate?",
+"voice": "f",
+"kind": "k",
+"word": "together",
+"phon": []
+},
+"984": {
+"text": "Can we sit together?",
+"voice": "m",
+"kind": "k",
+"word": "together",
+"phon": []
+},
+"985": {
+"text": "Room.",
+"voice": "f",
+"kind": "w",
+"word": "room",
+"phon": []
+},
+"986": {
+"text": "Room.",
+"voice": "m",
+"kind": "w",
+"word": "room",
+"phon": []
+},
+"987": {
+"text": "I'd like a room for two nights.",
+"voice": "f",
+"kind": "k",
+"word": "room",
+"phon": []
+},
+"988": {
+"text": "My room key doesn't work.",
+"voice": "m",
+"kind": "k",
+"word": "room",
+"phon": []
+},
+"989": {
+"text": "Also.",
+"voice": "f",
+"kind": "w",
+"word": "also",
+"phon": []
+},
+"990": {
+"text": "Also.",
+"voice": "m",
+"kind": "w",
+"word": "also",
+"phon": []
+},
+"991": {
+"text": "I also need a receipt.",
+"voice": "f",
+"kind": "k",
+"word": "also",
+"phon": []
+},
+"992": {
+"text": "Also, is breakfast included?",
+"voice": "m",
+"kind": "k",
+"word": "also",
+"phon": []
+},
+"993": {
+"text": "Open.",
+"voice": "f",
+"kind": "w",
+"word": "open",
+"phon": []
+},
+"994": {
+"text": "Open.",
+"voice": "m",
+"kind": "w",
+"word": "open",
+"phon": []
+},
+"995": {
+"text": "What time do you open?",
+"voice": "f",
+"kind": "k",
+"word": "open",
+"phon": []
+},
+"996": {
+"text": "Is the bank open today?",
+"voice": "m",
+"kind": "k",
+"word": "open",
+"phon": []
+},
+"997": {
+"text": "Family.",
+"voice": "f",
+"kind": "w",
+"word": "family",
+"phon": []
+},
+"998": {
+"text": "Family.",
+"voice": "m",
+"kind": "w",
+"word": "family",
+"phon": []
+},
+"999": {
+"text": "My family is in Turkey.",
+"voice": "f",
+"kind": "k",
+"word": "family",
+"phon": []
+},
+"1000": {
+"text": "How's your family?",
+"voice": "m",
+"kind": "k",
+"word": "family",
+"phon": []
+},
+"1001": {
+"text": "Sort.",
+"voice": "f",
+"kind": "w",
+"word": "sort",
+"phon": []
+},
+"1002": {
+"text": "Sort.",
+"voice": "m",
+"kind": "w",
+"word": "sort",
+"phon": []
+},
+"1003": {
+"text": "Sort of.",
+"voice": "f",
+"kind": "k",
+"word": "sort",
+"phon": []
+},
+"1004": {
+"text": "We'll sort it out.",
+"voice": "m",
+"kind": "k",
+"word": "sort",
+"phon": []
+},
+"1005": {
+"text": "Interest.",
+"voice": "f",
+"kind": "w",
+"word": "interest",
+"phon": []
+},
+"1006": {
+"text": "Interest.",
+"voice": "m",
+"kind": "w",
+"word": "interest",
+"phon": []
+},
+"1007": {
+"text": "I'm not interested, thanks.",
+"voice": "f",
+"kind": "k",
+"word": "interest",
+"phon": []
+},
+"1008": {
+"text": "That's very interesting.",
+"voice": "m",
+"kind": "k",
+"word": "interest",
+"phon": []
+},
+"1009": {
+"text": "Send.",
+"voice": "f",
+"kind": "w",
+"word": "send",
+"phon": []
+},
+"1010": {
+"text": "Send.",
+"voice": "m",
+"kind": "w",
+"word": "send",
+"phon": []
+},
+"1011": {
+"text": "Can you send me the address?",
+"voice": "f",
+"kind": "k",
+"word": "send",
+"phon": []
+},
+"1012": {
+"text": "I sent you a message.",
+"voice": "m",
+"kind": "k",
+"word": "send",
+"phon": []
+},
+"1013": {
+"text": "Both.",
+"voice": "f",
+"kind": "w",
+"word": "both",
+"phon": []
+},
+"1014": {
+"text": "Both.",
+"voice": "m",
+"kind": "w",
+"word": "both",
+"phon": []
+},
+"1015": {
+"text": "I'll take both.",
+"voice": "f",
+"kind": "k",
+"word": "both",
+"phon": []
+},
+"1016": {
+"text": "It's for both of us.",
+"voice": "m",
+"kind": "k",
+"word": "both",
+"phon": []
+},
+"1017": {
+"text": "Hard.",
+"voice": "f",
+"kind": "w",
+"word": "hard",
+"phon": []
+},
+"1018": {
+"text": "Hard.",
+"voice": "m",
+"kind": "w",
+"word": "hard",
+"phon": []
+},
+"1019": {
+"text": "Is it hard to find?",
+"voice": "f",
+"kind": "k",
+"word": "hard",
+"phon": []
+},
+"1020": {
+"text": "Don't work too hard.",
+"voice": "m",
+"kind": "k",
+"word": "hard",
+"phon": []
+},
+"1021": {
+"text": "Anyway.",
+"voice": "f",
+"kind": "w",
+"word": "anyway",
+"phon": []
+},
+"1022": {
+"text": "Anyway.",
+"voice": "m",
+"kind": "w",
+"word": "anyway",
+"phon": []
+},
+"1023": {
+"text": "Thanks anyway.",
+"voice": "f",
+"kind": "k",
+"word": "anyway",
+"phon": []
+},
+"1024": {
+"text": "Anyway, I have to go.",
+"voice": "m",
+"kind": "k",
+"word": "anyway",
+"phon": []
+},
+"1025": {
+"text": "Walk.",
+"voice": "f",
+"kind": "w",
+"word": "walk",
+"phon": []
+},
+"1026": {
+"text": "Walk.",
+"voice": "m",
+"kind": "w",
+"word": "walk",
+"phon": []
+},
+"1027": {
+"text": "Can I walk there?",
+"voice": "f",
+"kind": "k",
+"word": "walk",
+"phon": []
+},
+"1028": {
+"text": "It's a five-minute walk.",
+"voice": "m",
+"kind": "k",
+"word": "walk",
+"phon": []
+},
+"1029": {
+"text": "Dad.",
+"voice": "f",
+"kind": "w",
+"word": "dad",
+"phon": []
+},
+"1030": {
+"text": "Dad.",
+"voice": "m",
+"kind": "w",
+"word": "dad",
+"phon": []
+},
+"1031": {
+"text": "This is my dad.",
+"voice": "f",
+"kind": "k",
+"word": "dad",
+"phon": []
+},
+"1032": {
+"text": "My dad isn't feeling well.",
+"voice": "m",
+"kind": "k",
+"word": "dad",
+"phon": []
+},
+"1033": {
+"text": "Speak.",
+"voice": "f",
+"kind": "w",
+"word": "speak",
+"phon": []
+},
+"1034": {
+"text": "Speak.",
+"voice": "m",
+"kind": "w",
+"word": "speak",
+"phon": []
+},
+"1035": {
+"text": "I don't speak English well.",
+"voice": "f",
+"kind": "k",
+"word": "speak",
+"phon": []
+},
+"1036": {
+"text": "Does anyone here speak Turkish?",
+"voice": "m",
+"kind": "k",
+"word": "speak",
+"phon": []
+},
+"1037": {
+"text": "Wrong.",
+"voice": "f",
+"kind": "w",
+"word": "wrong",
+"phon": []
+},
+"1038": {
+"text": "Wrong.",
+"voice": "m",
+"kind": "w",
+"word": "wrong",
+"phon": []
+},
+"1039": {
+"text": "What's wrong?",
+"voice": "f",
+"kind": "k",
+"word": "wrong",
+"phon": []
+},
+"1040": {
+"text": "I think I'm on the wrong bus.",
+"voice": "m",
+"kind": "k",
+"word": "wrong",
+"phon": []
+},
+"1041": {
+"text": "Few.",
+"voice": "f",
+"kind": "w",
+"word": "few",
+"phon": []
+},
+"1042": {
+"text": "Few.",
+"voice": "m",
+"kind": "w",
+"word": "few",
+"phon": []
+},
+"1043": {
+"text": "For a few days.",
+"voice": "f",
+"kind": "k",
+"word": "few",
+"phon": []
+},
+"1044": {
+"text": "I have a few questions.",
+"voice": "m",
+"kind": "k",
+"word": "few",
+"phon": []
+},
+"1045": {
+"text": "Someone.",
+"voice": "f",
+"kind": "w",
+"word": "someone",
+"phon": []
+},
+"1046": {
+"text": "Someone.",
+"voice": "m",
+"kind": "w",
+"word": "someone",
+"phon": []
+},
+"1047": {
+"text": "Can someone help me?",
+"voice": "f",
+"kind": "k",
+"word": "someone",
+"phon": []
+},
+"1048": {
+"text": "Is someone sitting here?",
+"voice": "m",
+"kind": "k",
+"word": "someone",
+"phon": []
+},
+"1049": {
+"text": "Hold.",
+"voice": "f",
+"kind": "w",
+"word": "hold",
+"phon": []
+},
+"1050": {
+"text": "Hold.",
+"voice": "m",
+"kind": "w",
+"word": "hold",
+"phon": []
+},
+"1051": {
+"text": "Hold on, please.",
+"voice": "f",
+"kind": "k",
+"word": "hold",
+"phon": []
+},
+"1052": {
+"text": "Can you hold this for me?",
+"voice": "m",
+"kind": "k",
+"word": "hold",
+"phon": []
+},
+"1053": {
+"text": "Case.",
+"voice": "f",
+"kind": "w",
+"word": "case",
+"phon": []
+},
+"1054": {
+"text": "Case.",
+"voice": "m",
+"kind": "w",
+"word": "case",
+"phon": []
+},
+"1055": {
+"text": "Just in case.",
+"voice": "f",
+"kind": "k",
+"word": "case",
+"phon": []
+},
+"1056": {
+"text": "In that case, I'll wait.",
+"voice": "m",
+"kind": "k",
+"word": "case",
+"phon": []
+},
+"1057": {
+"text": "Book.",
+"voice": "f",
+"kind": "w",
+"word": "book",
+"phon": []
+},
+"1058": {
+"text": "Book.",
+"voice": "m",
+"kind": "w",
+"word": "book",
+"phon": []
+},
+"1059": {
+"text": "I'd like to book a room.",
+"voice": "f",
+"kind": "k",
+"word": "book",
+"phon": []
+},
+"1060": {
+"text": "We're fully booked.",
+"voice": "m",
+"kind": "k",
+"word": "book",
+"phon": []
+},
+"1061": {
+"text": "Matter.",
+"voice": "f",
+"kind": "w",
+"word": "matter",
+"phon": []
+},
+"1062": {
+"text": "Matter.",
+"voice": "m",
+"kind": "w",
+"word": "matter",
+"phon": []
+},
+"1063": {
+"text": "It doesn't matter.",
+"voice": "f",
+"kind": "k",
+"word": "matter",
+"phon": []
+},
+"1064": {
+"text": "What's the matter?",
+"voice": "m",
+"kind": "k",
+"word": "matter",
+"phon": []
+},
+"1065": {
+"text": "Boy.",
+"voice": "f",
+"kind": "w",
+"word": "boy",
+"phon": []
+},
+"1066": {
+"text": "Boy.",
+"voice": "m",
+"kind": "w",
+"word": "boy",
+"phon": []
+},
+"1067": {
+"text": "Have you seen a little boy?",
+"voice": "f",
+"kind": "k",
+"word": "boy",
+"phon": []
+},
+"1068": {
+"text": "Is it a boy or a girl?",
+"voice": "m",
+"kind": "k",
+"word": "boy",
+"phon": []
+},
+"1069": {
+"text": "Lose.",
+"voice": "f",
+"kind": "w",
+"word": "lose",
+"phon": []
+},
+"1070": {
+"text": "Lose.",
+"voice": "m",
+"kind": "w",
+"word": "lose",
+"phon": []
+},
+"1071": {
+"text": "I lost my phone.",
+"voice": "f",
+"kind": "k",
+"word": "lose",
+"phon": []
+},
+"1072": {
+"text": "I think we're lost.",
+"voice": "m",
+"kind": "k",
+"word": "lose",
+"phon": []
+},
+"1073": {
+"text": "Yet.",
+"voice": "f",
+"kind": "w",
+"word": "yet",
+"phon": []
+},
+"1074": {
+"text": "Yet.",
+"voice": "m",
+"kind": "w",
+"word": "yet",
+"phon": []
+},
+"1075": {
+"text": "Not yet.",
+"voice": "f",
+"kind": "k",
+"word": "yet",
+"phon": []
+},
+"1076": {
+"text": "Is my room ready yet?",
+"voice": "m",
+"kind": "k",
+"word": "yet",
+"phon": []
+},
+"1077": {
+"text": "Once.",
+"voice": "f",
+"kind": "w",
+"word": "once",
+"phon": []
+},
+"1078": {
+"text": "Once.",
+"voice": "m",
+"kind": "w",
+"word": "once",
+"phon": []
+},
+"1079": {
+"text": "Take it once a day.",
+"voice": "f",
+"kind": "k",
+"word": "once",
+"phon": []
+},
+"1080": {
+"text": "I've been here once before.",
+"voice": "m",
+"kind": "k",
+"word": "once",
+"phon": []
 }
 }
 }

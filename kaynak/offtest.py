@@ -83,7 +83,9 @@ with sync_playwright() as p:
     STATE['n'] = 0; STATE['cut'] = 45; pg2.click('[data-act="dl"]'); wait_dl(pg2); h1 = pg2.evaluate("KB.dl.have"); t = text(pg2)
     check('kesilince durdu, uyarı ve "kaldığı yerden devam" düğmesi çıktı', h1 < n and 'Kaldığı yerden devam et' in t, '%d indi | %s' % (h1, re.findall(r'(Bazı sesler[^.]*\.|İnternet bağlantısı[^.]*\.)', t)))
     STATE['cut'] = 0; STATE['n'] = 0; load(pg2)
-    t = text(pg2); check('yeniden açınca kaç sesin indiğini gösteriyor', ('%d / %d' % (h1, n)) in t, re.findall(r'Seslerin [^.]*', t)[:1])
+    # Gün 17–18: ses sayısı 1000'i geçti; sayfa sayıları Türkçe biçimde yazıyor (1080 → "1.080"), denetim de öyle bakar
+    trn = lambda v: format(v, ',').replace(',', '.')
+    t = text(pg2); check('yeniden açınca kaç sesin indiğini gösteriyor', ('%s / %s' % (trn(h1), trn(n))) in t, re.findall(r'Seslerin .*? tanesi', t)[:1])
     pg2.click('[data-act="dl"]'); wait_dl(pg2)
     check('kaldığı yerden tamamlandı, yalnız eksikler indi', pg2.evaluate("KB.dl.have") == n and STATE['n'] <= n - h1 + 5, 'ikinci turda %d istek (eksik %d)' % (STATE['n'], n - h1))
     print('5) Sesleri sil')
