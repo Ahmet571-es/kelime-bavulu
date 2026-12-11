@@ -111,9 +111,12 @@ def run(width):
         else: errs.append('Yanlışlarım boş (bilerek yanlış yapılmıştı)')
         # Sınavlar + denemelik sınav (30 kelimeyle; gerçekte 50'de açılır)
         pg.click('button[data-v=exams]'); over(pg, 'Sınavlar'); shot(pg, 'sinavlar')
-        if pg.locator('.exr button[data-act=exam]').count(): errs.append('30 kelimede sınav açık görünmemeli')
-        pg.click('.bk .x')
-        pg.evaluate("KB.start('sinav', 1)")
+        intro = pg.evaluate("KB.M.counts().intro"); opened = pg.locator('.exr button[data-act=exam]').count()
+        if (intro >= 50) != (opened > 0): errs.append('sınav açılması yanlış: %d kelimeye başlanmış, açık sınav %d' % (intro, opened))
+        if opened:      # 50 kelimeden sonra 1. sınav ekrandan, gerçek tıklamayla
+            pg.click('.exr button[data-act=exam][data-n="1"]'); over(pg, 'sınav girişi'); pg.click('button[data-act=exstart]')
+        else:           # 50 kelime yoksa sınav ekranı denemelik olarak doğrudan açılır
+            pg.click('.bk .x'); pg.evaluate("KB.start('sinav', 1)")
         solve_lesson(pg, 'sınav', 4)
         over(pg, 'sınav sonucu'); shot(pg, 'sinav_sonuc')
         if 'Sınav sonucu' not in text(pg): errs.append('sınav sonucu ekranı yok')

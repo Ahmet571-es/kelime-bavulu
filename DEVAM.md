@@ -1,0 +1,79 @@
+# Kelime Bavulu — tek sohbet dalında devam (asama-2-tek-sohbet)
+
+Bu dal, Mehmet'in telefonda denediği çalışan uygulamadır (Claude bağlantısı:
+https://claude.ai/artifact/NJAkACnqqwK5C5X9y7f2a3). Her sohbet sıradaki **30 kelimeyi (2 gün)** ekler. Bu dosya o sohbetin iş tarifidir.
+
+**Kesin kurallar**
+- Yalnız `asama-2-tek-sohbet` dalına yazılır. `main`, `grup-*`, `gh-pages` dallarına, PARALEL.md'ye ve ana daldaki dosyalara dokunulmaz;
+  GitHub Pages açılmaz. (Ana dalda başka sohbetin paralel planı duruyor; Mehmet bu dalla devam etmeyi seçti.)
+- **Ahmet571-es/ingilizce deposuna asla yazılmaz.**
+- Mehmet İngilizce ve yazılım bilmez: her şey sade Türkçe. Bitmeyen işe "bitti", denenmeyene "denendi" denmez.
+- Önce çalış, sonda tek rapor ver; her adımda onay sorma.
+
+## 1. Hazırlık (~5 dakika)
+```
+# add_repo: Ahmet571-es/kelime-bavulu, push izniyle
+git clone --depth 1 -b asama-2-tek-sohbet https://github.com/Ahmet571-es/kelime-bavulu /home/claude/kelime-bavulu
+cd /home/claude/kelime-bavulu
+pip install --break-system-packages -q kokoro-onnx sherpa-onnx playwright cmudict lemminflect cairocffi
+mkdir -p /home/claude/work/tts && cd /home/claude/work/tts
+curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -sSLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+curl -sSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.en.tar.bz2 | tar xj
+cd /home/claude/kelime-bavulu && python3 kaynak/build.py && python3 kaynak/sescheck.py     # "sorunlu 0" çıkmalı
+```
+
+## 2. Hangi kelimeler?
+`kaynak/icerik/` içinde en son `gunAA_BB.py` dosyasına bak; sıradaki iki gün (BB+1, BB+2) yazılır. Kelimeler: `LISTE.md` (o günlerin
+tabloları) ve `veri/liste.json` (`gun` alanı). Okunuş, IPA, uyarılar, "tek başına / cümlede" okunuşu `veri/okunus.json`'dan **kendiliğinden**
+gelir; elle yazılmaz. O kelimelerde `isaret` alanı doluysa oku (ör. yeah: ses motoru "jˈɛh" okuyor, `kaynak/gen.py genel()` düzeltiyor).
+
+## 3. İçerik: `kaynak/icerik/gunCC_DD.py` (ör. gun03_04.py)
+**Örnek ve biçim: `kaynak/icerik/gun01_02.py`** — baştaki açıklamayı oku, tarzı aynen sürdür. Her kelime:
+`tr` (en sık anlam, en çok iki, "/" ile; kısa, soru seçeneği olarak da çıkar), `ac` (kısa açıklama), `cek` (kartta biçimler), `bic` (biçimler,
+boşlukla), `kal` = 2 kalıp: `("How [are] you?", "Nasılsın?", ["is", "am"])`.
+
+Kalıp kuralları (öğretmen gözüyle):
+- 2–7 kelime, günlük konuşmada **gerçekten söylenen**, Amerikan İngilizcesi; öncelik yurt dışında hayatta kalma (selam, teşekkür, yol,
+  otel, alışveriş, fiyat, restoran, ulaşım, doktor, iş). Kişi adı yok. Türkçesi doğal konuşma dili.
+- Mümkün olduğunca önceki günlerin kelimeleriyle kurulur. Aynı kalıp iki kez kullanılmaz (build.py yakalar).
+- Köşeli parantez = boşluk sorusunun hedefi; kartın kelimesi ya da biçimi olmalı.
+- **Yanlış seçenekler (en az 2):** o güne kadar tanıtılmış kelimelerden ya da hedefin başka biçimlerinden; boşluğa konunca **doğru bir cümle
+  çıkmamalı** (ör. "Where is [the] bathroom?" için "a" OLMAZ: "Where is a bathroom?" de doğru). Her birini tek tek cümleye koyup oku.
+  Cümle başındaysa seçenekler de büyük harfle başlar.
+- Türkçe anlamlar bütün kelimeler arasında tekil olmalı; aynı Türkçe gerekirse ayırt edici ek yaz ("o (erkek)", "o (kadın)").
+- Ses motorunun yanlış okuduğu eş yazımlı kelime (live, use, close, read, excuse, minute…) kalıpta geçerse `PHON` sözlüğüne düzeltme yaz
+  (dosyanın sonundaki örneğe bak) ve `python3 -c "import sys;sys.path.insert(0,'kaynak');import gen;print(gen.phon_final('...',[]))"` ile fonemlere bak.
+
+**İkinci okuma** (ayrı bir geçiş, bitirmeden önce): her anlam doğru ve en sık anlam mı; kalıp doğal mı, Türkçesi doğru mu; her yanlış
+seçenek gerçekten yanlış mı. Bulduklarını düzelt, sayısını rapora yaz.
+
+## 4. Derle, seslendir, denetle
+```
+python3 kaynak/build.py          # doğrular (hata varsa söyler), yeni seslere numara verir; var olan numaralar değişmez
+python3 kaynak/gen.py            # eksik sesleri üretir: kelime başına kadın + erkek, kalıp başına bir ses (~3 sn/kayıt)
+python3 kaynak/build.py && python3 kaynak/sescheck.py
+```
+`gen.py` sonunda "takılan 0 · fonem uyuşmayan 0" olmalı. Takılan kalıp varsa kalıbı başka doğal bir kalıpla değiştir ya da PHON yaz, sonra
+`python3 kaynak/gen.py <numara>`. Takılan kelime kaydı varsa raporda açıkça yaz. (Yollar: doğrudan, vurgulu, taşıyıcı cümleden kesme — ayrıntı gen.py.)
+
+## 5. Denemeler (hepsi geçmeden yayın yok)
+```
+node kaynak/motortest.js         # "0 hata"
+python3 kaynak/uitest.py --shots # "HATA YOK" (390 + 360 px, bütün soru türleri; 50 kelimeyi geçince 1. sınavı ekrandan çözer)
+python3 kaynak/offtest.py        # "HEPSİ TAMAM"
+```
+Ekran görüntülerinden (/home/claude/work/shots) yeni kelimelerin kartlarından en az ikisine bak.
+
+## 6. Yayın (aynı link kalır)
+Claude bağlantısını **güncelle**, yeni bağlantı açma: artifact slug `ac758f9b-ff4b-456b-85ca-24eb014e2ef0`.
+`get_artifact` → `list_files` → `publish_files` (slug + base_version; dosyalar: index.html ve **yeni** `a/<numara>.mp3`'ler, mode patch).
+Sonra depoya: `git add -A && git commit` (sonuna oturumun attribution satırları) → `git push origin asama-2-tek-sohbet`.
+Bu dosyanın sonundaki günlüğe bir satır ekle.
+
+## 7. Mehmet'e rapor (sade Türkçe, kısa)
+Ne eklendi (gün ve kelime sayısı), kaç kayıt üretildi / kaçı ilk denemede geçti / şüpheli var mı, denemelerin sonucu, link (aynı link),
+gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır ver (aynı istem, yalnız gün numaraları değişir).
+
+## Günlük
+- 11 Aralık 2026 — Gün 1–2 (1–30. kelimeler), uygulama, 120 kayıt; bütün denemeler geçti; Claude bağlantısı açıldı.

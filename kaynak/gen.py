@@ -30,8 +30,12 @@ def carrier(voice, speed):
     if k not in _car: _car[k] = ses.render('The word is', voice, speed)[0]
     return _car[k]
 
+def genel(ph):
+    """Her kayda uygulanan düzeltmeler. yeah: ses motoru "jˈɛh" okuyup sondaki h'yi seslendiriyor → /jeə/ (ana daldaki ses.py ile aynı düzeltme)."""
+    return re.sub(r'j([ˈˌ]?)ɛh', r'j\1eə', ph)
+
 def phon_final(text, fix):
-    ph = ses.phon(text).replace('ɔɪ', 'oɪ').replace('lˈaɪv', 'lˈɪv').replace('klˈoʊs', 'klˈoʊz')
+    ph = genel(ses.phon(text)).replace('ɔɪ', 'oɪ').replace('lˈaɪv', 'lˈɪv').replace('klˈoʊs', 'klˈoʊz')
     for a, b in fix: ph = ph.replace(a, b)
     return ph
 
@@ -39,7 +43,7 @@ def word_phon_ok(word, ph):
     o = OKU.get(word) or OKU.get(word.lower())
     if not o: return False, 'okunus.json\'da yok'
     got = STRESS.sub('', re.sub(r'[.,!?]', '', ph)).strip()
-    want = STRESS.sub('', o['kokoro']).strip()
+    want = STRESS.sub('', genel(o['kokoro'])).strip()
     return got == want, '%s / beklenen %s' % (got, want)
 
 LEADS = ['lˈɪsən. ', 'ðə nˈɛkst wˈɜːd ɪz. ']      # taşıyıcı cümle: kelime bu cümleden sonra söylenir, son duraktan kesilir
