@@ -74,14 +74,22 @@ node kaynak/motortest.js         # "0 hata"
 python3 kaynak/uitest.py --shots # "HATA YOK" (390 + 360 px, bütün soru türleri; 50 kelimeyi geçince 1. sınavı ekrandan çözer)
 python3 kaynak/offtest.py        # "HEPSİ TAMAM"
 python3 kaynak/gecistest.py      # "HEPSİ TAMAM" — eski sürümdeki telefonun yeni sürüme geçişi (commit'ten ÖNCE çalıştır)
-python3 kaynak/yenikart.py 121 150 lot …   # "HATA YOK" — yeni kelimeler ekranda (ders kartları, Kelimelerim kartları, her yeni kelimeye boşluk sorusu)
+python3 kaynak/yenikart.py 151 180 …   # "HATA YOK" — yeni kelimeler ekranda (ders kartları, Kelimelerim kartları, her yeni kelimeye boşluk sorusu)
+python3 kaynak/claudepaket.py && python3 kaynak/claudetest.py   # "HEPSİ TAMAM" — Claude bağlantısının paketi (bölüm 6)
 ```
 uitest.py ~70 kelimeye kadar ilerler; yeni günlerin kartları orada çıkmaz. Bu yüzden `yenikart.py` (Gün 7–8'de eklendi): ilk iki sayı yeni
 kelimelerin sıra aralığı, ardından ekran görüntüsü alınacak kelimeler. Görüntüler `/home/claude/work/shots/yeni_*.png`; en az ikisine bak.
 
 ## 6. Yayın (aynı link kalır)
 Claude bağlantısını **güncelle**, yeni bağlantı açma: artifact slug `ac758f9b-ff4b-456b-85ca-24eb014e2ef0`.
-`get_artifact` → `list_files` → `publish_files` (slug + base_version; dosyalar: index.html ve **yeni** `a/<numara>.mp3`'ler, mode patch).
+**Gün 9–10'dan beri sesler Claude bağlantısında gün paketlerinde** (bir sürüm en çok 512 dosya tutuyor; 600 ses tek tek yüklenemedi):
+```
+python3 kaynak/claudepaket.py    # /home/claude/work/claude/: index.html (paket okuyuculu), p/g01.mp3 … (gün başına bir dosya), manifest, 2 simge
+python3 kaynak/claudetest.py     # "HEPSİ TAMAM" — çerçeve içinde açılır; her ses paketten çözülüyor, geciken paketteki ses inince çalıyor
+```
+`get_artifact` (version) → `publish_files` (slug + base_version, **mode replace**, o klasördeki bütün dosyalar: index.html, manifest.json,
+icon-192.png, apple-touch-icon.png, p/gNN.mp3'lerin hepsi). Sonra `list_files` ile index.html'in sha256'sı yereldekiyle karşılaştırılır.
+GitHub sitesi bundan etkilenmez: orada sesler yine tek tek `a/<numara>.mp3` (service worker ve internetsiz indirme onlara göre kurulu).
 **GitHub sitesi (Mehmet'in WhatsApp'ta paylaştığı link: https://ahmet571-es.github.io/kelime-bavulu/)** da güncellenir: `gh-pages` dalı
 yalnız derlenmiş siteyi tutar (index.html, sw.js, manifest.json, simgeler, kapak.jpg, a/, .nojekyll). Dalı ayrı bir klasöre indir
 (`git clone --depth 1 -b gh-pages … /home/claude/site`), bu dosyaları üstüne kopyala, commit → `git push origin gh-pages`.
@@ -113,3 +121,10 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   ders kartı, Kelimelerim kartı ve her birine ekranda boşluk sorusu; 390 + 360 px). Bütün denemeler geçti. gh-pages ve Claude bağlantısı
   güncellendi (derleme kb-0ab612b0cd); canlı sitede sw.js sürümü ve a/480.mp3 doğrulandı (WebFetch önbelleği eski kopya veriyor;
   adres sonuna ?v=<sürüm> eklenerek okundu — çalışma ortamının kabuğundan github.io'ya erişim yok).
+- 11 Aralık 2026 — Gün 9–10 (121–150. kelimeler), 120 yeni kayıt (481–600; 111'i ilk denemede, 7'si taşıyıcı cümleden kesme, 2'si (hundred,
+  kadın + erkek) taşıyıcı cümlede tanındı — tek başına konuşma tanıma "100" yazıyor; takılan 0, fonem uyuşmayan 0, tıslama şüphelisi 0).
+  İkinci okumada 2 düzeltme + 3 açıklama iyileştirmesi; 2 PHON (Excuse me, can I get through? · per → /pɚ/). Bütün denemeler geçti.
+  gh-pages güncellendi (derleme kb-5a260d0c7d); canlı sitede sw.js sürümü ve a/600.mp3 doğrulandı (a/601.mp3 yok → kıyas).
+  Claude bağlantısı 512 dosya sınırına takıldı ("manifest exceeds 512 entries"): yeni `kaynak/claudepaket.py` sesleri gün başına bir dosyada
+  topluyor, sayfa sesi paketten kesip çalıyor; `kaynak/claudetest.py` geçti; bağlantı mode replace ile güncellendi (14 dosya; aynı link).
+

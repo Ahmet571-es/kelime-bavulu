@@ -3404,6 +3404,856 @@
 "kind": "k",
 "word": "still",
 "phon": []
+},
+"481": {
+"text": "Lot.",
+"voice": "f",
+"kind": "w",
+"word": "lot",
+"phon": []
+},
+"482": {
+"text": "Lot.",
+"voice": "m",
+"kind": "w",
+"word": "lot",
+"phon": []
+},
+"483": {
+"text": "Thanks a lot.",
+"voice": "f",
+"kind": "k",
+"word": "lot",
+"phon": []
+},
+"484": {
+"text": "There's a lot of traffic.",
+"voice": "m",
+"kind": "k",
+"word": "lot",
+"phon": []
+},
+"485": {
+"text": "Kind.",
+"voice": "f",
+"kind": "w",
+"word": "kind",
+"phon": []
+},
+"486": {
+"text": "Kind.",
+"voice": "m",
+"kind": "w",
+"word": "kind",
+"phon": []
+},
+"487": {
+"text": "What kind of food is this?",
+"voice": "f",
+"kind": "k",
+"word": "kind",
+"phon": []
+},
+"488": {
+"text": "That's very kind of you.",
+"voice": "m",
+"kind": "k",
+"word": "kind",
+"phon": []
+},
+"489": {
+"text": "Man.",
+"voice": "f",
+"kind": "w",
+"word": "man",
+"phon": []
+},
+"490": {
+"text": "Man.",
+"voice": "m",
+"kind": "w",
+"word": "man",
+"phon": []
+},
+"491": {
+"text": "Who is that man?",
+"voice": "f",
+"kind": "k",
+"word": "man",
+"phon": []
+},
+"492": {
+"text": "That man took my bag.",
+"voice": "m",
+"kind": "k",
+"word": "man",
+"phon": []
+},
+"493": {
+"text": "Happen.",
+"voice": "f",
+"kind": "w",
+"word": "happen",
+"phon": []
+},
+"494": {
+"text": "Happen.",
+"voice": "m",
+"kind": "w",
+"word": "happen",
+"phon": []
+},
+"495": {
+"text": "What happened?",
+"voice": "f",
+"kind": "k",
+"word": "happen",
+"phon": []
+},
+"496": {
+"text": "What's happening?",
+"voice": "m",
+"kind": "k",
+"word": "happen",
+"phon": []
+},
+"497": {
+"text": "Before.",
+"voice": "f",
+"kind": "w",
+"word": "before",
+"phon": []
+},
+"498": {
+"text": "Before.",
+"voice": "m",
+"kind": "w",
+"word": "before",
+"phon": []
+},
+"499": {
+"text": "Have you been here before?",
+"voice": "f",
+"kind": "k",
+"word": "before",
+"phon": []
+},
+"500": {
+"text": "Call me before you come.",
+"voice": "m",
+"kind": "k",
+"word": "before",
+"phon": []
+},
+"501": {
+"text": "Last.",
+"voice": "f",
+"kind": "w",
+"word": "last",
+"phon": []
+},
+"502": {
+"text": "Last.",
+"voice": "m",
+"kind": "w",
+"word": "last",
+"phon": []
+},
+"503": {
+"text": "When is the last bus?",
+"voice": "f",
+"kind": "k",
+"word": "last",
+"phon": []
+},
+"504": {
+"text": "I didn't sleep last night.",
+"voice": "m",
+"kind": "k",
+"word": "last",
+"phon": []
+},
+"505": {
+"text": "Again.",
+"voice": "f",
+"kind": "w",
+"word": "again",
+"phon": []
+},
+"506": {
+"text": "Again.",
+"voice": "m",
+"kind": "w",
+"word": "again",
+"phon": []
+},
+"507": {
+"text": "Please try again later.",
+"voice": "f",
+"kind": "k",
+"word": "again",
+"phon": []
+},
+"508": {
+"text": "Can you check again?",
+"voice": "m",
+"kind": "k",
+"word": "again",
+"phon": []
+},
+"509": {
+"text": "Ask.",
+"voice": "f",
+"kind": "w",
+"word": "ask",
+"phon": []
+},
+"510": {
+"text": "Ask.",
+"voice": "m",
+"kind": "w",
+"word": "ask",
+"phon": []
+},
+"511": {
+"text": "Can I ask a question?",
+"voice": "f",
+"kind": "k",
+"word": "ask",
+"phon": []
+},
+"512": {
+"text": "You can ask at the front desk.",
+"voice": "m",
+"kind": "k",
+"word": "ask",
+"phon": []
+},
+"513": {
+"text": "Keep.",
+"voice": "f",
+"kind": "w",
+"word": "keep",
+"phon": []
+},
+"514": {
+"text": "Keep.",
+"voice": "m",
+"kind": "w",
+"word": "keep",
+"phon": []
+},
+"515": {
+"text": "Keep the change.",
+"voice": "f",
+"kind": "k",
+"word": "keep",
+"phon": []
+},
+"516": {
+"text": "Can I keep this?",
+"voice": "m",
+"kind": "k",
+"word": "keep",
+"phon": []
+},
+"517": {
+"text": "Big.",
+"voice": "f",
+"kind": "w",
+"word": "big",
+"phon": []
+},
+"518": {
+"text": "Big.",
+"voice": "m",
+"kind": "w",
+"word": "big",
+"phon": []
+},
+"519": {
+"text": "It's too big.",
+"voice": "f",
+"kind": "k",
+"word": "big",
+"phon": []
+},
+"520": {
+"text": "Do you have a bigger one?",
+"voice": "m",
+"kind": "k",
+"word": "big",
+"phon": []
+},
+"521": {
+"text": "Hear.",
+"voice": "f",
+"kind": "w",
+"word": "hear",
+"phon": []
+},
+"522": {
+"text": "Hear.",
+"voice": "m",
+"kind": "w",
+"word": "hear",
+"phon": []
+},
+"523": {
+"text": "I can't hear you.",
+"voice": "f",
+"kind": "k",
+"word": "hear",
+"phon": []
+},
+"524": {
+"text": "Can you hear me?",
+"voice": "m",
+"kind": "k",
+"word": "hear",
+"phon": []
+},
+"525": {
+"text": "Long.",
+"voice": "f",
+"kind": "w",
+"word": "long",
+"phon": []
+},
+"526": {
+"text": "Long.",
+"voice": "m",
+"kind": "w",
+"word": "long",
+"phon": []
+},
+"527": {
+"text": "How long are you staying?",
+"voice": "f",
+"kind": "k",
+"word": "long",
+"phon": []
+},
+"528": {
+"text": "Long time no see!",
+"voice": "m",
+"kind": "k",
+"word": "long",
+"phon": []
+},
+"529": {
+"text": "Which.",
+"voice": "f",
+"kind": "w",
+"word": "which",
+"phon": []
+},
+"530": {
+"text": "Which.",
+"voice": "m",
+"kind": "w",
+"word": "which",
+"phon": []
+},
+"531": {
+"text": "Which way is the station?",
+"voice": "f",
+"kind": "k",
+"word": "which",
+"phon": []
+},
+"532": {
+"text": "Which bus goes to the airport?",
+"voice": "m",
+"kind": "k",
+"word": "which",
+"phon": []
+},
+"533": {
+"text": "Maybe.",
+"voice": "f",
+"kind": "w",
+"word": "maybe",
+"phon": []
+},
+"534": {
+"text": "Maybe.",
+"voice": "m",
+"kind": "w",
+"word": "maybe",
+"phon": []
+},
+"535": {
+"text": "Maybe later.",
+"voice": "f",
+"kind": "k",
+"word": "maybe",
+"phon": []
+},
+"536": {
+"text": "Maybe you're right.",
+"voice": "m",
+"kind": "k",
+"word": "maybe",
+"phon": []
+},
+"537": {
+"text": "Start.",
+"voice": "f",
+"kind": "w",
+"word": "start",
+"phon": []
+},
+"538": {
+"text": "Start.",
+"voice": "m",
+"kind": "w",
+"word": "start",
+"phon": []
+},
+"539": {
+"text": "What time does it start?",
+"voice": "f",
+"kind": "k",
+"word": "start",
+"phon": []
+},
+"540": {
+"text": "The car won't start.",
+"voice": "m",
+"kind": "k",
+"word": "start",
+"phon": []
+},
+"541": {
+"text": "Leave.",
+"voice": "f",
+"kind": "w",
+"word": "leave",
+"phon": []
+},
+"542": {
+"text": "Leave.",
+"voice": "m",
+"kind": "w",
+"word": "leave",
+"phon": []
+},
+"543": {
+"text": "What time do we leave?",
+"voice": "f",
+"kind": "k",
+"word": "leave",
+"phon": []
+},
+"544": {
+"text": "I left my bag on the bus.",
+"voice": "m",
+"kind": "k",
+"word": "leave",
+"phon": []
+},
+"545": {
+"text": "Hundred.",
+"voice": "f",
+"kind": "w",
+"word": "hundred",
+"phon": []
+},
+"546": {
+"text": "Hundred.",
+"voice": "m",
+"kind": "w",
+"word": "hundred",
+"phon": []
+},
+"547": {
+"text": "It's a hundred dollars.",
+"voice": "f",
+"kind": "k",
+"word": "hundred",
+"phon": []
+},
+"548": {
+"text": "It's two hundred dollars a night.",
+"voice": "m",
+"kind": "k",
+"word": "hundred",
+"phon": []
+},
+"549": {
+"text": "Always.",
+"voice": "f",
+"kind": "w",
+"word": "always",
+"phon": []
+},
+"550": {
+"text": "Always.",
+"voice": "m",
+"kind": "w",
+"word": "always",
+"phon": []
+},
+"551": {
+"text": "I always take the bus.",
+"voice": "f",
+"kind": "k",
+"word": "always",
+"phon": []
+},
+"552": {
+"text": "You can always call me.",
+"voice": "m",
+"kind": "k",
+"word": "always",
+"phon": []
+},
+"553": {
+"text": "Home.",
+"voice": "f",
+"kind": "w",
+"word": "home",
+"phon": []
+},
+"554": {
+"text": "Home.",
+"voice": "m",
+"kind": "w",
+"word": "home",
+"phon": []
+},
+"555": {
+"text": "I'm going home.",
+"voice": "f",
+"kind": "k",
+"word": "home",
+"phon": []
+},
+"556": {
+"text": "I'm at home.",
+"voice": "m",
+"kind": "k",
+"word": "home",
+"phon": []
+},
+"557": {
+"text": "Nice.",
+"voice": "f",
+"kind": "w",
+"word": "nice",
+"phon": []
+},
+"558": {
+"text": "Nice.",
+"voice": "m",
+"kind": "w",
+"word": "nice",
+"phon": []
+},
+"559": {
+"text": "That's nice.",
+"voice": "f",
+"kind": "k",
+"word": "nice",
+"phon": []
+},
+"560": {
+"text": "Have a nice trip!",
+"voice": "m",
+"kind": "k",
+"word": "nice",
+"phon": []
+},
+"561": {
+"text": "After.",
+"voice": "f",
+"kind": "w",
+"word": "after",
+"phon": []
+},
+"562": {
+"text": "After.",
+"voice": "m",
+"kind": "w",
+"word": "after",
+"phon": []
+},
+"563": {
+"text": "Take it after meals.",
+"voice": "f",
+"kind": "k",
+"word": "after",
+"phon": []
+},
+"564": {
+"text": "I'll call you after lunch.",
+"voice": "m",
+"kind": "k",
+"word": "after",
+"phon": []
+},
+"565": {
+"text": "Meet.",
+"voice": "f",
+"kind": "w",
+"word": "meet",
+"phon": []
+},
+"566": {
+"text": "Meet.",
+"voice": "m",
+"kind": "w",
+"word": "meet",
+"phon": []
+},
+"567": {
+"text": "Where should we meet?",
+"voice": "f",
+"kind": "k",
+"word": "meet",
+"phon": []
+},
+"568": {
+"text": "Have we met before?",
+"voice": "m",
+"kind": "k",
+"word": "meet",
+"phon": []
+},
+"569": {
+"text": "Through.",
+"voice": "f",
+"kind": "w",
+"word": "through",
+"phon": []
+},
+"570": {
+"text": "Through.",
+"voice": "m",
+"kind": "w",
+"word": "through",
+"phon": []
+},
+"571": {
+"text": "Go through that door.",
+"voice": "f",
+"kind": "k",
+"word": "through",
+"phon": []
+},
+"572": {
+"text": "Excuse me, can I get through?",
+"voice": "m",
+"kind": "k",
+"word": "through",
+"phon": [
+[
+"ɛkskjˈuːs",
+"ɛkskjˈuːz"
+]
+]
+},
+"573": {
+"text": "Great.",
+"voice": "f",
+"kind": "w",
+"word": "great",
+"phon": []
+},
+"574": {
+"text": "Great.",
+"voice": "m",
+"kind": "w",
+"word": "great",
+"phon": []
+},
+"575": {
+"text": "That's great!",
+"voice": "f",
+"kind": "k",
+"word": "great",
+"phon": []
+},
+"576": {
+"text": "I'm doing great, thanks.",
+"voice": "m",
+"kind": "k",
+"word": "great",
+"phon": []
+},
+"577": {
+"text": "Kid.",
+"voice": "f",
+"kind": "w",
+"word": "kid",
+"phon": []
+},
+"578": {
+"text": "Kid.",
+"voice": "m",
+"kind": "w",
+"word": "kid",
+"phon": []
+},
+"579": {
+"text": "I have two kids.",
+"voice": "f",
+"kind": "k",
+"word": "kid",
+"phon": []
+},
+"580": {
+"text": "Are you kidding me?",
+"voice": "m",
+"kind": "k",
+"word": "kid",
+"phon": []
+},
+"581": {
+"text": "Night.",
+"voice": "f",
+"kind": "w",
+"word": "night",
+"phon": []
+},
+"582": {
+"text": "Night.",
+"voice": "m",
+"kind": "w",
+"word": "night",
+"phon": []
+},
+"583": {
+"text": "Good night!",
+"voice": "f",
+"kind": "k",
+"word": "night",
+"phon": []
+},
+"584": {
+"text": "How much is it per night?",
+"voice": "m",
+"kind": "k",
+"word": "night",
+"phon": [
+[
+"pɜː ",
+"pɚ "
+]
+]
+},
+"585": {
+"text": "Help.",
+"voice": "f",
+"kind": "w",
+"word": "help",
+"phon": []
+},
+"586": {
+"text": "Help.",
+"voice": "m",
+"kind": "w",
+"word": "help",
+"phon": []
+},
+"587": {
+"text": "Can you help me with this?",
+"voice": "f",
+"kind": "k",
+"word": "help",
+"phon": []
+},
+"588": {
+"text": "Help yourself.",
+"voice": "m",
+"kind": "k",
+"word": "help",
+"phon": []
+},
+"589": {
+"text": "Might.",
+"voice": "f",
+"kind": "w",
+"word": "might",
+"phon": []
+},
+"590": {
+"text": "Might.",
+"voice": "m",
+"kind": "w",
+"word": "might",
+"phon": []
+},
+"591": {
+"text": "I might be late.",
+"voice": "f",
+"kind": "k",
+"word": "might",
+"phon": []
+},
+"592": {
+"text": "It might rain.",
+"voice": "m",
+"kind": "k",
+"word": "might",
+"phon": []
+},
+"593": {
+"text": "Six.",
+"voice": "f",
+"kind": "w",
+"word": "six",
+"phon": []
+},
+"594": {
+"text": "Six.",
+"voice": "m",
+"kind": "w",
+"word": "six",
+"phon": []
+},
+"595": {
+"text": "It's six o'clock.",
+"voice": "f",
+"kind": "k",
+"word": "six",
+"phon": []
+},
+"596": {
+"text": "The bus leaves at six.",
+"voice": "m",
+"kind": "k",
+"word": "six",
+"phon": []
+},
+"597": {
+"text": "Place.",
+"voice": "f",
+"kind": "w",
+"word": "place",
+"phon": []
+},
+"598": {
+"text": "Place.",
+"voice": "m",
+"kind": "w",
+"word": "place",
+"phon": []
+},
+"599": {
+"text": "This place is great.",
+"voice": "f",
+"kind": "k",
+"word": "place",
+"phon": []
+},
+"600": {
+"text": "Is there a good place to eat?",
+"voice": "m",
+"kind": "k",
+"word": "place",
+"phon": []
 }
 }
 }
