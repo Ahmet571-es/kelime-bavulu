@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Motor benzetimi (PLAN.md 8.2): 450 kelimelik sahte veriyle (Gün 1–2'nin gerçek içeriği 15 kez çoğaltılarak) farklı kullanıcılar 40+ gün çalıştırılır.
+/* Motor benzetimi (PLAN.md 8.2): 450 kelimelik sahte veriyle (yazılmış gerçek içerik 450'ye varana kadar çoğaltılarak) farklı kullanıcılar 40+ gün çalıştırılır.
    Denetlenenler: kutular ve aralıklar, "ezberlendi" kuralı ve sayaç düşmesi, esnek tempo (15 dk sınırı, en çok 100 tekrar), soru türleri ve
    seçeneklerin doğruluğu, yanlıştan sonra yeniden sorma, sınavların açılması ve kuralları, bonus bölümler, 04:00 gün değişimi, yedek birleştirme.
    Kullanım: node kaynak/motortest.js            (önce python3 kaynak/build.py; veriyi index.html'den okur) */
@@ -9,24 +9,26 @@ const ROOT = path.join(__dirname, "..");
 const Motor = require("./motor.js");
 const page = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const REAL = JSON.parse(/const D = (\{.*?\});\n/s.exec(page)[1]);
-let fails = 0, checks = 0;
+let fails = 0, checks = 0, karSeen = 0;
 function ok(c, msg) { checks++; if (!c) { fails++; if (fails <= 40) console.log("  HATA:", msg); } }
 
 /* ---------- sahte veri: 450 ana kelime + 30 bonus ---------- */
 function fake() {
   const W = [];
-  for (let r = 0; r < 15; r++) REAL.W.forEach((x, i) => {
-    const n = r * 30 + i, nm = r ? x.w + r : x.w;
+  const R = REAL.W.length;      /* gerçek içerik (şu an R kelime) 450'ye varana kadar çoğaltılır */
+  for (let n = 0; n < 450; n++) {
+    const r = Math.floor(n / R), i = n % R, x = REAL.W[i], nm = r ? x.w + r : x.w;
     const y = JSON.parse(JSON.stringify(x));
     y.w = nm; y.s = n + 1; y.g = Math.floor(n / 15) + 1; y.tr = r ? x.tr + " #" + r : x.tr; y.o = x.o + (r ? String(r) : "");
     y.af = 10000 + n * 2; y.am = 10001 + n * 2;
+    if (y.x) y.x = y.x.map(l => r ? l + r : l);
     y.k.forEach((k, j) => { k.e = r ? k.e.replace(/[.?!]$/, " " + r + "$&") : k.e; k.a = 20000 + n * 2 + j; k.altl = k.altl.map(l => l === x.w ? nm : (r ? l + r : l)); if (r) k.post = k.post.replace(/[.?!]$/, " " + r + "$&"); });
     W.push(y);
-  });
+  }
   const B = [{id: "sayilar", ad: "Sayılar", n: 11}, {id: "gunler", ad: "Günler", n: 7}, {id: "aylar", ad: "Aylar", n: 12}];
   let bi = 0;
-  B.forEach(b => { for (let j = 0; j < b.n; j++) { const x = JSON.parse(JSON.stringify(REAL.W[bi % 30])); bi++;
-    x.w = b.id + j; x.s = 0; x.g = 0; x.bs = b.id; x.tr = b.ad + " " + j; x.af = 30000 + bi * 2; x.am = 30001 + bi * 2; x.k.forEach((k, kk) => { k.e = k.e + " b" + bi; k.a = 40000 + bi * 2 + kk; k.altl = k.altl.map(() => x.w); }); W.push(x); } });
+  B.forEach(b => { for (let j = 0; j < b.n; j++) { const x = JSON.parse(JSON.stringify(REAL.W[bi % R])); bi++;
+    x.w = b.id + j; x.s = 0; x.g = 0; x.bs = b.id; delete x.x; x.tr = b.ad + " " + j; x.af = 30000 + bi * 2; x.am = 30001 + bi * 2; x.k.forEach((k, kk) => { k.e = k.e + " b" + bi; k.a = 40000 + bi * 2 + kk; k.altl = k.altl.map(() => x.w); }); W.push(x); } });
   return {W, B, N: 450, ALL: []};
 }
 
@@ -117,6 +119,11 @@ function runUser(name, o) {
       q.opts.forEach(x => ok(!!M.st(M.BY[x.x]), name + " tanıtılmamış kelime seçenekte: " + x.x));
     }
     if (q.t === 2) ok(right === it.w.tr, "doğru seçenek Türkçe değil");
+    if (q.t === 2 || q.t === 3) {      /* Türkçesi çok yakın kelimeler (x) birbirine seçenek olmamalı */
+      const kx = (it.w.x || []).map(l => M.BY[l]).filter(Boolean);
+      karSeen += kx.length ? 1 : 0;
+      q.opts.forEach(o => ok(!kx.some(y => (q.t === 2 ? y.tr : y.w) === o.x), name + " yakın anlamlı kelime seçenekte: " + it.w.w + " / " + o.x));
+    }
     if (q.t === 4) ok(right === q.k.bl, "boşluk cevabı");
     if (q.t === 5) ok(right === q.k.e, "kalıp cevabı");
   }
@@ -174,5 +181,6 @@ console.log("A ilk 10 gün [gün, yeni hedef, tekrar, sorulan tekrar, tanıtıla
   const S3 = {}; const M3 = Motor(u1.D, S3, {now: () => BASE}); M3.merge(JSON.parse(JSON.stringify(u1.S)));
   ok(JSON.stringify(S3.w) === JSON.stringify(u1.S.w), "boş telefona yedek aynen gelmeli");
 }
+if (REAL.W.some(x => x.x)) { ok(karSeen > 0, "yakın anlamlı kelimeler için anlam sorusu hiç denenmedi"); console.log("yakın anlamlı kelimelerde denenen anlam sorusu:", karSeen); }
 console.log(`\n${checks} denetim, ${fails} hata`);
 process.exit(fails ? 1 : 0);

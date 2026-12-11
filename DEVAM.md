@@ -42,6 +42,11 @@ Kalıp kuralları (öğretmen gözüyle):
   çıkmamalı** (ör. "Where is [the] bathroom?" için "a" OLMAZ: "Where is a bathroom?" de doğru). Her birini tek tek cümleye koyup oku.
   Cümle başındaysa seçenekler de büyük harfle başlar.
 - Türkçe anlamlar bütün kelimeler arasında tekil olmalı; aynı Türkçe gerekirse ayırt edici ek yaz ("o (erkek)", "o (kadın)").
+- `kar` (isteğe bağlı, Gün 3–4'te eklendi): Türkçesi çok yakın kelimeler (yes "evet" / yeah "evet (samimi)", a "bir" / one "bir (sayı)",
+  good / well). Motor "Türkçesi hangisi? / İngilizcesi hangisi?" sorularında bunları birbirine seçenek yapmaz (iki doğru cevap çıkmasın).
+  Bir tarafa yazmak yeter: `kar=['yes']`. Yeni kelime eskilerden biriyle aynı Türkçeye düşüyorsa ekle.
+- Boşluk seçeneklerini Gün 1'den o güne kadarki kelimelerden, aynı günün **daha önce tanıtılan** kelimelerinden ya da kartın kendi
+  biçimlerinden seç; yoksa motor seçeneği atar ve soru düşebilir.
 - Ses motorunun yanlış okuduğu eş yazımlı kelime (live, use, close, read, excuse, minute…) kalıpta geçerse `PHON` sözlüğüne düzeltme yaz
   (dosyanın sonundaki örneğe bak) ve `python3 -c "import sys;sys.path.insert(0,'kaynak');import gen;print(gen.phon_final('...',[]))"` ile fonemlere bak.
 
@@ -62,6 +67,7 @@ python3 kaynak/build.py && python3 kaynak/sescheck.py
 node kaynak/motortest.js         # "0 hata"
 python3 kaynak/uitest.py --shots # "HATA YOK" (390 + 360 px, bütün soru türleri; 50 kelimeyi geçince 1. sınavı ekrandan çözer)
 python3 kaynak/offtest.py        # "HEPSİ TAMAM"
+python3 kaynak/gecistest.py      # "HEPSİ TAMAM" — eski sürümdeki telefonun yeni sürüme geçişi (commit'ten ÖNCE çalıştır)
 ```
 Ekran görüntülerinden (/home/claude/work/shots) yeni kelimelerin kartlarından en az ikisine bak.
 
@@ -84,3 +90,7 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
 - 11 Aralık 2026 — Mehmet'in isteğiyle site `gh-pages` dalına gönderildi (derleme kb-7f80a94a07). GitHub Pages, dal gönderilince
   kendiliğinden açıldı (ayara dokunulmadı); https://ahmet571-es.github.io/kelime-bavulu/ adresinden index.html ve manifest.json'ın
   yeni sürümü okunarak doğrulandı.
+- 11 Aralık 2026 — Gün 3–4 (31–60. kelimeler), 120 yeni kayıt (121–240; 111'i ilk denemede, takılan 0, fonem uyuşmayan 0); yakın anlamlı
+  kelimeler için `kar` alanı (motor + build + motortest), motortest 450'ye kadar her içerik boyuna uyarlandı, yeni `gecistest.py`
+  (eski sürümden geçiş). Bütün denemeler geçti. Claude bağlantısı ve gh-pages güncellendi (derleme kb-786590ed9e); canlı sitede sw.js
+  sürümü ve yeni ses dosyası (a/240.mp3) okunarak doğrulandı.

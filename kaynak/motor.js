@@ -4,6 +4,7 @@
    Veri (D):
      D.W  kelimeler (yalnız içeriği yazılmış olanlar), tanıtım sırasıyla. Her biri:
           {w, s (sıklık sırası; bonus kelimede 0), g (gün; bonus kelimede 0), bs (bonus bölüm kimliği ya da yok), tr, o (okunuş, düz),
+           x (isteğe bağlı: Türkçesi çok yakın kelimeler; anlam sorularında birbirine seçenek olmaz),
            k: [{e (tam cümle), pre, bl (boşluk; yoksa ""), post, t (Türkçesi), alt: [yanlış seçenek…], altl: [seçeneğin kelimesi…], a}], af, am}
      D.B  bonus bölümleri: [{id, ad, n (kelime sayısı)}]
      D.N  toplam ana kelime sayısı (450; hepsinin içeriği henüz yazılmamış olabilir)
@@ -170,6 +171,8 @@ function Motor(D, S, opt) {
   /* yanlış seçenek kelimeleri: tanıtılmış kelimelerden, mümkünse aynı bölümden, mümkünse ses/yazım bakımından benzer */
   function others(x, n, by) {
     let pool = intro().filter(y => y !== x);
+    /* Türkçesi çok yakın kelimeler (x.x; ör. yes / yeah) anlam sorularında birbirine seçenek olmaz: iki doğru cevap çıkmasın */
+    if (by === "tr" || by === "w") pool = pool.filter(y => !(x.x && x.x.indexOf(y.w) >= 0) && !(y.x && y.x.indexOf(x.w) >= 0));
     const same = pool.filter(y => (y.bs || "") === (x.bs || ""));
     if (same.length >= n) pool = same;
     if (by === "tr") pool = pool.filter(y => y.tr !== x.tr);

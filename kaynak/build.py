@@ -81,6 +81,11 @@ def main():
                     if a.lower() not in forms: die('yanlış seçenek listede yok (%s): %s' % (a, e))
                     if 'I' not in (a, bl) and bl[0].isupper() != a[0].isupper(): die('seçeneğin büyük/küçük harfi boşlukla uyuşmuyor (%s): %s' % (a, e))
             if not t.strip(): die('kalıbın Türkçesi yok: ' + e)
+    KAR = {w: set() for w in order}      # Türkçesi çok yakın kelimeler (iki yönlü): "Türkçesi / İngilizcesi hangisi?" sorularında birbirine seçenek olmaz
+    for w in order:
+        for z in K[w].get('kar', []):
+            if z not in K or z == w: die('kar alanındaki kelime içerikte yok: %s → %s' % (w, z))
+            KAR[w].add(z); KAR[z].add(w)
     texts = [e.replace('[', '').replace(']', '') for w in order for e, t, a in K[w]['kal']]
     if len(texts) != len(set(texts)): die('aynı kalıp iki kez: %s' % [x for x in texts if texts.count(x) > 1])
     for k in PHON:
@@ -117,6 +122,7 @@ def main():
         W.append({'w': w, 's': x['sira'], 'g': x['gun'], 'tr': c['tr'], 'ac': c.get('ac', ''), 'cek': c.get('cek', ''),
                   'o': o['tr'], 'oh': md(o['tr_md']), 'z': o.get('zayif') if o.get('zayif') and o.get('guclu') else '',
                   'ipa': ipa, 'u': [{'s': u['ses'], 'e': u['etiket'], 'i': u['ipucu']} for u in us], 'k': ks, 'af': af, 'am': am})
+        if KAR[w]: W[-1]['x'] = sorted(KAR[w])
     json.dump(AM, open(amp, 'w'), ensure_ascii=False, indent=0)
     json.dump({'male': ERKEK, 'clips': clips}, open(HERE + '/clips.json', 'w'), ensure_ascii=False, indent=0)
 
