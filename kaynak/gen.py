@@ -39,11 +39,18 @@ def phon_final(text, fix):
     for a, b in fix: ph = ph.replace(a, b)
     return ph
 
-def word_phon_ok(word, ph):
+def word_phon_ok(word, ph, fix=()):
+    """Beklenen: okunus.json "kokoro" alanı. Kelimeye PHON düzeltmesi verildiyse (içerikte 'w:<kelime>'; use, than) beklenen, düzeltilmiş
+    "kokoro" olur ve bu, kartta yazan IPA ile de aynı olmalıdır (ör. use: jˈuːs → juːz = /juːz/) — düzeltmenin kendisi de denetlenir."""
     o = OKU.get(word) or OKU.get(word.lower())
     if not o: return False, 'okunus.json\'da yok'
     got = STRESS.sub('', re.sub(r'[.,!?]', '', ph)).strip()
-    want = STRESS.sub('', genel(o['kokoro'])).strip()
+    want = genel(o['kokoro'])
+    for a, b in fix: want = want.replace(a, b)
+    want = STRESS.sub('', want).strip()
+    if fix:
+        ipa = STRESS.sub('', o.get('ipa_guclu') or o['ipa']).strip('/ ')
+        if want != ipa: return False, '%s / düzeltme kartın IPA\'sıyla uyuşmuyor (%s)' % (want, ipa)
     return got == want, '%s / beklenen %s' % (got, want)
 
 LEADS = ['lˈɪsən. ', 'ðə nˈɛkst wˈɜːd ɪz. ']      # taşıyıcı cümle: kelime bu cümleden sonra söylenir, son duraktan kesilir
@@ -79,7 +86,7 @@ def make(n, c, male):
     voice = VOICE['f'] if c['voice'] == 'f' else male
     fix = [tuple(x) for x in c.get('phon', [])]
     ph = phon_final(c['text'], fix)
-    pok, pinfo = (word_phon_ok(c['word'], ph) if c['kind'] == 'w' else (True, ph))
+    pok, pinfo = (word_phon_ok(c['word'], ph, fix) if c['kind'] == 'w' else (True, ph))
     tried = []; fallback = None
     # vurgusuz okunan tek kelime ("hiː") ses motorunda zayıf çıkabiliyor; vurgu eklenmiş hâli de denenir ("hˈiː"; fonem denetimi vurguya bakmaz)
     vph = re.sub(r'^([^aeiouæɑɐɔəɛɜɪʊʌ]*)', r'\1ˈ', ph, count=1) if c['kind'] == 'w' and not STRESS.search(ph) else None

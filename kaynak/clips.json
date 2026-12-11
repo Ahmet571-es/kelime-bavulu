@@ -2539,6 +2539,871 @@
 "kind": "k",
 "word": "let",
 "phon": []
+},
+"361": {
+"text": "Talk.",
+"voice": "f",
+"kind": "w",
+"word": "talk",
+"phon": []
+},
+"362": {
+"text": "Talk.",
+"voice": "m",
+"kind": "w",
+"word": "talk",
+"phon": []
+},
+"363": {
+"text": "Can I talk to the manager?",
+"voice": "f",
+"kind": "k",
+"word": "talk",
+"phon": []
+},
+"364": {
+"text": "Nice talking to you.",
+"voice": "m",
+"kind": "k",
+"word": "talk",
+"phon": []
+},
+"365": {
+"text": "Three.",
+"voice": "f",
+"kind": "w",
+"word": "three",
+"phon": []
+},
+"366": {
+"text": "Three.",
+"voice": "m",
+"kind": "w",
+"word": "three",
+"phon": []
+},
+"367": {
+"text": "There are three of us.",
+"voice": "f",
+"kind": "k",
+"word": "three",
+"phon": []
+},
+"368": {
+"text": "It's on the third floor.",
+"voice": "m",
+"kind": "k",
+"word": "three",
+"phon": []
+},
+"369": {
+"text": "Little.",
+"voice": "f",
+"kind": "w",
+"word": "little",
+"phon": []
+},
+"370": {
+"text": "Little.",
+"voice": "m",
+"kind": "w",
+"word": "little",
+"phon": []
+},
+"371": {
+"text": "I speak a little English.",
+"voice": "f",
+"kind": "k",
+"word": "little",
+"phon": []
+},
+"372": {
+"text": "Just a little, please.",
+"voice": "m",
+"kind": "k",
+"word": "little",
+"phon": []
+},
+"373": {
+"text": "Any.",
+"voice": "f",
+"kind": "w",
+"word": "any",
+"phon": []
+},
+"374": {
+"text": "Any.",
+"voice": "m",
+"kind": "w",
+"word": "any",
+"phon": []
+},
+"375": {
+"text": "Do you have any rooms?",
+"voice": "f",
+"kind": "k",
+"word": "any",
+"phon": []
+},
+"376": {
+"text": "I don't have any cash.",
+"voice": "m",
+"kind": "k",
+"word": "any",
+"phon": []
+},
+"377": {
+"text": "Over.",
+"voice": "f",
+"kind": "w",
+"word": "over",
+"phon": []
+},
+"378": {
+"text": "Over.",
+"voice": "m",
+"kind": "w",
+"word": "over",
+"phon": []
+},
+"379": {
+"text": "Pull over here, please.",
+"voice": "f",
+"kind": "k",
+"word": "over",
+"phon": []
+},
+"380": {
+"text": "Is it over?",
+"voice": "m",
+"kind": "k",
+"word": "over",
+"phon": []
+},
+"381": {
+"text": "Should.",
+"voice": "f",
+"kind": "w",
+"word": "should",
+"phon": []
+},
+"382": {
+"text": "Should.",
+"voice": "m",
+"kind": "w",
+"word": "should",
+"phon": []
+},
+"383": {
+"text": "What should I do?",
+"voice": "f",
+"kind": "k",
+"word": "should",
+"phon": []
+},
+"384": {
+"text": "You should see a doctor.",
+"voice": "m",
+"kind": "k",
+"word": "should",
+"phon": []
+},
+"385": {
+"text": "Too.",
+"voice": "f",
+"kind": "w",
+"word": "too",
+"phon": []
+},
+"386": {
+"text": "Too.",
+"voice": "m",
+"kind": "w",
+"word": "too",
+"phon": []
+},
+"387": {
+"text": "Me too.",
+"voice": "f",
+"kind": "k",
+"word": "too",
+"phon": []
+},
+"388": {
+"text": "It's too expensive.",
+"voice": "m",
+"kind": "k",
+"word": "too",
+"phon": []
+},
+"389": {
+"text": "Call.",
+"voice": "f",
+"kind": "w",
+"word": "call",
+"phon": []
+},
+"390": {
+"text": "Call.",
+"voice": "m",
+"kind": "w",
+"word": "call",
+"phon": []
+},
+"391": {
+"text": "Can you call a taxi?",
+"voice": "f",
+"kind": "k",
+"word": "call",
+"phon": []
+},
+"392": {
+"text": "Please call an ambulance.",
+"voice": "m",
+"kind": "k",
+"word": "call",
+"phon": []
+},
+"393": {
+"text": "Put.",
+"voice": "f",
+"kind": "w",
+"word": "put",
+"phon": []
+},
+"394": {
+"text": "Put.",
+"voice": "m",
+"kind": "w",
+"word": "put",
+"phon": []
+},
+"395": {
+"text": "Where can I put this?",
+"voice": "f",
+"kind": "k",
+"word": "put",
+"phon": []
+},
+"396": {
+"text": "Put it here, please.",
+"voice": "m",
+"kind": "k",
+"word": "put",
+"phon": []
+},
+"397": {
+"text": "Other.",
+"voice": "f",
+"kind": "w",
+"word": "other",
+"phon": []
+},
+"398": {
+"text": "Other.",
+"voice": "m",
+"kind": "w",
+"word": "other",
+"phon": []
+},
+"399": {
+"text": "The other one, please.",
+"voice": "f",
+"kind": "k",
+"word": "other",
+"phon": []
+},
+"400": {
+"text": "It's on the other side.",
+"voice": "m",
+"kind": "k",
+"word": "other",
+"phon": []
+},
+"401": {
+"text": "Much.",
+"voice": "f",
+"kind": "w",
+"word": "much",
+"phon": []
+},
+"402": {
+"text": "Much.",
+"voice": "m",
+"kind": "w",
+"word": "much",
+"phon": []
+},
+"403": {
+"text": "How much does it cost?",
+"voice": "f",
+"kind": "k",
+"word": "much",
+"phon": []
+},
+"404": {
+"text": "That's too much.",
+"voice": "m",
+"kind": "k",
+"word": "much",
+"phon": []
+},
+"405": {
+"text": "Only.",
+"voice": "f",
+"kind": "w",
+"word": "only",
+"phon": []
+},
+"406": {
+"text": "Only.",
+"voice": "m",
+"kind": "w",
+"word": "only",
+"phon": []
+},
+"407": {
+"text": "Only one night.",
+"voice": "f",
+"kind": "k",
+"word": "only",
+"phon": []
+},
+"408": {
+"text": "I only have cash.",
+"voice": "m",
+"kind": "k",
+"word": "only",
+"phon": []
+},
+"409": {
+"text": "Day.",
+"voice": "f",
+"kind": "w",
+"word": "day",
+"phon": []
+},
+"410": {
+"text": "Day.",
+"voice": "m",
+"kind": "w",
+"word": "day",
+"phon": []
+},
+"411": {
+"text": "Have a nice day!",
+"voice": "f",
+"kind": "k",
+"word": "day",
+"phon": []
+},
+"412": {
+"text": "How many days?",
+"voice": "m",
+"kind": "k",
+"word": "day",
+"phon": []
+},
+"413": {
+"text": "Year.",
+"voice": "f",
+"kind": "w",
+"word": "year",
+"phon": []
+},
+"414": {
+"text": "Year.",
+"voice": "m",
+"kind": "w",
+"word": "year",
+"phon": []
+},
+"415": {
+"text": "I'm here for a year.",
+"voice": "f",
+"kind": "k",
+"word": "year",
+"phon": []
+},
+"416": {
+"text": "See you next year!",
+"voice": "m",
+"kind": "k",
+"word": "year",
+"phon": []
+},
+"417": {
+"text": "Try.",
+"voice": "f",
+"kind": "w",
+"word": "try",
+"phon": []
+},
+"418": {
+"text": "Try.",
+"voice": "m",
+"kind": "w",
+"word": "try",
+"phon": []
+},
+"419": {
+"text": "Can I try it on?",
+"voice": "f",
+"kind": "k",
+"word": "try",
+"phon": []
+},
+"420": {
+"text": "Let me try.",
+"voice": "m",
+"kind": "k",
+"word": "try",
+"phon": []
+},
+"421": {
+"text": "Off.",
+"voice": "f",
+"kind": "w",
+"word": "off",
+"phon": []
+},
+"422": {
+"text": "Off.",
+"voice": "m",
+"kind": "w",
+"word": "off",
+"phon": []
+},
+"423": {
+"text": "Where do I get off?",
+"voice": "f",
+"kind": "k",
+"word": "off",
+"phon": []
+},
+"424": {
+"text": "Turn it off, please.",
+"voice": "m",
+"kind": "k",
+"word": "off",
+"phon": []
+},
+"425": {
+"text": "Find.",
+"voice": "f",
+"kind": "w",
+"word": "find",
+"phon": []
+},
+"426": {
+"text": "Find.",
+"voice": "m",
+"kind": "w",
+"word": "find",
+"phon": []
+},
+"427": {
+"text": "I can't find my passport.",
+"voice": "f",
+"kind": "k",
+"word": "find",
+"phon": []
+},
+"428": {
+"text": "Where can I find a pharmacy?",
+"voice": "m",
+"kind": "k",
+"word": "find",
+"phon": []
+},
+"429": {
+"text": "Use.",
+"voice": "f",
+"kind": "w",
+"word": "use",
+"phon": [
+[
+"jˈuːs",
+"jˈuːz"
+]
+]
+},
+"430": {
+"text": "Use.",
+"voice": "m",
+"kind": "w",
+"word": "use",
+"phon": [
+[
+"jˈuːs",
+"jˈuːz"
+]
+]
+},
+"431": {
+"text": "Can I use the bathroom?",
+"voice": "f",
+"kind": "k",
+"word": "use",
+"phon": []
+},
+"432": {
+"text": "How do I use this?",
+"voice": "m",
+"kind": "k",
+"word": "use",
+"phon": []
+},
+"433": {
+"text": "Never.",
+"voice": "f",
+"kind": "w",
+"word": "never",
+"phon": []
+},
+"434": {
+"text": "Never.",
+"voice": "m",
+"kind": "w",
+"word": "never",
+"phon": []
+},
+"435": {
+"text": "Never mind.",
+"voice": "f",
+"kind": "k",
+"word": "never",
+"phon": []
+},
+"436": {
+"text": "I've never been here.",
+"voice": "m",
+"kind": "k",
+"word": "never",
+"phon": []
+},
+"437": {
+"text": "Five.",
+"voice": "f",
+"kind": "w",
+"word": "five",
+"phon": []
+},
+"438": {
+"text": "Five.",
+"voice": "m",
+"kind": "w",
+"word": "five",
+"phon": []
+},
+"439": {
+"text": "Give me five minutes.",
+"voice": "f",
+"kind": "k",
+"word": "five",
+"phon": []
+},
+"440": {
+"text": "It's five dollars.",
+"voice": "m",
+"kind": "k",
+"word": "five",
+"phon": []
+},
+"441": {
+"text": "Thank.",
+"voice": "f",
+"kind": "w",
+"word": "thank",
+"phon": []
+},
+"442": {
+"text": "Thank.",
+"voice": "m",
+"kind": "w",
+"word": "thank",
+"phon": []
+},
+"443": {
+"text": "Thank you for your help.",
+"voice": "f",
+"kind": "k",
+"word": "thank",
+"phon": []
+},
+"444": {
+"text": "No, thanks.",
+"voice": "m",
+"kind": "k",
+"word": "thank",
+"phon": []
+},
+"445": {
+"text": "Into.",
+"voice": "f",
+"kind": "w",
+"word": "into",
+"phon": []
+},
+"446": {
+"text": "Into.",
+"voice": "m",
+"kind": "w",
+"word": "into",
+"phon": []
+},
+"447": {
+"text": "Get into the car.",
+"voice": "f",
+"kind": "k",
+"word": "into",
+"phon": []
+},
+"448": {
+"text": "Can I change this into dollars?",
+"voice": "m",
+"kind": "k",
+"word": "into",
+"phon": []
+},
+"449": {
+"text": "Four.",
+"voice": "f",
+"kind": "w",
+"word": "four",
+"phon": []
+},
+"450": {
+"text": "Four.",
+"voice": "m",
+"kind": "w",
+"word": "four",
+"phon": []
+},
+"451": {
+"text": "It takes four hours.",
+"voice": "f",
+"kind": "k",
+"word": "four",
+"phon": []
+},
+"452": {
+"text": "Is this gate four?",
+"voice": "m",
+"kind": "k",
+"word": "four",
+"phon": []
+},
+"453": {
+"text": "First.",
+"voice": "f",
+"kind": "w",
+"word": "first",
+"phon": []
+},
+"454": {
+"text": "First.",
+"voice": "m",
+"kind": "w",
+"word": "first",
+"phon": []
+},
+"455": {
+"text": "It's my first time here.",
+"voice": "f",
+"kind": "k",
+"word": "first",
+"phon": []
+},
+"456": {
+"text": "You go first.",
+"voice": "m",
+"kind": "k",
+"word": "first",
+"phon": []
+},
+"457": {
+"text": "Even.",
+"voice": "f",
+"kind": "w",
+"word": "even",
+"phon": []
+},
+"458": {
+"text": "Even.",
+"voice": "m",
+"kind": "w",
+"word": "even",
+"phon": []
+},
+"459": {
+"text": "It's even better.",
+"voice": "f",
+"kind": "k",
+"word": "even",
+"phon": []
+},
+"460": {
+"text": "I don't even know.",
+"voice": "m",
+"kind": "k",
+"word": "even",
+"phon": []
+},
+"461": {
+"text": "Anything.",
+"voice": "f",
+"kind": "w",
+"word": "anything",
+"phon": []
+},
+"462": {
+"text": "Anything.",
+"voice": "m",
+"kind": "w",
+"word": "anything",
+"phon": []
+},
+"463": {
+"text": "Anything else?",
+"voice": "f",
+"kind": "k",
+"word": "anything",
+"phon": []
+},
+"464": {
+"text": "I don't need anything.",
+"voice": "m",
+"kind": "k",
+"word": "anything",
+"phon": []
+},
+"465": {
+"text": "Feel.",
+"voice": "f",
+"kind": "w",
+"word": "feel",
+"phon": []
+},
+"466": {
+"text": "Feel.",
+"voice": "m",
+"kind": "w",
+"word": "feel",
+"phon": []
+},
+"467": {
+"text": "I feel sick.",
+"voice": "f",
+"kind": "k",
+"word": "feel",
+"phon": []
+},
+"468": {
+"text": "How are you feeling?",
+"voice": "m",
+"kind": "k",
+"word": "feel",
+"phon": []
+},
+"469": {
+"text": "Sure.",
+"voice": "f",
+"kind": "w",
+"word": "sure",
+"phon": []
+},
+"470": {
+"text": "Sure.",
+"voice": "m",
+"kind": "w",
+"word": "sure",
+"phon": []
+},
+"471": {
+"text": "I'm not sure.",
+"voice": "f",
+"kind": "k",
+"word": "sure",
+"phon": []
+},
+"472": {
+"text": "Sure, no problem.",
+"voice": "m",
+"kind": "k",
+"word": "sure",
+"phon": []
+},
+"473": {
+"text": "Than.",
+"voice": "f",
+"kind": "w",
+"word": "than",
+"phon": [
+[
+"ðɐn",
+"ðˈæn"
+]
+]
+},
+"474": {
+"text": "Than.",
+"voice": "m",
+"kind": "w",
+"word": "than",
+"phon": [
+[
+"ðɐn",
+"ðˈæn"
+]
+]
+},
+"475": {
+"text": "Better than nothing.",
+"voice": "f",
+"kind": "k",
+"word": "than",
+"phon": []
+},
+"476": {
+"text": "It's cheaper than a taxi.",
+"voice": "m",
+"kind": "k",
+"word": "than",
+"phon": [
+[
+"ðˌænə",
+"ðən ɐ"
+]
+]
+},
+"477": {
+"text": "Still.",
+"voice": "f",
+"kind": "w",
+"word": "still",
+"phon": []
+},
+"478": {
+"text": "Still.",
+"voice": "m",
+"kind": "w",
+"word": "still",
+"phon": []
+},
+"479": {
+"text": "I'm still waiting.",
+"voice": "f",
+"kind": "k",
+"word": "still",
+"phon": []
+},
+"480": {
+"text": "Still water, please.",
+"voice": "m",
+"kind": "k",
+"word": "still",
+"phon": []
 }
 }
 }

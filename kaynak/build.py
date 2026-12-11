@@ -89,7 +89,9 @@ def main():
     texts = [e.replace('[', '').replace(']', '') for w in order for e, t, a in K[w]['kal']]
     if len(texts) != len(set(texts)): die('aynı kalıp iki kez: %s' % [x for x in texts if texts.count(x) > 1])
     for k in PHON:
-        if k not in texts: die('PHON anahtarı hiçbir kalıpla eşleşmiyor: ' + k)
+        if k.startswith('w:'):      # kelimenin kendi kaydı (kadın + erkek), ör. 'w:use' (Gün 7–8'de eklendi)
+            if k[2:] not in K: die('PHON kelime anahtarı içerikte yok: ' + k)
+        elif k not in texts: die('PHON anahtarı hiçbir kalıpla eşleşmiyor: ' + k)
 
     # ---- ses numaraları ----
     amp = HERE + '/audiomap.json'
@@ -105,8 +107,9 @@ def main():
         c = K[w]; o = oku(w); x = BYW[w]
         af = num('w:%s:f' % w); am = num('w:%s:m' % w)
         say = w if w == 'I' else w[0].upper() + w[1:]
-        clips[str(af)] = {'text': say + '.', 'voice': 'f', 'kind': 'w', 'word': w, 'phon': []}
-        clips[str(am)] = {'text': say + '.', 'voice': 'm', 'kind': 'w', 'word': w, 'phon': []}
+        wp = PHON.get('w:' + w, [])
+        clips[str(af)] = {'text': say + '.', 'voice': 'f', 'kind': 'w', 'word': w, 'phon': wp}
+        clips[str(am)] = {'text': say + '.', 'voice': 'm', 'kind': 'w', 'word': w, 'phon': wp}
         ks = []
         for e, t, alt in c['kal']:
             full = e.replace('[', '').replace(']', '')

@@ -49,6 +49,9 @@ Kalıp kuralları (öğretmen gözüyle):
   biçimlerinden seç; yoksa motor seçeneği atar ve soru düşebilir.
 - Ses motorunun yanlış okuduğu eş yazımlı kelime (live, use, close, read, excuse, minute…) kalıpta geçerse `PHON` sözlüğüne düzeltme yaz
   (dosyanın sonundaki örneğe bak) ve `python3 -c "import sys;sys.path.insert(0,'kaynak');import gen;print(gen.phon_final('...',[]))"` ile fonemlere bak.
+- Kelimenin **kendi kaydı** yanlış okunuyorsa (okunus.json `isaret`: "PHON düzeltmesi gerekir" / "kelime sesi güçlü biçimle üretilmeli")
+  anahtar `'w:<kelime>'` olur, kadın ve erkek kaydına uygulanır (Gün 7–8: `'w:use'`, `'w:than'`; gun07_08.py sonu). gen.py düzeltilmiş
+  okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Sıradaki işaretli kelimeler: live, close, worry, thirteen–nineteen (bonus).
 
 **İkinci okuma** (ayrı bir geçiş, bitirmeden önce): her anlam doğru ve en sık anlam mı; kalıp doğal mı, Türkçesi doğru mu; her yanlış
 seçenek gerçekten yanlış mı. Bulduklarını düzelt, sayısını rapora yaz.
@@ -71,8 +74,10 @@ node kaynak/motortest.js         # "0 hata"
 python3 kaynak/uitest.py --shots # "HATA YOK" (390 + 360 px, bütün soru türleri; 50 kelimeyi geçince 1. sınavı ekrandan çözer)
 python3 kaynak/offtest.py        # "HEPSİ TAMAM"
 python3 kaynak/gecistest.py      # "HEPSİ TAMAM" — eski sürümdeki telefonun yeni sürüme geçişi (commit'ten ÖNCE çalıştır)
+python3 kaynak/yenikart.py 121 150 lot …   # "HATA YOK" — yeni kelimeler ekranda (ders kartları, Kelimelerim kartları, her yeni kelimeye boşluk sorusu)
 ```
-Ekran görüntülerinden (/home/claude/work/shots) yeni kelimelerin kartlarından en az ikisine bak.
+uitest.py ~70 kelimeye kadar ilerler; yeni günlerin kartları orada çıkmaz. Bu yüzden `yenikart.py` (Gün 7–8'de eklendi): ilk iki sayı yeni
+kelimelerin sıra aralığı, ardından ekran görüntüsü alınacak kelimeler. Görüntüler `/home/claude/work/shots/yeni_*.png`; en az ikisine bak.
 
 ## 6. Yayın (aynı link kalır)
 Claude bağlantısını **güncelle**, yeni bağlantı açma: artifact slug `ac758f9b-ff4b-456b-85ca-24eb014e2ef0`.
@@ -102,3 +107,9 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   kayıtlarda 1 şüpheli (279 "What do you mean?") PHON ile düzeltildi → şüpheli 0. Eski kayıtlarda 2 şüpheli var, dokunulmadı:
   47 "Where are we?" (0,51) ve 129 "One." (0,23) — istenirse ayrı bir sohbette dinlenip yenilenebilir (numara aynı kalır, ilerleme bozulmaz).
   Bütün denemeler geçti. gh-pages ve Claude bağlantısı güncellendi (derleme kb-427a26e1ca); canlı sitede sw.js sürümü ve a/360.mp3 doğrulandı.
+- 11 Aralık 2026 — Gün 7–8 (91–120. kelimeler), 120 yeni kayıt (361–480; 107'si ilk denemede, 13'ü taşıyıcı cümleden kesme ya da başka
+  hızla; takılan 0, fonem uyuşmayan 0, tıslama şüphelisi 0). İkinci okumada 4 düzeltme. Kelimenin kendi kaydı için PHON (`'w:<kelime>'`,
+  build.py + gen.py): use → /juːz/, than → /ðæn/; "It's cheaper than a taxi." zayıf than ile. Yeni `kaynak/yenikart.py` (yeni kelimelerin
+  ders kartı, Kelimelerim kartı ve her birine ekranda boşluk sorusu; 390 + 360 px). Bütün denemeler geçti. gh-pages ve Claude bağlantısı
+  güncellendi (derleme kb-0ab612b0cd); canlı sitede sw.js sürümü ve a/480.mp3 doğrulandı (WebFetch önbelleği eski kopya veriyor;
+  adres sonuna ?v=<sürüm> eklenerek okundu — çalışma ortamının kabuğundan github.io'ya erişim yok).

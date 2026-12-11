@@ -3,7 +3,7 @@
 Konuşmada en çok kullanılan 450 İngilizce kelime: sesli, okunuşlu, kalıp içinde ve aralıklı tekrarla.
 Yurt dışına gidecek, İngilizcesi sıfır ya da çok az olanlar için telefon uygulaması.
 
-- Adres: https://ahmet571-es.github.io/kelime-bavulu/ (deneme sürümü: şimdilik ilk 90 kelime, Gün 1–6)
+- Adres: https://ahmet571-es.github.io/kelime-bavulu/ (deneme sürümü: şimdilik ilk 120 kelime, Gün 1–8)
 - Plan ve durum: [PLAN.md](PLAN.md)
 - 450 kelime, 30 gün, okunuşlarıyla: [LISTE.md](LISTE.md)
 - Liste nasıl seçildi: [KAYNAK.md](KAYNAK.md)
