@@ -134,7 +134,7 @@ Kurulum: `pip install --break-system-packages cmudict kokoro-onnx` (kokoro-onnx 
   `CIKAR_BICIM` (left ≠ leave, won → will, better/best yalnız good), `SIMGE` (sayılar, dollar, percent: SUBTLEX rakamları
   saymamış → iki sıradan iyisi), `OZEL_PAY` + `GUVENSIZ_NGSL` ('cause = because: cause'a yalnız çekim oranı kadar, NGSL sırası
   kullanılmaz), `EK_ADAY` (oh, hey, hello, hi, bye: yalnız SUBTLEX sırası).
-- Sınama: `python3 kaynak/liste.py --test` (uydurma küçük dosyalarla 25 denetim; hepsi geçti).
+- Sınama: `python3 kaynak/liste.py --test` (uydurma küçük dosyalarla 26 denetim; hepsi geçti).
 - `kaynak/liste_md.py` → `LISTE.md` (30 gün + bonus; okunuş, IPA, notlar). Liste ya da okunuş değişince yeniden çalıştırılır.
 
 **`kaynak/okunus.py`** — her kelime için Türkçe harfli okunuş, IPA, uyarılar.
@@ -430,5 +430,5 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   NGSL'nin ünlem almaması (oh, hey, hello, hi, bye film sırasıyla eklendi — hepsi listeye girdi). Sonuç: 719 aday → 450 kelime;
   kapsama ~%80 (filmler) / ~%78 (NGSL). Okunuş: 450 kelimede 14 işaret, hepsi karara bağlandı; ses motorunun -teen'li sayıları
   ilk heceden vurguladığı ve worry'yi İngiliz okuduğu yakalandı (PHON listesine girdi). Mehmet, 450'nin dışında üç bonus bölüm
-  seçti: eksik sayılar, günler, aylar (30 kelime). Denemeler: liste.py 25/25, okunus.py 52/52.
+  seçti: eksik sayılar, günler, aylar (30 kelime). Denemeler: liste.py 26/26, okunus.py 52/52.
   **Sıradaki iş: Aşama 2.**
