@@ -15,6 +15,9 @@ ERKEK = 'am_michael'      # erkek ses (Aşama 2'de konuşma tanıma denemesiyle 
 SITE = 'https://ahmet571-es.github.io/kelime-bavulu/'
 TITLE = 'Kelime Bavulu'
 DESC = 'Konuşmada en çok kullanılan 450 İngilizce kelime — sesli, Türkçe okunuşlu, aralıklı tekrarla. Ücretsiz, internetsiz de çalışır.'
+SEARCH = ('Kelime Bavulu, İngilizce konuşmada en sık kullanılan kelimeleri sesli kartlar ve kısa sorularla ezberleten bir telefon uygulaması. '
+          'Her gün yeni kelimeler ve aralıklı tekrar; Türkçe harflerle okunuş, dinleme, boşluk doldurma ve harflerden dizme soruları. '
+          'Turuncu bavul simgeli, sayaçlı ve puanlı bir kelime kartı (flashcard) uygulaması.')
 WARN_ORDER = ['θ', 'ð', 'w', 'æ', 'r', 'ŋ', 't']      # bir kartta en çok iki uyarı; önem sırası (PLAN 4.1)
 
 def die(msg): print('HATA:', msg); sys.exit(1)
@@ -135,12 +138,12 @@ def main():
     og = ('<meta property="og:type" content="website">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
           '<meta property="og:url" content="%s">\n<meta property="og:image" content="%skapak.jpg">\n<meta property="og:image:width" content="1200">\n'
           '<meta property="og:image:height" content="630">\n<meta property="og:locale" content="tr_TR">\n<meta name="twitter:card" content="summary_large_image">\n') % (TITLE, html.escape(DESC), SITE, SITE)
-    page = ('<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-            '<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#1f3a5f">\n<link rel="manifest" href="manifest.json">\n'
+    page = ('<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<title>%s</title>\n<meta name="claude:search" content="%s">\n<meta name="description" content="%s">\n<meta name="theme-color" content="#1f3a5f">\n<link rel="manifest" href="manifest.json">\n'
             '<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
             '<meta name="apple-mobile-web-app-title" content="Kelime Bavulu">\n%s<style>\n%s</style>\n</head>\n<body>\n<div id="app"><p style="padding:20px">Yükleniyor…</p></div>\n'
             '<noscript><p style="padding:20px">Kelime Bavulu için tarayıcıda JavaScript açık olmalı.</p></noscript>\n<script>\n%s\n</script>\n</body>\n</html>\n') % (
-            TITLE, html.escape(DESC), og, open(HERE + '/style.css').read(), js)
+            TITLE, html.escape(SEARCH), html.escape(DESC), og, open(HERE + '/style.css').read(), js)
     open(ROOT + '/index.html', 'w').write(page)
     h = hashlib.sha256(page.encode()).hexdigest()[:10]
     sw = open(HERE + '/sw.js').read()

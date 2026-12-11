@@ -429,7 +429,7 @@ function vBackup(){
 /* ---------- Araçlar ---------- */
 function vTools(){
   let h = `<div class="bk"><button class="x" data-act="go" data-v="home" aria-label="Geri">←</button><h2>Araçlar</h2></div>`;
-  h += vOffline(false) || (WEB ? "" : `<section class="panel"><div class="lh">İnternetsiz kullanım</div><p class="foot">Sesleri telefona indirmek yalnız uygulamanın kendi adresinde (ahmet571-es.github.io/kelime-bavulu) açıldığında çalışır.</p></section>`);
+  h += vOffline(false) || (WEB ? "" : `<section class="panel"><div class="lh">İnternetsiz kullanım</div><p class="foot">Bu bağlantıda sesler internetten çalınır. Sesleri telefona indirip internetsiz kullanma, uygulamanın kendi sitesi yayına girince açılacak.</p></section>`);
   h += vBackup();
   h += `<section class="panel"><div class="lh">Ana ekrana ekle</div>`
     + (STANDALONE ? `<p class="lead">✓ Uygulama ana ekranından açılmış.</p>`
