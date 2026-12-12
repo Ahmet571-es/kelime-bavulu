@@ -348,6 +348,11 @@ Mehmet uygulamayı kullandı, eski günlük dersi kullanışlı bulmadı; seviye
   (seçenekler: turun kelimeleri + daha önce öğrenilmiş, sesi benzeyen bir kelime) ve tür 6 "kelimeyi gör, okunuşu bul" (tuzaklar:
   kelimenin harf harf Türkçe okunuşu — worry → "vori", know → "knov" — ve okunuşu benzeyen kelimeler). Sesteş kelimeler (to / two /
   too, and / end …) bu iki soruda birbirine seçenek olmaz.
+- **Birikimli tekrar** (Mehmet'in isteği, 12 Aralık 2026 öğleden sonra: "seviyenin içinde önceki turların kelimeleri de gelsin"):
+  2. turdan itibaren eşleştirme 3 yeni + **önceki turlardan 3 kelime** (6'lı). Seçim: bu derste eski kelime olarak en az gelmiş olanlar,
+  eşitlikte bu derste yanlış yapılanlar, sonra en eski tur; Türkçesi çok yakın (kar) kelime aynı eşleştirmeye girmez. Sonuç: 1–4.
+  turların kelimeleri seviye içinde en az bir kez geri gelir (motortest: %99; kar yüzünden ertelenen birkaç kelime hariç), 5. turun
+  kelimeleri seviye sonu tekrarında ve ertesi gün günlük tekrarda. Seviye ~2 dakika uzadı (yaklaşık 12 dakika).
 - Yanlış yapılan kelime **turun sonunda bir kez daha** sorulur (eşleştirme yanlışı Türkçeden seçme sorusuyla); aynı turda ikinci kez eklenmez.
 - Seviye bitince **isteğe bağlı "15 kelimeyi tekrar et"**: 5'lik eşleştirme + 5 karışık soru (Türkçeden seçme, ses, boşluk, okunuş,
   anlam), üç bölüm. Ya da "Tekrarı atla, sonraki seviyeye geç".
@@ -465,3 +470,5 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   kullanışlı bulmadı; seviye seviye, 3 kelimede bir test ve eşleştirme, seviye sonu isteğe bağlı tekrar istedi. Seçimleri: telaffuz sorusu
   sırayla ses / okunuş, seviyeler sırayla açılır, günlük tekrar ayrı düğme olarak kalır, günde istediği kadar seviye. Bölüm 6.8'e yazıldı;
   motor.js, app.js, style.css ve bütün denemeler (motortest, uitest, yenikart, gecistest, offtest) buna göre değişti.
+- **12 Aralık 2026 — Birikimli tekrar.** Mehmet "tamamen ezber odaklı" olmasını, seviye içinde önceki turların kelimelerinin de
+  gelmesini istedi. 2. turdan itibaren eşleştirmeye önceki turlardan 3 kelime eklendi (bölüm 6.8).

@@ -52,7 +52,7 @@ with sync_playwright() as p:
             else if (i < 100) { s.b = 1; s.d = [T - 2]; s.due = T; } });
         KB.S.xp = 1234; localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""")
     before = json.loads(pg.evaluate("localStorage.getItem('kelime-bavulu-v1')")); c0 = pg.evaluate('KB.M.counts()')
-    ok(c0['avail'] == len(OD['W']) and c0['intro'] == 104 and 'lv' not in before, 'eski sürümde %d kelime, 104 kelimeye başlanmış, seviye kaydı yok' % len(OD['W']), {k: c0[k] for k in ('avail', 'intro', 'mem')})
+    ok(c0['avail'] == len(OD['W']) and c0['intro'] == 104 and not before.get('lv'), 'eski sürümde %d kelime, 104 kelimeye başlanmış, seviye kaydı yok (ya da boş)' % len(OD['W']), {k: c0[k] for k in ('avail', 'intro', 'mem')})
     # yayın: yeni derleme sunucuya konur
     shutil.copy(ROOT + '/manifest.json', SITE + '/manifest.json')
     for f in glob.glob(ROOT + '/a/*.mp3'): shutil.copy(f, SITE + '/a/')

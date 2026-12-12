@@ -204,3 +204,7 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   100 kelimelik kullanıcı Seviye 7 Tur 4'ten devam), offtest, claudetest. Yeni kelime ve ses yok (330 kelime, 1320 ses aynı).
   Yayın: gh-pages (yalnız index.html + sw.js, derleme kb-0309b080f2; canlı sw.js'de doğrulandı), Claude bağlantısı yalnız index.html ile
   güncellendi (patch; 22 gün paketi aynen duruyor, sha256 yereldekiyle aynı). Gerçek telefonda denenmedi.
+- 12 Aralık 2026 (akşamüstü) — **Birikimli tekrar.** Mehmet seviye içinde önceki turların kelimelerinin de gelmesini istedi: 2. turdan
+  itibaren eşleştirme 3 yeni + önceki turlardan 3 kelime (en az tekrar edilmiş önce, eşitlikte yanlışlar; kar çakışması yok). motortest
+  269.673 denetim 0 hata (seviye içinde geri gelme %99), uitest, yenikart 301–330, gecistest (önceki seviye sürümü → yeni), offtest,
+  claudetest geçti; 6'lı eşleştirme 360 px'te ekran görüntüsüyle bakıldı. Gerçek telefonda denenmedi.

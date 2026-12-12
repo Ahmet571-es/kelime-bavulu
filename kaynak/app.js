@@ -92,7 +92,7 @@ function vHome(){
   h += `<section class="stats"><div><span class="ic">🔥</span><b>${sk}</b><small>gün seri</small></div><div><span class="ic">⭐</span><b>${fmt(S.xp)}</b><small>puan</small></div>`
     + `<div class="goal">${ring(fr)}<small>${done ? "Hedef tamam" : "Günlük hedef"}</small></div></section>`;
   if (cur) {
-    h += `<button class="main" data-act="lv" data-k="${cur.key}"><span>${esc(cur.ad)}</span><small>${cur.r ? `Kaldığın yerden devam · Tur ${cur.r + 1} / ${cur.R}` : `${cur.ws.length} yeni kelime · yaklaşık 10 dakika`}</small></button>`
+    h += `<button class="main" data-act="lv" data-k="${cur.key}"><span>${esc(cur.ad)}</span><small>${cur.r ? `Kaldığın yerden devam · Tur ${cur.r + 1} / ${cur.R}` : `${cur.ws.length} yeni kelime · yaklaşık 12 dakika`}</small></button>`
       + `<p class="goalnote">${done ? "✓ Bugünün hedefi tamam. İstersen devam et." : "Bugünün hedefi: 1 seviye"}</p>`;
   } else h += `<div class="donebox"><b>✓ Hazır olan ${ready.length} seviyenin hepsini bitirdin</b><span>Yeni seviyeler sırayla eklenecek. O zamana kadar günlük tekrarı yap.</span></div>`;
   if (t.rev.length) h += `<button class="revbtn" data-act="start" data-k="gun"><b>🔁 Günlük tekrar</b><small>${t.rev.length} kelime · yaklaşık ${Math.max(1, Math.round(t.sec / 60))} dakika</small></button>`;
@@ -176,7 +176,8 @@ const rtag = it => L && it && it.r !== undefined && (L.kind === "lv" || L.kind =
 /* eşleştirme: soldaki İngilizceye, sonra sağdaki Türkçesine dokunulur; yanlış çift kırmızı yanıp söner */
 function vMatch(it){
   const q = Q, n = q.ws.length, good = n - q.bad.size;
-  let h = `<div class="q"><div class="ql">${rtag(it)}Eşleştir</div><p class="mhint">${A ? "Bitti." : "İngilizce kelimeye dokun, sonra Türkçesine."}</p><div class="match"><div class="mc">`
+  const hint = q.old && q.old.length ? `Bu turun ${q.nw} kelimesi + önceki turlardan ${q.old.length} kelime. İngilizceye dokun, sonra Türkçesine.` : "İngilizce kelimeye dokun, sonra Türkçesine.";
+  let h = `<div class="q"><div class="ql">${rtag(it)}Eşleştir</div><p class="mhint">${A ? "Bitti." : hint}</p><div class="match"><div class="mc">`
     + q.L.map((x, i) => { const d = q.ok.has(x.w); return `<button class="mb en${d ? " done" : q.sl === i ? " sel" : q.fl && q.fl[0] === i ? " wrong" : ""}" data-act="ml" data-i="${i}"${d || A ? " disabled" : ""}>${esc(x.w)}</button>`; }).join("")
     + `</div><div class="mc">`
     + q.R.map((o, i) => { const d = q.ok.has(o.w); return `<button class="mb tr${d ? " done" : q.sr === i ? " sel" : q.fl && q.fl[1] === i ? " wrong" : ""}" data-act="mr" data-i="${i}"${d || A ? " disabled" : ""}>${esc(o.x)}</button>`; }).join("")
@@ -218,7 +219,7 @@ function showItem(){
   if (!it) return endLesson();
   const k0 = L.k, L0 = L, still = () => L === L0 && L.k === k0 && view === "run";      /* gecikmeli ses, kişi o arada ilerlediyse çalmaz */
   if (it.k === "card") { M.introduce(it.w); persist(); view = "run"; draw(true); setTimeout(() => { if (still()) play(it.w.af); }, 250); return; }
-  if (it.k === "m") { Q = Object.assign(M.matchQ(it), {sl: -1, sr: -1, ok: new Set(), bad: new Set(), fl: null}); view = "run"; draw(true); return; }
+  if (it.k === "m") { Q = Object.assign(M.matchQ(it, L), {sl: -1, sr: -1, ok: new Set(), bad: new Set(), fl: null}); view = "run"; draw(true); return; }
   Q = M.question(it); if (Q.t === 33) Q.built = [];
   view = "run"; draw(true);
   const n = Q.say; if (n) setTimeout(() => { if (still() && !A) play(n); }, 250);
@@ -304,7 +305,7 @@ function vExRes(){
 function vWords(){
   const c = M.counts(), LS = M.levels();
   let h = `<div class="bk"><button class="x" data-act="go" data-v="home" aria-label="Geri">←</button><h2>Seviyeler</h2></div>`
-    + `<p class="foot">Her seviye 15 kelime: 3'er kelimelik 5 tur (kartlar, telaffuz soruları, eşleştirme). Bir seviye bitince sıradaki açılır. Bitirdiğin seviyeyi istediğin zaman tekrar edebilir ya da baştan yapabilirsin.</p>`
+    + `<p class="foot">Her seviye 15 kelime: 3'er kelimelik 5 tur (kartlar, telaffuz soruları, eşleştirme; 2. turdan itibaren önceki turların kelimeleri de eşleştirmeye karışır). Bir seviye bitince sıradaki açılır. Bitirdiğin seviyeyi istediğin zaman tekrar edebilir ya da baştan yapabilirsin.</p>`
     + `<div class="legend"><span class="ch ezber">ezberlendi</span><span class="ch ogren">öğreniliyor</span><span class="ch yok">başlanmadı</span><span class="ch lock">yakında</span></div>`
     + `<p class="foot">Ezberlenen <b>${c.mem}</b> · öğreniliyor <b>${c.intro - c.mem}</b> · hazır <b>${c.avail}</b> / ${c.N}. Bir kelimeye dokununca kartı açılır.</p>`;
   LS.filter(l => !l.bonus).forEach(l => {
@@ -509,7 +510,7 @@ function vTools(){
 function vHow(){
   return `<div class="bk"><button class="x" data-act="go" data-v="tools" aria-label="Geri">←</button><h2>Nasıl çalışır?</h2></div>`
   + `<section class="panel prose"><div class="lh">Hangi kelimeler?</div><p>İngilizce konuşmada en sık geçen 450 kelime. İki kaynak birlikte kullanıldı: gerçek, senaryosuz konuşmalardan çıkarılmış <b>NGSL-Spoken 1.2</b> ve 51 milyon kelimelik Amerikan film ve dizi altyazısından çıkarılmış <b>SUBTLEX-US</b>. Bir kelimenin iki listedeki sırasının ortalaması alındı. Bu 450 kelime, gündelik konuşmada geçen kelimelerin yaklaşık %80'ini oluşturur. 30 seviyeye bölündü, en sık olanlar önce gelir.</p></section>`
-  + `<section class="panel prose"><div class="lh">Seviyeler</div><p>Her seviye 15 kelime ve 3'er kelimelik 5 turdan oluşur. Her turda önce 3 kelimenin kartını görürsün (anlamı, okunuşu, sesi, kalıpları). Sonra her kelimeye bir telaffuz sorusu gelir: sırayla ya sesi dinleyip kelimeyi bulursun ya da kelimeyi görüp doğru okunuşunu seçersin. En sonda 3 kelimeyi Türkçeleriyle eşleştirirsin. Yanlış yaptığın kelime turun sonunda bir kez daha sorulur.</p><p>Seviye bitince istersen 15 kelimeyi bir kez daha tekrar edersin (eşleştirme ve karışık sorular), sonra sıradaki seviyeye geçersin. Seviyeler sırayla açılır. Günde istediğin kadar seviye yapabilirsin; günlük hedef 1 seviye.</p></section>`
+  + `<section class="panel prose"><div class="lh">Seviyeler</div><p>Her seviye 15 kelime ve 3'er kelimelik 5 turdan oluşur. Her turda önce 3 kelimenin kartını görürsün (anlamı, okunuşu, sesi, kalıpları). Sonra her kelimeye bir telaffuz sorusu gelir: sırayla ya sesi dinleyip kelimeyi bulursun ya da kelimeyi görüp doğru okunuşunu seçersin. En sonda kelimeleri Türkçeleriyle eşleştirirsin. 2. turdan itibaren bu eşleştirmeye önceki turlardan 3 kelime de karışır; böylece seviye boyunca eski kelimeler tekrar tekrar karşına çıkar. Yanlış yaptığın kelime turun sonunda bir kez daha sorulur.</p><p>Seviye bitince istersen 15 kelimeyi bir kez daha tekrar edersin (eşleştirme ve karışık sorular), sonra sıradaki seviyeye geçersin. Seviyeler sırayla açılır. Günde istediğin kadar seviye yapabilirsin; günlük hedef 1 seviye.</p></section>`
   + `<section class="panel prose"><div class="lh">Günlük tekrar</div><p>Seviyede öğrendiğin her kelime ertesi gün günlük tekrara girer. Ana ekrandaki “Günlük tekrar” yalnız zamanı gelen kelimeleri sorar, yeni kelime getirmez. Böylece eski kelimeler unutulmaz.</p></section>`
   + `<section class="panel prose"><div class="lh">Kutu sistemi (aralıklı tekrar)</div><p>Her kelime bir kutudadır. Doğru bildikçe bir üst kutuya çıkar ve daha seyrek sorulur: 1 gün, 2 gün, 4 gün, 7 gün, 14 gün, 30 gün sonra. Yanlış yaparsan aynı derste birkaç soru sonra yeniden sorulur ve ertesi gün yine gelir. Böylece her kelime tam unutulmaya başlarken karşına çıkar.</p></section>`
   + `<section class="panel prose"><div class="lh">Ne zaman “ezberlendi” sayılır?</div><p>Şu dördü birlikte olunca:</p><ul><li>En az 3 farklı günde doğru bildin.</li><li>En az bir kez Türkçesini görüp İngilizcesini buldun.</li><li>En az bir kez sesini duyup doğru seçtin.</li><li>Son doğru cevabı en az 4 gün aradan sonra verdin (kalıcı hafıza).</li></ul><p>En erken yaklaşık bir hafta sürer. Ezberlenmiş bir kelimeyi yanlış bilirsen sayaç 1 düşer; yeniden ezberlenince geri sayılır. Sayaç her zaman o anki gerçeği gösterir.</p></section>`

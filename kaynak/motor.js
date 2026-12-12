@@ -1,8 +1,9 @@
 /* Kelime Bavulu — öğretim motoru (ekrandan bağımsız; tarayıcıda app.js, denemede node ile kaynak/motortest.js kullanır).
    PLAN.md bölüm 6: kutu sistemi, soru türleri, "ezberlendi" kuralı, sınavlar, puan / seri / rozet, bonus bölümler.
    SEVİYE DÜZENİ (12 Aralık 2026, Mehmet'in isteği; PLAN.md bölüm 6.8): yeni kelimeler yalnız seviyelerle gelir. Her seviye bir günün
-   15 kelimesi; 3'er kelimelik turlar: 3 kart → her kelimeye bir telaffuz sorusu (sırayla ses / okunuş) → 3'lü eşleştirme (İngilizce ↔
-   Türkçe). Yanlış yapılan kelime turun sonunda bir kez daha sorulur. Seviye sonunda isteğe bağlı "15 kelimeyi tekrar et". Seviyeler
+   15 kelimesi; 3'er kelimelik turlar: 3 kart → her kelimeye bir telaffuz sorusu (sırayla ses / okunuş) → eşleştirme (İngilizce ↔
+   Türkçe). 2. turdan itibaren eşleştirmeye önceki turlardan 3 kelime karışır (birikimli tekrar; o ana kadar en az tekrar edilmiş olanlar,
+   eşitlikte bu seviyede yanlış yapılanlar önce). Yanlış yapılan kelime turun sonunda bir kez daha sorulur. Seviye sonunda isteğe bağlı "15 kelimeyi tekrar et". Seviyeler
    sırayla açılır, günde istediği kadar seviye yapılır; günlük hedef 1 seviye. Eski günlük tekrar (kutu sistemi) "Günlük tekrar" olarak
    kaldı: yalnız zamanı gelen tekrarları sorar, yeni kelime getirmez. Eski sürümde başlanmış kelimelerden seviye ilerlemesi çıkarılır.
 
@@ -169,9 +170,9 @@ function Motor(D, S, opt) {
       if (ri < from) return;
       g.forEach((x, j) => items.push({k: "card", w: x, r: ri, j, n: g.length}));
       shuf(g).forEach(x => items.push({k: "q", w: x, ph: "lv", t: z++ % 2 ? 6 : 1, r: ri, pool: g}));
-      items.push({k: "m", ws: g, ph: "lv", r: ri});
+      items.push({k: "m", ws: g, ph: "lv", r: ri, prev: [].concat(...rs.slice(0, ri))});      /* prev: önceki turların kelimeleri (birikimli tekrar) */
     });
-    return Object.assign(base, {kind: "lv", items, replay, from, newN: rs.slice(from).reduce((a, g) => a + g.length, 0)});
+    return Object.assign(base, {kind: "lv", items, replay, from, oc: {}, bw: {}, newN: rs.slice(from).reduce((a, g) => a + g.length, 0)});
   }
   /* bir sonraki öğeye geç; seviyede tur bittiyse seviye kaydına yazılır */
   function next(L) {
@@ -195,18 +196,33 @@ function Motor(D, S, opt) {
     return {first, goal: goalDone(T), streak: streak(T), mem: c.mem + c.bonusMem - L.memo0, tomorrow: dueList(T + 1).length,
             next: lv.bonus ? null : current(), lv: levels().find(l => l.key === L.arg)};
   }
-  /* eşleştirme: soldaki İngilizce kelimeler, sağda karışık Türkçeleri */
-  function matchQ(it) {
-    const left = shuf(it.ws);
-    let right = shuf(it.ws);
+  /* birikimli tekrar: eşleştirmeye katılacak önceki tur kelimeleri (en çok OLD). Önce bu derste eski kelime olarak en az gelmiş olanlar,
+     eşitlikte bu derste yanlış yapılanlar, sonra en eski tur. Türkçesi çok yakın (kar) kelime aynı eşleştirmeye girmez. Bir kez seçilir. */
+  const OLD = 3;
+  function oldWords(L, it) {
+    if (it.all) return it.all.slice(it.ws.length);
+    const oc = (L && L.oc) || {}, bw = (L && L.bw) || {}, out = [], grp = it.ws.slice();
+    const kar = (a, b) => (a.x || []).indexOf(b.w) >= 0 || (b.x || []).indexOf(a.w) >= 0;
+    (it.prev || []).map((x, i) => [x, (oc[x.w] || 0) * 2 - (bw[x.w] ? 1 : 0), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).forEach(([x]) => {
+      if (out.length < OLD && !grp.some(y => kar(x, y))) { out.push(x); grp.push(x); }
+    });
+    out.forEach(x => { oc[x.w] = (oc[x.w] || 0) + 1; });
+    it.all = it.ws.concat(out);
+    return out;
+  }
+  /* eşleştirme: soldaki İngilizce kelimeler, sağda karışık Türkçeleri; 2. turdan itibaren önceki turlardan kelimeler de karışır */
+  function matchQ(it, L) {
+    const old = oldWords(L, it), all = it.ws.concat(old);
+    const left = shuf(all);
+    let right = shuf(all);
     if (right.length > 1 && right.every((x, i) => x === left[i])) right = right.slice(1).concat(right[0]);      /* hepsi karşı karşıya gelmesin */
     const tx = trList(right);
-    return {t: 7, ws: it.ws, L: left, R: right.map((x, i) => ({x: tx[i], w: x.w})), label: "Eşleştir"};
+    return {t: 7, ws: all, nw: it.ws.length, old, L: left, R: right.map((x, i) => ({x: tx[i], w: x.w})), label: "Eşleştir"};
   }
   /* eşleştirme bitince: ilk denemede doğru eşleşen kelime doğru, yanlış eşleştirilen yanlış sayılır */
   function answerMatch(L, it, bad) {
     let lost = false, got = false, bd = [];
-    it.ws.forEach(x => { const r = answer(L, {k: "q", w: x, ph: it.ph, r: it.r}, {t: 7}, !bad.has(x.w)); lost = lost || r.lost; got = got || r.got; bd = bd.concat(r.badges); });
+    (it.all || it.ws).forEach(x => { const r = answer(L, {k: "q", w: x, ph: it.ph, r: it.r}, {t: 7}, !bad.has(x.w)); lost = lost || r.lost; got = got || r.got; bd = bd.concat(r.badges); });
     return {lost, got, badges: bd};
   }
   /* aynı kelime art arda gelmesin */
@@ -360,7 +376,7 @@ function Motor(D, S, opt) {
       if (TR2EN_T[q.t]) s.t3 = 1;
       if (AUDIO_T[q.t]) s.au = 1;
       S.xp += it.ph === "ex" ? 20 : 10; L.xp += it.ph === "ex" ? 20 : 10; L.ok++;
-    } else L.bad++;
+    } else { L.bad++; if (L.bw) L.bw[x.w] = 1; }
     if (it.ph === "rev") {
       S.pl.rd = (S.pl.g === T ? S.pl.rd : 0) + 1;
       if (ok) { s.b = Math.min(6, s.b + 1); s.due = T + INT[s.b]; }
