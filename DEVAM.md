@@ -51,8 +51,8 @@ Kalıp kuralları (öğretmen gözüyle):
   (dosyanın sonundaki örneğe bak) ve `python3 -c "import sys;sys.path.insert(0,'kaynak');import gen;print(gen.phon_final('...',[]))"` ile fonemlere bak.
 - Kelimenin **kendi kaydı** yanlış okunuyorsa (okunus.json `isaret`: "PHON düzeltmesi gerekir" / "kelime sesi güçlü biçimle üretilmeli")
   anahtar `'w:<kelime>'` olur, kadın ve erkek kaydına uygulanır (Gün 7–8: `'w:use'`, `'w:than'`; gun07_08.py sonu). gen.py düzeltilmiş
-  okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Gün 11–12'de `'w:live'` eklendi (gun11_12.py sonu). Sıradaki işaretli kelimeler:
-  close, worry, thirteen–nineteen (bonus). (ɔɪ'li kelimeler — point, boy — için PHON gerekmez: gen.py Gün 13–14'ten beri denetimde
+  okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Gün 11–12'de `'w:live'`, Gün 19–20'de `'w:close'` eklendi (gun11_12.py,
+  gun19_20.py sonu). Sıradaki işaretli kelimeler: worry, thirteen–nineteen (bonus). (ɔɪ'li kelimeler — point, boy — için PHON gerekmez: gen.py Gün 13–14'ten beri denetimde
   oɪ kuralını uyguluyor.)
 
 **İkinci okuma** (ayrı bir geçiş, bitirmeden önce): her anlam doğru ve en sık anlam mı; kalıp doğal mı, Türkçesi doğru mu; her yanlış
@@ -167,3 +167,11 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   yenikart 241–270, claudetest). gh-pages güncellendi (derleme kb-3cbd7e7dcc); canlı sitede sw.js sürümü ve a/1080.mp3 doğrulandı
   (a/1081.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (22 dosya, p/g17–g18 eklendi; index.html ve yeni paketlerin
   sha256'sı yereldekiyle aynı).
+- 12 Aralık 2026 — Gün 19–20 (271–300. kelimeler), 120 yeni kayıt (1081–1200; 107'si ilk denemede (biri takılan kalıbın yerine yazılan yeni
+  kalıp), 11'i taşıyıcı cümleden kesilerek, 1'i (Set, kadın) başka hızla, 1'i (Pick, kadın) yeni yolla — 0,85–1,05 hızda tek başına "PEC" duyuluyor, yalnız taşıyıcıda tanınıyordu; gen.py'ye en sona noktasız 0,80 hız
+  eklendi, tek başına "pick" tanındı; hepsi tek başına konuşma tanımayla tanındı; takılan 0, fonem uyuşmayan 0, tıslama şüphelisi 0).
+  1 kalıp takıldı: "It's on this side." (konuşma tanıma üç hızda da, vurgulu this ile de "It's on the side.") → "Which side is it on?";
+  yayınlanmamış 1163 numarası yeni kalıba verildi (audiomap.json). İkinci okumada 4 düzeltme. PHON: `'w:close'` (klˈoʊs → klˈoʊz).
+  Bütün denemeler geçti (motortest 0 hata, uitest, offtest, gecistest, yenikart 271–300, claudetest). gh-pages güncellendi (derleme
+  kb-8b860e19a0); canlı sitede sw.js sürümü ve a/1200.mp3 doğrulandı (a/1201.mp3 yok → kıyas). Claude bağlantısı mode replace ile
+  güncellendi (24 dosya, p/g19–g20 eklendi; index.html ve yeni paketlerin sha256'sı yereldekiyle aynı).

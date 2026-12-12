@@ -99,6 +99,9 @@ def make(n, c, male):
     # Gün 17–18: noktasız hâl iki hızla daha (erkek "Speak." tek başına "speaker", "Once." "want" duyuluyordu; noktasız 1,05 / 0,88 hızda
     # tek başına doğru tanındı). Yine sona eklendi: önceki yollardan biriyle tanınan kayıtlar değişmez.
     if c['kind'] == 'w': plan += [('noktasız', .88, None), ('noktasız', 1.05, None)]
+    # Gün 19–20: noktasız hâl 0,80 hızla (kadın "Pick." 0,85–1,05 hızlarda tek başına "PEC" / "PEG" duyuluyordu, yalnız taşıyıcıda
+    # tanınıyordu; 0,80 hızda tek başına "pick" tanındı). Sona eklendi: önceki yollardan biriyle tanınan kayıtlar değişmez.
+    if c['kind'] == 'w': plan += [('noktasız', .80, None)]
     for how, sp, lead in plan:
         if how == 'vurgulu': x, sr = tts.synth(vph, voice=voice, speed=sp, phon=True)
         elif how == 'noktasız': x, sr = tts.synth(ph.rstrip('.!?'), voice=voice, speed=sp, phon=True)

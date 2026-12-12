@@ -7634,6 +7634,856 @@
 "kind": "k",
 "word": "once",
 "phon": []
+},
+"1081": {
+"text": "Eat.",
+"voice": "f",
+"kind": "w",
+"word": "eat",
+"phon": []
+},
+"1082": {
+"text": "Eat.",
+"voice": "m",
+"kind": "w",
+"word": "eat",
+"phon": []
+},
+"1083": {
+"text": "Let's get something to eat.",
+"voice": "f",
+"kind": "k",
+"word": "eat",
+"phon": []
+},
+"1084": {
+"text": "I don't eat pork.",
+"voice": "m",
+"kind": "k",
+"word": "eat",
+"phon": []
+},
+"1085": {
+"text": "Whatever.",
+"voice": "f",
+"kind": "w",
+"word": "whatever",
+"phon": []
+},
+"1086": {
+"text": "Whatever.",
+"voice": "m",
+"kind": "w",
+"word": "whatever",
+"phon": []
+},
+"1087": {
+"text": "Whatever you want.",
+"voice": "f",
+"kind": "k",
+"word": "whatever",
+"phon": []
+},
+"1088": {
+"text": "Whatever works for you.",
+"voice": "m",
+"kind": "k",
+"word": "whatever",
+"phon": []
+},
+"1089": {
+"text": "Hope.",
+"voice": "f",
+"kind": "w",
+"word": "hope",
+"phon": []
+},
+"1090": {
+"text": "Hope.",
+"voice": "m",
+"kind": "w",
+"word": "hope",
+"phon": []
+},
+"1091": {
+"text": "I hope so.",
+"voice": "f",
+"kind": "k",
+"word": "hope",
+"phon": []
+},
+"1092": {
+"text": "I hope you feel better soon.",
+"voice": "m",
+"kind": "k",
+"word": "hope",
+"phon": []
+},
+"1093": {
+"text": "Fine.",
+"voice": "f",
+"kind": "w",
+"word": "fine",
+"phon": []
+},
+"1094": {
+"text": "Fine.",
+"voice": "m",
+"kind": "w",
+"word": "fine",
+"phon": []
+},
+"1095": {
+"text": "That's fine.",
+"voice": "f",
+"kind": "k",
+"word": "fine",
+"phon": []
+},
+"1096": {
+"text": "How much is the fine?",
+"voice": "m",
+"kind": "k",
+"word": "fine",
+"phon": []
+},
+"1097": {
+"text": "Fifty.",
+"voice": "f",
+"kind": "w",
+"word": "fifty",
+"phon": []
+},
+"1098": {
+"text": "Fifty.",
+"voice": "m",
+"kind": "w",
+"word": "fifty",
+"phon": []
+},
+"1099": {
+"text": "It's fifty dollars.",
+"voice": "f",
+"kind": "k",
+"word": "fifty",
+"phon": []
+},
+"1100": {
+"text": "Fifty percent off.",
+"voice": "m",
+"kind": "k",
+"word": "fifty",
+"phon": []
+},
+"1101": {
+"text": "Month.",
+"voice": "f",
+"kind": "w",
+"word": "month",
+"phon": []
+},
+"1102": {
+"text": "Month.",
+"voice": "m",
+"kind": "w",
+"word": "month",
+"phon": []
+},
+"1103": {
+"text": "How much is it a month?",
+"voice": "f",
+"kind": "k",
+"word": "month",
+"phon": []
+},
+"1104": {
+"text": "I'm staying for two months.",
+"voice": "m",
+"kind": "k",
+"word": "month",
+"phon": []
+},
+"1105": {
+"text": "Break.",
+"voice": "f",
+"kind": "w",
+"word": "break",
+"phon": []
+},
+"1106": {
+"text": "Break.",
+"voice": "m",
+"kind": "w",
+"word": "break",
+"phon": []
+},
+"1107": {
+"text": "Let's take a break.",
+"voice": "f",
+"kind": "k",
+"word": "break",
+"phon": []
+},
+"1108": {
+"text": "The shower is broken.",
+"voice": "m",
+"kind": "k",
+"word": "break",
+"phon": []
+},
+"1109": {
+"text": "While.",
+"voice": "f",
+"kind": "w",
+"word": "while",
+"phon": []
+},
+"1110": {
+"text": "While.",
+"voice": "m",
+"kind": "w",
+"word": "while",
+"phon": []
+},
+"1111": {
+"text": "It's been a while!",
+"voice": "f",
+"kind": "k",
+"word": "while",
+"phon": []
+},
+"1112": {
+"text": "Please wait while I check.",
+"voice": "m",
+"kind": "k",
+"word": "while",
+"phon": []
+},
+"1113": {
+"text": "Already.",
+"voice": "f",
+"kind": "w",
+"word": "already",
+"phon": []
+},
+"1114": {
+"text": "Already.",
+"voice": "m",
+"kind": "w",
+"word": "already",
+"phon": []
+},
+"1115": {
+"text": "I already have one, thanks.",
+"voice": "f",
+"kind": "k",
+"word": "already",
+"phon": []
+},
+"1116": {
+"text": "We've already ordered.",
+"voice": "m",
+"kind": "k",
+"word": "already",
+"phon": []
+},
+"1117": {
+"text": "Set.",
+"voice": "f",
+"kind": "w",
+"word": "set",
+"phon": []
+},
+"1118": {
+"text": "Set.",
+"voice": "m",
+"kind": "w",
+"word": "set",
+"phon": []
+},
+"1119": {
+"text": "You're all set.",
+"voice": "f",
+"kind": "k",
+"word": "set",
+"phon": []
+},
+"1120": {
+"text": "I'll set an alarm.",
+"voice": "m",
+"kind": "k",
+"word": "set",
+"phon": []
+},
+"1121": {
+"text": "Everybody.",
+"voice": "f",
+"kind": "w",
+"word": "everybody",
+"phon": []
+},
+"1122": {
+"text": "Everybody.",
+"voice": "m",
+"kind": "w",
+"word": "everybody",
+"phon": []
+},
+"1123": {
+"text": "Hi, everybody!",
+"voice": "f",
+"kind": "k",
+"word": "everybody",
+"phon": []
+},
+"1124": {
+"text": "Where is everybody?",
+"voice": "m",
+"kind": "k",
+"word": "everybody",
+"phon": []
+},
+"1125": {
+"text": "Close.",
+"voice": "f",
+"kind": "w",
+"word": "close",
+"phon": [
+[
+"klˈoʊs",
+"klˈoʊz"
+]
+]
+},
+"1126": {
+"text": "Close.",
+"voice": "m",
+"kind": "w",
+"word": "close",
+"phon": [
+[
+"klˈoʊs",
+"klˈoʊz"
+]
+]
+},
+"1127": {
+"text": "What time do you close?",
+"voice": "f",
+"kind": "k",
+"word": "close",
+"phon": []
+},
+"1128": {
+"text": "Please close the door.",
+"voice": "m",
+"kind": "k",
+"word": "close",
+"phon": []
+},
+"1129": {
+"text": "Fact.",
+"voice": "f",
+"kind": "w",
+"word": "fact",
+"phon": []
+},
+"1130": {
+"text": "Fact.",
+"voice": "m",
+"kind": "w",
+"word": "fact",
+"phon": []
+},
+"1131": {
+"text": "That's a fact.",
+"voice": "f",
+"kind": "k",
+"word": "fact",
+"phon": []
+},
+"1132": {
+"text": "In fact, it's really good.",
+"voice": "m",
+"kind": "k",
+"word": "fact",
+"phon": []
+},
+"1133": {
+"text": "Though.",
+"voice": "f",
+"kind": "w",
+"word": "though",
+"phon": []
+},
+"1134": {
+"text": "Though.",
+"voice": "m",
+"kind": "w",
+"word": "though",
+"phon": []
+},
+"1135": {
+"text": "It's nice, though.",
+"voice": "f",
+"kind": "k",
+"word": "though",
+"phon": []
+},
+"1136": {
+"text": "Thanks, though.",
+"voice": "m",
+"kind": "k",
+"word": "though",
+"phon": []
+},
+"1137": {
+"text": "Deal.",
+"voice": "f",
+"kind": "w",
+"word": "deal",
+"phon": []
+},
+"1138": {
+"text": "Deal.",
+"voice": "m",
+"kind": "w",
+"word": "deal",
+"phon": []
+},
+"1139": {
+"text": "It's a deal!",
+"voice": "f",
+"kind": "k",
+"word": "deal",
+"phon": []
+},
+"1140": {
+"text": "No big deal.",
+"voice": "m",
+"kind": "k",
+"word": "deal",
+"phon": []
+},
+"1141": {
+"text": "Head.",
+"voice": "f",
+"kind": "w",
+"word": "head",
+"phon": []
+},
+"1142": {
+"text": "Head.",
+"voice": "m",
+"kind": "w",
+"word": "head",
+"phon": []
+},
+"1143": {
+"text": "I have a headache.",
+"voice": "f",
+"kind": "k",
+"word": "head",
+"phon": []
+},
+"1144": {
+"text": "Where are you heading?",
+"voice": "m",
+"kind": "k",
+"word": "head",
+"phon": []
+},
+"1145": {
+"text": "Plan.",
+"voice": "f",
+"kind": "w",
+"word": "plan",
+"phon": []
+},
+"1146": {
+"text": "Plan.",
+"voice": "m",
+"kind": "w",
+"word": "plan",
+"phon": []
+},
+"1147": {
+"text": "What are your plans?",
+"voice": "f",
+"kind": "k",
+"word": "plan",
+"phon": []
+},
+"1148": {
+"text": "We plan to stay a week.",
+"voice": "m",
+"kind": "k",
+"word": "plan",
+"phon": []
+},
+"1149": {
+"text": "Half.",
+"voice": "f",
+"kind": "w",
+"word": "half",
+"phon": []
+},
+"1150": {
+"text": "Half.",
+"voice": "m",
+"kind": "w",
+"word": "half",
+"phon": []
+},
+"1151": {
+"text": "Half an hour.",
+"voice": "f",
+"kind": "k",
+"word": "half",
+"phon": []
+},
+"1152": {
+"text": "It's half price.",
+"voice": "m",
+"kind": "k",
+"word": "half",
+"phon": []
+},
+"1153": {
+"text": "World.",
+"voice": "f",
+"kind": "w",
+"word": "world",
+"phon": []
+},
+"1154": {
+"text": "World.",
+"voice": "m",
+"kind": "w",
+"word": "world",
+"phon": []
+},
+"1155": {
+"text": "It's a small world!",
+"voice": "f",
+"kind": "k",
+"word": "world",
+"phon": []
+},
+"1156": {
+"text": "It's the best in the world.",
+"voice": "m",
+"kind": "k",
+"word": "world",
+"phon": []
+},
+"1157": {
+"text": "Each.",
+"voice": "f",
+"kind": "w",
+"word": "each",
+"phon": []
+},
+"1158": {
+"text": "Each.",
+"voice": "m",
+"kind": "w",
+"word": "each",
+"phon": []
+},
+"1159": {
+"text": "How much is each one?",
+"voice": "f",
+"kind": "k",
+"word": "each",
+"phon": []
+},
+"1160": {
+"text": "We know each other.",
+"voice": "m",
+"kind": "k",
+"word": "each",
+"phon": []
+},
+"1161": {
+"text": "Side.",
+"voice": "f",
+"kind": "w",
+"word": "side",
+"phon": []
+},
+"1162": {
+"text": "Side.",
+"voice": "m",
+"kind": "w",
+"word": "side",
+"phon": []
+},
+"1163": {
+"text": "Which side is it on?",
+"voice": "f",
+"kind": "k",
+"word": "side",
+"phon": []
+},
+"1164": {
+"text": "Sauce on the side, please.",
+"voice": "m",
+"kind": "k",
+"word": "side",
+"phon": []
+},
+"1165": {
+"text": "Ago.",
+"voice": "f",
+"kind": "w",
+"word": "ago",
+"phon": []
+},
+"1166": {
+"text": "Ago.",
+"voice": "m",
+"kind": "w",
+"word": "ago",
+"phon": []
+},
+"1167": {
+"text": "About an hour ago.",
+"voice": "f",
+"kind": "k",
+"word": "ago",
+"phon": []
+},
+"1168": {
+"text": "I arrived two days ago.",
+"voice": "m",
+"kind": "k",
+"word": "ago",
+"phon": []
+},
+"1169": {
+"text": "Pick.",
+"voice": "f",
+"kind": "w",
+"word": "pick",
+"phon": []
+},
+"1170": {
+"text": "Pick.",
+"voice": "m",
+"kind": "w",
+"word": "pick",
+"phon": []
+},
+"1171": {
+"text": "Can you pick me up?",
+"voice": "f",
+"kind": "k",
+"word": "pick",
+"phon": []
+},
+"1172": {
+"text": "You pick.",
+"voice": "m",
+"kind": "k",
+"word": "pick",
+"phon": []
+},
+"1173": {
+"text": "Far.",
+"voice": "f",
+"kind": "w",
+"word": "far",
+"phon": []
+},
+"1174": {
+"text": "Far.",
+"voice": "m",
+"kind": "w",
+"word": "far",
+"phon": []
+},
+"1175": {
+"text": "How far is it?",
+"voice": "f",
+"kind": "k",
+"word": "far",
+"phon": []
+},
+"1176": {
+"text": "So far, so good.",
+"voice": "m",
+"kind": "k",
+"word": "far",
+"phon": []
+},
+"1177": {
+"text": "Tomorrow.",
+"voice": "f",
+"kind": "w",
+"word": "tomorrow",
+"phon": []
+},
+"1178": {
+"text": "Tomorrow.",
+"voice": "m",
+"kind": "w",
+"word": "tomorrow",
+"phon": []
+},
+"1179": {
+"text": "See you tomorrow!",
+"voice": "f",
+"kind": "k",
+"word": "tomorrow",
+"phon": []
+},
+"1180": {
+"text": "Can I come back tomorrow?",
+"voice": "m",
+"kind": "k",
+"word": "tomorrow",
+"phon": []
+},
+"1181": {
+"text": "Important.",
+"voice": "f",
+"kind": "w",
+"word": "important",
+"phon": []
+},
+"1182": {
+"text": "Important.",
+"voice": "m",
+"kind": "w",
+"word": "important",
+"phon": []
+},
+"1183": {
+"text": "It's very important.",
+"voice": "f",
+"kind": "k",
+"word": "important",
+"phon": []
+},
+"1184": {
+"text": "I have an important meeting.",
+"voice": "m",
+"kind": "k",
+"word": "important",
+"phon": []
+},
+"1185": {
+"text": "Couple.",
+"voice": "f",
+"kind": "w",
+"word": "couple",
+"phon": []
+},
+"1186": {
+"text": "Couple.",
+"voice": "m",
+"kind": "w",
+"word": "couple",
+"phon": []
+},
+"1187": {
+"text": "Give me a couple of minutes.",
+"voice": "f",
+"kind": "k",
+"word": "couple",
+"phon": []
+},
+"1188": {
+"text": "We're a married couple.",
+"voice": "m",
+"kind": "k",
+"word": "couple",
+"phon": []
+},
+"1189": {
+"text": "Until.",
+"voice": "f",
+"kind": "w",
+"word": "until",
+"phon": []
+},
+"1190": {
+"text": "Until.",
+"voice": "m",
+"kind": "w",
+"word": "until",
+"phon": []
+},
+"1191": {
+"text": "We're open until ten.",
+"voice": "f",
+"kind": "k",
+"word": "until",
+"phon": []
+},
+"1192": {
+"text": "Wait until tomorrow.",
+"voice": "m",
+"kind": "k",
+"word": "until",
+"phon": []
+},
+"1193": {
+"text": "Stand.",
+"voice": "f",
+"kind": "w",
+"word": "stand",
+"phon": []
+},
+"1194": {
+"text": "Stand.",
+"voice": "m",
+"kind": "w",
+"word": "stand",
+"phon": []
+},
+"1195": {
+"text": "Please stand in line.",
+"voice": "f",
+"kind": "k",
+"word": "stand",
+"phon": []
+},
+"1196": {
+"text": "I can't stand it.",
+"voice": "m",
+"kind": "k",
+"word": "stand",
+"phon": []
+},
+"1197": {
+"text": "High.",
+"voice": "f",
+"kind": "w",
+"word": "high",
+"phon": []
+},
+"1198": {
+"text": "High.",
+"voice": "m",
+"kind": "w",
+"word": "high",
+"phon": []
+},
+"1199": {
+"text": "I have a high fever.",
+"voice": "f",
+"kind": "k",
+"word": "high",
+"phon": []
+},
+"1200": {
+"text": "The price is too high.",
+"voice": "m",
+"kind": "k",
+"word": "high",
+"phon": []
 }
 }
 }
