@@ -202,3 +202,5 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   çıkarılır, kelime kayıtlarına dokunulmaz; yedek seviyeleri de taşır. Denemeler yeniden yazıldı ve geçti: motortest 267.085 denetim 0 hata,
   uitest (390 + 360, bütün türler 1–7), yenikart 301–330 (iki yeni seviye ekranda baştan sona), gecistest (gerçek eski sürüm → yeni:
   100 kelimelik kullanıcı Seviye 7 Tur 4'ten devam), offtest, claudetest. Yeni kelime ve ses yok (330 kelime, 1320 ses aynı).
+  Yayın: gh-pages (yalnız index.html + sw.js, derleme kb-0309b080f2; canlı sw.js'de doğrulandı), Claude bağlantısı yalnız index.html ile
+  güncellendi (patch; 22 gün paketi aynen duruyor, sha256 yereldekiyle aynı). Gerçek telefonda denenmedi.
