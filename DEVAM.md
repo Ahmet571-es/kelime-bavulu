@@ -51,8 +51,9 @@ Kalıp kuralları (öğretmen gözüyle):
   (dosyanın sonundaki örneğe bak) ve `python3 -c "import sys;sys.path.insert(0,'kaynak');import gen;print(gen.phon_final('...',[]))"` ile fonemlere bak.
 - Kelimenin **kendi kaydı** yanlış okunuyorsa (okunus.json `isaret`: "PHON düzeltmesi gerekir" / "kelime sesi güçlü biçimle üretilmeli")
   anahtar `'w:<kelime>'` olur, kadın ve erkek kaydına uygulanır (Gün 7–8: `'w:use'`, `'w:than'`; gun07_08.py sonu). gen.py düzeltilmiş
-  okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Gün 11–12'de `'w:live'`, Gün 19–20'de `'w:close'` eklendi (gun11_12.py,
-  gun19_20.py sonu). Sıradaki işaretli kelimeler: worry, thirteen–nineteen (bonus). (ɔɪ'li kelimeler — point, boy — için PHON gerekmez: gen.py Gün 13–14'ten beri denetimde
+  okunuşun kartın IPA'sıyla aynı olduğunu da denetler. Gün 11–12'de `'w:live'`, Gün 19–20'de `'w:close'`, Gün 21–22'de `'w:worry'`
+  eklendi (gun11_12.py, gun19_20.py, gun21_22.py sonu). worry'de ses motorunun Amerikan yazımı ɜːɹ (hurry gibi), kartın IPA'sı ɝː; gen.py
+  bu karşılaştırmada ikisini aynı sayıyor. Sıradaki işaretli kelimeler: thirteen–nineteen (bonus). (ɔɪ'li kelimeler — point, boy — için PHON gerekmez: gen.py Gün 13–14'ten beri denetimde
   oɪ kuralını uyguluyor.)
 
 **İkinci okuma** (ayrı bir geçiş, bitirmeden önce): her anlam doğru ve en sık anlam mı; kalıp doğal mı, Türkçesi doğru mu; her yanlış
@@ -66,7 +67,7 @@ python3 kaynak/build.py && python3 kaynak/sescheck.py
 ```
 `gen.py` sonunda "takılan 0 · fonem uyuşmayan 0" olmalı. Takılan kalıp varsa kalıbı başka doğal bir kalıpla değiştir ya da PHON yaz, sonra
 `python3 kaynak/gen.py <numara>`. Takılan kelime kaydı varsa raporda açıkça yaz. (Yollar: doğrudan, vurgulu, taşıyıcı cümleden kesme,
-Gün 15–16'dan beri en sonda noktasız — ayrıntı gen.py.) Kelime kaydı yalnız "taşıyıcı cümlede tanındı" ise ve tek başına başka bir kelime
+Gün 15–16'dan beri en sonda noktasız, Gün 21–22'den beri s/z/f ile başlayıp biten kelimede en sonda "kırpma" — ayrıntı gen.py.) Kelime kaydı yalnız "taşıyıcı cümlede tanındı" ise ve tek başına başka bir kelime
 duyuluyorsa (ör. sit → "set", quite → "quiet") `gen.py <numara>` ile yeniden üret; noktasız yol çoğu zaman tek başına tanınır.
 gen.py yarıda kesilirse son 20'lik grubun kayıtları dosya olarak durur ama raporda yoktur: sonda "kayıt" sayısı istenen sesten azsa
 raporda olmayan numaraları bul ve `gen.py <numaralar>` ile yeniden üret (Gün 15–16'da 6 kayıt böyle bulundu).
@@ -175,3 +176,15 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   Bütün denemeler geçti (motortest 0 hata, uitest, offtest, gecistest, yenikart 271–300, claudetest). gh-pages güncellendi (derleme
   kb-8b860e19a0); canlı sitede sw.js sürümü ve a/1200.mp3 doğrulandı (a/1201.mp3 yok → kıyas). Claude bağlantısı mode replace ile
   güncellendi (24 dosya, p/g19–g20 eklendi; index.html ve yeni paketlerin sha256'sı yereldekiyle aynı).
+- 12 Aralık 2026 — Gün 21–22 (301–330. kelimeler), 120 yeni kayıt (1201–1320). İlk üretimde 110'u ilk denemede, 8'i başka yolla (5'i
+  taşıyıcı cümleden kesilerek, 2'si noktasız, 1'i başka hızla; hepsi tek başına tanındı), 2'si takıldı: "Take it easy." (erkek; kaygan t ile
+  üç hızda da "Take care, easy" duyuldu) → PHON ile açık t (ɪt), ilk denemede geçti; "Since." erkek sesi (1218) → ses motoru kelimenin önüne
+  ve arkasına ünlü ekliyordu ("Ascenta", "A center"); gen.py'ye en sona yeni "kırpma" yolu eklendi (sürtünmeli sesle başlayıp biten
+  kelimede sonu "..." ile üretip baştaki / sondaki ünlüyü kırpar) → tek başına "since" tanındı; aynı yolla üretilen "sense" iki seste de
+  "since" duyulmadı (test ayırt edici). Son durum: takılan 0, fonem uyuşmayan 0, tıslama şüphelisi 0. İkinci okumada 4 düzeltme; ekran
+  incelemesinde worry açıklamasındaki fonetik işaret (/ɝː/) sade Türkçeyle değiştirildi. PHON: `'w:worry'` (wˈʌɹi → wˈɜːɹi) + iki worry
+  kalıbı, per → /pɚ/, "Take it easy." Bir kalıp ses üretiminden önce değişti ("Nobody's answering." → "Nobody is answering."); yayınlanmamış
+  1201–1320 numaraları sırayla yeniden verildi (eski numaralar değişmedi). Bütün denemeler geçti (motortest 0 hata, uitest, offtest,
+  gecistest, yenikart 301–330, claudetest). gh-pages güncellendi (derleme kb-675f80ea70); canlı sitede sw.js sürümü ve a/1320.mp3
+  doğrulandı (a/1321.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (26 dosya, p/g21–g22 eklendi; index.html ve yeni
+  paketlerin sha256'sı yereldekiyle aynı).

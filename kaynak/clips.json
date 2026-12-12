@@ -8484,6 +8484,876 @@
 "kind": "k",
 "word": "high",
 "phon": []
+},
+"1201": {
+"text": "Such.",
+"voice": "f",
+"kind": "w",
+"word": "such",
+"phon": []
+},
+"1202": {
+"text": "Such.",
+"voice": "m",
+"kind": "w",
+"word": "such",
+"phon": []
+},
+"1203": {
+"text": "You've been such a help.",
+"voice": "f",
+"kind": "k",
+"word": "such",
+"phon": []
+},
+"1204": {
+"text": "It's such a nice day!",
+"voice": "m",
+"kind": "k",
+"word": "such",
+"phon": []
+},
+"1205": {
+"text": "Listen.",
+"voice": "f",
+"kind": "w",
+"word": "listen",
+"phon": []
+},
+"1206": {
+"text": "Listen.",
+"voice": "m",
+"kind": "w",
+"word": "listen",
+"phon": []
+},
+"1207": {
+"text": "Listen to me.",
+"voice": "f",
+"kind": "k",
+"word": "listen",
+"phon": []
+},
+"1208": {
+"text": "I'm listening.",
+"voice": "m",
+"kind": "k",
+"word": "listen",
+"phon": []
+},
+"1209": {
+"text": "Sound.",
+"voice": "f",
+"kind": "w",
+"word": "sound",
+"phon": []
+},
+"1210": {
+"text": "Sound.",
+"voice": "m",
+"kind": "w",
+"word": "sound",
+"phon": []
+},
+"1211": {
+"text": "That sounds good.",
+"voice": "f",
+"kind": "k",
+"word": "sound",
+"phon": []
+},
+"1212": {
+"text": "How does that sound?",
+"voice": "m",
+"kind": "k",
+"word": "sound",
+"phon": []
+},
+"1213": {
+"text": "Without.",
+"voice": "f",
+"kind": "w",
+"word": "without",
+"phon": []
+},
+"1214": {
+"text": "Without.",
+"voice": "m",
+"kind": "w",
+"word": "without",
+"phon": []
+},
+"1215": {
+"text": "Without ice, please.",
+"voice": "f",
+"kind": "k",
+"word": "without",
+"phon": []
+},
+"1216": {
+"text": "Don't leave without me!",
+"voice": "m",
+"kind": "k",
+"word": "without",
+"phon": []
+},
+"1217": {
+"text": "Since.",
+"voice": "f",
+"kind": "w",
+"word": "since",
+"phon": []
+},
+"1218": {
+"text": "Since.",
+"voice": "m",
+"kind": "w",
+"word": "since",
+"phon": []
+},
+"1219": {
+"text": "I've been here since nine.",
+"voice": "f",
+"kind": "k",
+"word": "since",
+"phon": []
+},
+"1220": {
+"text": "Since when?",
+"voice": "m",
+"kind": "k",
+"word": "since",
+"phon": []
+},
+"1221": {
+"text": "Phone.",
+"voice": "f",
+"kind": "w",
+"word": "phone",
+"phon": []
+},
+"1222": {
+"text": "Phone.",
+"voice": "m",
+"kind": "w",
+"word": "phone",
+"phon": []
+},
+"1223": {
+"text": "My phone is dead.",
+"voice": "f",
+"kind": "k",
+"word": "phone",
+"phon": []
+},
+"1224": {
+"text": "Can I use your phone?",
+"voice": "m",
+"kind": "k",
+"word": "phone",
+"phon": []
+},
+"1225": {
+"text": "Business.",
+"voice": "f",
+"kind": "w",
+"word": "business",
+"phon": []
+},
+"1226": {
+"text": "Business.",
+"voice": "m",
+"kind": "w",
+"word": "business",
+"phon": []
+},
+"1227": {
+"text": "I'm here on business.",
+"voice": "f",
+"kind": "k",
+"word": "business",
+"phon": []
+},
+"1228": {
+"text": "It's a business trip.",
+"voice": "m",
+"kind": "k",
+"word": "business",
+"phon": []
+},
+"1229": {
+"text": "Door.",
+"voice": "f",
+"kind": "w",
+"word": "door",
+"phon": []
+},
+"1230": {
+"text": "Door.",
+"voice": "m",
+"kind": "w",
+"word": "door",
+"phon": []
+},
+"1231": {
+"text": "The door is locked.",
+"voice": "f",
+"kind": "k",
+"word": "door",
+"phon": []
+},
+"1232": {
+"text": "It's next door.",
+"voice": "m",
+"kind": "k",
+"word": "door",
+"phon": []
+},
+"1233": {
+"text": "Mother.",
+"voice": "f",
+"kind": "w",
+"word": "mother",
+"phon": []
+},
+"1234": {
+"text": "Mother.",
+"voice": "m",
+"kind": "w",
+"word": "mother",
+"phon": []
+},
+"1235": {
+"text": "This is my mother.",
+"voice": "f",
+"kind": "k",
+"word": "mother",
+"phon": []
+},
+"1236": {
+"text": "How is your mother?",
+"voice": "m",
+"kind": "k",
+"word": "mother",
+"phon": []
+},
+"1237": {
+"text": "Exactly.",
+"voice": "f",
+"kind": "w",
+"word": "exactly",
+"phon": []
+},
+"1238": {
+"text": "Exactly.",
+"voice": "m",
+"kind": "w",
+"word": "exactly",
+"phon": []
+},
+"1239": {
+"text": "What exactly do you mean?",
+"voice": "f",
+"kind": "k",
+"word": "exactly",
+"phon": []
+},
+"1240": {
+"text": "It's exactly the same.",
+"voice": "m",
+"kind": "k",
+"word": "exactly",
+"phon": []
+},
+"1241": {
+"text": "Reason.",
+"voice": "f",
+"kind": "w",
+"word": "reason",
+"phon": []
+},
+"1242": {
+"text": "Reason.",
+"voice": "m",
+"kind": "w",
+"word": "reason",
+"phon": []
+},
+"1243": {
+"text": "For some reason, it doesn't work.",
+"voice": "f",
+"kind": "k",
+"word": "reason",
+"phon": []
+},
+"1244": {
+"text": "Is there a reason?",
+"voice": "m",
+"kind": "k",
+"word": "reason",
+"phon": []
+},
+"1245": {
+"text": "Easy.",
+"voice": "f",
+"kind": "w",
+"word": "easy",
+"phon": []
+},
+"1246": {
+"text": "Easy.",
+"voice": "m",
+"kind": "w",
+"word": "easy",
+"phon": []
+},
+"1247": {
+"text": "It's easy to find.",
+"voice": "f",
+"kind": "k",
+"word": "easy",
+"phon": []
+},
+"1248": {
+"text": "Take it easy.",
+"voice": "m",
+"kind": "k",
+"word": "easy",
+"phon": [
+[
+"ɪɾ ˈiːzi",
+"ɪt ˈiːzi"
+]
+]
+},
+"1249": {
+"text": "Check.",
+"voice": "f",
+"kind": "w",
+"word": "check",
+"phon": []
+},
+"1250": {
+"text": "Check.",
+"voice": "m",
+"kind": "w",
+"word": "check",
+"phon": []
+},
+"1251": {
+"text": "Can we get the check?",
+"voice": "f",
+"kind": "k",
+"word": "check",
+"phon": []
+},
+"1252": {
+"text": "I need to check in.",
+"voice": "m",
+"kind": "k",
+"word": "check",
+"phon": []
+},
+"1253": {
+"text": "Worry.",
+"voice": "f",
+"kind": "w",
+"word": "worry",
+"phon": [
+[
+"wˈʌɹi",
+"wˈɜːɹi"
+]
+]
+},
+"1254": {
+"text": "Worry.",
+"voice": "m",
+"kind": "w",
+"word": "worry",
+"phon": [
+[
+"wˈʌɹi",
+"wˈɜːɹi"
+]
+]
+},
+"1255": {
+"text": "Don't worry.",
+"voice": "f",
+"kind": "k",
+"word": "worry",
+"phon": [
+[
+"wˈʌɹi",
+"wˈɜːɹi"
+]
+]
+},
+"1256": {
+"text": "No worries.",
+"voice": "m",
+"kind": "k",
+"word": "worry",
+"phon": [
+[
+"wˈʌɹi",
+"wˈɜːɹi"
+]
+]
+},
+"1257": {
+"text": "Test.",
+"voice": "f",
+"kind": "w",
+"word": "test",
+"phon": []
+},
+"1258": {
+"text": "Test.",
+"voice": "m",
+"kind": "w",
+"word": "test",
+"phon": []
+},
+"1259": {
+"text": "I need a blood test.",
+"voice": "f",
+"kind": "k",
+"word": "test",
+"phon": []
+},
+"1260": {
+"text": "It's just a test.",
+"voice": "m",
+"kind": "k",
+"word": "test",
+"phon": []
+},
+"1261": {
+"text": "Person.",
+"voice": "f",
+"kind": "w",
+"word": "person",
+"phon": []
+},
+"1262": {
+"text": "Person.",
+"voice": "m",
+"kind": "w",
+"word": "person",
+"phon": []
+},
+"1263": {
+"text": "How much per person?",
+"voice": "f",
+"kind": "k",
+"word": "person",
+"phon": [
+[
+"pɜː ",
+"pɚ "
+]
+]
+},
+"1264": {
+"text": "She's a nice person.",
+"voice": "m",
+"kind": "k",
+"word": "person",
+"phon": []
+},
+"1265": {
+"text": "Under.",
+"voice": "f",
+"kind": "w",
+"word": "under",
+"phon": []
+},
+"1266": {
+"text": "Under.",
+"voice": "m",
+"kind": "w",
+"word": "under",
+"phon": []
+},
+"1267": {
+"text": "It's under the table.",
+"voice": "f",
+"kind": "k",
+"word": "under",
+"phon": []
+},
+"1268": {
+"text": "It's under my name.",
+"voice": "m",
+"kind": "k",
+"word": "under",
+"phon": []
+},
+"1269": {
+"text": "Line.",
+"voice": "f",
+"kind": "w",
+"word": "line",
+"phon": []
+},
+"1270": {
+"text": "Line.",
+"voice": "m",
+"kind": "w",
+"word": "line",
+"phon": []
+},
+"1271": {
+"text": "Is this the line?",
+"voice": "f",
+"kind": "k",
+"word": "line",
+"phon": []
+},
+"1272": {
+"text": "Which line goes downtown?",
+"voice": "m",
+"kind": "k",
+"word": "line",
+"phon": []
+},
+"1273": {
+"text": "Answer.",
+"voice": "f",
+"kind": "w",
+"word": "answer",
+"phon": []
+},
+"1274": {
+"text": "Answer.",
+"voice": "m",
+"kind": "w",
+"word": "answer",
+"phon": []
+},
+"1275": {
+"text": "Nobody is answering.",
+"voice": "f",
+"kind": "k",
+"word": "answer",
+"phon": []
+},
+"1276": {
+"text": "Please answer the phone.",
+"voice": "m",
+"kind": "k",
+"word": "answer",
+"phon": []
+},
+"1277": {
+"text": "Build.",
+"voice": "f",
+"kind": "w",
+"word": "build",
+"phon": []
+},
+"1278": {
+"text": "Build.",
+"voice": "m",
+"kind": "w",
+"word": "build",
+"phon": []
+},
+"1279": {
+"text": "Which building is it?",
+"voice": "f",
+"kind": "k",
+"word": "build",
+"phon": []
+},
+"1280": {
+"text": "When was it built?",
+"voice": "m",
+"kind": "k",
+"word": "build",
+"phon": []
+},
+"1281": {
+"text": "Forget.",
+"voice": "f",
+"kind": "w",
+"word": "forget",
+"phon": []
+},
+"1282": {
+"text": "Forget.",
+"voice": "m",
+"kind": "w",
+"word": "forget",
+"phon": []
+},
+"1283": {
+"text": "I forgot my key.",
+"voice": "f",
+"kind": "k",
+"word": "forget",
+"phon": []
+},
+"1284": {
+"text": "Don't forget your bag.",
+"voice": "m",
+"kind": "k",
+"word": "forget",
+"phon": []
+},
+"1285": {
+"text": "Order.",
+"voice": "f",
+"kind": "w",
+"word": "order",
+"phon": []
+},
+"1286": {
+"text": "Order.",
+"voice": "m",
+"kind": "w",
+"word": "order",
+"phon": []
+},
+"1287": {
+"text": "Are you ready to order?",
+"voice": "f",
+"kind": "k",
+"word": "order",
+"phon": []
+},
+"1288": {
+"text": "It's out of order.",
+"voice": "m",
+"kind": "k",
+"word": "order",
+"phon": []
+},
+"1289": {
+"text": "Yourself.",
+"voice": "f",
+"kind": "w",
+"word": "yourself",
+"phon": []
+},
+"1290": {
+"text": "Yourself.",
+"voice": "m",
+"kind": "w",
+"word": "yourself",
+"phon": []
+},
+"1291": {
+"text": "Take care of yourself.",
+"voice": "f",
+"kind": "k",
+"word": "yourself",
+"phon": []
+},
+"1292": {
+"text": "Enjoy yourself!",
+"voice": "m",
+"kind": "k",
+"word": "yourself",
+"phon": []
+},
+"1293": {
+"text": "Between.",
+"voice": "f",
+"kind": "w",
+"word": "between",
+"phon": []
+},
+"1294": {
+"text": "Between.",
+"voice": "m",
+"kind": "w",
+"word": "between",
+"phon": []
+},
+"1295": {
+"text": "It's between the bank and the hotel.",
+"voice": "f",
+"kind": "k",
+"word": "between",
+"phon": []
+},
+"1296": {
+"text": "Come between nine and ten.",
+"voice": "m",
+"kind": "k",
+"word": "between",
+"phon": []
+},
+"1297": {
+"text": "Drive.",
+"voice": "f",
+"kind": "w",
+"word": "drive",
+"phon": []
+},
+"1298": {
+"text": "Drive.",
+"voice": "m",
+"kind": "w",
+"word": "drive",
+"phon": []
+},
+"1299": {
+"text": "Can you drive?",
+"voice": "f",
+"kind": "k",
+"word": "drive",
+"phon": []
+},
+"1300": {
+"text": "Please drive slowly.",
+"voice": "m",
+"kind": "k",
+"word": "drive",
+"phon": []
+},
+"1301": {
+"text": "True.",
+"voice": "f",
+"kind": "w",
+"word": "true",
+"phon": []
+},
+"1302": {
+"text": "True.",
+"voice": "m",
+"kind": "w",
+"word": "true",
+"phon": []
+},
+"1303": {
+"text": "That's true.",
+"voice": "f",
+"kind": "k",
+"word": "true",
+"phon": []
+},
+"1304": {
+"text": "Is it true?",
+"voice": "m",
+"kind": "k",
+"word": "true",
+"phon": []
+},
+"1305": {
+"text": "Able.",
+"voice": "f",
+"kind": "w",
+"word": "able",
+"phon": []
+},
+"1306": {
+"text": "Able.",
+"voice": "m",
+"kind": "w",
+"word": "able",
+"phon": []
+},
+"1307": {
+"text": "I won't be able to come.",
+"voice": "f",
+"kind": "k",
+"word": "able",
+"phon": []
+},
+"1308": {
+"text": "Were you able to find it?",
+"voice": "m",
+"kind": "k",
+"word": "able",
+"phon": []
+},
+"1309": {
+"text": "Miss.",
+"voice": "f",
+"kind": "w",
+"word": "miss",
+"phon": []
+},
+"1310": {
+"text": "Miss.",
+"voice": "m",
+"kind": "w",
+"word": "miss",
+"phon": []
+},
+"1311": {
+"text": "I miss you.",
+"voice": "f",
+"kind": "k",
+"word": "miss",
+"phon": []
+},
+"1312": {
+"text": "I missed my flight.",
+"voice": "m",
+"kind": "k",
+"word": "miss",
+"phon": []
+},
+"1313": {
+"text": "Young.",
+"voice": "f",
+"kind": "w",
+"word": "young",
+"phon": []
+},
+"1314": {
+"text": "Young.",
+"voice": "m",
+"kind": "w",
+"word": "young",
+"phon": []
+},
+"1315": {
+"text": "You look so young!",
+"voice": "f",
+"kind": "k",
+"word": "young",
+"phon": []
+},
+"1316": {
+"text": "He's too young to drive.",
+"voice": "m",
+"kind": "k",
+"word": "young",
+"phon": []
+},
+"1317": {
+"text": "Cut.",
+"voice": "f",
+"kind": "w",
+"word": "cut",
+"phon": []
+},
+"1318": {
+"text": "Cut.",
+"voice": "m",
+"kind": "w",
+"word": "cut",
+"phon": []
+},
+"1319": {
+"text": "I cut my finger.",
+"voice": "f",
+"kind": "k",
+"word": "cut",
+"phon": []
+},
+"1320": {
+"text": "Can you cut it in half?",
+"voice": "m",
+"kind": "k",
+"word": "cut",
+"phon": []
 }
 }
 }

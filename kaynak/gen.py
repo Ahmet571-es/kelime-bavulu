@@ -52,7 +52,10 @@ def word_phon_ok(word, ph, fix=()):
     want = STRESS.sub('', want).strip()
     if fix:
         ipa = STRESS.sub('', o.get('ipa_guclu') or o['ipa']).strip('/ ').replace('ɔɪ', 'oɪ')
-        if want != ipa: return False, '%s / düzeltme kartın IPA\'sıyla uyuşmuyor (%s)' % (want, ipa)
+        # Gün 21–22: ses motorunun Amerikan yazımı r'li ünlüyü ɜː (work wˈɜːk), ünlü önünde ɜːɹ (hurry hˈɜːɹi) diye yazar; kartın IPA'sı
+        # aynı sesi ɝː diye gösterir (worry /ˈwɝːi/). Yalnız bu karşılaştırmada ikisi aynı sayılır.
+        rc = lambda s: s.replace('ɜːɹ', 'ɝː').replace('ɜː', 'ɝː')
+        if rc(want) != rc(ipa): return False, '%s / düzeltme kartın IPA\'sıyla uyuşmuyor (%s)' % (want, ipa)
     return got == want, '%s / beklenen %s' % (got, want)
 
 LEADS = ['lˈɪsən. ', 'ðə nˈɛkst wˈɜːd ɪz. ']      # taşıyıcı cümle: kelime bu cümleden sonra söylenir, son duraktan kesilir
@@ -70,6 +73,19 @@ def lastcut(x, sr, thr=.02):
             i = j
         else: i += 1
     return x[max(0, runs[-1][1] * fr - int(.02 * sr)):] if runs else None
+
+def edgecut(x, sr, z0=.3):
+    """Sürtünmeli sesle başlayıp biten kelimede baştaki ve sondaki fazladan ünlüyü atar (Gün 21–22, "Since." erkek sesi): ilk ve son
+    sürtünme dilimi (sıfır geçişi yüksek, sesli dilim) bulunur, dışında kalan kırpılır. Denetim: aynı yolla üretilen "sense" iki seste de
+    "since" duyulmadı (konuşma tanıma ayırt ediyor)."""
+    fr = int(.01 * sr); n = len(x) // fr
+    env = np.array([np.sqrt(np.mean(x[i * fr:(i + 1) * fr] ** 2)) for i in range(n)])
+    zcr = np.array([np.mean(np.abs(np.diff(np.sign(x[i * fr:(i + 1) * fr])))) / 2 for i in range(n)])
+    hi = np.where((zcr > z0) & (env > .01))[0]
+    if len(hi) < 4: return None
+    y = x[max(0, (hi[0] - 1) * fr):(hi[-1] + 2) * fr].copy()
+    f = int(.006 * sr); y[:f] *= np.linspace(0, 1, f); g = int(.02 * sr); y[-g:] *= np.linspace(1, 0, g)
+    return y
 
 def check(x, sr, c, voice, sp):
     tts.save_mp3(tts.pad(x, sr), sr, '/tmp/_kb.mp3')
@@ -102,8 +118,15 @@ def make(n, c, male):
     # Gün 19–20: noktasız hâl 0,80 hızla (kadın "Pick." 0,85–1,05 hızlarda tek başına "PEC" / "PEG" duyuluyordu, yalnız taşıyıcıda
     # tanınıyordu; 0,80 hızda tek başına "pick" tanındı). Sona eklendi: önceki yollardan biriyle tanınan kayıtlar değişmez.
     if c['kind'] == 'w': plan += [('noktasız', .80, None)]
+    # Gün 21–22: erkek sesi "Since." her yolda kelimenin önüne ve arkasına kısa bir ünlü ekliyordu ("a-sins-a" → "Ascenta", "A center").
+    # Kelime sürtünmeli bir sesle başlayıp bitiyorsa (s, z, ş, f, θ…) sonu "..." ile (sondaki s uzar) üretilir, ilk ve son sürtünme
+    # diliminin dışında kalan ünlüler kırpılır. Yalnız böyle kelimelerde ve en sonda denenir: önceki yollarla tanınan kayıtlar değişmez.
+    if c['kind'] == 'w' and re.match(r'^[szʃʒfvθð].*[szʃʒfvθð]$', STRESS.sub('', ph.rstrip('.!?'))): plan += [('kırpma', sp, None) for sp in (.92, 1.0, .85)]
     for how, sp, lead in plan:
         if how == 'vurgulu': x, sr = tts.synth(vph, voice=voice, speed=sp, phon=True)
+        elif how == 'kırpma':
+            x, sr = tts.synth(ph.rstrip('.!?') + '...', voice=voice, speed=sp, phon=True); x = edgecut(x, sr)
+            if x is None or len(x) / sr < .15: tried.append((how, sp, 'kırpılamadı')); continue
         elif how == 'noktasız': x, sr = tts.synth(ph.rstrip('.!?'), voice=voice, speed=sp, phon=True)
         elif lead:
             x, sr = tts.synth(lead + ph, voice=voice, speed=sp, phon=True); x = lastcut(x, sr)
