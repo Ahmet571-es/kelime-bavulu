@@ -289,6 +289,10 @@ Dinleme sorularında Türklerin karıştırdığı çiftler tercih edilir (live/
 ikisi de tanıtılmışsa.
 
 ### 6.3 Günlük ders
+> **12 Aralık 2026'dan beri geçersiz — yerine 6.8 (seviye düzeni).** Yeni kelimeler artık yalnız seviyelerle gelir; aşağıdaki
+> günlük dersin tekrar kısmı "Günlük tekrar" olarak kaldı (yeni kelime getirmez, en çok ~100 tekrar). Esnek tempo ve "5 yeni kelime
+> daha" kalktı. Aşağıdaki metin tarih için duruyor.
+
 1. Zamanı gelmiş tekrarlar (en çok gecikmiş ve kutusu düşük olan önce).
 2. Yeni kelimeler: kart (ses, okunuş, anlam, kalıplar) → hemen 2 kolay soru → dersin sonunda bir kez daha.
 3. Gün sonu ekranı.
@@ -333,6 +337,31 @@ Bir kelime şu dördü **birlikte** sağlanınca ezberlenmiş sayılır:
 - Bölüm, kişi isteyince başlar (Kelimelerim → Bonus). Öneri satırı: Sayılar, listedeki sayılar tanıtıldıktan sonra (Gün 10'dan sonra);
   günler ve aylar her zaman. Bir bölümün yeni kelimeleri günlük 15 yeni kelime sınırına sayılmaz ama esnek tempo süre sınırına sayılır.
 - -teen / -ty farkı (thirteen / thirty) dinleme sorularında ayrıca çalıştırılır (fiyat ve saat dinlerken en sık karışan çift).
+- 12 Aralık 2026'dan beri her bonus bölüm bir **bonus seviyesi** (Seviyeler ekranının altında, sırayla açılma şartı yok; 11 → 3+3+3+2,
+  7 → 3+4, 12 → 3+3+3+3 tur). İçerik yazılınca kendiliğinden görünür.
+
+### 6.8 Seviye düzeni (Mehmet'in isteği ve seçimleri, 12 Aralık 2026)
+Mehmet uygulamayı kullandı, eski günlük dersi kullanışlı bulmadı; seviye seviye, sürekli tekrar ettiren bir düzen istedi.
+- **Seviye** = bir günün 15 kelimesi (Seviye n = Gün n, liste sırası). 30 seviye; hazır olanlar görünür.
+- Bir seviye **3'er kelimelik 5 tur**: 3 kart (anlam, okunuş, ses, kalıplar) → her kelimeye **bir telaffuz sorusu** → 3 kelimeyi
+  Türkçeleriyle **eşleştirme**. Telaffuz sorusu **sırayla** (Mehmet'in seçimi "ikisi sırayla"): tür 1 "sesi dinle, kelimeyi bul"
+  (seçenekler: turun kelimeleri + daha önce öğrenilmiş, sesi benzeyen bir kelime) ve tür 6 "kelimeyi gör, okunuşu bul" (tuzaklar:
+  kelimenin harf harf Türkçe okunuşu — worry → "vori", know → "knov" — ve okunuşu benzeyen kelimeler). Sesteş kelimeler (to / two /
+  too, and / end …) bu iki soruda birbirine seçenek olmaz.
+- Yanlış yapılan kelime **turun sonunda bir kez daha** sorulur (eşleştirme yanlışı Türkçeden seçme sorusuyla); aynı turda ikinci kez eklenmez.
+- Seviye bitince **isteğe bağlı "15 kelimeyi tekrar et"**: 5'lik eşleştirme + 5 karışık soru (Türkçeden seçme, ses, boşluk, okunuş,
+  anlam), üç bölüm. Ya da "Tekrarı atla, sonraki seviyeye geç".
+- Seviyeler **sırayla açılır** (Mehmet'in seçimi). Günde **istediği kadar** seviye (Mehmet'in seçimi); günlük hedef 1 seviye
+  (hazır seviyelerin hepsi bittiyse günlük tekrarı bitirmek). Yarıda bırakılan seviye biten turlardan devam eder.
+- Seviyede ilk cevaplanan kelime kutu 1'e girer, **ertesi gün "Günlük tekrar"da** sorulur (kutu sistemi 6.1, "ezberlendi" kuralı 6.4
+  ve sınavlar 6.5 aynen). Günlük tekrar ana ekranda ayrı düğme (Mehmet'in seçimi "ayrı düğme olarak kalsın").
+- Soruda gösterilen Türkçede, içinde kelimenin kendisi geçen İngilizce parantez gizlenir ("çok (a lot)" → "çok"); geri bildirimde tamamı görünür.
+- **Eski sürümden geçiş:** seviye kaydı olmayan seviyede, baştan cevaplanmış kelimelerin bitirdiği turlar biter sayılır (eski sürüm
+  kelimeleri sırayla tanıttığı için). Kelime kayıtlarına dokunulmaz. Yedek (KB1-) artık seviyeleri de taşır; seviyesiz eski yedek
+  yüklenince seviyeler kelimelerden çıkarılır.
+- Ekranlar: ana ekran (sıradaki seviye + "Günlük tekrar" + hedef notu), ders içinde "Yeni kelime 1/3 · Tur 2/5" etiketi, eşleştirme
+  (İngilizceye dokununca sesi çalar; yanlış çift kırmızı yanıp söner), seviye sonu ekranı, "Seviyeler" ekranı (eski "Kelimelerim";
+  bitmiş seviyede "Tekrar et" / "Baştan yap", sıradakinde "Başla / Devam et", sonrakiler kilitli).
 
 ---
 
@@ -432,3 +461,7 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   ilk heceden vurguladığı ve worry'yi İngiliz okuduğu yakalandı (PHON listesine girdi). Mehmet, 450'nin dışında üç bonus bölüm
   seçti: eksik sayılar, günler, aylar (30 kelime). Denemeler: liste.py 26/26, okunus.py 52/52.
   **Sıradaki iş: Aşama 2.**
+- **12 Aralık 2026 — Seviye düzeni** (asama-2-tek-sohbet dalı, Gün 21–22'den sonra). Mehmet uygulamayı kullanıp eski günlük dersi
+  kullanışlı bulmadı; seviye seviye, 3 kelimede bir test ve eşleştirme, seviye sonu isteğe bağlı tekrar istedi. Seçimleri: telaffuz sorusu
+  sırayla ses / okunuş, seviyeler sırayla açılır, günlük tekrar ayrı düğme olarak kalır, günde istediği kadar seviye. Bölüm 6.8'e yazıldı;
+  motor.js, app.js, style.css ve bütün denemeler (motortest, uitest, yenikart, gecistest, offtest) buna göre değişti.

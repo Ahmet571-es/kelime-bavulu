@@ -3,7 +3,7 @@
 Claude bağlantısında sayfa bir çerçevenin (iframe) içinde açılır; burada da öyle açılır (indirme düğmesi ve service worker devre dışı kalır).
 Denetlenenler: sayfa hatası ve bulunamayan dosya yok; gün paketlerinin hepsi iniyor; paket henüz inmeden basılan ses (son gün, paket
 bilerek geciktirilir) paket inince çalıyor; HER sesin paketten kesilen baytları tarayıcıda ses olarak çözülüyor (süre > 0,15 sn);
-Kelimelerim'de yeni günün bir kartında hoparlöre basınca ses çalıyor."""
+Seviyeler ekranında (eski adı Kelimelerim) yeni günün bir kartında hoparlöre basınca ses çalıyor."""
 import sys, os, time, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
 OUT = '/home/claude/work/claude'; PORT = 8799
@@ -55,7 +55,7 @@ with sync_playwright() as p:
         return {n: ds.length, bad, min: Math.min(...ds), max: Math.max(...ds)}; }""")
     notes.append('çözülen ses %d (en kısa %.2f sn, en uzun %.2f sn)' % (res['n'], res['min'], res['max']))
     if res['bad']: errs.append('çözülemeyen ses: %s' % res['bad'][:10])
-    # ekrandan: Kelimelerim → yeni günün son kelimesi → hoparlör
+    # ekrandan: Seviyeler (eski Kelimelerim) → yeni günün son kelimesi → hoparlör
     w = fr.evaluate('KB.D.W[KB.D.W.length - 1].w')
     fr.click('button[data-v=words]'); fr.click('.chips .ch[data-w="%s"]' % w); fr.wait_for_selector('.card')
     fr.click('.card button[data-act=say] >> nth=0'); time.sleep(1.2)

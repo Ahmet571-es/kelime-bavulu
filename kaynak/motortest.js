@@ -1,7 +1,11 @@
 #!/usr/bin/env node
-/* Motor benzetimi (PLAN.md 8.2): 450 kelimelik sahte veriyle (yazılmış gerçek içerik 450'ye varana kadar çoğaltılarak) farklı kullanıcılar 40+ gün çalıştırılır.
-   Denetlenenler: kutular ve aralıklar, "ezberlendi" kuralı ve sayaç düşmesi, esnek tempo (15 dk sınırı, en çok 100 tekrar), soru türleri ve
-   seçeneklerin doğruluğu, yanlıştan sonra yeniden sorma, sınavların açılması ve kuralları, bonus bölümler, 04:00 gün değişimi, yedek birleştirme.
+/* Motor benzetimi (PLAN.md 8.2; 12 Aralık 2026'da seviye düzenine göre yeniden yazıldı). 450 kelimelik sahte veriyle (yazılmış gerçek içerik
+   450'ye varana kadar çoğaltılarak) farklı kullanıcılar 40+ gün çalıştırılır.
+   Denetlenenler: seviyeler (sırayla açılma, 3'erli turlar, kart → telaffuz soruları sırayla ses / okunuş → eşleştirme, yanlışın turun
+   sonunda bir kez yeniden sorulması, yarıda bırakılınca biten turların kalması, seviye sonu tekrarı, günlük hedef), günlük tekrar
+   (yalnız zamanı gelenler, en çok 100, kutular ve aralıklar), "ezberlendi" kuralı ve sayaç düşmesi, soru türleri ve seçeneklerin
+   doğruluğu (sesteş kelimeler aynı dinleme / okunuş sorusunda yok), sınavlar, bonus bölümler, 04:00 gün değişimi, yedek birleştirme,
+   eski sürümden geçiş (seviyelerin başlanmış kelimelerden çıkarılması).
    Kullanım: node kaynak/motortest.js            (önce python3 kaynak/build.py; veriyi index.html'den okur) */
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -28,7 +32,7 @@ function fake() {
   const B = [{id: "sayilar", ad: "Sayılar", n: 11}, {id: "gunler", ad: "Günler", n: 7}, {id: "aylar", ad: "Aylar", n: 12}];
   let bi = 0;
   B.forEach(b => { for (let j = 0; j < b.n; j++) { const x = JSON.parse(JSON.stringify(REAL.W[bi % R])); bi++;
-    x.w = b.id + j; x.s = 0; x.g = 0; x.bs = b.id; delete x.x; x.tr = b.ad + " " + j; x.af = 30000 + bi * 2; x.am = 30001 + bi * 2; x.k.forEach((k, kk) => { k.e = k.e + " b" + bi; k.a = 40000 + bi * 2 + kk; k.altl = k.altl.map(() => x.w); }); W.push(x); } });
+    x.w = b.id + j; x.s = 0; x.g = 0; x.bs = b.id; delete x.x; x.tr = b.ad + " " + j; x.o = x.o + "b" + bi; x.af = 30000 + bi * 2; x.am = 30001 + bi * 2; x.k.forEach((k, kk) => { k.e = k.e + " b" + bi; k.a = 40000 + bi * 2 + kk; k.altl = k.altl.map(() => x.w); }); W.push(x); } });
   return {W, B, N: 450, ALL: []};
 }
 
@@ -40,24 +44,45 @@ function runUser(name, o) {
   const clock = () => BASE + day * 86400000;
   const M = Motor(D, S, {now: clock, rnd});
   const firstMem = {}, log = [];
-  let lostSeen = 0, gotSeen = 0, typeBad = 0, fallback = 0, maxDayItems = 0, revMaxDay = 0, examsDone = 0;
+  let lostSeen = 0, gotSeen = 0, fallback = 0, revMaxDay = 0, examsDone = 0, lvDone = 0, quits = 0, reviews = 0, reSeen = 0, t6 = 0;
   for (day = 0; day < o.days; day++) {
     if (o.skip && o.skip(day, rnd)) continue;
-    const T = M.today(), p = M.plan(T);
-    ok(p.nt >= 0 && p.nt <= 15, name + " nt aralık dışı " + p.nt);
-    ok(p.nt === 0 || p.ra * 7 + p.nt * 45 <= 900, name + " tempo süresi aşıldı");
-    ok(p.nt === 15 || p.ra * 7 + (p.nt + 1) * 45 > 900, name + " tempo gereksiz düşük");
-    if (o.bonusDay === day) { const L0 = M.lesson("bonus", "sayilar"); play(L0); }
+    const T = M.today();
+    /* günlük tekrar: yalnız zamanı gelen tekrarlar, yeni kelime yok */
     const L = M.lesson("gun");
+    ok(L.items.every(it => it.k === "q" && it.ph === "rev"), name + " günlük tekrarda tekrar dışı öğe");
+    ok(L.items.every(it => M.st(it.w) && M.st(it.w).b >= 1 && M.st(it.w).due <= T), name + " günlük tekrarda zamanı gelmemiş kelime");
     let rev = 0;
     play(L, it => { if (it.ph === "rev") rev++; });
-    if (L.items.length) M.finish(L);
+    M.finish(L);
     ok(rev <= 100, name + " günde 100'den çok tekrar: " + rev);
-    revMaxDay = Math.max(revMaxDay, rev); maxDayItems = Math.max(maxDayItems, L.items.length);
-    const t = M.todo(T);
-    ok(t.rev.length === 0 && t.nw.length === 0, name + " ders bitti ama yapılacak kaldı (gün " + day + ")");
-    ok(M.goalDone(T), name + " hedef işaretlenmedi");
-    if (o.more && day % 3 === 0 && t.more) { const L2 = M.lesson("ek"); play(L2); M.finish(L2); }
+    revMaxDay = Math.max(revMaxDay, rev);
+    ok(M.todo(T).rev.length === 0 || rev === 100, name + " günlük tekrar bitti ama tekrar kaldı (gün " + day + ")");
+    /* bonus bölüm */
+    if (o.bonusDay === day) { playLevel("b:sayilar", T); ok(S.lv["b:sayilar"].r === 4, name + " bonus seviyesi (11 kelime → 4 tur) bitmedi"); }
+    /* seviyeler */
+    for (let i = 0; i < (o.lvPerDay || 1); i++) {
+      const cur = M.current(); if (!cur) break;
+      const lvs = M.levels(), li = lvs.findIndex(l => l.key === cur.key);
+      ok(lvs.slice(0, li).every(l => l.bonus || l.done), name + " sıradaki seviyeden önce bitmemiş seviye var");
+      ok(lvs.slice(li + 1).filter(l => !l.bonus).every(l => !l.open && !l.done), name + " sıradaki seviyeden sonrası açık");
+      if (o.quit && rnd() < o.quit) {      /* yarıda bırak, sonra kaldığı turdan devam */
+        const r0 = (S.lv[cur.key] || {r: 0}).r, Lq = M.levelLesson(cur.key, "ders"), stop = 3 + Math.floor(rnd() * 15);
+        play(Lq, null, stop); quits++;
+        const r1 = S.lv[cur.key].r, done = Lq.items.slice(0, Lq.k).filter((it, k) => { const nx = Lq.items[k + 1]; return nx && nx.r !== it.r; }).map(it => it.r);
+        ok(r1 === (done.length ? Math.max(r0, ...done) + 1 : r0), name + " yarıda bırakılınca biten tur sayısı yanlış: " + r1);
+        const L2 = M.levelLesson(cur.key, "ders");
+        ok(L2.items[0].k === "card" && L2.items[0].r === r1, name + " devamda kaldığı turdan başlamadı");
+      }
+      playLevel(cur.key, T);
+      if (o.review) {      /* seviye sonu tekrarı */
+        const Lt = M.levelLesson(cur.key, "tekrar"), ms = Lt.items.filter(it => it.k === "m");
+        ok(ms.length === 3 && ms.every(m => m.ws.length === 5), name + " seviye tekrarı 3 × 5 eşleştirme değil");
+        ok(Lt.items.filter(it => it.k === "q").length === 15 && new Set(Lt.items.filter(it => it.k === "q").map(it => it.w.w)).size === 15, name + " seviye tekrarında 15 kelimeye birer soru yok");
+        const r0 = S.lv[cur.key].r; play(Lt); reviews++;
+        ok(S.lv[cur.key].r === r0, name + " seviye tekrarı seviye kaydını değiştirdi");
+      }
+    }
     /* açılan sınav varsa çöz */
     M.exams().filter(e => e.open && !e.r).forEach(e => {
       const E = M.exam(e.n), ws = E.items.map(i => i.w);
@@ -79,14 +104,56 @@ function runUser(name, o) {
       M.examFinish(E); examsDone++;
     });
     const c = M.counts();
-    log.push([day, p.nt, p.r0, rev, c.intro, c.mem]);
+    log.push([day, rev, c.intro, c.mem, M.levels().filter(l => !l.bonus && l.done).length]);
   }
-  function play(L, cb) {
-    while (L.k < L.items.length) {
+  function playLevel(key, T) {
+    const lv0 = M.levels().find(l => l.key === key), first = !lv0.done, L = M.levelLesson(key, "ders");
+    /* yapı: her turda kartlar, her kelimeye bir telaffuz sorusu (sırayla 1 / 6), sonda eşleştirme */
+    const rs = M.rounds(lv0.ws);
+    ok(L.R === rs.length && rs.every((g, i) => g.length === (i < rs.length - 1 || lv0.ws.length % 3 !== 1 ? (lv0.ws.length - i * 3 >= 3 ? 3 : lv0.ws.length - i * 3) : 4) || g.length === 4), name + " tur bölümü yanlış");
+    const from = L.items[0].r;
+    rs.slice(from).forEach((g, k) => {
+      const ri = from + k, its = L.items.filter(it => it.r === ri);
+      ok(its.slice(0, g.length).every((it, j) => it.k === "card" && it.w === g[j]), name + " turda kartlar sırayla değil");
+      const qs = its.slice(g.length, g.length * 2);
+      ok(qs.every(it => it.k === "q" && (it.t === 1 || it.t === 6)) && new Set(qs.map(it => it.w)).size === g.length && qs.every(it => g.indexOf(it.w) >= 0), name + " turda her kelimeye bir telaffuz sorusu yok");
+      ok(its[g.length * 2].k === "m" && its[g.length * 2].ws.length === g.length && its.length === g.length * 2 + 1, name + " turun sonunda eşleştirme yok");
+    });
+    const ts = L.items.filter(it => it.k === "q").map(it => it.t);
+    ok(ts.every((t, i) => i === 0 || t !== ts[i - 1]), name + " telaffuz soruları ses / okunuş sırayla gelmiyor: " + ts.join(""));
+    play(L);
+    const lf = M.levelFinish(L);
+    ok(S.lv[key].r === lv0.R, name + " seviye bitti ama kayıt eksik");
+    if (first) { lvDone++; ok(lf.first && S.lv[key].d === T && M.goalDone(T), name + " ilk bitişte gün / hedef işaretlenmedi"); }
+    ok(lv0.ws.every(x => M.st(x) && M.st(x).b >= 1 && M.st(x).due >= T), name + " seviye kelimesi günlük tekrara girmedi");
+    if (first && lv0.bonus === false) ok(lv0.ws.every(x => M.st(x).b !== 1 || M.st(x).due === T + 1), name + " yeni kelime ertesi gün tekrara girmedi");
+  }
+  function play(L, cb, stop) {
+    let n = 0;
+    while (L.k < L.items.length && (stop === undefined || n++ < stop)) {
       const it = L.items[L.k];
-      if (it.k === "card") { M.introduce(it.w); L.k++; continue; }
+      if (it.k === "card") { M.introduce(it.w); M.next(L); continue; }
+      if (it.k === "m") {
+        const q = M.matchQ(it);
+        ok(q.L.length === it.ws.length && q.R.length === it.ws.length && it.ws.every(x => q.R.some(r => r.w === x.w && (r.x === M.trShow(x) || r.x === x.tr))), name + " eşleştirme seçenekleri eksik");
+        ok(q.R.every(r => r.x === M.BY[r.w].tr || !(r.x.toLowerCase().split(/[^a-z']+/).indexOf(r.w.toLowerCase()) >= 0)), name + " eşleştirmede Türkçenin içinde kelimenin kendisi yazıyor");
+        ok(new Set(q.R.map(r => r.x)).size === q.R.length, name + " eşleştirmede aynı Türkçe iki kez");
+        const bad = new Set(it.ws.filter(() => rnd() >= o.p).map(x => x.w)), len0 = L.items.length;
+        const pend0 = new Set(L.items.slice(L.k + 1).filter(x => x.ph === "re" && x.r === it.r).map(x => x.w.w));
+        M.answerMatch(L, it, bad);
+        if (it.ph !== "re") {
+          const fresh = [...bad].filter(w => !pend0.has(w));
+          ok(L.items.length === len0 + fresh.length, name + " eşleştirme yanlışları yeniden eklenmedi (ya da iki kez eklendi)");
+          ok(fresh.every(w => L.items.slice(L.k + 1).some(x => x.ph === "re" && x.w.w === w && x.t === 3 && x.r === it.r)), name + " eşleştirme yanlışı Türkçeden seçme sorusuyla yeniden sorulmuyor");
+          ok([...bad].every(w => L.items.slice(L.k + 1).filter(x => x.ph === "re" && x.w.w === w && x.r === it.r).length === 1), name + " eşleştirme yanlışı turda bir kez yeniden sorulmuyor");
+          reSeen += fresh.length;
+        }
+        roundShape(L, it.r);
+        M.next(L); continue;
+      }
       if (cb) cb(it);
       const q = M.question(it); checkQ(q, it, false);
+      if (q.t === 6) t6++;
       const s0 = JSON.parse(JSON.stringify(M.st(it.w))), was = M.memo(it.w), mem0 = M.counts().mem;
       const good = rnd() < o.p, len0 = L.items.length;
       const r = M.answer(L, it, q, good);
@@ -96,21 +163,38 @@ function runUser(name, o) {
         if (good) ok(s.b === Math.min(6, s0.b + 1) && s.due === T + M.INT[s.b], name + " doğru tekrarda kutu/aralık yanlış");
         else ok(s.b === 1 && s.due === T + 1, name + " yanlış tekrarda kutu 1 / yarın değil");
       }
-      if (it.ph === "end") ok(s.b === 1 && s.due === T + 1, name + " yeni kelime ders sonunda kutu 1'e geçmedi");
-      if (!good) ok(L.items.length === len0 + 1 && L.items.slice(L.k + 4, L.k + 7).some(x => x.w === it.w && x.ph === "re") || L.items.length - L.k < 6, name + " yanlıştan sonra 3–5 soru sonra yeniden sorulmadı");
+      if (L.kind === "lv" || L.kind === "lvt") {
+        if (s0.b === 0) ok(s.b === 1 && s.due === T + 1, name + " seviyede ilk cevapta kutu 1 / yarın değil");
+        else if (!good && s0.b > 1) ok(s.b === 1 && s.due === T + 1, name + " seviyede yanlışta kutu 1'e inmedi");
+        else ok(s.b === s0.b && s.due === s0.due, name + " seviyede kutu gereksiz değişti");
+        if (!good && it.ph !== "re") {
+          const pend = L.items.slice(L.k + 1).filter(x => x.ph === "re" && x.w === it.w && x.r === it.r);
+          ok(pend.length === 1 && L.items.length - len0 <= 1, name + " seviyede yanlış turda bir kez yeniden sorulmuyor");
+          if (L.items.length > len0) { ok(pend[0].t === q.t, name + " yeniden sorma aynı türde değil"); reSeen++; }
+          roundShape(L, it.r);
+        }
+        if (!good && it.ph === "re") ok(L.items.length === len0, name + " seviyede ikinci yanlışta yine eklendi");
+      } else if (!good) ok(L.items.length === len0 + 1 && L.items.slice(L.k + 4, L.k + 7).some(x => x.w === it.w && x.ph === "re") || L.items.length - L.k < 6, name + " yanlıştan sonra 3–5 soru sonra yeniden sorulmadı");
       if (was && !good && !it.w.bs) { ok(r.lost && M.counts().mem === mem0 - 1, name + " ezberlenmiş kelime yanlışta sayaç 1 düşmedi"); lostSeen++; }
       if (r.got) { gotSeen++; if (firstMem[it.w.w] === undefined) firstMem[it.w.w] = T - s.in; }
       ok(M.memo(it.w) === (s.d.length >= 3 && !!s.t3 && !!s.au && s.b >= 4), "ezber kuralı");
-      L.k++;
+      M.next(L);
     }
+  }
+  /* turun (bölümün) yeniden sorma öğeleri, turun bütün asıl öğelerinden sonra ve tur bitmeden gelir */
+  function roundShape(L, r) {
+    const ks = L.items.map((x, k) => x.r === r ? k : -1).filter(k => k >= 0);
+    ok(ks.every((k, i) => i === 0 || k === ks[i - 1] + 1), name + " tur öğeleri bitişik değil");
+    const firstRe = ks.find(k => L.items[k].ph === "re");
+    ok(firstRe === undefined || ks.filter(k => k > firstRe).every(k => L.items[k].ph === "re"), name + " yeniden sorma turun sonunda değil");
   }
   function checkQ(q, it, exam) {
     ok(!!q, name + " soru üretilemedi " + it.w.w);
     if (!q) return;
     const s = M.st(it.w), b = s ? Math.min(3, s.b) : 0;
-    const allowed = it.t ? [it.t] : exam ? [1, 2, 3, 33, 4, 5] : ({0: [1, 2], 1: [2, 1, 3], 2: [3, 4, 5], 3: [33, 5, 4, 1]})[["n1", "n2", "end"].indexOf(it.ph) >= 0 ? 0 : b];
+    const allowed = it.t ? [it.t] : exam ? [1, 2, 3, 33, 4, 5, 6] : ({0: [1, 2], 1: [2, 1, 3, 6], 2: [3, 4, 5, 6], 3: [33, 5, 4, 1]})[b];
     if (allowed.indexOf(q.t) < 0) { fallback++; }
-    if (q.t === 33) { ok(q.tiles.slice().sort().join("").indexOf("") >= 0 && q.target === it.w.w, "diz hedefi"); return; }
+    if (q.t === 33) { ok(q.target === it.w.w, "diz hedefi"); return; }
     ok(q.opts.length >= 2 && q.ans >= 0 && q.ans < q.opts.length, name + " seçenek sayısı/cevap");
     ok(new Set(q.opts.map(x => x.x)).size === q.opts.length, name + " aynı seçenek iki kez: " + q.opts.map(x => x.x));
     const right = q.opts[q.ans].x;
@@ -118,48 +202,85 @@ function runUser(name, o) {
       ok(right === it.w.w, "doğru seçenek kelime değil");
       q.opts.forEach(x => ok(!!M.st(M.BY[x.x]), name + " tanıtılmamış kelime seçenekte: " + x.x));
     }
-    if (q.t === 2) ok(right === it.w.tr, "doğru seçenek Türkçe değil");
+    if (q.t === 1) {
+      q.opts.forEach((x, i) => ok(i === q.ans || M.BY[x.x].o !== it.w.o, name + " dinleme sorusunda sesteş kelime: " + it.w.w + " / " + x.x));
+      if (it.pool) it.pool.forEach(y => ok(y.o === it.w.o || q.opts.some(x => x.x === y.w), name + " dinleme sorusunda turun kelimesi yok: " + y.w));
+    }
+    if (q.t === 6) {
+      ok(right === it.w.o, name + " okunuş sorusunun cevabı kelimenin okunuşu değil");
+      q.opts.forEach((x, i) => ok(i === q.ans || (x.x !== it.w.o && x.x !== it.w.z), name + " okunuş sorusunda doğru okunuş iki kez: " + it.w.w));
+    }
+    if (q.t === 2) ok(q.opts[q.ans].w === it.w.w && (right === it.w.tr || right === M.trShow(it.w)), "doğru seçenek kelimenin Türkçesi değil");
+    if (q.t === 3) ok(q.tr === M.trShow(it.w), "Türkçeden seçme sorusunda gösterilen Türkçe");
     if (q.t === 2 || q.t === 3) {      /* Türkçesi çok yakın kelimeler (x) birbirine seçenek olmamalı */
       const kx = (it.w.x || []).map(l => M.BY[l]).filter(Boolean);
       karSeen += kx.length ? 1 : 0;
-      q.opts.forEach(o => ok(!kx.some(y => (q.t === 2 ? y.tr : y.w) === o.x), name + " yakın anlamlı kelime seçenekte: " + it.w.w + " / " + o.x));
+      q.opts.forEach(o => ok(!kx.some(y => (q.t === 2 ? y.w === o.w : y.w === o.x)), name + " yakın anlamlı kelime seçenekte: " + it.w.w + " / " + o.x));
     }
     if (q.t === 4) ok(right === q.k.bl, "boşluk cevabı");
     if (q.t === 5) ok(right === q.k.e, "kalıp cevabı");
   }
   const fm = Object.values(firstMem);
-  return {name, log, lostSeen, gotSeen, fallback, maxDayItems, revMaxDay, examsDone, earliest: fm.length ? Math.min(...fm) : null, M, S, D};
+  return {name, log, lostSeen, gotSeen, fallback, revMaxDay, examsDone, lvDone, quits, reviews, reSeen, t6, earliest: fm.length ? Math.min(...fm) : null, M, S, D};
 }
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 /* ---------- kullanıcılar ---------- */
 const users = [
-  runUser("A (hep doğru, her gün)", {p: 1, days: 60, seed: 1}),
-  runUser("B (%85 doğru, her gün, ara sıra +5)", {p: .85, days: 60, seed: 2, more: true}),
-  runUser("C (%70 doğru, günlerin %25'ini atlıyor)", {p: .7, days: 60, seed: 3, skip: (d, r) => r() < .25}),
+  runUser("A (hep doğru, günde 1 seviye + seviye tekrarı)", {p: 1, days: 60, seed: 1, review: true}),
+  runUser("B (%85 doğru, günde 2 seviye, ara sıra yarıda bırakıyor)", {p: .85, days: 45, seed: 2, lvPerDay: 2, quit: .3}),
+  runUser("C (%70 doğru, günlerin %25'ini atlıyor, seviye tekrarı)", {p: .7, days: 60, seed: 3, skip: (d, r) => r() < .25, review: true}),
   runUser("D (%90 doğru, 15. günden sonra 12 gün ara)", {p: .9, days: 60, seed: 4, skip: d => d >= 15 && d < 27}),
-  runUser("E (%85 doğru, 3. gün Sayılar bölümünü başlatıyor)", {p: .85, days: 45, seed: 5, bonusDay: 3}),
+  runUser("E (%85 doğru, 3. gün Sayılar bonus seviyesi)", {p: .85, days: 45, seed: 5, bonusDay: 3}),
 ];
 users.forEach(u => {
-  const last = u.log[u.log.length - 1], c = u.M.counts();
-  const all450 = u.log.find(r => r[4] >= 450), mem450 = u.log.find(r => r[5] >= 450);
-  console.log(`${u.name}: ${u.log.length} çalışılan gün · tanıtılan ${c.intro} · ezber ${c.mem}` + (c.bonusMem ? ` · bonus ezber ${c.bonusMem}` : "")
-    + ` · 450'ye ulaşma günü ${all450 ? all450[0] + 1 : "-"} · 450 ezber günü ${mem450 ? mem450[0] + 1 : "-"} · en erken ezber ${u.earliest} gün sonra`
-    + ` · en çok tekrar/gün ${u.revMaxDay} · sayaç düşmesi ${u.lostSeen} · sınav ${u.examsDone} · tür yedeğe düşme ${u.fallback}`);
+  const c = u.M.counts();
+  const all = u.log.find(r => r[4] >= 30), mem450 = u.log.find(r => r[3] >= 450);
+  console.log(`${u.name}: ${u.log.length} çalışılan gün · biten seviye ${u.lvDone} · tanıtılan ${c.intro} · ezber ${c.mem}` + (c.bonusMem ? ` · bonus ezber ${c.bonusMem}` : "")
+    + ` · 30 seviye günü ${all ? all[0] + 1 : "-"} · 450 ezber günü ${mem450 ? mem450[0] + 1 : "-"} · en erken ezber ${u.earliest} gün sonra`
+    + ` · en çok tekrar/gün ${u.revMaxDay} · sayaç düşmesi ${u.lostSeen} · sınav ${u.examsDone} · yarıda bırakma ${u.quits} · seviye tekrarı ${u.reviews}`
+    + ` · turun sonunda yeniden sorulan ${u.reSeen} · okunuş sorusu ${u.t6} · tür yedeğe düşme ${u.fallback}`);
 });
-/* hep doğru kullanıcı: en erken ezber tam 7 gün sonra (PLAN 6.4: tanıtıldığı gün + 1 + 3 + 7) */
 ok(users[0].earliest === 7, "hep doğru kullanıcıda en erken ezber 7 gün olmalı: " + users[0].earliest);
 ok(users[0].lostSeen === 0, "hep doğru kullanıcıda sayaç düşmemeli");
+ok(users[0].lvDone === 30 && users[0].log.find(r => r[4] >= 30)[0] === 29, "hep doğru kullanıcı 30 günde 30 seviye bitirmeli");
 ok(users.slice(1, 4).every(u => u.lostSeen > 0), "yanlış yapan kullanıcılarda sayaç düşmesi görülmeli");
 ok(users[0].examsDone === 10, "hep doğru kullanıcı 9 sınav + büyük sınav çözmeli: " + users[0].examsDone);
+ok(users[1].lvDone === 30 && users[1].quits > 3, "günde 2 seviye yapan kullanıcı 30 seviyeyi bitirmeli, yarıda bırakma denenmeli");
+ok(users.slice(1).every(u => u.reSeen > 0), "yanlış yapan kullanıcılarda turun sonunda yeniden sorma görülmeli");
+ok(users.every(u => u.t6 > 0), "okunuş sorusu hiç çıkmadı");
 ok(users[4].M.counts().bonus.sayilar.mem > 0, "bonus bölüm ilerlemeli");
 ok(users[4].M.counts().bonus.gunler.intro === 0, "başlatılmayan bonus bölüm tanıtılmamalı");
-/* tempo: D kullanıcısı aradan sonra yeni kelime almamalı (tekrar yığını) */
+ok(users.every(u => u.revMaxDay <= 100), "günde en çok 100 tekrar");
 const dRet = users[3].log.find(r => r[0] === 27);
-ok(dRet && dRet[1] === 0, "uzun aradan sonra yeni kelime sayısı düşmeli: " + (dRet && dRet[1]));
-console.log("D dönüş günü (27): yeni hedef", dRet[1], "· sorulacak tekrar", dRet[2], "· o gün sorulan tekrar", dRet[3]);
-console.log("A ilk 10 gün [gün, yeni hedef, tekrar, sorulan tekrar, tanıtılan, ezber]:", JSON.stringify(users[0].log.slice(0, 10)));
+ok(dRet && dRet[4] === users[3].log.find(r => r[0] === 14)[4] + 1, "uzun aradan sonra seviyeye devam edilebilmeli");
+console.log("D dönüş günü (27): sorulan tekrar", dRet[1], "· biten seviye", dRet[4]);
+console.log("A ilk 10 gün [gün, sorulan tekrar, tanıtılan, ezber, biten seviye]:", JSON.stringify(users[0].log.slice(0, 10)));
 
+/* ---------- eski sürümden geçiş ---------- */
+{
+  const D = fake(), S = {}, T0 = 20000;
+  const W = D.W.filter(x => !x.bs);
+  /* eski sürüm: ilk 100 kelime cevaplanmış (kutu ≥ 1), 101–104 yalnız kartı görülmüş (kutu 0); bonus "gunler" başlatılmış, 2 kelimesi cevaplanmış */
+  const S0 = {}; W.forEach((x, i) => { if (i < 100) S0[x.w] = {b: 1 + (i % 4), due: T0 + 1, in: T0 - 10 + Math.floor(i / 15), d: [T0 - 3], t3: 1, au: 0, lt: {}, u: 1}; else if (i < 104) S0[x.w] = {b: 0, due: T0, in: T0, d: [], t3: 0, au: 0, lt: {}, u: 1}; });
+  const G = D.W.filter(x => x.bs === "gunler"); S0[G[0].w] = {b: 1, due: T0 + 1, in: T0, d: [T0], t3: 0, au: 0, lt: {}, u: 1}; S0[G[1].w] = {b: 1, due: T0 + 1, in: T0, d: [T0], t3: 0, au: 0, lt: {}, u: 1};
+  const SS = {w: JSON.parse(JSON.stringify(S0)), xp: 500, gd: [T0 - 1], bs: {gunler: T0}};
+  const before = JSON.stringify(SS.w);
+  const M = Motor(D, SS, {now: () => BASE + 3 * 86400000});
+  ok(JSON.stringify(SS.w) === before, "geçişte kelime kayıtları değişti");
+  ok([1, 2, 3, 4, 5, 6].every(g => SS.lv[g] && SS.lv[g].r === 5 && typeof SS.lv[g].d === "number"), "geçişte 1–6. seviyeler (90 kelime) bitmiş sayılmadı: " + JSON.stringify(SS.lv));
+  ok(SS.lv[7] && SS.lv[7].r === 3 && SS.lv[7].d === undefined, "geçişte 7. seviyede 10 kelimeden 3 tur bitmiş sayılmadı: " + JSON.stringify(SS.lv[7]));
+  ok(!SS.lv[8] && M.current().key === "7", "geçişten sonra sıradaki seviye 7 olmalı");
+  ok(SS.lv["b:gunler"] === undefined, "2 kelimesi görülen bonus bölüm (7 kelime → 3+4) tur bitmiş sayılmamalı");
+  const L = M.levelLesson("7", "ders");
+  ok(L.items[0].k === "card" && L.items[0].w === W[99] && L.items[0].r === 3, "geçişten sonra 7. seviye 4. turdan (91+9 = 100. kelimeden) başlamalı");
+  const lv1 = JSON.stringify(SS.lv); Motor(D, SS, {now: () => BASE + 3 * 86400000});
+  ok(JSON.stringify(SS.lv) === lv1, "geçiş ikinci açılışta değişiklik yapmamalı");
+  /* yeni sistemde başlanmış seviyeye, eski kelimeler yüzünden dokunulmaz (seviye kaydı varsa) */
+  const S2 = {w: JSON.parse(JSON.stringify(S0)), lv: {"3": {r: 1}}};
+  Motor(D, S2, {now: () => BASE});
+  ok(S2.lv["3"].r === 1 && S2.lv["2"].r === 5, "seviye kaydı olan seviyeye geçiş dokunmamalı, olmayana dokunmalı");
+}
 /* ---------- 04:00 gün değişimi ---------- */
 {
   const D = fake(), S = {}; let t = new Date(2027, 0, 5, 3, 59).getTime();
@@ -176,10 +297,24 @@ console.log("A ilk 10 gün [gün, yeni hedef, tekrar, sorulan tekrar, tanıtıla
   const ch = M1.merge(S2);
   ok(ch, "birleştirme değişiklik bildirmeli");
   ok(Object.keys(S2.w).every(k => S1.w[k] && S2.w[k].d.every(d => S1.w[k].d.indexOf(d) >= 0)), "birleştirmede doğru günler kaybolmamalı");
+  ok(Object.keys(S2.lv).every(k => S1.lv[k] && S1.lv[k].r >= S2.lv[k].r), "birleştirmede seviyeler kaybolmamalı");
   ok(S1.xp === Math.max(u1.S.xp, u2.S.xp), "puan büyük olan");
   ok(!M1.merge(S2), "ikinci birleştirme değişiklik getirmemeli");
   const S3 = {}; const M3 = Motor(u1.D, S3, {now: () => BASE}); M3.merge(JSON.parse(JSON.stringify(u1.S)));
-  ok(JSON.stringify(S3.w) === JSON.stringify(u1.S.w), "boş telefona yedek aynen gelmeli");
+  ok(JSON.stringify(S3.w) === JSON.stringify(u1.S.w) && JSON.stringify(S3.lv) === JSON.stringify(u1.S.lv), "boş telefona yedek aynen gelmeli (seviyeler dahil)");
+  /* eski biçim yedek (seviye kaydı yok): seviyeler kelimelerden çıkarılır */
+  const old = JSON.parse(JSON.stringify(u1.S)); delete old.lv;
+  const S4 = {}; const M4 = Motor(u1.D, S4, {now: () => BASE}); M4.merge(old);
+  ok(M4.levels().filter(l => !l.bonus && l.done).length === 30, "eski biçim yedekten seviyeler çıkarılmalı");
+}
+/* ---------- harf harf okuma (okunuş sorusundaki tuzak) ---------- */
+{
+  const M = Motor(fake(), {}, {now: () => BASE});
+  const ex = {worry: "vori", phone: "fone", know: "knov", business: "busines", check: "çek", through: "trou", since: "sinse"};
+  Object.keys(ex).forEach(w => ok(M.harf(w) === ex[w], "harf harf okuma " + w + " → " + M.harf(w)));
+  /* gizlenen parantez: yalnız kelimenin kendisi geçen İngilizce parantez */
+  const tv = {lot: "çok", there: "orada, oraya / var", see: "görmek / anlamak", much: "çok (miktar) / ne kadar", at: "-de, -da (yer, saat)", he: "o (erkek)", such: "öyle, böyle / çok", guy: "adam (samimi) / arkadaşlar"};
+  Object.keys(tv).forEach(w => ok(M.trShow(M.BY[w]) === tv[w], "gösterilen Türkçe " + w + " → " + M.trShow(M.BY[w])));
 }
 if (REAL.W.some(x => x.x)) { ok(karSeen > 0, "yakın anlamlı kelimeler için anlam sorusu hiç denenmedi"); console.log("yakın anlamlı kelimelerde denenen anlam sorusu:", karSeen); }
 console.log(`\n${checks} denetim, ${fails} hata`);

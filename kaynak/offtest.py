@@ -55,15 +55,15 @@ with sync_playwright() as p:
     t = text(pg); n = pg.evaluate("KB.ANUMS.length")
     check('service worker kuruldu ve sayfayı yönetiyor', pg.evaluate("!!navigator.serviceWorker.controller"), '')
     check('panel görünüyor, boyut yazıyor', 'Sesleri telefona indir' in t and 'MB' in t, re.findall(r'İndirilecek[^.]*\.', t))
-    check('panel ana düğmenin üstünde (en üstte)', t.index('İnternetsiz kullanım') < t.index('Bugünün dersi'), '')
+    check('panel ana düğmenin üstünde (en üstte)', t.index('İnternetsiz kullanım') < t.index('Seviye 1'), '')
     print('2) Hepsini indir')
     pg.click('[data-act="dl"]'); time.sleep(.6)
     sec = wait_dl(pg); have = pg.evaluate("KB.dl.have"); k = ses_count(pg)
     check('bütün sesler indi', have == n and k >= n, '%d / %d ses, önbellekte %d kayıt, %.1f sn' % (have, n, k, sec))
-    t = text(pg); check('panel alta indi ve "tamam" yazıyor', 'Bütün sesler telefonda' in t and t.index('Bütün sesler telefonda') > t.index('Kelimelerim'), '')
+    t = text(pg); check('panel alta indi ve "tamam" yazıyor', 'Bütün sesler telefonda' in t and t.index('Bütün sesler telefonda') > t.index('Seviyeler'), '')
     print('3) İnternet yok (uçak modu): hiç dinlenmemiş kelimelerde ses')
     STATE['down'] = True; c1.set_offline(True); load(pg)
-    check('sayfa internetsiz açıldı', 'Bugünün dersi' in text(pg), '')
+    check('sayfa internetsiz açıldı', 'Seviye 1' in text(pg), '')
     sample = pg.evaluate("KB.ANUMS.filter((_, i) => i % 11 === 0)")
     res = pg.evaluate("""async ns => { const out = []; for (const n of ns) { try { const r = await fetch('a/' + n + '.mp3'); out.push(r.status === 200 && (await r.arrayBuffer()).byteLength > 500); } catch (e) { out.push(false); } } return out; }""", sample)
     check('internetsiz %d farklı ses dosyası açıldı' % len(sample), all(res), '%d / %d' % (sum(res), len(res)))
@@ -94,10 +94,14 @@ with sync_playwright() as p:
     c2.close()
     print('6) İlerleme yedeği')
     c3, a = ctxpage(); load(a)
-    a.evaluate("""() => { const M = KB.M; const L = M.lesson('gun'); while (L.k < L.items.length) { const it = L.items[L.k]; if (it.k === 'card') { M.introduce(it.w); L.k++; continue; }
-        const q = M.question(it); M.answer(L, it, q, Math.random() < .8); L.k++; } M.finish(L); localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""")
+    a.evaluate("""() => { const M = KB.M; ['1', '2'].forEach((key, n) => { const L = M.levelLesson(key, 'ders'); let k = 0;
+        while (L.k < L.items.length && !(n === 1 && k++ > 12)) { const it = L.items[L.k];
+          if (it.k === 'card') M.introduce(it.w); else if (it.k === 'm') M.answerMatch(L, it, new Set(Math.random() < .3 ? [it.ws[0].w] : []));
+          else M.answer(L, it, M.question(it), Math.random() < .8);
+          M.next(L); }
+        if (n === 0) M.levelFinish(L); }); localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""")
     load(a)
-    ref = a.evaluate("JSON.parse(JSON.stringify({w: KB.S.w, xp: KB.S.xp, gd: KB.S.gd}))")
+    ref = a.evaluate("JSON.parse(JSON.stringify({w: KB.S.w, xp: KB.S.xp, gd: KB.S.gd, lv: KB.S.lv}))")
     a.click('button[data-v=tools]'); a.click('[data-act="bkmake"]'); a.wait_for_selector('[data-act=bkcopy]')
     code = a.evaluate("KB.bkMake()"); msg = a.evaluate("c => KB.bkText(c)", code)
     check('yedek kodu hazır', code.startswith('KB1-') and ('Kendine gönder' in text(a) or 'WhatsApp' in text(a)), '%d kelime, mesaj %d karakter' % (len(ref['w']), len(msg)))
@@ -108,8 +112,8 @@ with sync_playwright() as p:
     bpg.fill('#bkt', msg[: len(msg) - 40]); bpg.click('[data-act="bkload"]'); time.sleep(.8)
     check('eksik yapıştırılan kodda uyarı', 'Kod okunamadı' in text(bpg), '')
     bpg.fill('#bkt', 'Tamam işte yedeğim:\n' + msg); bpg.click('[data-act="bkload"]'); time.sleep(1.2)
-    got = bpg.evaluate("JSON.parse(JSON.stringify({w: KB.S.w, xp: KB.S.xp, gd: KB.S.gd}))")
-    check('başka telefonda geri yüklendi: kelimeler, kutular, puan, hedef günleri aynı', got == ref, {k: got[k] == ref[k] for k in ref})
+    got = bpg.evaluate("JSON.parse(JSON.stringify({w: KB.S.w, xp: KB.S.xp, gd: KB.S.gd, lv: KB.S.lv}))")
+    check('başka telefonda geri yüklendi: kelimeler, kutular, puan, hedef günleri, seviyeler aynı', got == ref and ref['lv'].get('1', {}).get('r') == 5 and ref['lv'].get('2', {}).get('r', 0) >= 1, {k: got[k] == ref[k] for k in ref})
     load(bpg); check('sayfa yenilenince de duruyor', bpg.evaluate("Object.keys(KB.S.w).length") == len(ref['w']) and bpg.evaluate("KB.S.xp") == ref['xp'], '')
     bpg.click('button[data-v=tools]'); bpg.click('[data-act="bkput"]'); time.sleep(.3); bpg.fill('#bkt', msg); bpg.click('[data-act="bkload"]'); time.sleep(.8)
     check('aynı yedek ikinci kez: "zaten var" deniyor', 'zaten bu telefonda var' in text(bpg), '')

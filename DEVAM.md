@@ -81,11 +81,17 @@ node kaynak/motortest.js         # "0 hata"
 python3 kaynak/uitest.py --shots # "HATA YOK" (390 + 360 px, bütün soru türleri; 50 kelimeyi geçince 1. sınavı ekrandan çözer)
 python3 kaynak/offtest.py        # "HEPSİ TAMAM"
 python3 kaynak/gecistest.py      # "HEPSİ TAMAM" — eski sürümdeki telefonun yeni sürüme geçişi (commit'ten ÖNCE çalıştır)
-python3 kaynak/yenikart.py 151 180 …   # "HATA YOK" — yeni kelimeler ekranda (ders kartları, Kelimelerim kartları, her yeni kelimeye boşluk sorusu)
+python3 kaynak/yenikart.py 151 180 …   # "HATA YOK" — yeni seviyeler ekranda baştan sona (kart, ses / okunuş sorusu, eşleştirme), Seviyeler'deki kartlar, her yeni kelimeye boşluk sorusu
 python3 kaynak/claudepaket.py && python3 kaynak/claudetest.py   # "HEPSİ TAMAM" — Claude bağlantısının paketi (bölüm 6)
 ```
 uitest.py ~70 kelimeye kadar ilerler; yeni günlerin kartları orada çıkmaz. Bu yüzden `yenikart.py` (Gün 7–8'de eklendi): ilk iki sayı yeni
-kelimelerin sıra aralığı, ardından ekran görüntüsü alınacak kelimeler. Görüntüler `/home/claude/work/shots/yeni_*.png`; en az ikisine bak.
+kelimelerin sıra aralığı, ardından ekran görüntüsü alınacak kelimeler. Görüntüler `/home/claude/work/shots/yeni_*.png`; en az ikisine bak
+(`yeni_eslestir_*` uzun Türkçelerle eşleştirme ekranı, `yeni_okunus_*` okunuş sorusu).
+**12 Aralık 2026'dan beri uygulama seviye düzeninde** (PLAN.md 6.8): yeni gün = yeni seviye, içerik dosyalarının biçimi değişmedi.
+Yeni içerik yazarken ek dikkat: bir tur = listedeki ardışık 3 kelime; aynı turda Türkçesi çok yakın (kar) iki kelime ya da aynı okunuşlu
+(`o`) iki kelime olursa eşleştirme / dinleme sorusu belirsizleşir — motortest bunu yakalamaz, derlemeden sonra şununla bak:
+`python3 -c "import json,re; D=json.loads(re.search(r'const D = (\{.*?\});\n',open('index.html').read(),re.S).group(1)); W=[x for x in D['W'] if not x.get('bs')]; print([(W[i]['w'],W[j]['w']) for i in range(len(W)) for j in range(i+1,len(W)) if i//3==j//3 and (W[j]['w'] in (W[i].get('x') or []) or W[i]['o']==W[j]['o'])])"` → `[]` olmalı.
+Türkçede kelimenin kendisi parantez içinde İngilizce geçiyorsa ("çok (a lot)") soruda gizlenir; sorun değil.
 
 ## 6. Yayın (aynı link kalır)
 Claude bağlantısını **güncelle**, yeni bağlantı açma: artifact slug `ac758f9b-ff4b-456b-85ca-24eb014e2ef0`.
@@ -188,3 +194,11 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   gecistest, yenikart 301–330, claudetest). gh-pages güncellendi (derleme kb-675f80ea70); canlı sitede sw.js sürümü ve a/1320.mp3
   doğrulandı (a/1321.mp3 yok → kıyas). Claude bağlantısı mode replace ile güncellendi (26 dosya, p/g21–g22 eklendi; index.html ve yeni
   paketlerin sha256'sı yereldekiyle aynı).
+- 12 Aralık 2026 (öğleden sonra) — **Seviye düzeni.** Mehmet uygulamayı kullandı, eski günlük dersi kullanışlı bulmadı; seviye seviye
+  (15 kelime, 3'er kelimelik 5 tur: kartlar → her kelimeye telaffuz sorusu → eşleştirme; yanlış turun sonunda bir kez daha; seviye sonu
+  isteğe bağlı 15 kelimelik tekrar) istedi. Seçimleri: telaffuz sorusu sırayla ses / okunuş, seviyeler sırayla açılır, günlük tekrar ayrı
+  düğme, günde istediği kadar seviye. PLAN.md 6.8. Yeni soru türleri: 6 (okunuşu bul; tuzak harf harf okuma) ve 7 (eşleştirme). Soruda
+  Türkçedeki kelimenin kendisini içeren İngilizce parantez gizlenir (35 kelime). Eski sürümden geçiş: seviyeler başlanmış kelimelerden
+  çıkarılır, kelime kayıtlarına dokunulmaz; yedek seviyeleri de taşır. Denemeler yeniden yazıldı ve geçti: motortest 267.085 denetim 0 hata,
+  uitest (390 + 360, bütün türler 1–7), yenikart 301–330 (iki yeni seviye ekranda baştan sona), gecistest (gerçek eski sürüm → yeni:
+  100 kelimelik kullanıcı Seviye 7 Tur 4'ten devam), offtest, claudetest. Yeni kelime ve ses yok (330 kelime, 1320 ses aynı).

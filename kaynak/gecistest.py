@@ -2,7 +2,10 @@
 """Eski sürümden yeni sürüme geçiş denemesi (11 Aralık 2026, Gün 3–4 sohbeti).
 Telefonunda bir önceki sürüm (depodaki son commit'in index.html / sw.js'i) kurulu ve ilerlemesi olan kullanıcı, yeni derleme yayına
 çıkınca ne yaşar? Denetlenenler: ilk açılışta telefondaki eski kopya açılır; sonraki açılışta yeni sürüme geçer; kutular, doğru günler,
-puan aynen kalır; yeni kelimeler gelir ve bugünün dersi yeni günün kelimeleriyle tanıtım sırasında başlar; yeni sesler açılır; sayfa hatası yok.
+puan aynen kalır; (varsa) yeni kelimeler gelir ve yeni sesler açılır; sayfa hatası yok.
+12 Aralık 2026 (seviye düzeni): eski sürümde ilk 100 kelimeyi cevaplamış, 4 kelimenin yalnız kartını görmüş kullanıcı yeni sürümde
+Seviye 1–6'yı bitmiş, Seviye 7'yi 3 turu bitmiş görür; ana ekranda "Seviye 7 · Kaldığın yerden devam · Tur 4 / 5" ve zamanı gelen
+tekrarlar için "Günlük tekrar" çıkar; seviyeye basınca 100. kelimenin kartıyla 4. turdan başlar.
 Service worker yalnız https'te kaydedildiği için (offtest.py gibi) kopyalarda https denetimi "true" yapılır, sw.js sürümü kopyaya göre hesaplanır.
 Kullanım: python3 kaynak/gecistest.py     (önce python3 kaynak/build.py; commit'ten ÖNCE çalıştırılır — eski sürüm HEAD'den alınır)"""
 import sys, os, re, json, glob, shutil, hashlib, subprocess, threading, http.server, socketserver, functools
@@ -14,7 +17,7 @@ git = lambda f: subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + f], capture
 OLD_HTML, OLD_SW = git('index.html'), git('sw.js')
 data = lambda h: json.loads(re.search(r'const D = (\{.*?\});\n', h, re.S).group(1))
 OD, ND = data(OLD_HTML), data(open(ROOT + '/index.html', encoding='utf-8').read())
-if len(ND['W']) <= len(OD['W']): sys.exit('Yeni derlemede yeni kelime yok (eski %d, yeni %d); bu deneme yeni gün eklenince anlamlı.' % (len(OD['W']), len(ND['W'])))
+NEWW = len(ND['W']) > len(OD['W'])      # yeni gün eklenmeden yalnız uygulama değiştiyse (12 Aralık 2026 seviye düzeni) yeni kelime denetimleri atlanır
 for f in ['manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kapak.jpg']: shutil.copy(ROOT + '/' + f, SITE)
 need = {n for x in OD['W'] for n in [x['af'], x['am']] + [k['a'] for k in x['k']]}
 for n in need: shutil.copy(ROOT + '/a/%d.mp3' % n, SITE + '/a/')
@@ -42,13 +45,14 @@ with sync_playwright() as p:
     load(pg, 2500); load(pg, 800)
     old_build = pg.evaluate('KB.BUILD')
     ok(pg.evaluate('!!navigator.serviceWorker.controller'), 'eski sürüm kuruldu, service worker sayfayı yönetiyor', old_build)
-    # eski sürümde bütün kelimelere başlanmış, ilk 10'u ezberlenmiş, gerisi yarın sorulacak olsun (5 gün önce başlamış)
-    pg.evaluate("""() => { Object.values(KB.M.BY).forEach(x => KB.M.introduce(x)); const ws = Object.keys(KB.S.w), T = KB.M.today();
-        ws.forEach((w, i) => { const s = KB.S.w[w]; s.in = T - 5; if (i < 10) { s.b = 4; s.d = [T - 5, T - 3, T - 1]; s.t3 = 1; s.au = 1; s.due = T + 3; }
-                               else { s.b = 1; s.d = [T - 5]; s.due = T + 1; } });
+    # eski sürümde ilk 100 kelime cevaplanmış (ilk 10'u ezberlenmiş, gerisi bugün sorulacak), 101–104 yalnız kartı görülmüş (7 gün önce başlamış)
+    pg.evaluate("""() => { const W = KB.D.W.filter(x => !x.bs), T = KB.M.today();
+        W.slice(0, 104).forEach((x, i) => { KB.M.introduce(x); const s = KB.S.w[x.w]; s.in = T - 7 + Math.floor(i / 15);
+            if (i < 10) { s.b = 4; s.d = [T - 7, T - 5, T - 1]; s.t3 = 1; s.au = 1; s.due = T + 3; }
+            else if (i < 100) { s.b = 1; s.d = [T - 2]; s.due = T; } });
         KB.S.xp = 1234; localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""")
     before = json.loads(pg.evaluate("localStorage.getItem('kelime-bavulu-v1')")); c0 = pg.evaluate('KB.M.counts()')
-    ok(c0['avail'] == len(OD['W']) and c0['intro'] == len(OD['W']), 'eski sürümde %d kelime, hepsine başlanmış' % len(OD['W']), {k: c0[k] for k in ('avail', 'intro', 'mem')})
+    ok(c0['avail'] == len(OD['W']) and c0['intro'] == 104 and 'lv' not in before, 'eski sürümde %d kelime, 104 kelimeye başlanmış, seviye kaydı yok' % len(OD['W']), {k: c0[k] for k in ('avail', 'intro', 'mem')})
     # yayın: yeni derleme sunucuya konur
     shutil.copy(ROOT + '/manifest.json', SITE + '/manifest.json')
     for f in glob.glob(ROOT + '/a/*.mp3'): shutil.copy(f, SITE + '/a/')
@@ -64,12 +68,21 @@ with sync_playwright() as p:
     c1 = pg.evaluate('KB.M.counts()')
     ok(c1['avail'] == len(ND['W']) and c1['intro'] == c0['intro'] and c1['mem'] == c0['mem'],
        'yeni sürümde %d kelime; başlanmış ve ezberlenmiş sayısı değişmedi' % len(ND['W']), {k: c1[k] for k in ('avail', 'intro', 'mem')})
-    nxt = pg.evaluate('KB.M.todo().nw.filter(x => !KB.S.w[x.w]).map(x => x.w)')
-    exp = [x['w'] for x in ND['W'] if not x.get('bs')][len(OD['W']):len(OD['W']) + 15]
-    ok(nxt == exp, 'bugünün dersinde yeni kelimeler tanıtım sırasıyla geliyor', nxt)
-    newa = sorted({n for x in ND['W'] for n in [x['af'], x['am']] + [k['a'] for k in x['k']]} - need)
-    st = pg.evaluate("ns => Promise.all(ns.map(n => fetch('a/' + n + '.mp3').then(r => r.status)))", [newa[0], newa[len(newa) // 2], newa[-1]])
-    ok(st == [200, 200, 200], 'yeni ses dosyaları açılıyor', st)
+    lv = after.get('lv', {})
+    ok(all(lv.get(str(g), {}).get('r') == 5 for g in range(1, 7)) and lv.get('7', {}).get('r') == 3 and '8' not in lv,
+       'seviyeler eski ilerlemeden çıkarıldı: 1–6 bitti, 7. seviyenin 3 turu bitti', {k: lv[k].get('r') for k in sorted(lv, key=lambda s: int(s))})
+    t = pg.evaluate("document.getElementById('app').innerText")
+    ok('Seviye 7' in t and 'Kaldığın yerden devam · Tur 4 / 5' in t and 'Biten seviye: 6 / 30' in t, 'ana ekranda "Seviye 7 · Kaldığın yerden devam · Tur 4 / 5"')
+    ok(pg.locator('button.revbtn').count() == 1 and '90 kelime' in t, 'ana ekranda zamanı gelen 90 kelime için "Günlük tekrar" var')
+    pg.click('button.main[data-act=lv]'); pg.wait_for_selector('.card')
+    w100 = [x['w'] for x in ND['W'] if not x.get('bs')][99]
+    ok(pg.evaluate("KB.L.items[0].r") == 3 and pg.evaluate("KB.L.items[0].w.w") == w100 and 'Tur 4/5' in pg.evaluate("document.getElementById('app').innerText"),
+       'seviyeye basınca 4. turdan, 100. kelimenin (%s) kartıyla başladı' % w100)
+    if NEWW:
+        newa = sorted({n for x in ND['W'] for n in [x['af'], x['am']] + [k['a'] for k in x['k']]} - need)
+        st = pg.evaluate("ns => Promise.all(ns.map(n => fetch('a/' + n + '.mp3').then(r => r.status)))", [newa[0], newa[len(newa) // 2], newa[-1]])
+        ok(st == [200, 200, 200], 'yeni ses dosyaları açılıyor', st)
+    else: print('(bu derlemede yeni kelime yok; yeni ses denetimi atlandı)')
     ok(not errs, 'sayfa hatası yok', errs)
     ctx.close()
 print('SONUÇ:', 'HEPSİ TAMAM' if all(res) else 'HATA VAR')

@@ -2,8 +2,9 @@
 """Yeni günlerin kelimelerini telefon ekranında denetler (Playwright; 11 Aralık 2026, Gün 7–8 sohbeti).
 uitest.py ilk 15 günün derslerini çözer ama ancak ~70 kelimeye kadar ilerler; yeni eklenen kelimelerin kartları ve boşluk soruları
 orada ekrana hiç gelmez. Bu araç: önceki bütün kelimeler bilinen bir telefon kurar, sonra
-  1. bugünün dersini başlatır: ilk yeni kelimeler tanıtım sırasıyla geliyor mu, ders içindeki kart ekranında taşma var mı;
-  2. her yeni kelimenin Kelimelerim'deki kartını açar (taşma);
+  1. sıradaki seviyeyi başlatır ve yeni seviyelerin hepsini ekranda baştan sona çözer (12 Aralık 2026'dan beri seviye düzeni): kartlar
+     tanıtım sırasıyla geliyor mu; kart, ses / okunuş sorusu ve yeni kelimelerin gerçek Türkçeleriyle eşleştirme ekranlarında taşma var mı;
+  2. her yeni kelimenin Seviyeler ekranındaki (eski Kelimelerim) kartını açar (taşma);
   3. her yeni kelimenin her kalıbında boşluk sorusu için en az iki geçerli yanlış seçenek kalıyor mu (motor), sonra her yeni kelimeye
      ekranda bir boşluk sorusu sorar (3 seçenek mi, doğru cevap doğru sayılıyor mu, taşma).
 Hepsi 390 ve 360 px'te. Ekran görüntüleri: /home/claude/work/shots/yeni_*.png
@@ -41,20 +42,43 @@ def run(width):
         pg.goto(URL); pg.wait_for_selector('.counter'); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_selector('.counter')
         new = pg.evaluate("([lo, hi]) => KB.D.W.filter(x => !x.bs && x.s >= lo && x.s <= hi).map(x => x.w)", [LO, HI])
         if len(new) != HI - LO + 1: errs.append('%d px: %d–%d arası %d kelime bekleniyordu, derlemede %d var' % (width, LO, HI, HI - LO + 1, len(new)))
-        # önceki bütün kelimeler bilinsin (kutu 2, 5 gün sonra sorulacak)
+        # önceki bütün kelimeler bilinsin (kutu 2, 5 gün sonra sorulacak), önceki seviyeler bitmiş olsun
         pg.evaluate("""(lo) => { const T = KB.M.today(); KB.D.W.filter(x => !x.bs && x.s < lo).forEach(x => { KB.M.introduce(x); const s = KB.S.w[x.w];
-            s.b = 2; s.d = [T - 2, T - 1]; s.due = T + 5; s.in = T - 3; }); localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""", LO)
+            s.b = 2; s.d = [T - 2, T - 1]; s.due = T + 5; s.in = T - 3; });
+            KB.M.levels().forEach(l => { if (!l.bonus && l.avail && l.ws.every(x => x.s < lo)) KB.S.lv[l.key] = {r: l.R, d: T - 1}; });
+            localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""", LO)
         pg.reload(); pg.wait_for_selector('.counter')
-        # 1. bugünün dersi: kartlar yeni kelimelerle, tanıtım sırasıyla
-        pg.click('button.main[data-act=start]')
-        cards = []
-        while pg.evaluate("KB.view") == 'run' and pg.evaluate("KB.L.items[KB.L.k].k") == 'card':
-            w = pg.evaluate("KB.L.items[KB.L.k].w.w"); cards.append(w); over('ders kartı ' + w)
-            if len(cards) <= 2: shot('derskarti_' + w)
-            pg.click('button[data-act=next]')
-        if cards != new[:len(cards)] or not cards: errs.append('%d px: dersin ilk kartları beklenen sırada değil: %s' % (width, cards))
+        # 1. yeni seviyeler ekranda baştan sona: kartlar tanıtım sırasıyla, sorular, eşleştirme
+        cards = []; nq = {1: 0, 6: 0, 7: 0}
+        while pg.locator('button.main[data-act=lv]').count() or pg.locator('button[data-act=lv]').count():
+            if pg.locator('button.main[data-act=lv]').count(): pg.click('button.main[data-act=lv]')
+            else: pg.click('button[data-act=lv]')
+            while pg.evaluate("KB.view") == 'run':
+                it = pg.evaluate("(() => { const it = KB.L.items[KB.L.k]; return {k: it.k, w: it.w ? it.w.w : ''}; })()")
+                if it['k'] == 'card':
+                    cards.append(it['w']); over('ders kartı ' + it['w'])
+                    if len(cards) <= 2: shot('derskarti_' + it['w'])
+                    pg.click('button[data-act=next]'); continue
+                if it['k'] == 'm':
+                    q = pg.evaluate("(() => { const q = KB.Q; return {L: q.L.map(x => x.w), R: q.R.map(x => x.w)}; })()")
+                    over('eşleştirme ' + '/'.join(q['L']))
+                    if nq[7] == 0: shot('eslestir_' + q['L'][0])
+                    for i, w in enumerate(q['L']): pg.click('.mb.en[data-i="%d"]' % i); pg.click('.mb.tr[data-i="%d"]' % q['R'].index(w))
+                    pg.wait_for_selector('.fb'); over('eşleştirme sonucu'); nq[7] += 1
+                    if not pg.evaluate("KB.A.ok"): errs.append('%d px: doğru eşleştirme yanlış sayıldı: %s' % (width, q['L']))
+                    pg.click('#nextb'); continue
+                q = pg.evaluate("(() => { const q = KB.Q; return {t: q.t, ans: q.ans, w: q.w.w}; })()")
+                over('soru t=%d %s' % (q['t'], q['w'])); nq[q['t']] = nq.get(q['t'], 0) + 1
+                if q['t'] == 6 and nq[6] == 1: shot('okunus_' + q['w'])
+                pg.click('.opts .opt[data-i="%d"]' % q['ans']); pg.wait_for_selector('.fb')
+                if not pg.evaluate("KB.A.ok"): errs.append('%d px: doğru cevap yanlış sayıldı: %s' % (width, q['w']))
+                over('geri bildirim ' + q['w']); pg.click('#nextb')
+            over('seviye sonu')
+            if pg.locator('button[data-act=lv]').count() == 0: break
+        if cards != new or nq[7] != len(new) // 3: errs.append('%d px: yeni seviyelerde kartlar / eşleştirmeler eksik ya da sırasız: %d kart, %d eşleştirme' % (width, len(cards), nq[7]))
+        if nq[1] + nq[6] != len(new) or not nq[6]: errs.append('%d px: her yeni kelimeye bir telaffuz sorusu çıkmadı: %s' % (width, nq))
         pg.goto(URL); pg.wait_for_selector('.counter')
-        # 2. Kelimelerim'de her yeni kelimenin kartı
+        # 2. Seviyeler ekranında her yeni kelimenin kartı
         for w in new:
             pg.click('button[data-v=words]'); pg.click('.chips .ch[data-w="%s"]' % w); pg.wait_for_selector('.card'); over('kelime kartı ' + w)
             if w in PICK: shot('kart_' + w)
@@ -84,7 +108,7 @@ def run(width):
 if __name__ == '__main__':
     for w in (390, 360):
         n, cards, n4 = run(w)
-        print('%d px: %d yeni kelime · dersin ilk kartları %s · ekranda çözülen boşluk sorusu %d' % (w, n, cards, n4))
+        print('%d px: %d yeni kelime · seviyelerde ekranda %d kart (ilk 4: %s) · ekranda çözülen boşluk sorusu %d' % (w, n, len(cards), cards[:4], n4))
     print('\n'.join(errs[:40]) if errs else 'HATA YOK')
     print('ekran görüntüleri:', ' '.join(os.path.basename(s) for s in shots))
     sys.exit(1 if errs else 0)
