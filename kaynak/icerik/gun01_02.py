@@ -20,7 +20,7 @@ SIRA = {
 K = {
     # ---------------- Gün 1 ----------------
     'I': dict(tr='ben', ac='Her zaman büyük harfle yazılır.',
-              cek='me (beni, bana) · my (benim)', bic='me my mine',
+              cek='me (beni, bana) · my (benim)', bic='me my',      # mine Gün 24'te kendi kartıyla geliyor (14 Aralık 2026'da buradan çıkarıldı)
               kal=[('Excuse [me].', 'Affedersiniz.', ['I', 'my']),
                    ('[I] am sorry.', 'Özür dilerim.', ['You', 'It'])]),
     'you': dict(tr='sen, siz', ac='Tek kişiye de çok kişiye de you denir.',

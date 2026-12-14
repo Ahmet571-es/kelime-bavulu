@@ -9354,6 +9354,861 @@
 "kind": "k",
 "word": "cut",
 "phon": []
+},
+"1321": {
+"text": "Clear.",
+"voice": "f",
+"kind": "w",
+"word": "clear",
+"phon": []
+},
+"1322": {
+"text": "Clear.",
+"voice": "m",
+"kind": "w",
+"word": "clear",
+"phon": []
+},
+"1323": {
+"text": "Is that clear?",
+"voice": "f",
+"kind": "k",
+"word": "clear",
+"phon": []
+},
+"1324": {
+"text": "Can you clear the table?",
+"voice": "m",
+"kind": "k",
+"word": "clear",
+"phon": []
+},
+"1325": {
+"text": "Water.",
+"voice": "f",
+"kind": "w",
+"word": "water",
+"phon": []
+},
+"1326": {
+"text": "Water.",
+"voice": "m",
+"kind": "w",
+"word": "water",
+"phon": []
+},
+"1327": {
+"text": "A glass of water, please.",
+"voice": "f",
+"kind": "k",
+"word": "water",
+"phon": []
+},
+"1328": {
+"text": "There's no hot water.",
+"voice": "m",
+"kind": "k",
+"word": "water",
+"phon": []
+},
+"1329": {
+"text": "Either.",
+"voice": "f",
+"kind": "w",
+"word": "either",
+"phon": []
+},
+"1330": {
+"text": "Either.",
+"voice": "m",
+"kind": "w",
+"word": "either",
+"phon": []
+},
+"1331": {
+"text": "I don't know either.",
+"voice": "f",
+"kind": "k",
+"word": "either",
+"phon": []
+},
+"1332": {
+"text": "Either one is fine.",
+"voice": "m",
+"kind": "k",
+"word": "either",
+"phon": []
+},
+"1333": {
+"text": "Happy.",
+"voice": "f",
+"kind": "w",
+"word": "happy",
+"phon": []
+},
+"1334": {
+"text": "Happy.",
+"voice": "m",
+"kind": "w",
+"word": "happy",
+"phon": []
+},
+"1335": {
+"text": "Happy birthday!",
+"voice": "f",
+"kind": "k",
+"word": "happy",
+"phon": []
+},
+"1336": {
+"text": "I'm not happy with the room.",
+"voice": "m",
+"kind": "k",
+"word": "happy",
+"phon": []
+},
+"1337": {
+"text": "Country.",
+"voice": "f",
+"kind": "w",
+"word": "country",
+"phon": []
+},
+"1338": {
+"text": "Country.",
+"voice": "m",
+"kind": "w",
+"word": "country",
+"phon": []
+},
+"1339": {
+"text": "What country are you from?",
+"voice": "f",
+"kind": "k",
+"word": "country",
+"phon": []
+},
+"1340": {
+"text": "It's a beautiful country.",
+"voice": "m",
+"kind": "k",
+"word": "country",
+"phon": []
+},
+"1341": {
+"text": "Spend.",
+"voice": "f",
+"kind": "w",
+"word": "spend",
+"phon": []
+},
+"1342": {
+"text": "Spend.",
+"voice": "m",
+"kind": "w",
+"word": "spend",
+"phon": []
+},
+"1343": {
+"text": "How much do you want to spend?",
+"voice": "f",
+"kind": "k",
+"word": "spend",
+"phon": []
+},
+"1344": {
+"text": "I spent too much money.",
+"voice": "m",
+"kind": "k",
+"word": "spend",
+"phon": []
+},
+"1345": {
+"text": "Least.",
+"voice": "f",
+"kind": "w",
+"word": "least",
+"phon": []
+},
+"1346": {
+"text": "Least.",
+"voice": "m",
+"kind": "w",
+"word": "least",
+"phon": []
+},
+"1347": {
+"text": "At least an hour.",
+"voice": "f",
+"kind": "k",
+"word": "least",
+"phon": []
+},
+"1348": {
+"text": "That's the least I can do.",
+"voice": "m",
+"kind": "k",
+"word": "least",
+"phon": []
+},
+"1349": {
+"text": "Drink.",
+"voice": "f",
+"kind": "w",
+"word": "drink",
+"phon": []
+},
+"1350": {
+"text": "Drink.",
+"voice": "m",
+"kind": "w",
+"word": "drink",
+"phon": []
+},
+"1351": {
+"text": "Something to drink?",
+"voice": "f",
+"kind": "k",
+"word": "drink",
+"phon": []
+},
+"1352": {
+"text": "I don't drink alcohol.",
+"voice": "m",
+"kind": "k",
+"word": "drink",
+"phon": []
+},
+"1353": {
+"text": "Die.",
+"voice": "f",
+"kind": "w",
+"word": "die",
+"phon": []
+},
+"1354": {
+"text": "Die.",
+"voice": "m",
+"kind": "w",
+"word": "die",
+"phon": []
+},
+"1355": {
+"text": "My phone died.",
+"voice": "f",
+"kind": "k",
+"word": "die",
+"phon": []
+},
+"1356": {
+"text": "I'm dying for a coffee.",
+"voice": "m",
+"kind": "k",
+"word": "die",
+"phon": []
+},
+"1357": {
+"text": "Myself.",
+"voice": "f",
+"kind": "w",
+"word": "myself",
+"phon": []
+},
+"1358": {
+"text": "Myself.",
+"voice": "m",
+"kind": "w",
+"word": "myself",
+"phon": []
+},
+"1359": {
+"text": "I'm here by myself.",
+"voice": "f",
+"kind": "k",
+"word": "myself",
+"phon": []
+},
+"1360": {
+"text": "I'll do it myself.",
+"voice": "m",
+"kind": "k",
+"word": "myself",
+"phon": []
+},
+"1361": {
+"text": "Story.",
+"voice": "f",
+"kind": "w",
+"word": "story",
+"phon": []
+},
+"1362": {
+"text": "Story.",
+"voice": "m",
+"kind": "w",
+"word": "story",
+"phon": []
+},
+"1363": {
+"text": "It's a long story.",
+"voice": "f",
+"kind": "k",
+"word": "story",
+"phon": []
+},
+"1364": {
+"text": "Is that a true story?",
+"voice": "m",
+"kind": "k",
+"word": "story",
+"phon": []
+},
+"1365": {
+"text": "Anybody.",
+"voice": "f",
+"kind": "w",
+"word": "anybody",
+"phon": []
+},
+"1366": {
+"text": "Anybody.",
+"voice": "m",
+"kind": "w",
+"word": "anybody",
+"phon": []
+},
+"1367": {
+"text": "Does anybody speak Turkish?",
+"voice": "f",
+"kind": "k",
+"word": "anybody",
+"phon": []
+},
+"1368": {
+"text": "I don't know anybody here.",
+"voice": "m",
+"kind": "k",
+"word": "anybody",
+"phon": []
+},
+"1369": {
+"text": "Baby.",
+"voice": "f",
+"kind": "w",
+"word": "baby",
+"phon": []
+},
+"1370": {
+"text": "Baby.",
+"voice": "m",
+"kind": "w",
+"word": "baby",
+"phon": []
+},
+"1371": {
+"text": "We have a baby with us.",
+"voice": "f",
+"kind": "k",
+"word": "baby",
+"phon": []
+},
+"1372": {
+"text": "Do you have a baby seat?",
+"voice": "m",
+"kind": "k",
+"word": "baby",
+"phon": []
+},
+"1373": {
+"text": "Report.",
+"voice": "f",
+"kind": "w",
+"word": "report",
+"phon": []
+},
+"1374": {
+"text": "Report.",
+"voice": "m",
+"kind": "w",
+"word": "report",
+"phon": []
+},
+"1375": {
+"text": "I want to report a theft.",
+"voice": "f",
+"kind": "k",
+"word": "report",
+"phon": []
+},
+"1376": {
+"text": "I need a police report.",
+"voice": "m",
+"kind": "k",
+"word": "report",
+"phon": []
+},
+"1377": {
+"text": "Moment.",
+"voice": "f",
+"kind": "w",
+"word": "moment",
+"phon": []
+},
+"1378": {
+"text": "Moment.",
+"voice": "m",
+"kind": "w",
+"word": "moment",
+"phon": []
+},
+"1379": {
+"text": "One moment, please.",
+"voice": "f",
+"kind": "k",
+"word": "moment",
+"phon": []
+},
+"1380": {
+"text": "He's not here at the moment.",
+"voice": "m",
+"kind": "k",
+"word": "moment",
+"phon": []
+},
+"1381": {
+"text": "Become.",
+"voice": "f",
+"kind": "w",
+"word": "become",
+"phon": []
+},
+"1382": {
+"text": "Become.",
+"voice": "m",
+"kind": "w",
+"word": "become",
+"phon": []
+},
+"1383": {
+"text": "I want to become a teacher.",
+"voice": "f",
+"kind": "k",
+"word": "become",
+"phon": []
+},
+"1384": {
+"text": "It became a big problem.",
+"voice": "m",
+"kind": "k",
+"word": "become",
+"phon": []
+},
+"1385": {
+"text": "Ready.",
+"voice": "f",
+"kind": "w",
+"word": "ready",
+"phon": []
+},
+"1386": {
+"text": "Ready.",
+"voice": "m",
+"kind": "w",
+"word": "ready",
+"phon": []
+},
+"1387": {
+"text": "I'm not ready yet.",
+"voice": "f",
+"kind": "k",
+"word": "ready",
+"phon": []
+},
+"1388": {
+"text": "Your table is ready.",
+"voice": "m",
+"kind": "k",
+"word": "ready",
+"phon": []
+},
+"1389": {
+"text": "Sometimes.",
+"voice": "f",
+"kind": "w",
+"word": "sometimes",
+"phon": []
+},
+"1390": {
+"text": "Sometimes.",
+"voice": "m",
+"kind": "w",
+"word": "sometimes",
+"phon": []
+},
+"1391": {
+"text": "I sometimes work from home.",
+"voice": "f",
+"kind": "k",
+"word": "sometimes",
+"phon": []
+},
+"1392": {
+"text": "Sometimes it's very crowded.",
+"voice": "m",
+"kind": "k",
+"word": "sometimes",
+"phon": []
+},
+"1393": {
+"text": "Learn.",
+"voice": "f",
+"kind": "w",
+"word": "learn",
+"phon": []
+},
+"1394": {
+"text": "Learn.",
+"voice": "m",
+"kind": "w",
+"word": "learn",
+"phon": []
+},
+"1395": {
+"text": "I'm learning English.",
+"voice": "f",
+"kind": "k",
+"word": "learn",
+"phon": []
+},
+"1396": {
+"text": "Where did you learn English?",
+"voice": "m",
+"kind": "k",
+"word": "learn",
+"phon": []
+},
+"1397": {
+"text": "Mine.",
+"voice": "f",
+"kind": "w",
+"word": "mine",
+"phon": []
+},
+"1398": {
+"text": "Mine.",
+"voice": "m",
+"kind": "w",
+"word": "mine",
+"phon": []
+},
+"1399": {
+"text": "That bag is mine.",
+"voice": "f",
+"kind": "k",
+"word": "mine",
+"phon": []
+},
+"1400": {
+"text": "He's a friend of mine.",
+"voice": "m",
+"kind": "k",
+"word": "mine",
+"phon": []
+},
+"1401": {
+"text": "Forty.",
+"voice": "f",
+"kind": "w",
+"word": "forty",
+"phon": []
+},
+"1402": {
+"text": "Forty.",
+"voice": "m",
+"kind": "w",
+"word": "forty",
+"phon": []
+},
+"1403": {
+"text": "It's forty dollars.",
+"voice": "f",
+"kind": "k",
+"word": "forty",
+"phon": []
+},
+"1404": {
+"text": "I'm forty years old.",
+"voice": "m",
+"kind": "k",
+"word": "forty",
+"phon": []
+},
+"1405": {
+"text": "Figure.",
+"voice": "f",
+"kind": "w",
+"word": "figure",
+"phon": []
+},
+"1406": {
+"text": "Figure.",
+"voice": "m",
+"kind": "w",
+"word": "figure",
+"phon": []
+},
+"1407": {
+"text": "I can't figure it out.",
+"voice": "f",
+"kind": "k",
+"word": "figure",
+"phon": []
+},
+"1408": {
+"text": "I'll figure something out.",
+"voice": "m",
+"kind": "k",
+"word": "figure",
+"phon": []
+},
+"1409": {
+"text": "Area.",
+"voice": "f",
+"kind": "w",
+"word": "area",
+"phon": []
+},
+"1410": {
+"text": "Area.",
+"voice": "m",
+"kind": "w",
+"word": "area",
+"phon": []
+},
+"1411": {
+"text": "Is this area safe?",
+"voice": "f",
+"kind": "k",
+"word": "area",
+"phon": []
+},
+"1412": {
+"text": "Is there a smoking area?",
+"voice": "m",
+"kind": "k",
+"word": "area",
+"phon": []
+},
+"1413": {
+"text": "Doctor.",
+"voice": "f",
+"kind": "w",
+"word": "doctor",
+"phon": []
+},
+"1414": {
+"text": "Doctor.",
+"voice": "m",
+"kind": "w",
+"word": "doctor",
+"phon": []
+},
+"1415": {
+"text": "Is there a doctor here?",
+"voice": "f",
+"kind": "k",
+"word": "doctor",
+"phon": []
+},
+"1416": {
+"text": "Please call a doctor.",
+"voice": "m",
+"kind": "k",
+"word": "doctor",
+"phon": []
+},
+"1417": {
+"text": "State.",
+"voice": "f",
+"kind": "w",
+"word": "state",
+"phon": []
+},
+"1418": {
+"text": "State.",
+"voice": "m",
+"kind": "w",
+"word": "state",
+"phon": []
+},
+"1419": {
+"text": "Which state are you from?",
+"voice": "f",
+"kind": "k",
+"word": "state",
+"phon": []
+},
+"1420": {
+"text": "I'm going to the United States.",
+"voice": "m",
+"kind": "k",
+"word": "state",
+"phon": []
+},
+"1421": {
+"text": "Tonight.",
+"voice": "f",
+"kind": "w",
+"word": "tonight",
+"phon": []
+},
+"1422": {
+"text": "Tonight.",
+"voice": "m",
+"kind": "w",
+"word": "tonight",
+"phon": []
+},
+"1423": {
+"text": "Do you have a room for tonight?",
+"voice": "f",
+"kind": "k",
+"word": "tonight",
+"phon": []
+},
+"1424": {
+"text": "What are you doing tonight?",
+"voice": "m",
+"kind": "k",
+"word": "tonight",
+"phon": []
+},
+"1425": {
+"text": "Nineteen.",
+"voice": "f",
+"kind": "w",
+"word": "nineteen",
+"phon": [
+[
+"nˈaɪntiːn",
+"nˌaɪntˈiːn"
+]
+]
+},
+"1426": {
+"text": "Nineteen.",
+"voice": "m",
+"kind": "w",
+"word": "nineteen",
+"phon": [
+[
+"nˈaɪntiːn",
+"nˌaɪntˈiːn"
+]
+]
+},
+"1427": {
+"text": "It's nineteen dollars each.",
+"voice": "f",
+"kind": "k",
+"word": "nineteen",
+"phon": []
+},
+"1428": {
+"text": "She's nineteen years old.",
+"voice": "m",
+"kind": "k",
+"word": "nineteen",
+"phon": []
+},
+"1429": {
+"text": "Face.",
+"voice": "f",
+"kind": "w",
+"word": "face",
+"phon": []
+},
+"1430": {
+"text": "Face.",
+"voice": "m",
+"kind": "w",
+"word": "face",
+"phon": []
+},
+"1431": {
+"text": "Let's face it.",
+"voice": "f",
+"kind": "k",
+"word": "face",
+"phon": []
+},
+"1432": {
+"text": "Do I need a face mask?",
+"voice": "m",
+"kind": "k",
+"word": "face",
+"phon": []
+},
+"1433": {
+"text": "Early.",
+"voice": "f",
+"kind": "w",
+"word": "early",
+"phon": []
+},
+"1434": {
+"text": "Early.",
+"voice": "m",
+"kind": "w",
+"word": "early",
+"phon": []
+},
+"1435": {
+"text": "We're a little early.",
+"voice": "f",
+"kind": "k",
+"word": "early",
+"phon": [
+[
+"ˈɜːli.",
+"ˈɜːli"
+]
+]
+},
+"1436": {
+"text": "Can I check in early?",
+"voice": "m",
+"kind": "k",
+"word": "early",
+"phon": []
+},
+"1437": {
+"text": "Round.",
+"voice": "f",
+"kind": "w",
+"word": "round",
+"phon": []
+},
+"1438": {
+"text": "Round.",
+"voice": "m",
+"kind": "w",
+"word": "round",
+"phon": []
+},
+"1439": {
+"text": "A round-trip ticket, please.",
+"voice": "f",
+"kind": "k",
+"word": "round",
+"phon": []
+},
+"1440": {
+"text": "This round is on me.",
+"voice": "m",
+"kind": "k",
+"word": "round",
+"phon": []
 }
 }
 }

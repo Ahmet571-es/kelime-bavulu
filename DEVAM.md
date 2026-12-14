@@ -225,3 +225,12 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   **Yeni içerik yazan sohbet için not:** aynı turda aynı okunuşlu iki kelime kuralı (bölüm 5) tür 8 için de geçerli.
   Yayın: gh-pages (index.html + sw.js, derleme kb-b3008c3173; canlı sw.js'de doğrulandı). Claude bağlantısı güncellenemedi: Mehmet istedi
   ama slug `ac758f9b-…` ve artifact linki bu oturumun hesabında "not found" döndü (listede de yok). Paket hazır: `kaynak/claudepaket.py`.
+- 14 Aralık 2026 — Gün 23–24 (331–360. kelimeler), 120 yeni kayıt (1321–1440; 114'ü ilk denemede, 4'ü taşıyıcı cümleden kesilerek tek
+  başına tanındı (Spend kadın, Face kadın, Early erkek, Round kadın), 1'i (State, erkek) yalnız taşıyıcı cümlede tanındı — tek başına
+  konuşma tanıma "STAB" yazıyor; bilerek "stab" okutulan kontrol kaydı taşıyıcıda "stab" çıktığı için test ayırt edici, kayıt doğru kabul
+  edildi; 1 kalıp takıldı: "Is early check-in possible?" üç hızda da "Is early check impossible?" duyuldu → "Can I check in early?",
+  yayınlanmamış 1436 numarası yeni kalıba verildi; takılan 0, fonem uyuşmayan 0). Tıslama taramasında 1 şüpheli (1435 "We're a little
+  early.", 0,71) → PHON ile sondaki nokta çıkarıldı → şüpheli 0. İkinci okumada 3 düzeltme. PHON: `'w:nineteen'` (nˈaɪntiːn → nˌaɪntˈiːn).
+  I kartının biçimlerinden mine çıkarıldı (mine artık Gün 24'ün kendi kartı; hiçbir eski soruda seçenek değildi). Bütün denemeler geçti
+  (motortest 322.892 denetim 0 hata, uitest, offtest, gecistest, yenikart 331–360, claudetest; tur çakışması denetimi []).
+
