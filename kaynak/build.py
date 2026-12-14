@@ -2,7 +2,7 @@
 """Kelime Bavulu derlemesi (Aşama 2, 11 Aralık 2026).
 
 Girdi:  veri/liste.json, veri/okunus.json, veri/bonus.json, kaynak/icerik/*.py (içerik), kaynak/motor.js, kaynak/app.js, kaynak/style.css
-Çıktı:  index.html, sw.js, manifest.json (depo kökü) · kaynak/clips.json (gen.py için) · kaynak/audiomap.json (kalıcı ses numaraları)
+Çıktı:  index.html, sw.js, manifest.json, h/<saat>.ics (depo kökü) · kaynak/clips.json (gen.py için) · kaynak/audiomap.json (kalıcı ses numaraları)
 Kullanım: python3 kaynak/build.py            (doğrular ve derler)
 
 Ses numaraları kalıcıdır: audiomap.json'da "w:<kelime>:f|m" (kelime, kadın / erkek sesi) ve "k:<kalıbın tam metni>" anahtarları vardır;
@@ -20,7 +20,34 @@ SEARCH = ('Kelime Bavulu, İngilizce konuşmada en sık kullanılan kelimeleri s
           'Turuncu bavul simgeli, sayaçlı ve puanlı bir kelime kartı (flashcard) uygulaması.')
 WARN_ORDER = ['θ', 'ð', 'w', 'æ', 'r', 'ŋ', 't']      # bir kartta en çok iki uyarı; önem sırası (PLAN 4.1)
 
+REM_TITLE = 'Kelime Bavulu: bugünkü tekrar'
+REM_HOURS = range(6, 24)      # hatırlatma saatleri (06:00 … 23:00); app.js'teki REMH ile aynı olmalı
+
 def die(msg): print('HATA:', msg); sys.exit(1)
+
+def fold(line, n=73):
+    """iCalendar satırı en çok 75 bayt olur; uzun satır, harf ortasından bölünmeden, CRLF + boşlukla katlanır (RFC 5545 3.1)."""
+    out = []; cur = ''
+    for ch in line:
+        if len((cur + ch).encode()) > n: out.append(cur); cur = ' ' + ch
+        else: cur += ch
+    return '\r\n'.join(out + [cur])
+
+def reminders():
+    """Günlük hatırlatma (14 Aralık 2026): uygulama bildirim gönderemez (sunucu yok, veri toplanmaz). Bunun yerine telefonun kendi takvimine
+    her gün yinelenen bir etkinlik eklenir; bildirimi takvim gönderir. iPhone'da Safari gerçek bir .ics adresini doğrudan "Takvime ekle"
+    ekranıyla açar (blob / data adresi güvenilir değil), bu yüzden her saat için hazır bir dosya üretilir: h/06.ics … h/23.ics.
+    Saat "yüzen" yerel saattir (saat dilimi yok): telefon nerede olursa olsun o yerin saatiyle çalar. Kimlik (UID) hep aynıdır; başka
+    saatle yeniden eklenince çoğu takvim eskisinin yerine yazar."""
+    import datetime
+    os.makedirs(ROOT + '/h', exist_ok=True)
+    day = datetime.date.today().strftime('%Y%m%d')
+    for h in REM_HOURS:
+        lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kelime Bavulu//Hatirlatma//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+                 'UID:gunluk-tekrar@kelime-bavulu', 'DTSTAMP:%sT000000Z' % day, 'DTSTART:%sT%02d0000' % (day, h), 'DURATION:PT10M', 'RRULE:FREQ=DAILY',
+                 'SUMMARY:' + REM_TITLE, 'DESCRIPTION:Bugünkü kelime tekrarını yap; birkaç dakika yeter.\\n' + SITE, 'URL:' + SITE,
+                 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + REM_TITLE, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']
+        open(ROOT + '/h/%02d.ics' % h, 'w', newline='').write('\r\n'.join(fold(l) for l in lines) + '\r\n')
 
 LISTE = json.load(open(ROOT + '/veri/liste.json'))
 OKU = {o['kelime']: o for o in json.load(open(ROOT + '/veri/okunus.json'))}
@@ -158,6 +185,7 @@ def main():
     sw = open(HERE + '/sw.js').read()
     sw = re.sub(r'^const V = "kb-[0-9a-f]*";', 'const V = "kb-%s";' % h, sw, count=1, flags=re.M)
     open(ROOT + '/sw.js', 'w').write(sw)
+    reminders()
     json.dump({'name': 'Kelime Bavulu', 'short_name': 'Kelime Bavulu', 'description': DESC, 'lang': 'tr', 'start_url': './', 'scope': './', 'display': 'standalone',
                'background_color': '#f5efe4', 'theme_color': '#1f3a5f',
                'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},

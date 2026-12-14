@@ -105,6 +105,8 @@ function vHome(){
     const fn = M.freeList().length;
     h += `<div class="note">🔁 ${nextText(T)}` + (fn ? `<button class="secondary wide" data-act="start" data-k="serbest">Karışık tekrar yap (${fn} kelime)</button><small>Beklemeden çalışmak istersen: öğrendiğin kelimelerden, en uzun süredir sorulmayanlar.</small>` : "") + `</div>`;
   }
+  if (remAsk(T)) h += `<section class="panel remc"><div class="lh">🔔 Her gün hatırlatma ister misin?</div><p class="foot">Ezber her gün birkaç dakikalık tekrarla olur. Telefonunun takvimi sana her gün seçtiğin saatte haber versin.</p>`
+    + `<div class="two"><button class="primary" data-act="remgo">Hatırlatma kur</button><button class="secondary" data-act="remlater">Şimdi değil</button></div></section>`;
   const ex = M.exams().find(e => e.open && !e.r);
   if (ex) h += `<button class="exambar" data-act="exam" data-n="${ex.n}">🎓 <b>${ex.big ? "Büyük sınav" : ex.n + ". sınav"} hazır</b><span>${ex.from}–${ex.to}. kelimeler · ${ex.q} soru</span></button>`;
   const wr = M.wrongs().length;
@@ -524,10 +526,40 @@ function vBackup(){
   return h + `</section>`;
 }
 
+/* ---------- günlük hatırlatma (14 Aralık 2026) ----------
+   Uygulama kendisi bildirim gönderemez: bunun için bir sunucu ve telefonun kaydı gerekir, uygulama ise hiçbir veri toplamaz. Onun yerine
+   telefonun kendi takvimine her gün yinelenen bir etkinlik kurdurulur; bildirimi takvim gönderir, bildirimdeki bağlantı uygulamayı açar.
+   iPhone: build.py'nin ürettiği hazır dosya (h/<saat>.ics) Safari'de "Takvime ekle" ekranını açar. Android: Google Takvim'in hazır
+   etkinlik bağlantısı. S.cfg.rem = {h saat, d kurulduğu gün} (kişi düğmeye basınca kurulmuş sayılır; "Yeniden kur" ile sıfırlanır),
+   S.cfg.remNo = ana ekrandaki öneriye "Şimdi değil" denen gün (3 gün sonra yeniden önerilir). */
+const REMH = Array.from({length: 18}, (_, i) => i + 6), REM_TITLE = "Kelime Bavulu: bugünkü tekrar", REM_URL = "https://ahmet571-es.github.io/kelime-bavulu/";
+const pad2 = n => (n < 10 ? "0" : "") + n;
+const remHour = () => { const h = +(S.cfg.remh === undefined ? 20 : S.cfg.remh); return REMH.indexOf(h) >= 0 ? h : 20; };
+function remGoogle(h){
+  const d = new Date(), day = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(REM_TITLE) + "&dates=" + day + "T" + pad2(h) + "0000/" + day + "T" + pad2(h) + "1000"
+    + "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY") + "&details=" + encodeURIComponent("Bugünkü kelime tekrarını yap; birkaç dakika yeter.\n" + REM_URL);
+}
+const remAsk = T => !S.cfg.rem && M.counts().intro >= 15 && (S.cfg.remNo === undefined || T - S.cfg.remNo >= 3);
+function vReminder(){
+  const h = remHour(), r = S.cfg.rem;
+  let s = `<section class="panel" id="rem"><div class="lh">🔔 Günlük hatırlatma</div>`;
+  if (r) return s + `<p class="lead">✓ Hatırlatma kuruldu: her gün saat <b>${pad2(r.h)}:00</b>.</p>`
+    + `<p class="foot">Takvimde “${REM_TITLE}” adıyla durur. Bildirim gelmiyorsa telefonunun ayarlarında takvim uygulamasının bildirimlerine bak. Kaldırmak için takvimde o etkinliği sil (“bütün etkinlikler”).</p>`
+    + `<button class="ghost" data-act="remre">Kuramadım / saati değiştir</button></section>`;
+  const g = `<a class="${IOS ? "secondary" : "primary"}" href="${esc(remGoogle(h))}" target="_blank" rel="noopener" data-act="remset" data-how="g">Google Takvim'e ekle${IOS ? "" : " (Android)"}</a>`;
+  const f = WEB ? `<a class="${IOS ? "primary" : "secondary"}" href="h/${pad2(h)}.ics" data-act="remset" data-how="i">Telefonun takvimine ekle${IOS ? "" : " (iPhone)"}</a>` : "";
+  return s + `<p class="lead">Ezber her gün birkaç dakikalık tekrarla olur. Telefonunun takvimi sana her gün seçtiğin saatte <b>“${REM_TITLE}”</b> diye bildirim göndersin; bildirimdeki bağlantı uygulamayı açar.</p>`
+    + `<label class="rl">Saat <select id="remh" aria-label="Hatırlatma saati">${REMH.map(x => `<option value="${x}"${x === h ? " selected" : ""}>${pad2(x)}:00</option>`).join("")}</select></label>`
+    + `<div class="cta">${IOS ? f + g : g + f}</div>`
+    + `<p class="foot">Açılan takvim ekranında <b>Kaydet</b> (ya da <b>Ekle</b>) düğmesine basman gerekir. Uygulama kendisi bildirim gönderemez ve hiçbir veri toplamaz; hatırlatmayı telefonunun kendi takvimi yapar.</p></section>`;
+}
+
 /* ---------- Araçlar ---------- */
 function vTools(){
   let h = `<div class="bk"><button class="x" data-act="go" data-v="home" aria-label="Geri">←</button><h2>Araçlar</h2></div>`;
   h += vOffline(false) || (WEB ? "" : `<section class="panel"><div class="lh">İnternetsiz kullanım</div><p class="foot">Bu bağlantıda sesler internetten çalınır. Sesleri telefona indirip internetsiz kullanma, uygulamanın kendi sitesi yayına girince açılacak.</p></section>`);
+  h += vReminder();
   h += vBackup();
   h += `<section class="panel"><div class="lh">Ana ekrana ekle</div>`
     + (STANDALONE ? `<p class="lead">✓ Uygulama ana ekranından açılmış.</p>`
@@ -549,7 +581,7 @@ function vHow(){
   + `<section class="panel prose"><div class="lh">Kutu sistemi (aralıklı tekrar)</div><p>Her kelime bir kutudadır. Doğru bildikçe bir üst kutuya çıkar ve daha seyrek sorulur: 1 gün, 2 gün, 4 gün, 7 gün, 14 gün, 30 gün sonra. Yanlış yaparsan aynı derste birkaç soru sonra yeniden sorulur ve ertesi gün yine gelir. Böylece her kelime tam unutulmaya başlarken karşına çıkar.</p><p>Sorular kolaydan zora gider: önce kelimeyi görüp duyarak anlamını seçersin, sonra <b>yalnız duyarak</b> (yazısı olmadan) anlamını bulursun, Türkçesinden İngilizcesini seçersin, cümledeki boşluğu doldurursun; kelime oturdukça harflerinden dizersin.</p></section>`
   + `<section class="panel prose"><div class="lh">Ne zaman “ezberlendi” sayılır?</div><p>Şu dördü birlikte olunca:</p><ul><li>En az 3 farklı günde doğru bildin.</li><li>En az bir kez Türkçesini görüp İngilizcesini buldun.</li><li>En az bir kez sesini duyup doğru seçtin.</li><li>Son doğru cevabı en az 4 gün aradan sonra verdin (kalıcı hafıza).</li></ul><p>En erken yaklaşık bir hafta sürer. Ezberlenmiş bir kelimeyi yanlış bilirsen sayaç 1 düşer; yeniden ezberlenince geri sayılır. Sayaç her zaman o anki gerçeği gösterir.</p></section>`
   + `<section class="panel prose"><div class="lh">Okunuş ve sesler</div><p>Türkçe harfli okunuş <b>yaklaşıktır</b>; vurgulu hece kalın yazılır. Türkçede olmayan seslerde (th, w, geniş e, Amerikan r…) kartta uyarı ve ipucu çıkar. En doğrusu sesi dinlemek.</p><p>Sesler insan kaydı değildir; <b>Kokoro</b> adlı yapay ses motoruyla üretildi (Amerikan okunuşu, bir kadın ve bir erkek sesi). Her kayıt bir konuşma tanıma programıyla (Whisper) dinlenip denetlendi.</p></section>`
-  + `<section class="panel prose"><div class="lh">Gizlilik</div><p>Hiçbir veri toplanmaz: hesap, e-posta ya da kişisel bilgi yok. İlerlemen yalnız bu telefonda saklanır. Uygulama başka bir siteye bağlanmaz.</p></section>`
+  + `<section class="panel prose"><div class="lh">Gizlilik</div><p>Hiçbir veri toplanmaz: hesap, e-posta ya da kişisel bilgi yok. İlerlemen yalnız bu telefonda saklanır. Uygulama başka bir siteye bağlanmaz.</p><p>Günlük hatırlatmayı uygulama değil, telefonunun kendi takvimi yapar (Araçlar → Günlük hatırlatma). “Google Takvim'e ekle”ye basarsan Google Takvim açılır; etkinliği sen kaydedersin.</p></section>`
   + `<section class="panel prose"><div class="lh">Kaynaklar</div><p>Browne, C. ve Culligan, B. (2013, sürüm 1.2: 2017). <i>The New General Service List – Spoken</i>. newgeneralservicelist.com — Creative Commons Attribution-ShareAlike 4.0 lisansıyla. Bu uygulamadaki kelime listesi de aynı lisansla paylaşılır.</p><p>Brysbaert, M. ve New, B. (2009). Moving beyond Kučera and Francis: SUBTLEX-US. <i>Behavior Research Methods</i>, 41(4), 977–990.</p><p>Fonetik yazım: CMU Pronouncing Dictionary. Ses: Kokoro (kokoro-onnx).</p></section>`;
 }
 
@@ -633,9 +665,16 @@ document.addEventListener("click", e => {
     bkLoad(bk.txt).then(msg => { bk.busy = false; if (msg) { bk.msg = msg; draw(); } else { bk.m = 0; bk.msg = ""; bk.txt = ""; draw(); toast("Yedek yüklendi. İlerlemen birleştirildi."); } });
     return;
   }
+  if (act === "remgo") { go("tools"); const el = $("rem"); if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70)); return; }
+  if (act === "remlater") { S.cfg.remNo = M.today(); persist(); return draw(); }
+  if (act === "remset") { S.cfg.rem = {h: remHour(), d: M.today(), how: b.dataset.how}; persist(); setTimeout(() => { if (view === "tools") draw(); }, 800); return; }      /* bağlantı kendi işini yapar (takvim açılır) */
+  if (act === "remre") { delete S.cfg.rem; persist(); return draw(); }
   if (act === "install") { if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; draw(); }); } return; }
 });
-document.addEventListener("change", e => { const b = e.target.closest("[data-act='snd']"); if (b) { S.cfg.snd = b.checked ? 1 : 0; persist(); } });
+document.addEventListener("change", e => {
+  const b = e.target.closest("[data-act='snd']"); if (b) { S.cfg.snd = b.checked ? 1 : 0; persist(); }
+  if (e.target.id === "remh") { S.cfg.remh = +e.target.value; persist(); draw(); }
+});
 document.addEventListener("input", e => { if (e.target.id === "bkt") bk.txt = e.target.value; });
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (view === "tools") draw(); });
 /* gün değişince (gece 04:00) ya da uygulamaya geri dönülünce ana ekran tazelenir */
@@ -649,5 +688,5 @@ if (WEB && "serviceWorker" in navigator) {
   }).catch(() => {});
 }
 if (DLOK) dlCount().then(() => { if (view === "home" || view === "tools") draw(); }).catch(() => {});
-window.KB = {M, S, D, play, start, get L(){ return L; }, get Q(){ return Q; }, get A(){ return A; }, get view(){ return view; }, get lvR(){ return lvR; }, get dl(){ return dl; }, get ANUMS(){ return ANUMS; }, bkMake, bkLoad, bkText, BUILD};
+window.KB = {M, S, D, play, start, remGoogle, REMH, get L(){ return L; }, get Q(){ return Q; }, get A(){ return A; }, get view(){ return view; }, get lvR(){ return lvR; }, get dl(){ return dl; }, get ANUMS(){ return ANUMS; }, bkMake, bkLoad, bkText, BUILD};
 draw();

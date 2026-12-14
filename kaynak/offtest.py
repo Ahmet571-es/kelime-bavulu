@@ -10,7 +10,7 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = '/tmp/kboff'; D = ROOT + '/kelime-bavulu'
 shutil.rmtree(ROOT, ignore_errors=True); os.makedirs(D)
 for f in ['index.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kapak.jpg']: shutil.copy(SRC + '/' + f, D)
-shutil.copytree(SRC + '/a', D + '/a')
+shutil.copytree(SRC + '/a', D + '/a'); shutil.copytree(SRC + '/h', D + '/h')
 h = open(SRC + '/index.html', encoding='utf-8').read(); assert h.count('location.protocol === "https:"') == 1
 h = h.replace('location.protocol === "https:"', 'true'); open(D + '/index.html', 'w', encoding='utf-8').write(h)
 sw = open(SRC + '/sw.js', encoding='utf-8').read(); sw = re.sub(r'const V = "kb-[0-9a-f]+";', 'const V = "kb-%s";' % hashlib.sha256(h.encode()).hexdigest()[:10], sw)
@@ -25,7 +25,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if p.endswith('/'): p += 'index.html'
         f = ROOT + p
         if not os.path.isfile(f): self.send_response(404); self.end_headers(); return
-        b = open(f, 'rb').read(); ct = {'html': 'text/html; charset=utf-8', 'js': 'text/javascript', 'json': 'application/json', 'png': 'image/png', 'jpg': 'image/jpeg', 'mp3': 'audio/mpeg'}.get(f.rsplit('.', 1)[-1], 'application/octet-stream')
+        b = open(f, 'rb').read(); ct = {'html': 'text/html; charset=utf-8', 'js': 'text/javascript', 'json': 'application/json', 'png': 'image/png', 'jpg': 'image/jpeg', 'mp3': 'audio/mpeg', 'ics': 'text/calendar; charset=utf-8'}.get(f.rsplit('.', 1)[-1], 'application/octet-stream')
         self.send_response(200); self.send_header('Content-Type', ct); self.send_header('Content-Length', str(len(b))); self.send_header('Cache-Control', 'no-store')
         self.send_header('ETag', '"%s"' % hashlib.md5(b).hexdigest()); self.end_headers()
         try: self.wfile.write(b)
@@ -127,6 +127,13 @@ with sync_playwright() as p:
     s6.click('button[data-v=tools]'); w3 = ov(); s6.click('[data-act="bkmake"]'); s6.wait_for_selector('[data-act=bkcopy]'); w4 = ov()
     s6.click('[data-act="bkno"]'); s6.click('[data-act="bkput"]'); w5 = ov(); s6.click('[data-act="bkno"]'); s6.click('[data-act="dldel"]'); w6 = ov()
     check('hiçbir durumda yatay taşma yok', max(w0, w1, w2, w3, w4, w5, w6) <= 360, [w0, w1, w2, w3, w4, w5, w6])
+    print('8) Günlük hatırlatma (https sitede takvim dosyası bağlantısı; service worker dosyayı aynen geçiriyor)')
+    s6.select_option('#remh', '7')
+    hr = s6.evaluate("[...document.querySelectorAll('#rem a[data-act=remset]')].map(a => a.getAttribute('href'))")
+    check('iki bağlantı: Google Takvim + h/07.ics', len(hr) == 2 and 'h/07.ics' in hr and any('calendar.google.com' in x and 'T070000' in x for x in hr), [x[:60] for x in hr])
+    r = s6.evaluate("fetch('h/07.ics').then(async r => ({st: r.status, ct: r.headers.get('Content-Type'), t: await r.text()}))")
+    check('takvim dosyası service worker üzerinden aynen geliyor', r['st'] == 200 and 'text/calendar' in (r['ct'] or '') and 'T070000' in r['t'] and r['t'].startswith('BEGIN:VCALENDAR') and 'RRULE:FREQ=DAILY' in r['t'], [r['st'], r['ct']])
+    w7 = ov(); check('hatırlatma bölümünde yatay taşma yok', w7 <= 360, w7)
     check('sayfa hatası yok', not errs, errs[:3])
     b.close()
 print('SONUÇ:', 'HEPSİ TAMAM' if ok else 'HATA VAR')

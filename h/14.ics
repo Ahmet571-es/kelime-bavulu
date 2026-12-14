@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kelime Bavulu//Hatirlatma//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gunluk-tekrar@kelime-bavulu
+DTSTAMP:20261214T000000Z
+DTSTART:20261214T140000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:Kelime Bavulu: bugünkü tekrar
+DESCRIPTION:Bugünkü kelime tekrarını yap; birkaç dakika yeter.\nhttp
+ s://ahmet571-es.github.io/kelime-bavulu/
+URL:https://ahmet571-es.github.io/kelime-bavulu/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kelime Bavulu: bugünkü tekrar
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

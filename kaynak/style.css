@@ -218,3 +218,8 @@ b{font-weight:700}
 .lva{padding-top:8px}
 .bb{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:370px){.rnd{grid-template-columns:46px minmax(0,1fr) auto;gap:6px}.rb{padding:6px 8px;font-size:13px}.rnd .ch{padding:5px 9px;font-size:14px}}
+/* günlük hatırlatma */
+.rl{display:flex;align-items:center;gap:10px;font-weight:600;margin:8px 0 2px}
+.rl select{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+.remc{border:2px solid var(--blue)}
+.remc .two{margin-top:8px}

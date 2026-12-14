@@ -104,7 +104,7 @@ python3 kaynak/claudetest.py     # "HEPSİ TAMAM" — çerçeve içinde açılı
 icon-192.png, apple-touch-icon.png, p/gNN.mp3'lerin hepsi). Sonra `list_files` ile index.html'in sha256'sı yereldekiyle karşılaştırılır.
 GitHub sitesi bundan etkilenmez: orada sesler yine tek tek `a/<numara>.mp3` (service worker ve internetsiz indirme onlara göre kurulu).
 **GitHub sitesi (Mehmet'in WhatsApp'ta paylaştığı link: https://ahmet571-es.github.io/kelime-bavulu/)** da güncellenir: `gh-pages` dalı
-yalnız derlenmiş siteyi tutar (index.html, sw.js, manifest.json, simgeler, kapak.jpg, a/, .nojekyll). Dalı ayrı bir klasöre indir
+yalnız derlenmiş siteyi tutar (index.html, sw.js, manifest.json, simgeler, kapak.jpg, a/, h/ (hatırlatma takvim dosyaları, 14 Aralık 2026), .nojekyll). Dalı ayrı bir klasöre indir
 (`git clone --depth 1 -b gh-pages … /home/claude/site`), bu dosyaları üstüne kopyala, commit → `git push origin gh-pages`.
 index.html ile sw.js her zaman aynı derlemeden birlikte gönderilir. Var olan ses numaraları değişmediği için eski kullanıcıların ilerlemesi korunur.
 Sonra depoya: `git add -A && git commit` (sonuna oturumun attribution satırları) → `git push origin asama-2-tek-sohbet`.
@@ -235,3 +235,11 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   (motortest 322.892 denetim 0 hata, uitest, offtest, gecistest, yenikart 331–360, claudetest; tur çakışması denetimi []).
   gh-pages güncellendi (derleme kb-039a427f9b); canlı sitede ana ekranda "24 seviye (360 kelime)" görüldü, a/1440.mp3 açıldı
   (a/1441.mp3 yok → kıyas). Claude bağlantısı güncellenmedi (bu hesapta bulunamıyor). Sıradaki: Gün 25–26 (361–390. kelimeler).
+- 14 Aralık 2026 — **Günlük hatırlatma** (PLAN.md 6.10). Mehmet "uygulama kimseye bugün tekrarın var demiyor, bunu da hallet" dedi.
+  Sunucu ve veri toplama olmadan: telefonun kendi takvimine her gün yinelenen etkinlik kurduruluyor. Araçlar → "Günlük hatırlatma"
+  (saat 06–23 seçilir; "Google Takvim'e ekle" bağlantısı + iPhone için hazır `h/<saat>.ics`), bir seviye bitirene ana ekranda öneri
+  ("Hatırlatma kur" / "Şimdi değil" → 3 gün sonra yeniden). build.py `h/06.ics … h/23.ics` üretir (yayında h/ klasörü de gönderilir;
+  DTSTART derleme günü). Denemeler: uitest (öneri, saat seçimi, bağlantılar, dosya içeriği, kuruldu durumu), offtest 8. adım (https
+  sitede iki bağlantı; dosya service worker üzerinden text/calendar olarak geliyor), icalendar ile dosyalar okundu; motortest,
+  gecistest, claudetest geçti. **Gerçek telefonda denenmedi:** iPhone'da "Takvime ekle" ekranının açıldığı ve bildirimin geldiği
+  Mehmet'in denemesiyle doğrulanmalı.

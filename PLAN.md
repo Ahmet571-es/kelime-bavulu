@@ -397,6 +397,16 @@ Mehmet: "Tamamen ezber odaklı bir uygulama olsun; isteyen, bitirdiği bölümü
   kaldığı yerden sürmez); yeniden bitirince "bu 15 kelime yarından itibaren günlük tekrarda sorulacak" deniyordu; Yanlışlarım'da
   "doğru bildikçe listeden çıkarlar" yazıyordu ama kelime yalnız günlük tekrarda iki kez üst üste doğru bilinince çıkar.
 
+### 6.10 Günlük hatırlatma (14 Aralık 2026)
+Uygulama kendisi bildirim gönderemez: gerçek bildirim için bir sunucu ve her telefonun kaydı gerekir; uygulama hiçbir veri toplamıyor
+(Mehmet'in baştan seçimi). Çözüm: hatırlatmayı **telefonun kendi takvimi** yapar.
+- Araçlar → "Günlük hatırlatma": saat seçilir (06:00–23:00, varsayılan 20:00). İki yol: **Google Takvim'e ekle** (hazır etkinlik
+  bağlantısı; Android) ve **Telefonun takvimine ekle** (hazır `h/<saat>.ics` dosyası; iPhone'da Safari "Takvime ekle" ekranını açar).
+  Etkinlik her gün yinelenir, tam saatinde uyarı verir, açıklamasında uygulamanın bağlantısı vardır. Saat yerel saattir.
+- Kişi düğmeye basınca "kuruldu" sayılır (uygulama takvimi göremez); "Kuramadım / saati değiştir" ile sıfırlanır.
+- Bir seviye bitirmiş ve hatırlatma kurmamış kişiye ana ekranda öneri çıkar; "Şimdi değil" denirse 3 gün sonra yeniden.
+- Sınırlar: bildirim, o gün tekrar yapılmış olsa da gelir ve kaç kelime beklediğini söyleyemez. Bunlar ancak sunuculu gerçek bildirimle olur.
+
 ---
 
 ## 7. Ekranlar (hepsi Türkçe)
