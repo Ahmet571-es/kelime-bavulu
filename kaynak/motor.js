@@ -20,12 +20,20 @@
      S.xp puan · S.gd [hedefin tamamlandığı günler] · S.pl {g gün, nt yeni kelime hedefi, ex ek yeni kelime, rd bugün cevaplanan tekrar}
      S.ex {sınav no: {b en iyi %, n deneme sayısı, d gün}} · S.bd [rozet kimlikleri] · S.bs {bölüm: başlatıldığı gün}
      S.lv {seviye anahtarı ("1"…"30", bonus için "b:<bölüm>"): {r biten tur sayısı, d ilk bitirildiği gün}}
+
+   14 Aralık 2026 (Mehmet: "tamamen ezber odaklı olsun; isteyen bitirdiği bölümü tekrardan yapabilsin"):
+   - Biten her TUR tek başına yeniden yapılabilir (levelLesson(key, "tur", turNo)); yarıda duran seviye baştan da yapılabilir
+     (levelLesson(key, "bastan")). İkisi de seviye kaydını azaltmaz.
+   - Günlük hedef: bir seviyeyi bitirmek (yeni ya da baştan), seviye tekrarını bitirmek YA DA günlük tekrarı bitirmek. Eskiden yalnız yeni
+     seviye sayılıyordu; yalnız tekrar yapan kişinin serisi bozuluyor, bütün seviyeler bitip o gün tekrar da yoksa hedef hiç tamamlanamıyordu.
+   - "Karışık tekrar" (lesson("serbest")): zamanı gelen tekrar yokken, öğrenilmiş kelimelerden en uzun süredir sorulmayan 20 kelime.
+     Doğru cevap kutuyu ilerletmez (aralıklı tekrarın takvimi bozulmaz), yanlış cevap kelimeyi kutu 1'e indirir.
 */
 (function (root) {
 "use strict";
 const INT = [0, 1, 2, 4, 7, 14, 30];          /* kutu → sonraki soruya kadar gün */
 const DAY_SEC = 900, REV_SEC = 7, NEW_SEC = 45, NEW_MAX = 15, REV_CAP = 100, MORE = 5;
-const EXAM_EVERY = 50, EXAM_Q = 25, EXAM_OLD = 5, FINAL_Q = 60;
+const EXAM_EVERY = 50, EXAM_Q = 25, EXAM_OLD = 5, FINAL_Q = 60, FREE_N = 20;
 const TYPES = {0: [1, 2], 1: [2, 1, 3, 6], 2: [3, 4, 5, 6], 3: [33, 5, 4, 1]};      /* 3 = Türkçeden seçenekli, 33 = harflerden diz, 6 = okunuşu bul */
 const AUDIO_T = {1: 1, 5: 1}, TR2EN_T = {3: 1, 33: 1};
 
@@ -91,14 +99,21 @@ function Motor(D, S, opt) {
   }
 
   /* ---------- ders kurulumu ---------- */
-  /* kind: "gun" (günlük tekrar: zamanı gelen tekrarlar) | "yanlis" (Yanlışlarım çalışması). Seviyeler: levelLesson. */
+  /* Karışık tekrar: öğrenilmiş (kutu ≥ 1) kelimelerden en uzun süredir sorulmayanlar; eşitlikte kutusu düşük olan önce. Aynı gün yeniden
+     başlatılınca o gün sorulanlar sona kalır, böylece kişi istediği kadar tur atıp bütün kelimelerini dolaşabilir. */
+  function freeList(n) {
+    return W.filter(x => { const s = st(x); return !!s && s.b >= 1; })
+      .map(x => { const s = st(x); return [x, s.u || 0, s.b, rnd()]; })      /* u: kelimenin son cevaplandığı an */
+      .sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[3] - b[3]).slice(0, n === undefined ? FREE_N : n).map(a => a[0]);
+  }
+  /* kind: "gun" (günlük tekrar: zamanı gelen tekrarlar) | "yanlis" (Yanlışlarım çalışması) | "serbest" (karışık tekrar). Seviyeler: levelLesson. */
   function lesson(kind, arg) {
     const T = today();
     plan(T);
-    const rev = kind === "gun" ? todo(T).rev : kind === "yanlis" ? wrongs().slice(0, 30) : [];
+    const rev = kind === "gun" ? todo(T).rev : kind === "yanlis" ? wrongs().slice(0, 30) : kind === "serbest" ? freeList() : [];
     const items = [];
-    const revItems = shuf(rev.slice(0, 12)).concat(rev.slice(12));      /* en gecikmişler önde, ilk parça karışık */
-    revItems.forEach(x => items.push({k: "q", w: x, ph: kind === "yanlis" ? "pr" : "rev"}));
+    const revItems = kind === "serbest" ? shuf(rev) : shuf(rev.slice(0, 12)).concat(rev.slice(12));      /* en gecikmişler önde, ilk parça karışık */
+    revItems.forEach(x => items.push({k: "q", w: x, ph: kind === "gun" ? "rev" : "pr"}));
     return {kind, arg, T, items, k: 0, ok: 0, bad: 0, xp: 0, newN: 0, revN: rev.length, memo0: counts().mem + counts().bonusMem, done: false};
   }
 
@@ -141,8 +156,10 @@ function Motor(D, S, opt) {
     });
     return ch;
   }
-  /* mode: "ders" (seviyeyi yap; bitmişse baştan) | "tekrar" (seviye sonu tekrarı: 5'lik eşleştirme + 5 karışık soru, üç kez) */
-  function levelLesson(key, mode) {
+  /* mode: "ders" (seviyeyi yap: kaldığı turdan; bitmişse baştan) | "bastan" (yarıda duran seviyeyi de 1. turdan başlat; biten turlar
+     silinmez) | "tur" (biten tek bir turu yeniden yap; arg = tur sırası, 0'dan) | "tekrar" (seviye sonu tekrarı: 5'lik eşleştirme +
+     5 karışık soru, üç kez) */
+  function levelLesson(key, mode, arg) {
     const lv = lvByKey(key), T = today();
     if (!lv || !lv.ws.length) return null;
     if (lv.bonus && S.bs[lv.id] === undefined) S.bs[lv.id] = T;
@@ -163,16 +180,24 @@ function Motor(D, S, opt) {
       });
       return Object.assign(base, {kind: "lvt", items, newN: 0, R: blocks.length});
     }
+    const rs = rounds(lv.ws), was = lvDone(lv), r0 = Math.min(rs.length, (S.lv[lv.key] || {r: 0}).r);      /* r0: derse başlarken bitmiş tur sayısı */
+    let from = was || mode === "bastan" ? 0 : r0, to = rs.length, single = false;
+    if (mode === "tur") {      /* yalnız bitmiş tur yeniden yapılır */
+      const ri = +arg;
+      if (!(ri >= 0 && ri < r0)) return null;
+      from = ri; to = ri + 1; single = true;
+    }
     if (!S.lv[lv.key]) S.lv[lv.key] = {r: 0};
-    const rs = rounds(lv.ws), replay = lvDone(lv), from = replay ? 0 : S.lv[lv.key].r;
+    const replay = from < r0;      /* bu derste daha önce bitirilmiş tur var */
     let z = rs.slice(0, from).reduce((a, g) => a + g.length, 0);      /* telaffuz sorusu sırayla: ses (1), okunuş (6), ses … */
     rs.forEach((g, ri) => {
-      if (ri < from) return;
+      if (ri < from || ri >= to) return;
       g.forEach((x, j) => items.push({k: "card", w: x, r: ri, j, n: g.length}));
       shuf(g).forEach(x => items.push({k: "q", w: x, ph: "lv", t: z++ % 2 ? 6 : 1, r: ri, pool: g}));
       items.push({k: "m", ws: g, ph: "lv", r: ri, prev: [].concat(...rs.slice(0, ri))});      /* prev: önceki turların kelimeleri (birikimli tekrar) */
     });
-    return Object.assign(base, {kind: "lv", items, replay, from, oc: {}, bw: {}, newN: rs.slice(from).reduce((a, g) => a + g.length, 0)});
+    return Object.assign(base, {kind: "lv", items, replay, was, single, ri: single ? from : -1, r0, from, oc: {}, bw: {},
+                                newN: rs.slice(Math.max(from, r0), to).reduce((a, g) => a + g.length, 0)});
   }
   /* bir sonraki öğeye geç; seviyede tur bittiyse seviye kaydına yazılır */
   function next(L) {
@@ -189,11 +214,12 @@ function Motor(D, S, opt) {
   function levelFinish(L) {
     L.done = true;
     const T = today(), lv = lvByKey(L.arg), s = S.lv[L.arg] || {r: 0};
-    let first = false;
+    let first = false, goalNew = false;
     if (L.kind === "lv" && s.r >= lv.R && s.d === undefined) { s.d = T; first = true; S.lv[L.arg] = s; }
-    if (first && S.gd.indexOf(T) < 0) S.gd.push(T);
+    /* günlük hedef: bir seviyeyi baştan sona bitirmek (yeni ya da yeniden) ya da seviye tekrarını bitirmek; tek tur tekrarı sayılmaz */
+    if (!L.single && (L.kind === "lvt" || s.r >= lv.R) && S.gd.indexOf(T) < 0) { S.gd.push(T); goalNew = true; }
     const c = counts();
-    return {first, goal: goalDone(T), streak: streak(T), mem: c.mem + c.bonusMem - L.memo0, tomorrow: dueList(T + 1).length,
+    return {first, goalNew, single: !!L.single, ri: L.ri, was: !!L.was, goal: goalDone(T), streak: streak(T), mem: c.mem + c.bonusMem - L.memo0, tomorrow: dueList(T + 1).length,
             next: lv.bonus ? null : current(), lv: levels().find(l => l.key === L.arg)};
   }
   /* birikimli tekrar: eşleştirmeye katılacak önceki tur kelimeleri (en çok OLD). Önce bu derste eski kelime olarak en az gelmiş olanlar,
@@ -408,9 +434,10 @@ function Motor(D, S, opt) {
   function finish(L) {
     L.done = true;
     const T = today();
-    /* günlük hedef 1 seviye; hazır seviyelerin hepsi bittiyse günlük tekrarı bitirmek de hedefi tamamlar */
-    if (L.kind === "gun" && !current() && !todo(T).rev.length && S.gd.indexOf(T) < 0) S.gd.push(T);
-    return {goal: goalDone(T), streak: streak(T), mem: counts().mem + counts().bonusMem - L.memo0, tomorrow: dueList(T + 1).length};
+    /* günlük tekrarı bitirmek (bugün sorulacak tekrar kalmaması) günlük hedefi tamamlar */
+    let goalNew = false;
+    if (L.kind === "gun" && L.ok + L.bad > 0 && !todo(T).rev.length && S.gd.indexOf(T) < 0) { S.gd.push(T); goalNew = true; }
+    return {goalNew, goal: goalDone(T), streak: streak(T), mem: counts().mem + counts().bonusMem - L.memo0, tomorrow: dueList(T + 1).length};
   }
 
   /* ---------- Yanlışlarım: son yanlış yapılan ve hâlâ kutu 1–2'deki kelimeler ---------- */
@@ -493,7 +520,7 @@ function Motor(D, S, opt) {
 
   migrate(false);      /* eski sürümden gelen ilerleme (yardımcılar tanımlandıktan sonra) */
   return {today, plan, todo, lesson, question, introduce, answer, finish, exams, exam, examFinish, memo, status, counts, streak, goalDone,
-          wrongs, badgeList, badges, merge, dueList, chooseType, make, st, BY, INT, consts: {DAY_SEC, REV_SEC, NEW_SEC, NEW_MAX, REV_CAP, MORE},
+          wrongs, badgeList, badges, merge, dueList, chooseType, make, st, BY, INT, consts: {DAY_SEC, REV_SEC, NEW_SEC, NEW_MAX, REV_CAP, MORE, FREE_N}, freeList,
           rounds, levels, current, levelLesson, next, levelFinish, matchQ, answerMatch, migrate, harf, trShow};
 }
 if (typeof module !== "undefined" && module.exports) module.exports = Motor; else root.Motor = Motor;

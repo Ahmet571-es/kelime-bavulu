@@ -6,7 +6,8 @@
    (yalnız zamanı gelenler, en çok 100, kutular ve aralıklar), "ezberlendi" kuralı ve sayaç düşmesi, soru türleri ve seçeneklerin
    doğruluğu (sesteş kelimeler aynı dinleme / okunuş sorusunda yok), birikimli tekrar (2. turdan itibaren eşleştirmede önceki turlardan
    3 kelime; seviye boyunca 1–(R-1). turların bütün kelimeleri en az bir kez geri gelir), sınavlar, bonus bölümler, 04:00 gün değişimi, yedek birleştirme,
-   eski sürümden geçiş (seviyelerin başlanmış kelimelerden çıkarılması).
+   eski sürümden geçiş (seviyelerin başlanmış kelimelerden çıkarılması). 14 Aralık 2026: biten turun tek başına yeniden yapılması, yarıda
+   duran seviyenin baştan başlatılması, günlük hedefin günlük tekrar / seviye / seviye tekrarıyla tamamlanması, karışık tekrar.
    Kullanım: node kaynak/motortest.js            (önce python3 kaynak/build.py; veriyi index.html'den okur) */
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -334,6 +335,99 @@ console.log("A ilk 10 gün [gün, sorulan tekrar, tanıtılan, ezber, biten sevi
   /* gizlenen parantez: yalnız kelimenin kendisi geçen İngilizce parantez */
   const tv = {lot: "çok", there: "orada, oraya / var", see: "görmek / anlamak", much: "çok (miktar) / ne kadar", at: "-de, -da (yer, saat)", he: "o (erkek)", such: "öyle, böyle / çok", guy: "adam (samimi) / arkadaşlar"};
   Object.keys(tv).forEach(w => ok(M.trShow(M.BY[w]) === tv[w], "gösterilen Türkçe " + w + " → " + M.trShow(M.BY[w])));
+}
+/* ---------- 14 Aralık 2026: tur tekrarı, baştan başlama, günlük hedef, karışık tekrar ---------- */
+{
+  const D = fake(), S = {}; let day = 0, tick = 0; const rnd = mulberry(7);
+  const M = Motor(D, S, {now: () => BASE + day * 86400000 + (tick++ % 3600000), rnd}), MM = M;      /* saat her okunuşta 1 ms ilerler (karışık tekrar sırası için) */
+  /* basit oyuncu: wrong(kelime) doğruysa o kelime yanlış cevaplanır; stop: en çok bu kadar öğe */
+  const run = (L, wrong, stop, M0) => {
+    const M = M0 || MM; let n = 0;
+    while (L.k < L.items.length && (stop === undefined || n++ < stop)) {
+      const it = L.items[L.k];
+      if (it.k === "card") M.introduce(it.w);
+      else if (it.k === "m") { const q = M.matchQ(it, L); M.answerMatch(L, it, new Set(q.ws.filter(x => wrong && wrong(x.w)).map(x => x.w))); }
+      else { const q = M.question(it); M.answer(L, it, q, !(wrong && wrong(it.w.w))); }
+      M.next(L);
+    }
+    return L;
+  };
+  const T0 = M.today();
+  ok(M.levelLesson("1", "tur", 0) === null, "bitmemiş tur yeniden yapılamamalı");
+  ok(M.lesson("serbest").items.length === 0, "hiç kelime öğrenilmeden karışık tekrar boş olmalı");
+  /* Seviye 1: 2 tur yap, bırak */
+  run(M.levelLesson("1", "ders"), null, 14);
+  ok(S.lv["1"].r === 2, "2 tur bitmeliydi: " + S.lv["1"].r);
+  ok(!M.goalDone(T0), "yarım seviye günlük hedefi tamamlamamalı");
+  ok(M.levelLesson("1", "tur", 2) === null && M.levelLesson("1", "tur", 5) === null && M.levelLesson("1", "tur", -1) === null, "bitmemiş / olmayan tur yeniden yapılamamalı");
+  /* biten tek turu yeniden yap */
+  const W1 = M.levels().find(l => l.key === "1").ws, R1 = M.rounds(W1);
+  const snap = JSON.stringify(S.lv), b0 = W1.slice(0, 6).map(x => M.st(x).b);
+  let Lt = M.levelLesson("1", "tur", 1);
+  ok(Lt && Lt.single && Lt.ri === 1 && Lt.replay && Lt.newN === 0, "tur tekrarı işaretleri yanlış");
+  ok(Lt.items.every(it => it.r === 1) && Lt.items.filter(it => it.k === "card").map(it => it.w.w).join() === R1[1].map(x => x.w).join(), "tur tekrarında yalnız o turun kartları olmalı");
+  ok(Lt.items.filter(it => it.k === "q").length === 3 && Lt.items.filter(it => it.k === "m").length === 1, "tur tekrarı: 3 kart + 3 soru + eşleştirme olmalı");
+  ok(Lt.items[Lt.items.length - 1].prev.map(x => x.w).join() === R1[0].map(x => x.w).join(), "tur tekrarında eşleştirmeye önceki turun kelimeleri karışmalı");
+  run(Lt);
+  let lf = M.levelFinish(Lt);
+  ok(lf.single && lf.ri === 1 && !lf.first && !lf.goalNew && !M.goalDone(T0), "tek tur tekrarı günlük hedefi tamamlamamalı");
+  ok(JSON.stringify(S.lv) === snap, "tur tekrarı seviye kaydını değiştirdi");
+  ok(W1.slice(0, 6).every((x, i) => M.st(x).b === b0[i]), "doğru cevaplanan tur tekrarı kutuları değiştirmemeli");
+  /* yarıda duran seviyeyi baştan başlat, 1 tur sonra bırak: biten tur sayısı azalmaz */
+  let Lb = M.levelLesson("1", "bastan");
+  ok(Lb.items[0].r === 0 && Lb.replay && !Lb.was && Lb.r0 === 2 && Lb.newN === 9, "baştan başla: 1. turdan başlamalı, 9 yeni kelime kalmalı: " + Lb.newN);
+  run(Lb, null, 7);
+  ok(S.lv["1"].r === 2, "baştan başlayıp bırakınca biten tur sayısı azalmamalı: " + S.lv["1"].r);
+  ok(M.levelLesson("1", "ders").items[0].r === 2, "baştan başlayıp bıraktıktan sonra “devam” kaldığı turdan sürmeli");
+  /* baştan başlayıp sonuna kadar: seviye biter, hedef tamamlanır */
+  Lb = run(M.levelLesson("1", "bastan")); lf = M.levelFinish(Lb);
+  ok(lf.first && lf.goalNew && M.goalDone(T0) && S.lv["1"].r === 5 && S.lv["1"].d === T0, "baştan başlanan seviye bitince ilk bitiş + hedef sayılmalı");
+  ok(M.levelLesson("1", "tur", 4) !== null, "biten seviyenin son turu da yeniden yapılabilmeli");
+  /* ertesi gün: yalnız günlük tekrar → hedef tamam (seviye yapmadan) */
+  day = 1; let T = M.today();
+  ok(!M.goalDone(T) && M.todo(T).rev.length === 15, "ertesi gün 15 tekrar bekliyor olmalı");
+  let Lg = M.lesson("gun"); run(Lg, null, 5);
+  let f = M.finish(Lg);
+  ok(!f.goalNew && !M.goalDone(T), "yarım bırakılan günlük tekrar hedefi tamamlamamalı");
+  Lg = run(M.lesson("gun")); f = M.finish(Lg);
+  ok(f.goalNew && M.goalDone(T) && M.streak(T) === 2, "günlük tekrarı bitirmek hedefi tamamlamalı ve seriyi sürdürmeli: seri " + M.streak(T));
+  ok(!M.finish(M.lesson("gun")).goalNew, "boş günlük tekrar yeniden hedef saymamalı");
+  /* karışık tekrar: kutuyu ilerletmez, yanlış kutu 1'e indirir, hedef saymaz; ikinci turda başka kelimeler */
+  run(M.levelLesson("2", "ders")); M.levelFinish(M.levelLesson("2", "tekrar"));
+  day = 2; T = M.today();
+  run(M.lesson("gun"));      /* tekrarlar bitti; hedef bugün günlük tekrardan */
+  const due0 = {}, box0 = {}; D.W.forEach(x => { const st = M.st(x); if (st) { due0[x.w] = st.due; box0[x.w] = st.b; } });
+  const g0 = S.gd.slice();
+  let Lf = M.lesson("serbest");
+  ok(Lf.kind === "serbest" && Lf.items.length === 20 && new Set(Lf.items.map(it => it.w.w)).size === 20 && Lf.items.every(it => it.ph === "pr" && M.st(it.w).b >= 1), "karışık tekrar: öğrenilmiş 20 ayrı kelime olmalı: " + Lf.items.length);
+  const first20 = new Set(Lf.items.map(it => it.w.w)), bad1 = Lf.items[3].w.w;
+  let once = 0; run(Lf, w => w === bad1 && !once++); f = M.finish(Lf);      /* bir kez yanlış; birkaç soru sonra yeniden sorulunca doğru */
+  ok(JSON.stringify(S.gd) === JSON.stringify(g0) && !f.goalNew, "karışık tekrar günlük hedefi değiştirmemeli");
+  ok([...first20].filter(w => w !== bad1).every(w => M.st(w).b === box0[w] && M.st(w).due === due0[w]), "karışık tekrarda doğru cevap kutuyu / tekrar gününü değiştirmemeli");
+  ok(M.st(bad1).b === 1 && M.st(bad1).due === T + 1 && M.st(bad1).lw === T && M.wrongs().some(x => x.w === bad1), "karışık tekrarda yanlış: kutu 1, ertesi gün, Yanlışlarım");
+  const Lf2 = M.lesson("serbest"), second = Lf2.items.map(it => it.w.w);
+  ok(second.length === 10 + 0 || second.length === 20, "ikinci karışık tur boyu: " + second.length);
+  ok(second.filter(w => !first20.has(w)).length === Math.min(20, 30 - 20), "ikinci karışık turda önce hiç sorulmayan kelimeler gelmeli: " + second.filter(w => !first20.has(w)).length);
+  /* bitmiş seviyeyi baştan yapmak ve seviye tekrarı: o gün hedef yoksa hedefi tamamlar; yarıda bırakmak seviyeyi bozmaz */
+  day = 9; T = M.today();
+  ok(!M.goalDone(T), "9. gün başında hedef boş");
+  let Lr = M.levelLesson("1", "ders");
+  ok(Lr.was && Lr.replay && Lr.items[0].r === 0 && Lr.newN === 0, "bitmiş seviye baştan: was / replay / 0 yeni kelime");
+  run(Lr, null, 9); ok(S.lv["1"].r === 5 && S.lv["1"].d === T0 && !M.goalDone(T), "bitmiş seviye baştan yapılırken bırakılınca kayıt aynı kalmalı, hedef sayılmamalı");
+  Lr = run(M.levelLesson("1", "ders")); lf = M.levelFinish(Lr);
+  ok(!lf.first && lf.was && lf.goalNew && M.goalDone(T) && S.lv["1"].d === T0, "bitmiş seviyeyi baştan sona yeniden yapmak hedefi tamamlamalı, ilk bitiş gününü değiştirmemeli");
+  day = 11; T = M.today();
+  lf = M.levelFinish(run(M.levelLesson("2", "tekrar")));
+  ok(lf.goalNew && M.goalDone(T), "seviye tekrarını bitirmek hedefi tamamlamalı");
+  /* bütün seviyeler bitmiş, o gün tekrar yok: hedef yine tamamlanabilmeli (eskiden olanaksızdı) */
+  const S9 = {}; let d9 = 0; const M9 = Motor(D, S9, {now: () => BASE + d9 * 86400000, rnd});
+  M9.levels().filter(l => !l.bonus).forEach(l => { const L = run(M9.levelLesson(l.key, "ders"), null, undefined, M9); M9.levelFinish(L); });
+  d9 = 1; run(M9.lesson("gun"), null, undefined, M9); d9 = 2;      /* 450 kelimenin 100'ü soruldu; 2. gün yine tekrar var */
+  ok(M9.current() === null, "30 seviye bitmiş olmalı: " + (M9.current() || {}).key + " " + JSON.stringify(S9.lv[(M9.current() || {}).key]));
+  Object.values(S9.w).forEach(st => { st.due = M9.today() + 5; }); S9.pl = {};
+  ok(M9.todo().rev.length === 0 && !M9.goalDone(), "bütün seviyeler bitik, tekrar yok, hedef boş");
+  lf = M9.levelFinish(run(M9.levelLesson("30", "tekrar"), null, undefined, M9));
+  ok(lf.goalNew && M9.goalDone(), "bütün seviyeler bitince de hedef (seviye tekrarıyla) tamamlanabilmeli");
 }
 if (REAL.W.some(x => x.x)) { ok(karSeen > 0, "yakın anlamlı kelimeler için anlam sorusu hiç denenmedi"); console.log("yakın anlamlı kelimelerde denenen anlam sorusu:", karSeen); }
 console.log(`\n${checks} denetim, ${fails} hata`);

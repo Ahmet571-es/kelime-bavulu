@@ -208,3 +208,12 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   itibaren eşleştirme 3 yeni + önceki turlardan 3 kelime (en az tekrar edilmiş önce, eşitlikte yanlışlar; kar çakışması yok). motortest
   269.673 denetim 0 hata (seviye içinde geri gelme %99), uitest, yenikart 301–330, gecistest (önceki seviye sürümü → yeni), offtest,
   claudetest geçti; 6'lı eşleştirme 360 px'te ekran görüntüsüyle bakıldı. Gerçek telefonda denenmedi.
+- 14 Aralık 2026 — **Ezber odağı incelemesi** (PLAN.md 6.9). Mehmet uygulamanın incelenip eksiklerin giderilmesini istedi. Eklenenler:
+  biten turu tek başına yeniden yapma ("Yeniden"), yarıda duran seviyede "Baştan başla", Seviyeler ekranında yalnız sıradaki seviye açık +
+  kelimeler tur tur + kaldığı yere dönme, günlük hedefin günlük tekrar / seviye / seviye tekrarıyla tamamlanması (eskiden yalnız yeni
+  seviye; hepsi bitince hedef tamamlanamıyordu), zamanı gelen günlük tekrar ana ekranda seviyenin üstünde, tekrar yokken "Karışık tekrar"
+  (en uzun süredir sorulmayan 20 kelime; doğru cevap takvimi değiştirmez). Üç yanlış metin düzeltildi. Denemeler: motortest 269.708
+  denetim 0 hata (yeni bölüm: tur tekrarı, baştan başla, hedef, karışık tekrar), uitest (390 + 360; yeni akışların hepsi ekrandan),
+  offtest, gecistest (yayındaki sürüm → yeni), yenikart 301–330, claudetest geçti. Seviyeler ekranı değiştiği için yenikart / offtest /
+  claudetest kelimenin seviyesini açıp karta dokunuyor. Yeni kelime ve ses yok. Gerçek telefonda denenmedi.
+

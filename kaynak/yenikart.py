@@ -80,7 +80,7 @@ def run(width):
         pg.goto(URL); pg.wait_for_selector('.counter')
         # 2. Seviyeler ekranında her yeni kelimenin kartı
         for w in new:
-            pg.click('button[data-v=words]'); pg.click('.chips .ch[data-w="%s"]' % w); pg.wait_for_selector('.card'); over('kelime kartı ' + w)
+            pg.click('button[data-v=words]'); pg.evaluate("""(w => { const d = document.querySelector('#lv' + KB.M.BY[w].g + ' .dh'); if (d && d.getAttribute('aria-expanded') !== 'true') d.click(); })""", w); pg.click('.chips .ch[data-w="%s"]' % w); pg.wait_for_selector('.card'); over('kelime kartı ' + w)
             if w in PICK: shot('kart_' + w)
             pg.click('.bk .x'); pg.click('.bk .x')
         # 3. boşluk soruları: motor + ekran (bütün kelimeler bilinirken)

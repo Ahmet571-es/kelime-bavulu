@@ -368,6 +368,27 @@ Mehmet uygulamayı kullandı, eski günlük dersi kullanışlı bulmadı; seviye
   (İngilizceye dokununca sesi çalar; yanlış çift kırmızı yanıp söner), seviye sonu ekranı, "Seviyeler" ekranı (eski "Kelimelerim";
   bitmiş seviyede "Tekrar et" / "Baştan yap", sıradakinde "Başla / Devam et", sonrakiler kilitli).
 
+### 6.9 Ezber odağı ve bitirileni yeniden yapma (14 Aralık 2026)
+Mehmet: "Tamamen ezber odaklı bir uygulama olsun; isteyen, bitirdiği bölümü tekrardan yapabilsin." İnceleme sonunda değişenler:
+- **Tur tekrarı:** biten her tur tek başına yeniden yapılır (Seviyeler → seviyeye dokun → turun yanında "Yeniden"): o turun 3 kartı,
+  3 telaffuz sorusu, eşleştirme (önceki turlardan 3 kelimeyle). Seviye kaydını değiştirmez; doğru cevap kutuyu ilerletmez, yanlış cevap
+  kelimeyi kutu 1'e indirir (ertesi gün günlük tekrar).
+- **Baştan başla:** yarıda duran seviye 1. turdan yeniden başlatılabilir; biten tur sayısı azalmaz, "Devam et" yine kaldığı turdan sürer.
+  Bitmiş seviyede "Baştan yap" ve "15 kelimeyi tekrar et" eskisi gibi. Bonus bölümde de bitince ikisi birlikte çıkar.
+- **Seviyeler ekranı:** yalnız sıradaki seviye açık gelir ve ekran oraya kaydırılır (eskiden 22 seviyenin hepsi açıktı; sıradaki seviye
+  çok aşağıda kalıyordu). Açılan seviyede kelimeler tur tur, tanıtım sırasıyla görünür. Karttan ya da dersten dönünce ekran kaldığı
+  yerde açılır. Seviyeler'den başlatılan ders ✕ ile kapatılınca Seviyeler'e dönülür.
+- **Günlük hedef:** günlük tekrarı bitirmek, bir seviyeyi baştan sona bitirmek (yeni ya da yeniden) ya da seviye tekrarını bitirmek.
+  Eskiden yalnız yeni seviye sayılıyordu: yalnız tekrar yapan kişinin serisi bozuluyor, hazır seviyelerin hepsi bitip o gün tekrar da
+  yoksa hedef hiç tamamlanamıyordu. Tek tur tekrarı ve karışık tekrar hedefe sayılmaz.
+- **Önce tekrar:** zamanı gelen "Günlük tekrar" ana ekranda seviye düğmesinin üstünde ve vurgulu durur (ezberin asıl yapıldığı yer).
+- **Karışık tekrar:** o gün sorulacak tekrar yokken ana ekranda çıkar: öğrenilmiş kelimelerden en uzun süredir sorulmayan 20 tanesi
+  (eşitlikte kutusu düşük olan). İstenildiği kadar tur atılır; her turda başka kelimeler gelir. Doğru cevap kutuyu ve tekrar gününü
+  değiştirmez (aralıklı tekrarın takvimi bozulmaz), yanlış cevap kutu 1'e indirir ve Yanlışlarım'a girer.
+- Düzeltilen yanlış metinler: bitmiş seviyeyi yeniden yaparken ✕'e basınca "kaldığın turdan devam edersin" deniyordu (yeniden yapma
+  kaldığı yerden sürmez); yeniden bitirince "bu 15 kelime yarından itibaren günlük tekrarda sorulacak" deniyordu; Yanlışlarım'da
+  "doğru bildikçe listeden çıkarlar" yazıyordu ama kelime yalnız günlük tekrarda iki kez üst üste doğru bilinince çıkar.
+
 ---
 
 ## 7. Ekranlar (hepsi Türkçe)
@@ -472,3 +493,7 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   motor.js, app.js, style.css ve bütün denemeler (motortest, uitest, yenikart, gecistest, offtest) buna göre değişti.
 - **12 Aralık 2026 — Birikimli tekrar.** Mehmet "tamamen ezber odaklı" olmasını, seviye içinde önceki turların kelimelerinin de
   gelmesini istedi. 2. turdan itibaren eşleştirmeye önceki turlardan 3 kelime eklendi (bölüm 6.8).
+- **14 Aralık 2026 — Ezber odağı incelemesi.** Mehmet uygulamanın baştan sona incelenmesini, eksiklerin giderilip yayınlanmasını istedi
+  ("tamamen ezber odaklı; isteyen bitirdiği bölümü tekrardan yapabilsin"). Bölüm 6.9'a yazıldı: tur tekrarı, baştan başla, Seviyeler
+  ekranının tur tur düzeni, günlük hedefin günlük tekrarla da tamamlanması, tekrarın ana ekranda öne alınması, karışık tekrar.
+  Yeni kelime ve ses yok (330 kelime, 1320 ses aynı; Gün 23–30 hâlâ yazılacak).

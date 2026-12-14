@@ -70,6 +70,7 @@ with sync_playwright() as p:
     played = []
     for w in ('there', 'like', 'of'):
         pg.evaluate("w => { document.querySelector('[data-v=words]').click(); }", w); time.sleep(.3)
+        pg.evaluate("""(w => { const d = document.querySelector('#lv' + KB.M.BY[w].g + ' .dh'); if (d && d.getAttribute('aria-expanded') !== 'true') d.click(); })""", w)      # 14 Aralık 2026: Seviyeler'de yalnız sıradaki seviye açık gelir; kelimenin seviyesi açılır
         pg.click('.chips .ch[data-w="%s"]' % w); time.sleep(.3)
         n2 = pg.evaluate("w => KB.D.W.find(x => x.w === w).am", w)
         played.append(pg.evaluate("""n => new Promise(ok => { const a = new Audio('a/' + n + '.mp3'); a.oncanplaythrough = () => ok([true, a.readyState, a.duration > 0]); a.onerror = () => ok([false, a.error && a.error.code]); a.play().catch(() => {}); setTimeout(() => ok([false, 'zaman aşımı', a.readyState]), 5000); })""", n2))

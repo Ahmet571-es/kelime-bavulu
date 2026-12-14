@@ -57,7 +57,7 @@ with sync_playwright() as p:
     if res['bad']: errs.append('çözülemeyen ses: %s' % res['bad'][:10])
     # ekrandan: Seviyeler (eski Kelimelerim) → yeni günün son kelimesi → hoparlör
     w = fr.evaluate('KB.D.W[KB.D.W.length - 1].w')
-    fr.click('button[data-v=words]'); fr.click('.chips .ch[data-w="%s"]' % w); fr.wait_for_selector('.card')
+    fr.click('button[data-v=words]'); fr.evaluate("""(w => { const d = document.querySelector('#lv' + KB.M.BY[w].g + ' .dh'); if (d && d.getAttribute('aria-expanded') !== 'true') d.click(); })""", w); fr.click('.chips .ch[data-w="%s"]' % w); fr.wait_for_selector('.card')
     fr.click('.card button[data-act=say] >> nth=0'); time.sleep(1.2)
     st = fr.evaluate('curA ? [curA.src.slice(0, 5), !curA.paused || curA.currentTime > 0 || curA.ended, curA.error ? curA.error.code : 0] : null')
     notes.append('ekranda %s kartının hoparlörü: %s' % (w, st))
