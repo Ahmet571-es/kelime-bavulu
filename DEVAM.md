@@ -233,4 +233,5 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   early.", 0,71) → PHON ile sondaki nokta çıkarıldı → şüpheli 0. İkinci okumada 3 düzeltme. PHON: `'w:nineteen'` (nˈaɪntiːn → nˌaɪntˈiːn).
   I kartının biçimlerinden mine çıkarıldı (mine artık Gün 24'ün kendi kartı; hiçbir eski soruda seçenek değildi). Bütün denemeler geçti
   (motortest 322.892 denetim 0 hata, uitest, offtest, gecistest, yenikart 331–360, claudetest; tur çakışması denetimi []).
-
+  gh-pages güncellendi (derleme kb-039a427f9b); canlı sitede ana ekranda "24 seviye (360 kelime)" görüldü, a/1440.mp3 açıldı
+  (a/1441.mp3 yok → kıyas). Claude bağlantısı güncellenmedi (bu hesapta bulunamıyor). Sıradaki: Gün 25–26 (361–390. kelimeler).
