@@ -216,4 +216,5 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   denetim 0 hata (yeni bölüm: tur tekrarı, baştan başla, hedef, karışık tekrar), uitest (390 + 360; yeni akışların hepsi ekrandan),
   offtest, gecistest (yayındaki sürüm → yeni), yenikart 301–330, claudetest geçti. Seviyeler ekranı değiştiği için yenikart / offtest /
   claudetest kelimenin seviyesini açıp karta dokunuyor. Yeni kelime ve ses yok. Gerçek telefonda denenmedi.
-
+  Yayın: kaynaklar `asama-2-tek-sohbet`, site `gh-pages` (yalnız index.html + sw.js, derleme kb-217c2bd332); canlı sitede sw.js sürümü
+  okundu ve site bulut tarayıcıda açılıp Seviyeler ekranının yeni düzeni görüldü. Claude bağlantısı (artifact) bu oturumda güncellenmedi.
