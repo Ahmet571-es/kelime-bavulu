@@ -223,4 +223,5 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   yeni soru türü 8 "Dinle, Türkçesini seç" (yazı yok, yalnız ses) günlük tekrara, seviye tekrarına ve sınavlara girdi. motortest 325.043
   denetim 0 hata, uitest (tür 8 ve hatırlama ekranda görüldü), offtest, gecistest, yenikart 301–330, claudetest geçti.
   **Yeni içerik yazan sohbet için not:** aynı turda aynı okunuşlu iki kelime kuralı (bölüm 5) tür 8 için de geçerli.
-
+  Yayın: gh-pages (index.html + sw.js, derleme kb-b3008c3173; canlı sw.js'de doğrulandı). Claude bağlantısı güncellenemedi: Mehmet istedi
+  ama slug `ac758f9b-…` ve artifact linki bu oturumun hesabında "not found" döndü (listede de yok). Paket hazır: `kaynak/claudepaket.py`.
