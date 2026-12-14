@@ -218,3 +218,9 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   claudetest kelimenin seviyesini açıp karta dokunuyor. Yeni kelime ve ses yok. Gerçek telefonda denenmedi.
   Yayın: kaynaklar `asama-2-tek-sohbet`, site `gh-pages` (yalnız index.html + sw.js, derleme kb-217c2bd332); canlı sitede sw.js sürümü
   okundu ve site bulut tarayıcıda açılıp Seviyeler ekranının yeni düzeni görüldü. Claude bağlantısı (artifact) bu oturumda güncellenmedi.
+- 14 Aralık 2026 (ikinci tur) — **Hatırlama + tür 8** (PLAN.md 6.9). Mehmet "uygulama kelimeleri ezberletme odaklı olacak, ne gerekiyorsa
+  yap" dedi. Turun sonuna her kelime için Türkçeden İngilizceye hatırlama sorusu eklendi (tur 7 → 10 öğe, seviye yaklaşık 15 dakika);
+  yeni soru türü 8 "Dinle, Türkçesini seç" (yazı yok, yalnız ses) günlük tekrara, seviye tekrarına ve sınavlara girdi. motortest 325.043
+  denetim 0 hata, uitest (tür 8 ve hatırlama ekranda görüldü), offtest, gecistest, yenikart 301–330, claudetest geçti.
+  **Yeni içerik yazan sohbet için not:** aynı turda aynı okunuşlu iki kelime kuralı (bölüm 5) tür 8 için de geçerli.
+

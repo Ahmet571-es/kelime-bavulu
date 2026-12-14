@@ -28,14 +28,18 @@
      seviye sayılıyordu; yalnız tekrar yapan kişinin serisi bozuluyor, bütün seviyeler bitip o gün tekrar da yoksa hedef hiç tamamlanamıyordu.
    - "Karışık tekrar" (lesson("serbest")): zamanı gelen tekrar yokken, öğrenilmiş kelimelerden en uzun süredir sorulmayan 20 kelime.
      Doğru cevap kutuyu ilerletmez (aralıklı tekrarın takvimi bozulmaz), yanlış cevap kelimeyi kutu 1'e indirir.
+   - Turun sonunda HATIRLAMA (Mehmet: "uygulama kelimeleri ezberletme odaklı olacak"): eşleştirmeden sonra turun her kelimesi bir kez
+     Türkçeden İngilizceye sorulur (tür 3). Eşleştirme eleyerek de çözülür; bu soru kelimeyi tek başına akıldan çağırtır.
+   - Yeni soru türü 8: kelimeyi yalnız DUY (yazısı yok), Türkçesini seç. Konuşmada lazım olan beceri; günlük tekrarda, seviye tekrarında
+     ve sınavda çıkar. Sesteş kelimeler (to / two / too) birbirine seçenek olmaz.
 */
 (function (root) {
 "use strict";
 const INT = [0, 1, 2, 4, 7, 14, 30];          /* kutu → sonraki soruya kadar gün */
 const DAY_SEC = 900, REV_SEC = 7, NEW_SEC = 45, NEW_MAX = 15, REV_CAP = 100, MORE = 5;
 const EXAM_EVERY = 50, EXAM_Q = 25, EXAM_OLD = 5, FINAL_Q = 60, FREE_N = 20;
-const TYPES = {0: [1, 2], 1: [2, 1, 3, 6], 2: [3, 4, 5, 6], 3: [33, 5, 4, 1]};      /* 3 = Türkçeden seçenekli, 33 = harflerden diz, 6 = okunuşu bul */
-const AUDIO_T = {1: 1, 5: 1}, TR2EN_T = {3: 1, 33: 1};
+const TYPES = {0: [1, 2], 1: [2, 8, 1, 3, 6], 2: [3, 8, 4, 5, 6], 3: [33, 5, 4, 8, 1]};      /* 3 = Türkçeden seçenekli, 33 = harflerden diz, 6 = okunuşu bul, 8 = duy, Türkçesini seç */
+const AUDIO_T = {1: 1, 5: 1, 8: 1}, TR2EN_T = {3: 1, 33: 1};
 
 function Motor(D, S, opt) {
   opt = opt || {};
@@ -173,7 +177,7 @@ function Motor(D, S, opt) {
         if (!blocks.some(g => g.some(a => (a.x || []).some(l => g.some(b => b.w === l))))) break;
         ws = shuf(lv.ws);
       }
-      const TT = [3, 1, 4, 6, 2]; let z = 0;
+      const TT = [3, 8, 4, 6, 1]; let z = 0;
       blocks.forEach((g, bi) => {
         items.push({k: "m", ws: g, ph: "lvt", r: bi});
         g.forEach(x => items.push({k: "q", w: x, ph: "lvt", t: TT[z++ % TT.length], r: bi}));
@@ -195,6 +199,7 @@ function Motor(D, S, opt) {
       g.forEach((x, j) => items.push({k: "card", w: x, r: ri, j, n: g.length}));
       shuf(g).forEach(x => items.push({k: "q", w: x, ph: "lv", t: z++ % 2 ? 6 : 1, r: ri, pool: g}));
       items.push({k: "m", ws: g, ph: "lv", r: ri, prev: [].concat(...rs.slice(0, ri))});      /* prev: önceki turların kelimeleri (birikimli tekrar) */
+      shuf(g).forEach(x => items.push({k: "q", w: x, ph: "lv", t: 3, r: ri, hat: 1}));      /* hatırlama: Türkçeden İngilizceye, kelime tek başına */
     });
     return Object.assign(base, {kind: "lv", items, replay, was, single, ri: single ? from : -1, r0, from, oc: {}, bw: {},
                                 newN: rs.slice(Math.max(from, r0), to).reduce((a, g) => a + g.length, 0)});
@@ -281,7 +286,7 @@ function Motor(D, S, opt) {
   }
   function question(it) {
     const tries = it.t ? [it.t] : chooseType(it.w, it.ph);
-    const all = tries.concat(tries.indexOf(33) >= 0 ? [3] : [], [1, 2, 3, 5, 4]);
+    const all = tries.concat(tries.indexOf(33) >= 0 ? [3] : [], tries.indexOf(8) >= 0 ? [2] : [], [1, 2, 3, 5, 4]);
     for (const t of all) { const q = make(it.w, t, it.ph === "ex", it.pool); if (q) return q; }
     return make(it.w, 2, false) || make(it.w, 1, false);
   }
@@ -353,6 +358,12 @@ function Motor(D, S, opt) {
       const r = opts(o[0], o.slice(1));
       return {t, w: x, say: x.af, show: x.w, opts: r.opts, ans: r.ans, label: "Türkçesi hangisi?"};
     }
+    if (t === 8) {      /* yalnız duy (yazı yok), Türkçesini seç; aynı okunan kelimenin Türkçesi seçenek olmaz */
+      const ot = others(x, 4, "tr").filter(y => y.o !== x.o).slice(0, 3); if (ot.length < 1) return null;
+      const all = [x].concat(ot), tx = trList(all), o = all.map((y, i) => ({x: tx[i], w: y.w}));
+      const r = opts(o[0], o.slice(1));
+      return {t, w: x, say: pick([x.af, x.am]), after: x.af, opts: r.opts, ans: r.ans, label: "Dinle, Türkçesini seç"};
+    }
     if (t === 3) {      /* Türkçeyi gör, İngilizcesini seç */
       const ot = others(x, 3, "w").filter(y => y.tr !== x.tr); if (ot.length < 1) return null;
       const r = opts(wo(x), ot.map(wo));
@@ -420,7 +431,8 @@ function Motor(D, S, opt) {
       if (L.kind === "lv" || L.kind === "lvt") {      /* seviyede: turun (tekrarda: 5'li bölümün) sonunda bir kez daha; ikinci yanlışta yeniden eklenmez */
         if (it.ph !== "re") {
           let j = L.k; while (j + 1 < L.items.length && L.items[j + 1].r === it.r) j++;
-          const pend = L.items.slice(L.k + 1, j + 1).some(y => y.ph === "re" && y.w === x);      /* aynı turda zaten bekleyen yeniden sorma varsa ikincisi eklenmez */
+          /* aynı turda zaten bekleyen yeniden sorma varsa ikincisi eklenmez; eşleştirme yanlışında turun hatırlama sorusu (aynı tür) bekliyorsa o yeter */
+          const pend = L.items.slice(L.k + 1, j + 1).some(y => y.w === x && (y.ph === "re" || (q.t === 7 && y.hat)));
           if (!pend) L.items.splice(j + 1, 0, {k: "q", w: x, ph: "re", t: q.t === 7 ? 3 : q.t, r: it.r, pool: it.pool});
         }
       } else {      /* yanlış: aynı derste 3–5 soru sonra yeniden */
@@ -453,7 +465,7 @@ function Motor(D, S, opt) {
     return out;
   }
   function exam(n) {
-    const T = today(), types = [1, 2, 3, 33, 4, 5, 6];
+    const T = today(), types = [1, 2, 3, 33, 4, 5, 6, 8];
     let ws;
     if (n === 99) ws = shuf(MAIN.filter(x => st(x))).slice(0, FINAL_Q);
     else {

@@ -63,7 +63,7 @@ def solve_lesson(pg, tag, wrong_every=0, stop=0):
     while pg.evaluate("KB.view") == 'run':
         steps += 1
         if stop and steps > stop: return qn
-        it = pg.evaluate("(() => { const L = KB.L, it = L.items[L.k]; return {k: it.k, w: it.w ? it.w.w : it.ws.map(x => x.w).join('/'), ph: it.ph || ''}; })()")
+        it = pg.evaluate("(() => { const L = KB.L, it = L.items[L.k]; return {k: it.k, w: it.w ? it.w.w : it.ws.map(x => x.w).join('/'), ph: it.ph || '', hat: !!it.hat}; })()")
         over(pg, '%s %s %s' % (tag, it['k'], it['w']))
         if it['k'] == 'card':
             if 'card' not in seen_types: seen_types['card'] = tag; shot(pg, 'kart')
@@ -74,6 +74,10 @@ def solve_lesson(pg, tag, wrong_every=0, stop=0):
         qn += 1
         bad = wrong_every and qn % wrong_every == 0
         if q['t'] not in seen_types: seen_types[q['t']] = tag; shot(pg, 'soru%d' % q['t'])
+        if it.get('hat') and 'hatirla' not in seen_types:
+            seen_types['hatirla'] = tag; shot(pg, 'hatirla')
+            if 'Hatırla' not in text(pg): errs.append('hatırlama sorusunda "Hatırla" etiketi yok')
+        if q['t'] == 8 and pg.locator('.show').count(): errs.append('%s: "duy, Türkçesini seç" sorusunda kelimenin yazısı görünüyor' % tag)
         if q['t'] == 33:
             if bad: pg.click('.tiles .tile[data-i="0"]')
             else:
@@ -182,7 +186,7 @@ def run(width):
         lv0 = pg.evaluate("JSON.stringify(KB.S.lv)")
         pg.locator('#lv1 .rb[data-r="1"]').scroll_into_view_if_needed(); y0 = pg.evaluate("window.scrollY")
         pg.click('#lv1 .rb[data-r="1"]')
-        if pg.evaluate("KB.L.items.length") != 7 or pg.evaluate("KB.L.items.every(it => it.r === 1)") is not True: errs.append('tur tekrarı 3 kart + 3 soru + eşleştirme değil')
+        if pg.evaluate("KB.L.items.length") != 10 or pg.evaluate("KB.L.items.every(it => it.r === 1) && KB.L.items.slice(7).every(it => it.hat && it.t === 3)") is not True: errs.append('tur tekrarı 3 kart + 3 soru + eşleştirme + 3 hatırlama değil')
         if 'yeniden' not in text(pg) or 'Tur 2/5' not in text(pg): errs.append('tur tekrarında kart etiketi "Kelime 1/3 · Tur 2/5 · yeniden" değil: ' + text(pg)[:80])
         solve_lesson(pg, 'Seviye 1 Tur 2 yeniden', 3)
         t = text(pg); over(pg, 'tur tekrarı sonu'); shot(pg, 'tur_tekrari_sonu')
@@ -197,7 +201,7 @@ def run(width):
         t = pg.evaluate("document.getElementById('toast').textContent")
         if 'bitmiş olarak duruyor' not in t or pg.evaluate("KB.view") != 'words' or pg.evaluate("JSON.stringify(KB.S.lv)") != lv0: errs.append('"Baştan yap" yarıda bırakılınca: mesaj / ekran / kayıt beklenmedik: ' + t)
         # sıradaki seviye: Başla → 1 tur → bırak → "Baştan başla" + "Yeniden"; baştan başlayıp bırakınca biten tur azalmaz
-        pg.click('#lv%s .lva button[data-act=lv]' % cur); solve_lesson(pg, 'sıradaki seviye 1 tur', 0, stop=8); pg.click('button.x[data-act=quit]')
+        pg.click('#lv%s .lva button[data-act=lv]' % cur); solve_lesson(pg, 'sıradaki seviye 1 tur', 0, stop=11); pg.click('button.x[data-act=quit]')
         if pg.evaluate("KB.S.lv['%s'].r" % cur) != 1 or pg.evaluate("KB.view") != 'words': errs.append('sıradaki seviyede 1 tur bitmedi ya da Seviyeler\'e dönülmedi')
         over(pg, 'Seviyeler (yarım seviye)'); shot(pg, 'seviyeler_yarim', False)
         if pg.locator('#lv%s .rb' % cur).count() != 1 or pg.locator('#lv%s .lva button[data-act=lvb]' % cur).count() != 1 or 'Devam et (Tur 2)' not in text(pg): errs.append('yarım seviyede "Yeniden" (1 tur), "Devam et (Tur 2)" ve "Baştan başla" yok')
@@ -251,7 +255,7 @@ if __name__ == '__main__':
         st, code = run(w)
         print('%d px: günler %s · yedek kodu %d karakter' % (w, st, len(code)))
     print('görülen soru türleri:', sorted(str(k) for k in seen_types))
-    need = {'card', 1, 2, 3, 33, 4, 5, 6, 7, 'esles_yanlis'}
+    need = {'card', 1, 2, 3, 33, 4, 5, 6, 7, 8, 'hatirla', 'esles_yanlis'}
     miss = [x for x in need if x not in seen_types]
     if miss: errs.append('çıkmayan soru türü: %s' % miss)
     print('süre %ds' % (time.time() - t0))

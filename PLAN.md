@@ -385,6 +385,14 @@ Mehmet: "Tamamen ezber odaklı bir uygulama olsun; isteyen, bitirdiği bölümü
 - **Karışık tekrar:** o gün sorulacak tekrar yokken ana ekranda çıkar: öğrenilmiş kelimelerden en uzun süredir sorulmayan 20 tanesi
   (eşitlikte kutusu düşük olan). İstenildiği kadar tur atılır; her turda başka kelimeler gelir. Doğru cevap kutuyu ve tekrar gününü
   değiştirmez (aralıklı tekrarın takvimi bozulmaz), yanlış cevap kutu 1'e indirir ve Yanlışlarım'a girer.
+- **Tur sonu hatırlama** (aynı gün, Mehmet: "uygulama kelimeleri ezberletme odaklı olacak; ne gerekiyorsa yap"): eşleştirmeden sonra
+  turun her kelimesi bir kez Türkçeden İngilizceye sorulur (tür 3, "Hatırla: İngilizcesi hangisi?"). Eşleştirme eleyerek de çözülür;
+  bu soru kelimeyi tek başına akıldan çağırtır. Tur: 3 kart → 3 telaffuz sorusu → eşleştirme → 3 hatırlama (10 öğe; seviye 35 → 50
+  öğe, yaklaşık 15 dakika). Eşleştirmede yanlış yapılan yeni kelime için ayrıca yeniden sorma eklenmez (hatırlama sorusu aynı tür);
+  hatırlamada yanlış yapılan kelime turun sonunda bir kez daha sorulur.
+- **Yeni soru türü 8 — "Dinle, Türkçesini seç":** kelimenin yazısı gösterilmez, yalnız sesi çalar; 4 Türkçe seçenek. Konuşmada
+  gereken beceri (duyduğunu anlamak) daha önce hiç sorulmuyordu. Kutu 1, 2 ve 3+ tür listelerine, seviye tekrarına (tür 2'nin yerine)
+  ve sınavlara girdi; "sesle doğru" şartına sayılır. Aynı okunan kelimenin (to / two / too) Türkçesi seçenek olmaz.
 - Düzeltilen yanlış metinler: bitmiş seviyeyi yeniden yaparken ✕'e basınca "kaldığın turdan devam edersin" deniyordu (yeniden yapma
   kaldığı yerden sürmez); yeniden bitirince "bu 15 kelime yarından itibaren günlük tekrarda sorulacak" deniyordu; Yanlışlarım'da
   "doğru bildikçe listeden çıkarlar" yazıyordu ama kelime yalnız günlük tekrarda iki kez üst üste doğru bilinince çıkar.
