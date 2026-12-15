@@ -296,3 +296,26 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
     karşılaştırma düzeltildi), yenikart 421–450, yeni **bonustest.py** (390 + 360 px: üç bölüm baştan sona, 30 kelime × 7 soru türü,
     yalnız bonus bilinirken boşluk seçenekleri, seviye tekrarı, günlük tekrar), claudetest (bonus sesleri p/g99.mp3 paketinde).
   **Kalan iş yok** (içerik tamam). İleride: gerçek telefonda deneme Mehmet'te (hatırlatma bildirimi dahil).
+- 15 Aralık 2026 (akşam) — **60 kelime daha: beş yeni bonus bölüm (12'şer kelime), 450'nin dışında.** Mehmet "sen de en çok faydalı
+  olacak 60 kelime daha ekleyip canlıya alabilirsin" dedi; seçim Claude'a bırakıldı. Karar: 450 sayacı ve uygulamanın adı bozulmasın
+  diye ana listeye değil bonus bölümlere eklendi. Ölçüt: yurt dışına yeni giden birinin ilk günlerde en çok ihtiyaç duyacağı ve 450'de
+  kartı olmayan somut kelimeler (sıklık listesi bunları dışarıda bırakmıştı; çoğu ana kalıplarda zaten geçiyordu).
+  **Yolculuk:** passport, visa, ticket, airport, flight, gate, seat, bag, customs, luggage, taxi, bus · **Otel ve şehir:** hotel,
+  reservation, key, bathroom, elevator, floor, address, street, station, left, straight, corner · **Yemek:** restaurant, menu, table,
+  breakfast, lunch, dinner, food, hungry, bread, chicken, meat, pork · **Sağlık ve acil durum:** hospital, pharmacy, medicine, sick, pain,
+  fever, hurt, emergency, ambulance, police, insurance, appointment · **Alışveriş ve para:** store, price, cash, cheap, expensive,
+  discount, size, receipt, sale, free, tax, tip. Artık 8 bonus bölüm, 90 bonus kelime; toplam 540 kelime, 2160 ses (22,1 MB).
+  - Nasıl eklenir (yeni bonus bölüm tarifi): kelimeler `veri/bonus.json`'a (bolum, bolum_adi, sira), okunuşları
+    `python3 kaynak/okunus.py --json <kelime dosyası>` çıktısıyla `veri/okunus.json`'a eklenir; içerik `kaynak/icerik/bonus.py` BK'ya;
+    `python3 kaynak/liste_md.py` (LISTE.md). Tur başına 3 kelime: aynı tura yakın anlamlı (kar) iki kelime düşmesin (pain / hurt,
+    discount / sale, bag / luggage ayrı turlarda). Yanlış seçenekler aynı bölümden, o kelimeden önce ya da aynı turda tanıtılanlardan.
+  - Ses: 240 yeni kayıt (1921–2160; 225'i ilk denemede; takılan 1 kalıp: "The bathroom is down the hall." üç hızda "down the hole"
+    duyuldu → "The bathroom is over there.", yayınlanmamış 1984 numarası yeni kalıba verildi; fonem uyuşmayan 0). İkinci görüş
+    (Parakeet): 120 kalıbın 120'si aynı; kelimelerde erkek seste dördü farklıydı (Passport "Passboard", Straight "Strayed", Tip "Simple",
+    Key boş) → üç programın da doğru yazdığı yol `icerik/yol.py`'ye yazıldı (yol.py artık taşıyıcı cümle sırasını da alıyor), sonuç 120 / 120.
+    Tıslama: 1976 "I need to cancel my reservation." (0,25) PHON ile sondaki nokta çıkarıldı → şüpheli 0; tislama.py artık "ɡ" ile biten
+    kelimeyi (bag) patlamalı sayıyor. s ile başlayan 7 kelime kaydına baş kırpma kendiliğinden uygulandı.
+  - Uygulama: ana ekran satırı "8 bölüm · 90 kelime · günlük hayat, sayılar, günler, aylar"; alt yazıda bölüm adları. build.py cümle
+    başındaki büyük harfli bonus seçeneğini tanıyor ("Dinner is ready!" → Lunch). bonustest.py bölüm ve kelime sayısına göre genellendi.
+  - Denemeler: motortest 329.043 denetim 0 hata, uitest, offtest, gecistest, bonustest (8 bölüm, 90 kelime × 7 soru türü, 390 + 360 px),
+    claudetest (bonus paketi p/g99.mp3, 360 ses). gh-pages, çalışma dalı ve Claude bağlantısı güncellendi.

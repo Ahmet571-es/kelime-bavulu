@@ -104,7 +104,8 @@ def main():
             if f in BF: die('bonus biçimi iki kelimede: ' + f)
             BF[f] = w
     def lemma(tok, w):      # seçeneğin / boşluğun ait olduğu kelime; bonus kartında önce bonus biçimleri
-        return (BF.get(tok) or forms.get(tok.lower())) if w in BK else forms.get(tok.lower())
+        # (cümle başındaki büyük harfli seçenek — "Dinner is ready!" → Lunch — küçük harfli bonus biçimiyle de eşleşir; May önce harfi harfine aranır)
+        return (BF.get(tok) or BF.get(tok[:1].lower() + tok[1:]) or forms.get(tok.lower())) if w in BK else forms.get(tok.lower())
     trs = {}
     for w in order + border:
         c = ALLK[w]

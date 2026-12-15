@@ -13665,6 +13665,1709 @@
 "kind": "k",
 "word": "December",
 "phon": []
+},
+"1921": {
+"text": "Passport.",
+"voice": "f",
+"kind": "w",
+"word": "passport",
+"phon": []
+},
+"1922": {
+"text": "Passport.",
+"voice": "m",
+"kind": "w",
+"word": "passport",
+"phon": [],
+"yol": [
+"noktasız",
+0.92
+]
+},
+"1923": {
+"text": "Here's my passport.",
+"voice": "f",
+"kind": "k",
+"word": "passport",
+"phon": []
+},
+"1924": {
+"text": "I lost my passport.",
+"voice": "m",
+"kind": "k",
+"word": "passport",
+"phon": []
+},
+"1925": {
+"text": "Visa.",
+"voice": "f",
+"kind": "w",
+"word": "visa",
+"phon": []
+},
+"1926": {
+"text": "Visa.",
+"voice": "m",
+"kind": "w",
+"word": "visa",
+"phon": []
+},
+"1927": {
+"text": "Do I need a visa?",
+"voice": "f",
+"kind": "k",
+"word": "visa",
+"phon": []
+},
+"1928": {
+"text": "I have a student visa.",
+"voice": "m",
+"kind": "k",
+"word": "visa",
+"phon": []
+},
+"1929": {
+"text": "Ticket.",
+"voice": "f",
+"kind": "w",
+"word": "ticket",
+"phon": []
+},
+"1930": {
+"text": "Ticket.",
+"voice": "m",
+"kind": "w",
+"word": "ticket",
+"phon": []
+},
+"1931": {
+"text": "How much is a ticket?",
+"voice": "f",
+"kind": "k",
+"word": "ticket",
+"phon": []
+},
+"1932": {
+"text": "A one-way ticket, please.",
+"voice": "m",
+"kind": "k",
+"word": "ticket",
+"phon": []
+},
+"1933": {
+"text": "Airport.",
+"voice": "f",
+"kind": "w",
+"word": "airport",
+"phon": []
+},
+"1934": {
+"text": "Airport.",
+"voice": "m",
+"kind": "w",
+"word": "airport",
+"phon": []
+},
+"1935": {
+"text": "How do I get to the airport?",
+"voice": "f",
+"kind": "k",
+"word": "airport",
+"phon": []
+},
+"1936": {
+"text": "I'm at the airport.",
+"voice": "m",
+"kind": "k",
+"word": "airport",
+"phon": []
+},
+"1937": {
+"text": "Flight.",
+"voice": "f",
+"kind": "w",
+"word": "flight",
+"phon": []
+},
+"1938": {
+"text": "Flight.",
+"voice": "m",
+"kind": "w",
+"word": "flight",
+"phon": []
+},
+"1939": {
+"text": "My flight is delayed.",
+"voice": "f",
+"kind": "k",
+"word": "flight",
+"phon": []
+},
+"1940": {
+"text": "What time is your flight?",
+"voice": "m",
+"kind": "k",
+"word": "flight",
+"phon": []
+},
+"1941": {
+"text": "Gate.",
+"voice": "f",
+"kind": "w",
+"word": "gate",
+"phon": []
+},
+"1942": {
+"text": "Gate.",
+"voice": "m",
+"kind": "w",
+"word": "gate",
+"phon": []
+},
+"1943": {
+"text": "Which gate is it?",
+"voice": "f",
+"kind": "k",
+"word": "gate",
+"phon": []
+},
+"1944": {
+"text": "The gate closes in ten minutes.",
+"voice": "m",
+"kind": "k",
+"word": "gate",
+"phon": []
+},
+"1945": {
+"text": "Seat.",
+"voice": "f",
+"kind": "w",
+"word": "seat",
+"phon": []
+},
+"1946": {
+"text": "Seat.",
+"voice": "m",
+"kind": "w",
+"word": "seat",
+"phon": []
+},
+"1947": {
+"text": "Is this seat taken?",
+"voice": "f",
+"kind": "k",
+"word": "seat",
+"phon": []
+},
+"1948": {
+"text": "I'd like a window seat.",
+"voice": "m",
+"kind": "k",
+"word": "seat",
+"phon": []
+},
+"1949": {
+"text": "Bag.",
+"voice": "f",
+"kind": "w",
+"word": "bag",
+"phon": []
+},
+"1950": {
+"text": "Bag.",
+"voice": "m",
+"kind": "w",
+"word": "bag",
+"phon": []
+},
+"1951": {
+"text": "Is this your bag?",
+"voice": "f",
+"kind": "k",
+"word": "bag",
+"phon": []
+},
+"1952": {
+"text": "Do you need a bag?",
+"voice": "m",
+"kind": "k",
+"word": "bag",
+"phon": []
+},
+"1953": {
+"text": "Customs.",
+"voice": "f",
+"kind": "w",
+"word": "customs",
+"phon": []
+},
+"1954": {
+"text": "Customs.",
+"voice": "m",
+"kind": "w",
+"word": "customs",
+"phon": []
+},
+"1955": {
+"text": "You have to go through customs.",
+"voice": "f",
+"kind": "k",
+"word": "customs",
+"phon": []
+},
+"1956": {
+"text": "Where is customs?",
+"voice": "m",
+"kind": "k",
+"word": "customs",
+"phon": []
+},
+"1957": {
+"text": "Luggage.",
+"voice": "f",
+"kind": "w",
+"word": "luggage",
+"phon": []
+},
+"1958": {
+"text": "Luggage.",
+"voice": "m",
+"kind": "w",
+"word": "luggage",
+"phon": []
+},
+"1959": {
+"text": "My luggage is lost.",
+"voice": "f",
+"kind": "k",
+"word": "luggage",
+"phon": []
+},
+"1960": {
+"text": "Where can I leave my luggage?",
+"voice": "m",
+"kind": "k",
+"word": "luggage",
+"phon": []
+},
+"1961": {
+"text": "Taxi.",
+"voice": "f",
+"kind": "w",
+"word": "taxi",
+"phon": []
+},
+"1962": {
+"text": "Taxi.",
+"voice": "m",
+"kind": "w",
+"word": "taxi",
+"phon": []
+},
+"1963": {
+"text": "Let's take a taxi.",
+"voice": "f",
+"kind": "k",
+"word": "taxi",
+"phon": []
+},
+"1964": {
+"text": "Where can I get a taxi?",
+"voice": "m",
+"kind": "k",
+"word": "taxi",
+"phon": []
+},
+"1965": {
+"text": "Bus.",
+"voice": "f",
+"kind": "w",
+"word": "bus",
+"phon": []
+},
+"1966": {
+"text": "Bus.",
+"voice": "m",
+"kind": "w",
+"word": "bus",
+"phon": []
+},
+"1967": {
+"text": "Does this bus go downtown?",
+"voice": "f",
+"kind": "k",
+"word": "bus",
+"phon": []
+},
+"1968": {
+"text": "I missed the bus.",
+"voice": "m",
+"kind": "k",
+"word": "bus",
+"phon": []
+},
+"1969": {
+"text": "Hotel.",
+"voice": "f",
+"kind": "w",
+"word": "hotel",
+"phon": []
+},
+"1970": {
+"text": "Hotel.",
+"voice": "m",
+"kind": "w",
+"word": "hotel",
+"phon": []
+},
+"1971": {
+"text": "Is the hotel far from here?",
+"voice": "f",
+"kind": "k",
+"word": "hotel",
+"phon": []
+},
+"1972": {
+"text": "Which hotel are you staying at?",
+"voice": "m",
+"kind": "k",
+"word": "hotel",
+"phon": []
+},
+"1973": {
+"text": "Reservation.",
+"voice": "f",
+"kind": "w",
+"word": "reservation",
+"phon": []
+},
+"1974": {
+"text": "Reservation.",
+"voice": "m",
+"kind": "w",
+"word": "reservation",
+"phon": []
+},
+"1975": {
+"text": "I have a reservation.",
+"voice": "f",
+"kind": "k",
+"word": "reservation",
+"phon": []
+},
+"1976": {
+"text": "I need to cancel my reservation.",
+"voice": "m",
+"kind": "k",
+"word": "reservation",
+"phon": [
+[
+"ɹˌɛzɚvˈeɪʃən.",
+"ɹˌɛzɚvˈeɪʃən"
+]
+]
+},
+"1977": {
+"text": "Key.",
+"voice": "f",
+"kind": "w",
+"word": "key",
+"phon": []
+},
+"1978": {
+"text": "Key.",
+"voice": "m",
+"kind": "w",
+"word": "key",
+"phon": [],
+"yol": [
+"kesme",
+0.85,
+1
+]
+},
+"1979": {
+"text": "Here's your key.",
+"voice": "f",
+"kind": "k",
+"word": "key",
+"phon": []
+},
+"1980": {
+"text": "I lost my room key.",
+"voice": "m",
+"kind": "k",
+"word": "key",
+"phon": []
+},
+"1981": {
+"text": "Bathroom.",
+"voice": "f",
+"kind": "w",
+"word": "bathroom",
+"phon": []
+},
+"1982": {
+"text": "Bathroom.",
+"voice": "m",
+"kind": "w",
+"word": "bathroom",
+"phon": []
+},
+"1983": {
+"text": "Does the room have a bathroom?",
+"voice": "f",
+"kind": "k",
+"word": "bathroom",
+"phon": []
+},
+"1984": {
+"text": "The bathroom is over there.",
+"voice": "m",
+"kind": "k",
+"word": "bathroom",
+"phon": []
+},
+"1985": {
+"text": "Elevator.",
+"voice": "f",
+"kind": "w",
+"word": "elevator",
+"phon": []
+},
+"1986": {
+"text": "Elevator.",
+"voice": "m",
+"kind": "w",
+"word": "elevator",
+"phon": []
+},
+"1987": {
+"text": "Where is the elevator?",
+"voice": "f",
+"kind": "k",
+"word": "elevator",
+"phon": []
+},
+"1988": {
+"text": "Take the elevator to the fifth floor.",
+"voice": "m",
+"kind": "k",
+"word": "elevator",
+"phon": []
+},
+"1989": {
+"text": "Floor.",
+"voice": "f",
+"kind": "w",
+"word": "floor",
+"phon": []
+},
+"1990": {
+"text": "Floor.",
+"voice": "m",
+"kind": "w",
+"word": "floor",
+"phon": []
+},
+"1991": {
+"text": "Which floor is it on?",
+"voice": "f",
+"kind": "k",
+"word": "floor",
+"phon": []
+},
+"1992": {
+"text": "My room is on the first floor.",
+"voice": "m",
+"kind": "k",
+"word": "floor",
+"phon": []
+},
+"1993": {
+"text": "Address.",
+"voice": "f",
+"kind": "w",
+"word": "address",
+"phon": []
+},
+"1994": {
+"text": "Address.",
+"voice": "m",
+"kind": "w",
+"word": "address",
+"phon": []
+},
+"1995": {
+"text": "What's your address?",
+"voice": "f",
+"kind": "k",
+"word": "address",
+"phon": []
+},
+"1996": {
+"text": "Here's the address of the hotel.",
+"voice": "m",
+"kind": "k",
+"word": "address",
+"phon": []
+},
+"1997": {
+"text": "Street.",
+"voice": "f",
+"kind": "w",
+"word": "street",
+"phon": []
+},
+"1998": {
+"text": "Street.",
+"voice": "m",
+"kind": "w",
+"word": "street",
+"phon": []
+},
+"1999": {
+"text": "It's across the street.",
+"voice": "f",
+"kind": "k",
+"word": "street",
+"phon": []
+},
+"2000": {
+"text": "Which street is it on?",
+"voice": "m",
+"kind": "k",
+"word": "street",
+"phon": []
+},
+"2001": {
+"text": "Station.",
+"voice": "f",
+"kind": "w",
+"word": "station",
+"phon": []
+},
+"2002": {
+"text": "Station.",
+"voice": "m",
+"kind": "w",
+"word": "station",
+"phon": []
+},
+"2003": {
+"text": "Get off at the next station.",
+"voice": "f",
+"kind": "k",
+"word": "station",
+"phon": []
+},
+"2004": {
+"text": "Where is the nearest subway station?",
+"voice": "m",
+"kind": "k",
+"word": "station",
+"phon": []
+},
+"2005": {
+"text": "Left.",
+"voice": "f",
+"kind": "w",
+"word": "left",
+"phon": []
+},
+"2006": {
+"text": "Left.",
+"voice": "m",
+"kind": "w",
+"word": "left",
+"phon": []
+},
+"2007": {
+"text": "Turn left at the light.",
+"voice": "f",
+"kind": "k",
+"word": "left",
+"phon": []
+},
+"2008": {
+"text": "It's on your left.",
+"voice": "m",
+"kind": "k",
+"word": "left",
+"phon": []
+},
+"2009": {
+"text": "Straight.",
+"voice": "f",
+"kind": "w",
+"word": "straight",
+"phon": []
+},
+"2010": {
+"text": "Straight.",
+"voice": "m",
+"kind": "w",
+"word": "straight",
+"phon": [],
+"yol": [
+"kesme",
+1.0,
+1
+]
+},
+"2011": {
+"text": "Go straight ahead.",
+"voice": "f",
+"kind": "k",
+"word": "straight",
+"phon": []
+},
+"2012": {
+"text": "Keep going straight.",
+"voice": "m",
+"kind": "k",
+"word": "straight",
+"phon": []
+},
+"2013": {
+"text": "Corner.",
+"voice": "f",
+"kind": "w",
+"word": "corner",
+"phon": []
+},
+"2014": {
+"text": "Corner.",
+"voice": "m",
+"kind": "w",
+"word": "corner",
+"phon": []
+},
+"2015": {
+"text": "It's around the corner.",
+"voice": "f",
+"kind": "k",
+"word": "corner",
+"phon": []
+},
+"2016": {
+"text": "Stop at the corner, please.",
+"voice": "m",
+"kind": "k",
+"word": "corner",
+"phon": []
+},
+"2017": {
+"text": "Restaurant.",
+"voice": "f",
+"kind": "w",
+"word": "restaurant",
+"phon": []
+},
+"2018": {
+"text": "Restaurant.",
+"voice": "m",
+"kind": "w",
+"word": "restaurant",
+"phon": []
+},
+"2019": {
+"text": "Is there a good restaurant nearby?",
+"voice": "f",
+"kind": "k",
+"word": "restaurant",
+"phon": []
+},
+"2020": {
+"text": "The restaurant is full tonight.",
+"voice": "m",
+"kind": "k",
+"word": "restaurant",
+"phon": []
+},
+"2021": {
+"text": "Menu.",
+"voice": "f",
+"kind": "w",
+"word": "menu",
+"phon": []
+},
+"2022": {
+"text": "Menu.",
+"voice": "m",
+"kind": "w",
+"word": "menu",
+"phon": []
+},
+"2023": {
+"text": "Do you have an English menu?",
+"voice": "f",
+"kind": "k",
+"word": "menu",
+"phon": []
+},
+"2024": {
+"text": "It's not on the menu.",
+"voice": "m",
+"kind": "k",
+"word": "menu",
+"phon": []
+},
+"2025": {
+"text": "Table.",
+"voice": "f",
+"kind": "w",
+"word": "table",
+"phon": []
+},
+"2026": {
+"text": "Table.",
+"voice": "m",
+"kind": "w",
+"word": "table",
+"phon": []
+},
+"2027": {
+"text": "Is this table free?",
+"voice": "f",
+"kind": "k",
+"word": "table",
+"phon": []
+},
+"2028": {
+"text": "A table by the window, please.",
+"voice": "m",
+"kind": "k",
+"word": "table",
+"phon": []
+},
+"2029": {
+"text": "Breakfast.",
+"voice": "f",
+"kind": "w",
+"word": "breakfast",
+"phon": []
+},
+"2030": {
+"text": "Breakfast.",
+"voice": "m",
+"kind": "w",
+"word": "breakfast",
+"phon": []
+},
+"2031": {
+"text": "What time is breakfast?",
+"voice": "f",
+"kind": "k",
+"word": "breakfast",
+"phon": []
+},
+"2032": {
+"text": "I had eggs for breakfast.",
+"voice": "m",
+"kind": "k",
+"word": "breakfast",
+"phon": []
+},
+"2033": {
+"text": "Lunch.",
+"voice": "f",
+"kind": "w",
+"word": "lunch",
+"phon": []
+},
+"2034": {
+"text": "Lunch.",
+"voice": "m",
+"kind": "w",
+"word": "lunch",
+"phon": []
+},
+"2035": {
+"text": "What's for lunch?",
+"voice": "f",
+"kind": "k",
+"word": "lunch",
+"phon": []
+},
+"2036": {
+"text": "Let's have lunch together.",
+"voice": "m",
+"kind": "k",
+"word": "lunch",
+"phon": []
+},
+"2037": {
+"text": "Dinner.",
+"voice": "f",
+"kind": "w",
+"word": "dinner",
+"phon": []
+},
+"2038": {
+"text": "Dinner.",
+"voice": "m",
+"kind": "w",
+"word": "dinner",
+"phon": []
+},
+"2039": {
+"text": "Let's go out for dinner.",
+"voice": "f",
+"kind": "k",
+"word": "dinner",
+"phon": []
+},
+"2040": {
+"text": "Dinner is ready!",
+"voice": "m",
+"kind": "k",
+"word": "dinner",
+"phon": []
+},
+"2041": {
+"text": "Food.",
+"voice": "f",
+"kind": "w",
+"word": "food",
+"phon": []
+},
+"2042": {
+"text": "Food.",
+"voice": "m",
+"kind": "w",
+"word": "food",
+"phon": []
+},
+"2043": {
+"text": "The food was great.",
+"voice": "f",
+"kind": "k",
+"word": "food",
+"phon": []
+},
+"2044": {
+"text": "I love Turkish food.",
+"voice": "m",
+"kind": "k",
+"word": "food",
+"phon": []
+},
+"2045": {
+"text": "Hungry.",
+"voice": "f",
+"kind": "w",
+"word": "hungry",
+"phon": []
+},
+"2046": {
+"text": "Hungry.",
+"voice": "m",
+"kind": "w",
+"word": "hungry",
+"phon": []
+},
+"2047": {
+"text": "I'm so hungry.",
+"voice": "f",
+"kind": "k",
+"word": "hungry",
+"phon": []
+},
+"2048": {
+"text": "Are you hungry?",
+"voice": "m",
+"kind": "k",
+"word": "hungry",
+"phon": []
+},
+"2049": {
+"text": "Bread.",
+"voice": "f",
+"kind": "w",
+"word": "bread",
+"phon": []
+},
+"2050": {
+"text": "Bread.",
+"voice": "m",
+"kind": "w",
+"word": "bread",
+"phon": []
+},
+"2051": {
+"text": "Can we have some bread?",
+"voice": "f",
+"kind": "k",
+"word": "bread",
+"phon": []
+},
+"2052": {
+"text": "The bread is fresh.",
+"voice": "m",
+"kind": "k",
+"word": "bread",
+"phon": []
+},
+"2053": {
+"text": "Chicken.",
+"voice": "f",
+"kind": "w",
+"word": "chicken",
+"phon": []
+},
+"2054": {
+"text": "Chicken.",
+"voice": "m",
+"kind": "w",
+"word": "chicken",
+"phon": []
+},
+"2055": {
+"text": "I'll have the chicken.",
+"voice": "f",
+"kind": "k",
+"word": "chicken",
+"phon": []
+},
+"2056": {
+"text": "Is this chicken or beef?",
+"voice": "m",
+"kind": "k",
+"word": "chicken",
+"phon": []
+},
+"2057": {
+"text": "Meat.",
+"voice": "f",
+"kind": "w",
+"word": "meat",
+"phon": []
+},
+"2058": {
+"text": "Meat.",
+"voice": "m",
+"kind": "w",
+"word": "meat",
+"phon": []
+},
+"2059": {
+"text": "I don't eat meat.",
+"voice": "f",
+"kind": "k",
+"word": "meat",
+"phon": []
+},
+"2060": {
+"text": "What kind of meat is this?",
+"voice": "m",
+"kind": "k",
+"word": "meat",
+"phon": []
+},
+"2061": {
+"text": "Pork.",
+"voice": "f",
+"kind": "w",
+"word": "pork",
+"phon": []
+},
+"2062": {
+"text": "Pork.",
+"voice": "m",
+"kind": "w",
+"word": "pork",
+"phon": []
+},
+"2063": {
+"text": "Is there pork in this?",
+"voice": "f",
+"kind": "k",
+"word": "pork",
+"phon": []
+},
+"2064": {
+"text": "No pork, please.",
+"voice": "m",
+"kind": "k",
+"word": "pork",
+"phon": []
+},
+"2065": {
+"text": "Hospital.",
+"voice": "f",
+"kind": "w",
+"word": "hospital",
+"phon": []
+},
+"2066": {
+"text": "Hospital.",
+"voice": "m",
+"kind": "w",
+"word": "hospital",
+"phon": []
+},
+"2067": {
+"text": "Take me to the hospital.",
+"voice": "f",
+"kind": "k",
+"word": "hospital",
+"phon": []
+},
+"2068": {
+"text": "Where is the nearest hospital?",
+"voice": "m",
+"kind": "k",
+"word": "hospital",
+"phon": []
+},
+"2069": {
+"text": "Pharmacy.",
+"voice": "f",
+"kind": "w",
+"word": "pharmacy",
+"phon": []
+},
+"2070": {
+"text": "Pharmacy.",
+"voice": "m",
+"kind": "w",
+"word": "pharmacy",
+"phon": []
+},
+"2071": {
+"text": "Is the pharmacy still open?",
+"voice": "f",
+"kind": "k",
+"word": "pharmacy",
+"phon": []
+},
+"2072": {
+"text": "I'm looking for a pharmacy.",
+"voice": "m",
+"kind": "k",
+"word": "pharmacy",
+"phon": []
+},
+"2073": {
+"text": "Medicine.",
+"voice": "f",
+"kind": "w",
+"word": "medicine",
+"phon": []
+},
+"2074": {
+"text": "Medicine.",
+"voice": "m",
+"kind": "w",
+"word": "medicine",
+"phon": []
+},
+"2075": {
+"text": "I need some medicine.",
+"voice": "f",
+"kind": "k",
+"word": "medicine",
+"phon": []
+},
+"2076": {
+"text": "Take this medicine twice a day.",
+"voice": "m",
+"kind": "k",
+"word": "medicine",
+"phon": []
+},
+"2077": {
+"text": "Sick.",
+"voice": "f",
+"kind": "w",
+"word": "sick",
+"phon": []
+},
+"2078": {
+"text": "Sick.",
+"voice": "m",
+"kind": "w",
+"word": "sick",
+"phon": []
+},
+"2079": {
+"text": "My daughter is sick.",
+"voice": "f",
+"kind": "k",
+"word": "sick",
+"phon": []
+},
+"2080": {
+"text": "I got sick last night.",
+"voice": "m",
+"kind": "k",
+"word": "sick",
+"phon": []
+},
+"2081": {
+"text": "Pain.",
+"voice": "f",
+"kind": "w",
+"word": "pain",
+"phon": []
+},
+"2082": {
+"text": "Pain.",
+"voice": "m",
+"kind": "w",
+"word": "pain",
+"phon": []
+},
+"2083": {
+"text": "Where is the pain?",
+"voice": "f",
+"kind": "k",
+"word": "pain",
+"phon": []
+},
+"2084": {
+"text": "I'm in a lot of pain.",
+"voice": "m",
+"kind": "k",
+"word": "pain",
+"phon": []
+},
+"2085": {
+"text": "Fever.",
+"voice": "f",
+"kind": "w",
+"word": "fever",
+"phon": []
+},
+"2086": {
+"text": "Fever.",
+"voice": "m",
+"kind": "w",
+"word": "fever",
+"phon": []
+},
+"2087": {
+"text": "Do you have a fever?",
+"voice": "f",
+"kind": "k",
+"word": "fever",
+"phon": []
+},
+"2088": {
+"text": "My son has a fever.",
+"voice": "m",
+"kind": "k",
+"word": "fever",
+"phon": []
+},
+"2089": {
+"text": "Hurt.",
+"voice": "f",
+"kind": "w",
+"word": "hurt",
+"phon": []
+},
+"2090": {
+"text": "Hurt.",
+"voice": "m",
+"kind": "w",
+"word": "hurt",
+"phon": []
+},
+"2091": {
+"text": "Where does it hurt?",
+"voice": "f",
+"kind": "k",
+"word": "hurt",
+"phon": []
+},
+"2092": {
+"text": "It hurts when I walk.",
+"voice": "m",
+"kind": "k",
+"word": "hurt",
+"phon": []
+},
+"2093": {
+"text": "Emergency.",
+"voice": "f",
+"kind": "w",
+"word": "emergency",
+"phon": []
+},
+"2094": {
+"text": "Emergency.",
+"voice": "m",
+"kind": "w",
+"word": "emergency",
+"phon": []
+},
+"2095": {
+"text": "It's an emergency!",
+"voice": "f",
+"kind": "k",
+"word": "emergency",
+"phon": []
+},
+"2096": {
+"text": "Where is the emergency room?",
+"voice": "m",
+"kind": "k",
+"word": "emergency",
+"phon": []
+},
+"2097": {
+"text": "Ambulance.",
+"voice": "f",
+"kind": "w",
+"word": "ambulance",
+"phon": []
+},
+"2098": {
+"text": "Ambulance.",
+"voice": "m",
+"kind": "w",
+"word": "ambulance",
+"phon": []
+},
+"2099": {
+"text": "We need an ambulance!",
+"voice": "f",
+"kind": "k",
+"word": "ambulance",
+"phon": []
+},
+"2100": {
+"text": "The ambulance is on its way.",
+"voice": "m",
+"kind": "k",
+"word": "ambulance",
+"phon": []
+},
+"2101": {
+"text": "Police.",
+"voice": "f",
+"kind": "w",
+"word": "police",
+"phon": []
+},
+"2102": {
+"text": "Police.",
+"voice": "m",
+"kind": "w",
+"word": "police",
+"phon": []
+},
+"2103": {
+"text": "Call the police!",
+"voice": "f",
+"kind": "k",
+"word": "police",
+"phon": []
+},
+"2104": {
+"text": "I need to talk to the police.",
+"voice": "m",
+"kind": "k",
+"word": "police",
+"phon": []
+},
+"2105": {
+"text": "Insurance.",
+"voice": "f",
+"kind": "w",
+"word": "insurance",
+"phon": []
+},
+"2106": {
+"text": "Insurance.",
+"voice": "m",
+"kind": "w",
+"word": "insurance",
+"phon": []
+},
+"2107": {
+"text": "Do you have insurance?",
+"voice": "f",
+"kind": "k",
+"word": "insurance",
+"phon": []
+},
+"2108": {
+"text": "I have travel insurance.",
+"voice": "m",
+"kind": "k",
+"word": "insurance",
+"phon": []
+},
+"2109": {
+"text": "Appointment.",
+"voice": "f",
+"kind": "w",
+"word": "appointment",
+"phon": []
+},
+"2110": {
+"text": "Appointment.",
+"voice": "m",
+"kind": "w",
+"word": "appointment",
+"phon": []
+},
+"2111": {
+"text": "I'd like to make an appointment.",
+"voice": "f",
+"kind": "k",
+"word": "appointment",
+"phon": []
+},
+"2112": {
+"text": "I have an appointment at ten.",
+"voice": "m",
+"kind": "k",
+"word": "appointment",
+"phon": []
+},
+"2113": {
+"text": "Store.",
+"voice": "f",
+"kind": "w",
+"word": "store",
+"phon": []
+},
+"2114": {
+"text": "Store.",
+"voice": "m",
+"kind": "w",
+"word": "store",
+"phon": []
+},
+"2115": {
+"text": "The store closes at nine.",
+"voice": "f",
+"kind": "k",
+"word": "store",
+"phon": []
+},
+"2116": {
+"text": "Is there a grocery store nearby?",
+"voice": "m",
+"kind": "k",
+"word": "store",
+"phon": []
+},
+"2117": {
+"text": "Price.",
+"voice": "f",
+"kind": "w",
+"word": "price",
+"phon": []
+},
+"2118": {
+"text": "Price.",
+"voice": "m",
+"kind": "w",
+"word": "price",
+"phon": []
+},
+"2119": {
+"text": "What's the price?",
+"voice": "f",
+"kind": "k",
+"word": "price",
+"phon": []
+},
+"2120": {
+"text": "The price is on the tag.",
+"voice": "m",
+"kind": "k",
+"word": "price",
+"phon": []
+},
+"2121": {
+"text": "Cash.",
+"voice": "f",
+"kind": "w",
+"word": "cash",
+"phon": []
+},
+"2122": {
+"text": "Cash.",
+"voice": "m",
+"kind": "w",
+"word": "cash",
+"phon": []
+},
+"2123": {
+"text": "Can I pay in cash?",
+"voice": "f",
+"kind": "k",
+"word": "cash",
+"phon": []
+},
+"2124": {
+"text": "Sorry, we only take cash.",
+"voice": "m",
+"kind": "k",
+"word": "cash",
+"phon": []
+},
+"2125": {
+"text": "Cheap.",
+"voice": "f",
+"kind": "w",
+"word": "cheap",
+"phon": []
+},
+"2126": {
+"text": "Cheap.",
+"voice": "m",
+"kind": "w",
+"word": "cheap",
+"phon": []
+},
+"2127": {
+"text": "It's really cheap.",
+"voice": "f",
+"kind": "k",
+"word": "cheap",
+"phon": []
+},
+"2128": {
+"text": "Do you have anything cheaper?",
+"voice": "m",
+"kind": "k",
+"word": "cheap",
+"phon": []
+},
+"2129": {
+"text": "Expensive.",
+"voice": "f",
+"kind": "w",
+"word": "expensive",
+"phon": []
+},
+"2130": {
+"text": "Expensive.",
+"voice": "m",
+"kind": "w",
+"word": "expensive",
+"phon": []
+},
+"2131": {
+"text": "It's not very expensive.",
+"voice": "f",
+"kind": "k",
+"word": "expensive",
+"phon": []
+},
+"2132": {
+"text": "Why is it so expensive?",
+"voice": "m",
+"kind": "k",
+"word": "expensive",
+"phon": []
+},
+"2133": {
+"text": "Discount.",
+"voice": "f",
+"kind": "w",
+"word": "discount",
+"phon": []
+},
+"2134": {
+"text": "Discount.",
+"voice": "m",
+"kind": "w",
+"word": "discount",
+"phon": []
+},
+"2135": {
+"text": "Can I get a discount?",
+"voice": "f",
+"kind": "k",
+"word": "discount",
+"phon": []
+},
+"2136": {
+"text": "There's a ten percent discount.",
+"voice": "m",
+"kind": "k",
+"word": "discount",
+"phon": []
+},
+"2137": {
+"text": "Size.",
+"voice": "f",
+"kind": "w",
+"word": "size",
+"phon": []
+},
+"2138": {
+"text": "Size.",
+"voice": "m",
+"kind": "w",
+"word": "size",
+"phon": []
+},
+"2139": {
+"text": "What size are you?",
+"voice": "f",
+"kind": "k",
+"word": "size",
+"phon": []
+},
+"2140": {
+"text": "Do you have a bigger size?",
+"voice": "m",
+"kind": "k",
+"word": "size",
+"phon": []
+},
+"2141": {
+"text": "Receipt.",
+"voice": "f",
+"kind": "w",
+"word": "receipt",
+"phon": []
+},
+"2142": {
+"text": "Receipt.",
+"voice": "m",
+"kind": "w",
+"word": "receipt",
+"phon": []
+},
+"2143": {
+"text": "Can I have a receipt?",
+"voice": "f",
+"kind": "k",
+"word": "receipt",
+"phon": []
+},
+"2144": {
+"text": "Do you want your receipt?",
+"voice": "m",
+"kind": "k",
+"word": "receipt",
+"phon": []
+},
+"2145": {
+"text": "Sale.",
+"voice": "f",
+"kind": "w",
+"word": "sale",
+"phon": []
+},
+"2146": {
+"text": "Sale.",
+"voice": "m",
+"kind": "w",
+"word": "sale",
+"phon": []
+},
+"2147": {
+"text": "Is this on sale?",
+"voice": "f",
+"kind": "k",
+"word": "sale",
+"phon": []
+},
+"2148": {
+"text": "It's not for sale.",
+"voice": "m",
+"kind": "k",
+"word": "sale",
+"phon": []
+},
+"2149": {
+"text": "Free.",
+"voice": "f",
+"kind": "w",
+"word": "free",
+"phon": []
+},
+"2150": {
+"text": "Free.",
+"voice": "m",
+"kind": "w",
+"word": "free",
+"phon": []
+},
+"2151": {
+"text": "Is the wifi free?",
+"voice": "f",
+"kind": "k",
+"word": "free",
+"phon": []
+},
+"2152": {
+"text": "It's free for children.",
+"voice": "m",
+"kind": "k",
+"word": "free",
+"phon": []
+},
+"2153": {
+"text": "Tax.",
+"voice": "f",
+"kind": "w",
+"word": "tax",
+"phon": []
+},
+"2154": {
+"text": "Tax.",
+"voice": "m",
+"kind": "w",
+"word": "tax",
+"phon": []
+},
+"2155": {
+"text": "Is tax included?",
+"voice": "f",
+"kind": "k",
+"word": "tax",
+"phon": []
+},
+"2156": {
+"text": "It's ten dollars plus tax.",
+"voice": "m",
+"kind": "k",
+"word": "tax",
+"phon": []
+},
+"2157": {
+"text": "Tip.",
+"voice": "f",
+"kind": "w",
+"word": "tip",
+"phon": []
+},
+"2158": {
+"text": "Tip.",
+"voice": "m",
+"kind": "w",
+"word": "tip",
+"phon": [],
+"yol": [
+"noktasız",
+1.0
+]
+},
+"2159": {
+"text": "Is the tip included?",
+"voice": "f",
+"kind": "k",
+"word": "tip",
+"phon": []
+},
+"2160": {
+"text": "How much should I tip?",
+"voice": "m",
+"kind": "k",
+"word": "tip",
+"phon": []
 }
 }
 }

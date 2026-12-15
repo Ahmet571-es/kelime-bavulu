@@ -114,12 +114,12 @@ function vHome(){
   /* bonus bölümler (15 Aralık 2026): içerik hazırsa ana ekrandan tek dokunuşla Seviyeler'in altındaki bonus bölümlere gider */
   const LB = M.levels().filter(l => l.bonus && l.avail);
   if (LB.length) h += `<button class="exambar bonusbar" data-act="go" data-v="words" data-b="1">🎁 <b>Bonus bölümler</b><span>`
-    + (LB.some(l => l.r) ? `${c.bonusN} kelime · biten ${LB.filter(l => l.done).length} / ${LB.length} bölüm` : `${LB.map(l => esc(l.ad)).join(" · ")} · ${c.bonusN} kelime`) + `</span></button>`;
+    + (LB.some(l => l.r) ? `${c.bonusN} kelime · biten ${LB.filter(l => l.done).length} / ${LB.length} bölüm` : `${LB.length} bölüm · ${c.bonusN} kelime · günlük hayat, sayılar, günler, aylar`) + `</span></button>`;
   const wr = M.wrongs().length;
   h += `<nav class="grid"><button data-act="go" data-v="words"><span>🧳</span>Seviyeler${fin || (cur && cur.r) ? `<small>bitirdiğini yeniden yap</small>` : ""}</button><button data-act="go" data-v="exams"><span>🎓</span>Sınavlar</button>`
     + `<button data-act="go" data-v="wrongs"><span>✍️</span>Yanlışlarım${wr ? `<em>${wr}</em>` : ""}</button><button data-act="go" data-v="tools"><span>🧰</span>Araçlar</button></nav>`;
   if (!missing && DLOK && dl.have >= 0) h += vOffline(false);
-  h += c.avail >= c.N ? `<p class="foot">${ready.length} seviyenin hepsi (${c.N} kelime) hazır. ${LB.length ? `Bonus bölümler (sayılar, günler, aylar; ${c.bonusN} kelime) de hazır: 450'nin dışında, istediğin zaman başlayabilirsin.` : "Bonus bölümler (sayılar, günler, aylar) yakında eklenecek."}</p>`
+  h += c.avail >= c.N ? `<p class="foot">${ready.length} seviyenin hepsi (${c.N} kelime) hazır. ${LB.length ? `Bonus bölümler de hazır (${LB.length} bölüm, ${c.bonusN} kelime: ${LB.map(l => esc(l.ad)).join(", ")}): 450'nin dışında, istediğin zaman başlayabilirsin.` : "Bonus bölümler yakında eklenecek."}</p>`
     : `<p class="foot">Deneme sürümü · Şimdilik ${ready.length} seviye (${c.avail} kelime) hazır, kalanlar sırayla eklenecek.</p>`;
   return h;
 }

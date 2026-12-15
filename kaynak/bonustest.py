@@ -2,9 +2,9 @@
 """Bonus bölümleri telefon ekranında baştan sona dener (Playwright; 15 Aralık 2026, bonus bölümler eklenirken yazıldı).
 Hiçbir ana seviyeye başlamamış, yeni bir telefonda (en zor durum: yanlış seçenekler yalnız bonus kelimelerden gelebilir):
   1. ana ekrandaki "Bonus bölümler" düğmesi Seviyeler ekranının bonus bölümüne götürüyor mu; üç bölümün kelimeleri ve kartları açılıyor mu;
-  2. her bölüm ekranda baştan sona çözülür: kartlar bonus.json sırasıyla mı, turlar (11 → 3+3+3+2, 7 → 3+4, 12 → 3+3+3+3), ses / okunuş
+  2. her bölüm (şimdi 8 bölüm, 90 kelime) ekranda baştan sona çözülür: kartlar bonus.json sırasıyla mı, turlar (11 → 3+3+3+2, 7 → 3+4, 12 → 3+3+3+3), ses / okunuş
      sorusu, eşleştirme, hatırlama; bitiş ekranı ("sıradaki seviyeye geç" yazmamalı, "Bonus bölümlere dön" olmalı);
-  3. bonus kelimeler 450 sayacına ve seviye sayısına karışmıyor mu; ana ekran satırı "biten 3 / 3" diyor mu;
+  3. bonus kelimeler 450 sayacına ve seviye sayısına karışmıyor mu; ana ekran satırı "biten 8 / 8" diyor mu;
   4. her bonus kelimenin her kalıbında, YALNIZ bonus kelimeler bilinirken, boşluk sorusu için en az iki geçerli yanlış seçenek kalıyor mu;
      her bonus kelimeye ekranda bir boşluk sorusu (3 seçenek, doğru cevap doğru sayılıyor);
   5. bir bölümün seviye tekrarı ve 30 bonus kelimenin günlük tekrarı ekranda çözülür (bütün soru türleri, harf dizme dahil);
@@ -77,7 +77,8 @@ def run(width):
 
         pg.goto(URL); pg.wait_for_selector('.counter'); pg.evaluate("localStorage.clear()"); pg.reload(); pg.wait_for_selector('.counter')
         secs = pg.evaluate("KB.D.B.map(b => ({id: b.id, ad: b.ad, n: b.n, ws: KB.D.W.filter(x => x.bs === b.id).map(x => x.w)}))")
-        if [len(s['ws']) for s in secs] != [s['n'] for s in secs] or sum(s['n'] for s in secs) != 30: E('bonus kelime sayıları tutmuyor: %s' % [(s['id'], len(s['ws']), s['n']) for s in secs])
+        NB = sum(s['n'] for s in secs); NS = len(secs)      # bonus kelime ve bölüm sayısı (15 Aralık 2026 akşamı: 8 bölüm, 90 kelime)
+        if [len(s['ws']) for s in secs] != [s['n'] for s in secs] or NB != len(json.load(open(ROOT + '/veri/bonus.json'))): E('bonus kelime sayıları tutmuyor: %s' % [(s['id'], len(s['ws']), s['n']) for s in secs])
         # 1. ana ekran → bonus bölümler
         over('ana ekran'); shot('ana_ekran')
         if pg.locator('button.bonusbar').count() != 1: E('ana ekranda Bonus bölümler düğmesi yok')
@@ -87,7 +88,7 @@ def run(width):
         if not -5 <= top <= 400: E('Bonus bölümler düğmesi bonus bölümüne kaydırmadı (üstten %d px)' % top)
         over('Seviyeler, bonus bölümü'); shot('seviyeler_bonus')
         if pg.locator('#bonus .lk').count(): E('bonus bölümde hâlâ "yakında" yazan satır var')
-        if pg.locator('#bonus .chips .ch').count() != 30: E('bonus bölümde 30 kelime görünmüyor: %d' % pg.locator('#bonus .chips .ch').count())
+        if pg.locator('#bonus .chips .ch').count() != NB: E('bonus bölümde %d kelime görünmüyor: %d' % (NB, pg.locator('#bonus .chips .ch').count()))
         for w in (secs[0]['ws'][2], secs[1]['ws'][2], secs[2]['ws'][4]):      # thirteen, Wednesday, May
             pg.click('#bonus .chips .ch[data-w="%s"]' % w); pg.wait_for_selector('.card'); over('kart ' + w); shot('kart_baslamadan_' + w)
             if 'Bonus bölümünü başlatınca' not in text(): E('başlanmamış bonus kelimenin kartında açıklama yok: ' + w)
@@ -113,9 +114,9 @@ def run(width):
         # 3. sayaçlar
         pg.goto(URL); pg.wait_for_selector('.counter')
         c0 = pg.evaluate("(() => { const c = KB.M.counts(); return {intro: c.intro, mem: c.mem, lv: KB.M.levels().filter(l => !l.bonus && l.done).length, cur: KB.M.current().key, bi: Object.values(c.bonus).reduce((a, b) => a + b.intro, 0)}; })()")
-        if c0 != {'intro': 0, 'mem': 0, 'lv': 0, 'cur': '1', 'bi': 30}: E('bonus kelimeler ana sayaçlara karıştı ya da eksik tanıtıldı: %s' % c0)
+        if c0 != {'intro': 0, 'mem': 0, 'lv': 0, 'cur': '1', 'bi': NB}: E('bonus kelimeler ana sayaçlara karıştı ya da eksik tanıtıldı: %s' % c0)
         t = text(); over('ana ekran, bonus bitmiş'); shot('ana_ekran_bonus_bitti')
-        if 'biten 3 / 3' not in t: E('ana ekran satırında "biten 3 / 3" yok')
+        if 'biten %d / %d' % (NS, NS) not in t: E('ana ekran satırında "biten %d / %d" yok' % (NS, NS))
         if 'Biten seviye: 0 / 30' not in t.replace('\n', ' '): E('ana ekranda seviye sayısı değişmiş')
         # 4. boşluk soruları: yalnız bonus kelimeler bilinirken
         allb = [w for s in secs for w in s['ws']]
@@ -131,21 +132,24 @@ def run(width):
             if q['t'] != 4 or q['n'] != 3: E('%s için boşluk sorusu çıkmadı (tür %s, %d seçenek)' % (q['w'], q['t'], q['n']))
             elif q['opts'][q['ans']] != q['bl']: E('boşluk sorusunda doğru cevap boşluktaki kelime değil: %s' % q['e'])
             over('boşluk sorusu ' + q['e'])
-            if n4 in (2, 13, 22): shot('bosluk_' + q['w'])
+            if n4 in (2, 13, 22, 40, 61, 80): shot('bosluk_' + q['w'])
             pg.click('.opts .opt[data-i="%d"]' % q['ans']); pg.wait_for_selector('.fb')
             if not pg.evaluate("KB.A.ok"): E('doğru cevap yanlış sayıldı: %s' % q['e'])
             over('geri bildirim ' + q['e']); n4 += 1; pg.click('#nextb')
-        if n4 != 30: E('30 boşluk sorusu bekleniyordu, %d çıktı' % n4)
+        if n4 != NB: E('%d boşluk sorusu bekleniyordu, %d çıktı' % (NB, n4))
         # 4b. öteki soru türleri her bonus kelimeyle (uzun kelimelerde harf dizme taşmasın: Wednesday, September, seventeen)
         for t in (33, 5, 8, 2, 3, 6, 1):
             pg.evaluate("""([ws, t]) => { const M = KB.M, T = M.today(); M.lesson = () => ({kind: 'yanlis', arg: null, T, items: ws.map(w => ({k: 'q', w: M.BY[w], ph: 'pr', t})),
                 k: 0, ok: 0, bad: 0, xp: 0, newN: 0, revN: 0, memo0: 0, done: false}); KB.start('yanlis'); }""", [allb, t])
             cards, kinds = solve('tür %d' % t, snap=() if t != 33 else None)
-            if kinds.get(t, 0) != 30: E('tür %d: 30 soru bekleniyordu: %s' % (t, kinds))
+            if kinds.get(t, 0) != NB: E('tür %d: %d soru bekleniyordu: %s' % (t, NB, kinds))
         pg.evaluate("""() => { const M = KB.M, T = M.today(); M.lesson = () => ({kind: 'yanlis', arg: null, T, items: ['Wednesday', 'September', 'seventeen'].map(w => ({k: 'q', w: M.BY[w], ph: 'pr', t: 33})),
             k: 0, ok: 0, bad: 0, xp: 0, newN: 0, revN: 0, memo0: 0, done: false}); KB.start('yanlis'); }""")
         shot('harf_dizme_Wednesday'); solve('harf dizme')
-        info.append('%d px: 30 bonus kelimenin her biri 7 soru türünde ekranda çözüldü' % width)
+        pg.evaluate("""() => { const M = KB.M, T = M.today(); M.lesson = () => ({kind: 'yanlis', arg: null, T, items: ['reservation', 'appointment', 'restaurant'].map(w => ({k: 'q', w: M.BY[w], ph: 'pr', t: 33})),
+            k: 0, ok: 0, bad: 0, xp: 0, newN: 0, revN: 0, memo0: 0, done: false}); KB.start('yanlis'); }""")
+        shot('harf_dizme_reservation'); solve('harf dizme 2')
+        info.append('%d px: %d bonus kelimenin her biri 7 soru türünde ekranda çözüldü' % (width, NB))
         # 5. seviye tekrarı (Aylar) ve günlük tekrar (30 bonus kelime)
         pg.goto(URL); pg.wait_for_selector('.counter'); pg.click('button.bonusbar'); pg.wait_for_selector('#bonus')
         pg.click('#bonus button[data-act=lvt][data-k="b:aylar"]'); cards, kinds = solve('aylar-tekrar')
@@ -157,8 +161,8 @@ def run(width):
         if pg.locator('button[data-act=start][data-k=gun]').count() != 1: E('bonus kelimeler günlük tekrara girmedi')
         else:
             pg.click('button[data-act=start][data-k=gun]'); n = pg.evaluate("KB.L.items.length"); cards, kinds = solve('gunluk', snap=())
-            if n < 30: E('günlük tekrarda 30 kelime bekleniyordu: %d' % n)
-            over('günlük tekrar bitişi'); info.append('%d px günlük tekrar (30 bonus kelime): %d adım, soru türleri %s' % (width, n, kinds))
+            if n < NB: E('günlük tekrarda %d kelime bekleniyordu: %d' % (NB, n))
+            over('günlük tekrar bitişi'); info.append('%d px günlük tekrar (%d bonus kelime): %d adım, soru türleri %s' % (width, NB, n, kinds))
         if bad_audio: E('bulunamayan ses: %s' % sorted(set(bad_audio))[:5])
         b.close()
 

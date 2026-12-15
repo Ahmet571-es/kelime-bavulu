@@ -20,7 +20,8 @@ for n in range(lo, hi + 1):
     t = x[-int(.18 * 24000):]; F = np.abs(np.fft.rfft(t)) ** 2; f = np.fft.rfftfreq(len(t), 1 / 24000)
     r = float(F[f > 4000].sum() / F.sum())
     ph = gen.phon_final(c['text'], [tuple(p) for p in c.get('phon', [])])
-    last = re.sub(r'[^a-zæɑɐɔəɛɜɪʊʌθðʃʒŋɹɾ]', '', ph)[-1:]
+    # 15 Aralık 2026: ses motoru g'yi "ɡ" (U+0261) yazıyor; harf süzgecinde düşüp "bag" ünlüyle bitiyor sayılıyordu (patlamalı sesin bırakılışı tıslama sanıldı)
+    last = re.sub(r'[^a-zæɑɐɔəɛɜɪʊʌθðʃʒŋɹɾ]', '', ph.replace('ɡ', 'g'))[-1:]
     rows.append((r, n, c['text'], last))
 sus = [x for x in rows if x[0] > .15 and x[3] not in FRIC]
 print('taranan %d · şüpheli %d' % (len(rows), len(sus)))

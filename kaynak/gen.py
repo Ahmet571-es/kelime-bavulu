@@ -138,7 +138,8 @@ def make(n, c, male):
     # Kelime sürtünmeli bir sesle başlayıp bitiyorsa (s, z, ş, f, θ…) sonu "..." ile (sondaki s uzar) üretilir, ilk ve son sürtünme
     # diliminin dışında kalan ünlüler kırpılır. Yalnız böyle kelimelerde ve en sonda denenir: önceki yollarla tanınan kayıtlar değişmez.
     if c['kind'] == 'w' and re.match(r'^[szʃʒfvθð].*[szʃʒfvθð]$', STRESS.sub('', ph.rstrip('.!?'))): plan += [('kırpma', sp, None) for sp in (.92, 1.0, .85)]
-    if c.get('yol'): plan = [(c['yol'][0], c['yol'][1], None)] + plan      # icerik/yol.py: üç programın da doğru duyduğu yol önce denenir
+    # icerik/yol.py: üç programın da doğru duyduğu yol önce denenir; üçüncü değer varsa taşıyıcı cümlenin sırasıdır ('kesme' yolu, LEADS[i])
+    if c.get('yol'): plan = [(c['yol'][0], c['yol'][1], LEADS[c['yol'][2]] if len(c['yol']) > 2 else None)] + plan
     for how, sp, lead in plan:
         if how == 'vurgulu': x, sr = tts.synth(vph, voice=voice, speed=sp, phon=True)
         elif how == 'kırpma':
