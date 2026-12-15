@@ -345,6 +345,8 @@ Bir kelime şu dördü **birlikte** sağlanınca ezberlenmiş sayılır:
 - **15 Aralık 2026 (akşam): beş bonus bölüm daha, 60 kelime** (Mehmet'in isteği; seçim Claude'da): Yolculuk, Otel ve şehir, Yemek,
   Sağlık ve acil durum, Alışveriş ve para — 12'şer kelime, 450'nin dışında. Toplam 8 bonus bölüm, 90 bonus kelime. Kelimeler ve
   seçim ölçütü DEVAM.md günlüğünde ve `kaynak/icerik/bonus.py`'nin başında.
+- **15 Aralık 2026 (gece): bu 60 kelime Mehmet'in isteğiyle ana seviyelere taşındı** (Seviye 31–34, sıra 451–510; bölüm 6.11). Bonus
+  bölümler yine üç tane, 30 kelime. Sayaç 510.
 
 ### 6.8 Seviye düzeni (Mehmet'in isteği ve seçimleri, 12 Aralık 2026)
 Mehmet uygulamayı kullandı, eski günlük dersi kullanışlı bulmadı; seviye seviye, sürekli tekrar ettiren bir düzen istedi.
@@ -402,6 +404,22 @@ Mehmet: "Tamamen ezber odaklı bir uygulama olsun; isteyen, bitirdiği bölümü
 - Düzeltilen yanlış metinler: bitmiş seviyeyi yeniden yaparken ✕'e basınca "kaldığın turdan devam edersin" deniyordu (yeniden yapma
   kaldığı yerden sürmez); yeniden bitirince "bu 15 kelime yarından itibaren günlük tekrarda sorulacak" deniyordu; Yanlışlarım'da
   "doğru bildikçe listeden çıkarlar" yazıyordu ama kelime yalnız günlük tekrarda iki kez üst üste doğru bilinince çıkar.
+
+### 6.11 Ezber odaklı düzen (Mehmet'in seçimleri, 15 Aralık 2026)
+Mehmet: "uygulama kullanımı çok kolay, kullanıcı dostu olsun; tam anlamıyla kullanan kişiye ezberletecek, tam bir ezber odaklı uygulama
+olsun." Soruldu, şunları seçti:
+- **60 kelime sonda, sırayla:** Seviye 31–34 (30. seviyeden sonra açılır). Sayaç 450 → 510; ilk 450 sıklık sırasıyla, son 60 günlük hayat.
+- **Önce tekrar, sonra yeni:** zamanı gelen günlük tekrar bitmeden yeni kelime getiren seviye (ve bonus bölüm) başlamaz; basılırsa günlük
+  tekrar açılır. Günde en çok 100 tekrar sorulduğu için engel sınırlıdır. Biten seviyeyi / turu yeniden yapmak ve ezber sınavı engellenmez.
+- **Yanlış kelime peşini bırakmaz:** yanlış yapılan kelime aynı derste **iki kez** doğru yapılana kadar yeniden sorulur (seviyede turun
+  sonunda; önce yanlış yapılan türle, sonra harflerden dizerek). Yeniden sormada yine yanlış yapılırsa sayaç baştan başlar.
+- **Her turda yazarak hatırlama:** turun sonunda her kelimenin Türkçesi gösterilir, İngilizcesi harflerden dizilir (seçenek yok).
+- **Hepsi doğru olmadan bitmez:** 5 turdan sonra **ezber sınavı** — seviyenin 15 kelimesi tek tek; yanlış yapılan iki kez doğru yapılana
+  kadar gelir. Sınav bitmeden seviye bitmiş sayılmaz, sonraki seviye açılmaz, günlük hedef tamamlanmaz. Yarıda bırakılırsa ders yalnız
+  sınavdan sürer. Önceki sürümlerde biten seviyeler bitmiş kalır.
+- **Tek büyük "Devam et" düğmesi:** ana ekranda sırada ne varsa onu açan tek düğme; öteki her şey altındaki menüde.
+- **İlk açılışta kısa tanıtım:** hiç ilerlemesi olmayan kişiye üç ekran; "Geç" ile atlanır; bir daha çıkmaz.
+Seçilmeyenler (yapılmadı): doğru cevaptan sonra kendiliğinden geçme; yazıları azaltma.
 
 ### 6.10 Günlük hatırlatma (14 Aralık 2026)
 Uygulama kendisi bildirim gönderemez: gerçek bildirim için bir sunucu ve her telefonun kaydı gerekir; uygulama hiçbir veri toplamıyor

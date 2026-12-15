@@ -40,6 +40,7 @@ const DAY_SEC = 900, REV_SEC = 7, NEW_SEC = 45, NEW_MAX = 15, REV_CAP = 100, MOR
 const EXAM_EVERY = 50, EXAM_Q = 25, EXAM_OLD = 5, FINAL_Q = 60, FREE_N = 20;
 const TYPES = {0: [1, 2], 1: [2, 8, 1, 3, 6], 2: [3, 8, 4, 5, 6], 3: [33, 5, 4, 8, 1]};      /* 3 = Türkçeden seçenekli, 33 = harflerden diz, 6 = okunuşu bul, 8 = duy, Türkçesini seç */
 const AUDIO_T = {1: 1, 5: 1, 8: 1}, TR2EN_T = {3: 1, 33: 1};
+const NEED = 2;      /* yanlış yapılan kelime aynı derste kaç kez doğru yapılana kadar yeniden sorulur (15 Aralık 2026: "yanlış kelime peşini bırakmaz") */
 
 function Motor(D, S, opt) {
   opt = opt || {};
@@ -129,7 +130,19 @@ function Motor(D, S, opt) {
     return out;
   }
   function lvByKey(k) { return LV.find(l => l.key === String(k)); }
-  function lvDone(lv) { return !!S.lv[lv.key] && S.lv[lv.key].r >= lv.R; }
+  /* bitmiş seviye: bütün turlar + seviye sonundaki ezber sınavı (15 Aralık 2026). Bitiş günü (d) yalnız ezber sınavı da bitince yazılır;
+     önceki sürümlerde biten seviyelerde d zaten vardır (turlar bitince yazılıyordu), onlar bitmiş kalır. Turları bitip sınavı kalan
+     seviyede r = R, d yoktur: seviye "sıradaki" olarak durur ve ders doğrudan ezber sınavından başlar. */
+  function lvDone(lv) { const s = S.lv[lv.key]; return !!s && s.r >= lv.R && (s.d !== undefined || s.r > lv.R); }      /* r > R: ezber sınavı da bitti */
+  /* önce tekrar, sonra yeni (15 Aralık 2026): zamanı gelen günlük tekrar varken yeni kelime getiren seviye dersi başlatılmaz.
+     Dönen değer bekleyen tekrar sayısıdır (0: engel yok). Biten seviyeyi / turu yeniden yapmak ve turları bitmiş seviyenin ezber sınavı
+     yeni kelime getirmez, engellenmez. */
+  function reviewFirst(key, T) {
+    const lv = lvByKey(key); if (!lv || !lv.ws.length) return 0;
+    const s = S.lv[lv.key] || {r: 0};
+    if (lvDone(lv) || s.r >= lv.R) return 0;
+    return todo(T).rev.length;
+  }
   /* sıradaki ana seviye: içeriği hazır olup bitmemiş ilk seviye (seviyeler sırayla açılır) */
   function current() { return LV.find(l => !l.bonus && l.ws.length && !lvDone(l)) || null; }
   function levels() {
@@ -138,6 +151,7 @@ function Motor(D, S, opt) {
       const s = S.lv[l.key] || {r: 0}, done = lvDone(l), avail = l.ws.length > 0;
       const open = avail && (l.bonus || done || (!!cur && l.n <= cur.n));
       return {key: l.key, n: l.n, ad: l.ad, bonus: l.bonus, id: l.id, ws: l.ws, R: l.R, r: Math.min(s.r, l.R), d: s.d, done, avail, open,
+              fin: avail && !done && s.r >= l.R,      /* turlar bitti, ezber sınavı bekliyor */
               cur: !!cur && cur.key === l.key, mem: l.ws.filter(memo).length};
     });
   }
@@ -194,14 +208,27 @@ function Motor(D, S, opt) {
     if (!S.lv[lv.key]) S.lv[lv.key] = {r: 0};
     const replay = from < r0;      /* bu derste daha önce bitirilmiş tur var */
     let z = rs.slice(0, from).reduce((a, g) => a + g.length, 0);      /* telaffuz sorusu sırayla: ses (1), okunuş (6), ses … */
+    const pt = {};      /* kelimenin bu dersteki telaffuz sorusunun türü (ezber sınavında öteki yönden sorulur) */
     rs.forEach((g, ri) => {
       if (ri < from || ri >= to) return;
       g.forEach((x, j) => items.push({k: "card", w: x, r: ri, j, n: g.length}));
-      shuf(g).forEach(x => items.push({k: "q", w: x, ph: "lv", t: z++ % 2 ? 6 : 1, r: ri, pool: g}));
+      shuf(g).forEach(x => { const t = z++ % 2 ? 6 : 1; pt[x.w] = t; items.push({k: "q", w: x, ph: "lv", t, r: ri, pool: g}); });
       items.push({k: "m", ws: g, ph: "lv", r: ri, prev: [].concat(...rs.slice(0, ri))});      /* prev: önceki turların kelimeleri (birikimli tekrar) */
-      shuf(g).forEach(x => items.push({k: "q", w: x, ph: "lv", t: 3, r: ri, hat: 1}));      /* hatırlama: Türkçeden İngilizceye, kelime tek başına */
+      /* hatırlama: Türkçeden İngilizceye, YAZARAK — harflerden dizilir, seçenek yok (15 Aralık 2026; önce seçenekliydi). Tek harfli
+         kelimede (I, a) harf dizme kurulamaz, question() seçenekli soruya düşer. */
+      shuf(g).forEach(x => items.push({k: "q", w: x, ph: "lv", t: 33, r: ri, hat: 1}));
     });
-    return Object.assign(base, {kind: "lv", items, replay, was, single, ri: single ? from : -1, r0, from, oc: {}, bw: {},
+    /* ezber sınavı (15 Aralık 2026, "hepsi doğru olmadan bitmez"): turlardan sonra seviyenin bütün kelimeleri tek tek sorulur; yanlış
+       yapılan kelime NEED kez doğru yapılana kadar geri gelir (answer), yani ders ancak her kelime doğru yapılınca biter ve seviye ancak
+       o zaman bitmiş sayılır (levelFinish). Sınav, tur sırası R olan sahte bir turdur; tek tur tekrarında yoktur. Türler: turda sesi
+       dinlemiş kelime Türkçeden İngilizceye seçenekli (3), turda yalnız okunuşu görmüş kelime "dinle, Türkçesini seç" (8) — böylece her
+       kelime seviye içinde en az bir kez sesle sorulmuş olur. */
+    if (!single) {
+      let zz = 0;
+      items.push({k: "info", r: rs.length, fin: 1, n: lv.ws.length});
+      spread(shuf(lv.ws).map(x => ({k: "q", w: x, ph: "lv", t: pt[x.w] === 6 ? 8 : pt[x.w] === 1 ? 3 : (zz++ % 2 ? 8 : 3), r: rs.length, fin: 1}))).forEach(y => items.push(y));
+    }
+    return Object.assign(base, {kind: "lv", items, replay, was, single, fin: !single, ri: single ? from : -1, r0, from, oc: {}, bw: {},
                                 newN: rs.slice(Math.max(from, r0), to).reduce((a, g) => a + g.length, 0)});
   }
   /* bir sonraki öğeye geç; seviyede tur bittiyse seviye kaydına yazılır */
@@ -220,9 +247,10 @@ function Motor(D, S, opt) {
     L.done = true;
     const T = today(), lv = lvByKey(L.arg), s = S.lv[L.arg] || {r: 0};
     let first = false, goalNew = false;
-    if (L.kind === "lv" && s.r >= lv.R && s.d === undefined) { s.d = T; first = true; S.lv[L.arg] = s; }
+    /* seviye, ezber sınavı da (sahte tur R) bitince bitmiş sayılır: next() o zaman r'yi R + 1 yapar */
+    if (L.kind === "lv" && L.fin && s.r >= lv.R + 1 && s.d === undefined) { s.d = T; first = true; S.lv[L.arg] = s; }
     /* günlük hedef: bir seviyeyi baştan sona bitirmek (yeni ya da yeniden) ya da seviye tekrarını bitirmek; tek tur tekrarı sayılmaz */
-    if (!L.single && (L.kind === "lvt" || s.r >= lv.R) && S.gd.indexOf(T) < 0) { S.gd.push(T); goalNew = true; }
+    if (!L.single && (L.kind === "lvt" || (L.fin && s.r >= lv.R + 1)) && S.gd.indexOf(T) < 0) { S.gd.push(T); goalNew = true; }
     const c = counts();
     return {first, goalNew, single: !!L.single, ri: L.ri, was: !!L.was, goal: goalDone(T), streak: streak(T), mem: c.mem + c.bonusMem - L.memo0, tomorrow: dueList(T + 1).length,
             next: lv.bonus ? null : current(), lv: levels().find(l => l.key === L.arg)};
@@ -427,17 +455,24 @@ function Motor(D, S, opt) {
       else if (!ok && s.b > 1) { s.b = 1; s.due = T + 1; }
       if (!ok) s.lw = T;
     } else if (!ok && s.b > 1) { s.b = 1; s.due = T + 1; s.lw = T; }
-    if (!ok && it.ph !== "ex") {
-      if (L.kind === "lv" || L.kind === "lvt") {      /* seviyede: turun (tekrarda: 5'li bölümün) sonunda bir kez daha; ikinci yanlışta yeniden eklenmez */
-        if (it.ph !== "re") {
-          let j = L.k; while (j + 1 < L.items.length && L.items[j + 1].r === it.r) j++;
-          /* aynı turda zaten bekleyen yeniden sorma varsa ikincisi eklenmez; eşleştirme yanlışında turun hatırlama sorusu (aynı tür) bekliyorsa o yeter */
-          const pend = L.items.slice(L.k + 1, j + 1).some(y => y.w === x && (y.ph === "re" || (q.t === 7 && y.hat)));
-          if (!pend) L.items.splice(j + 1, 0, {k: "q", w: x, ph: "re", t: q.t === 7 ? 3 : q.t, r: it.r, pool: it.pool});
+    /* yanlış kelime peşini bırakmaz (15 Aralık 2026): yanlış yapılan kelime aynı derste NEED (2) kez doğru yapılana kadar yeniden sorulur.
+       Sayılan, yeniden sorma sorularına ("re") verilen doğru cevaptır; her yeni yanlış sayacı baştan başlatır. Sınavda uygulanmaz.
+       Seviyede yeniden sorma turun (tekrarda 5'li bölümün, ezber sınavında sınavın) sonuna eklenir, öteki derslerde 3–5 soru sonraya.
+       İlk yeniden sorma yanlış yapılan türle (eşleştirme yanlışında Türkçeden İngilizceye seçenekli), ikincisi harflerden dizerek
+       (yazarak) sorulur: aynı soru art arda iki kez gelmez, kelime bir de akıldan çağrılır. Kalıp soruları (4, 5) kendi türüyle kalır. */
+    if (it.ph !== "ex") {
+      const nd = L.need || (L.need = {}), ft = L.ft || (L.ft = {});
+      if (!ok) { nd[x.w] = NEED; if (it.ph !== "re" || ft[x.w] === undefined) ft[x.w] = q.t === 7 ? 3 : q.t; }
+      else if (it.ph === "re" && nd[x.w]) nd[x.w]--;
+      if (nd[x.w] && (!ok || it.ph === "re")) {
+        const lvl = L.kind === "lv" || L.kind === "lvt";
+        let j = L.k;
+        if (lvl) while (j + 1 < L.items.length && L.items[j + 1].r === it.r) j++; else j = L.items.length - 1;
+        const pend = L.items.slice(L.k + 1, j + 1).some(y => y.w === x && y.ph === "re");
+        if (!pend) {
+          if (lvl) { const t0 = ft[x.w], t = ok && t0 !== 4 && t0 !== 5 ? 33 : t0; L.items.splice(j + 1, 0, {k: "q", w: x, ph: "re", t, r: it.r, pool: it.pool, fin: it.fin}); }
+          else L.items.splice(Math.min(L.items.length, L.k + 4 + Math.floor(rnd() * 3)), 0, {k: "q", w: x, ph: "re"});
         }
-      } else {      /* yanlış: aynı derste 3–5 soru sonra yeniden */
-        const pos = Math.min(L.items.length, L.k + 4 + Math.floor(rnd() * 3));
-        L.items.splice(pos, 0, {k: "q", w: x, ph: "re"});
       }
     }
     const lost = was && !memo(x), got = !was && memo(x);
@@ -460,7 +495,7 @@ function Motor(D, S, opt) {
   /* ---------- sınavlar (6.5): her 50 yeni kelimede bir; sonda büyük sınav ---------- */
   function exams() {
     const c = counts(), out = [];
-    for (let n = 1; n * EXAM_EVERY <= D.N; n++) out.push({n, from: (n - 1) * EXAM_EVERY + 1, to: n * EXAM_EVERY, q: EXAM_Q, open: c.intro >= n * EXAM_EVERY, r: S.ex[n] || null});
+    for (let n = 1; n * EXAM_EVERY <= D.N; n++) out.push({n, from: (n - 1) * EXAM_EVERY + 1, to: n * EXAM_EVERY, q: EXAM_Q, open: MAIN.length >= n * EXAM_EVERY && MAIN.slice(0, n * EXAM_EVERY).every(x => !!st(x)), r: S.ex[n] || null});      /* sınavın kelimelerinin hepsi görülmüş olmalı (kelimeler sırayla gelir; sayıya değil kelimelere bakılır) */
     out.push({n: 99, from: 1, to: D.N, q: FINAL_Q, open: c.intro >= D.N, r: S.ex[99] || null, big: true});
     return out;
   }
@@ -533,7 +568,7 @@ function Motor(D, S, opt) {
   migrate(false);      /* eski sürümden gelen ilerleme (yardımcılar tanımlandıktan sonra) */
   return {today, plan, todo, lesson, question, introduce, answer, finish, exams, exam, examFinish, memo, status, counts, streak, goalDone,
           wrongs, badgeList, badges, merge, dueList, chooseType, make, st, BY, INT, consts: {DAY_SEC, REV_SEC, NEW_SEC, NEW_MAX, REV_CAP, MORE, FREE_N}, freeList,
-          rounds, levels, current, levelLesson, next, levelFinish, matchQ, answerMatch, migrate, harf, trShow};
+          rounds, levels, current, levelLesson, next, levelFinish, matchQ, answerMatch, migrate, harf, trShow, lvDone, reviewFirst, NEED};
 }
 if (typeof module !== "undefined" && module.exports) module.exports = Motor; else root.Motor = Motor;
 })(this);

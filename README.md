@@ -1,11 +1,11 @@
 # Kelime Bavulu
 
-Konuşmada en çok kullanılan 450 İngilizce kelime: sesli, okunuşlu, kalıp içinde ve aralıklı tekrarla.
+Konuşmada en çok lazım olan 510 İngilizce kelime: sesli, okunuşlu, kalıp içinde; ezberletene kadar tekrarla.
 Yurt dışına gidecek, İngilizcesi sıfır ya da çok az olanlar için telefon uygulaması.
 
-- Adres: https://ahmet571-es.github.io/kelime-bavulu/ (deneme sürümü: şimdilik ilk 120 kelime, Gün 1–8)
+- Adres: https://ahmet571-es.github.io/kelime-bavulu/ (510 kelimenin hepsi hazır: 34 seviye + 3 bonus bölüm)
 - Plan ve durum: [PLAN.md](PLAN.md)
-- 450 kelime, 30 gün, okunuşlarıyla: [LISTE.md](LISTE.md)
+- 510 kelime, 34 seviye, okunuşlarıyla: [LISTE.md](LISTE.md)
 - Liste nasıl seçildi: [KAYNAK.md](KAYNAK.md)
 
 Hesap, e-posta ya da kişisel bilgi istemez; hiçbir veri toplamaz.

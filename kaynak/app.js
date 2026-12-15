@@ -3,7 +3,11 @@
    seviye sonunda isteğe bağlı 15 kelimelik tekrar. "Kelimelerim" ekranı "Seviyeler" oldu (görünüm adı yine "words").
    14 Aralık 2026: ezber odağı — ana ekranda zamanı gelen "Günlük tekrar" seviyenin önünde; tekrar yokken "Karışık tekrar";
    Seviyeler ekranında turlar ayrı ayrı görünür, biten her tur tek başına yeniden yapılır; yarıda duran seviye baştan başlatılabilir.
-   Sayfaya build.py şunları gömer: D (kelime verisi), AMB (seslerin toplam boyutu, MB), BUILD (derleme kimliği). */
+   Sayfaya build.py şunları gömer: D (kelime verisi), AMB (seslerin toplam boyutu, MB), BUILD (derleme kimliği). 
+   15 Aralık 2026: ezber odaklı düzen (Mehmet'in seçimleri) — 60 günlük hayat kelimesi Seviye 31–34 oldu (510 kelime). Ana ekranda TEK
+   büyük düğme (sırada ne varsa: günlük tekrar → sıradaki seviye → karışık tekrar), geri kalan her şey altındaki menüde. İlk açılışta üç
+   ekranlık tanıtım. Önce tekrar, sonra yeni (start: M.reviewFirst). Turun sonunda yazarak hatırlama (harflerden dizme). Seviye sonunda
+   ezber sınavı (giriş öğesi k: "info"); hepsi doğru yapılmadan seviye bitmez. Yanlış kelime iki kez doğru yapılana kadar yeniden gelir. */
 "use strict";
 const KEY = "kelime-bavulu-v1";
 let S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
@@ -79,47 +83,51 @@ const TNAME = {1: "dinleme", 2: "anlam", 3: "Türkçeden İngilizceye", 33: "Tü
 
 /* ---------- durum ---------- */
 let view = "home", L = null, Q = null, A = null, back = "home", detail = null, endR = null, examR = null, lvR = null, openDay = {}, how = 0, deferred = null;
+const TAG = `Konuşmada en çok lazım olan ${D.N} İngilizce kelime`;
 let origin = "home", wordsY = -1;      /* origin: ders hangi ekrandan başlatıldı (✕ oraya döner) · wordsY: Seviyeler'de kaldığı yer */
 
 /* ---------- ana ekran ---------- */
 function vHome(){
   const T = M.today(), c = M.counts(), t = M.todo(T), done = M.goalDone(T), sk = M.streak(T);
   const LS = M.levels().filter(l => !l.bonus), ready = LS.filter(l => l.avail), fin = ready.filter(l => l.done).length, cur = LS.find(l => l.cur);
-  const p = M.plan(T), fr = done ? 1 : Math.max(cur ? cur.r / cur.R : 0, p.r0 ? Math.min(1, p.rd / p.r0) : 0);
-  const missing = offlineMissing();
-  let h = `<header class="top">${LOGO}<div><h1>Kelime Bavulu</h1><p>Konuşmada en çok kullanılan 450 İngilizce kelime</p></div></header>`;
-  if (missing) h += vOffline(true);
+  const p = M.plan(T), fr = done ? 1 : Math.max(cur ? cur.r / (cur.R + 1) : 0, p.r0 ? Math.min(1, p.rd / p.r0) : 0);      /* seviyede R tur + ezber sınavı */
+  const due = t.rev.length, started = Object.keys(S.w).length > 0, fn = started ? M.freeList().length : 0;
+  let h = `<header class="top">${LOGO}<div><h1>Kelime Bavulu</h1><p>${TAG}</p></div></header>`;
   h += `<section class="counter"><div class="big"><b>${fmt(c.mem)}</b><span>/ ${fmt(c.N)}</span></div><div class="lbl">Ezberlediğim kelime</div>`
     + `<div class="bar"><i style="width:${(100 * c.mem / c.N).toFixed(1)}%"></i><s style="width:${(100 * c.intro / c.N).toFixed(1)}%"></s></div>`
     + `<div class="sub">Biten seviye: <b>${fin}</b> / ${LS.length} · Öğrenmeye başladığım: <b>${fmt(c.intro)}</b>${c.bonusMem ? ` · Bonus: <b>${c.bonusMem}</b> / ${c.bonusN}` : ""}</div></section>`;
   h += `<section class="stats"><div><span class="ic">🔥</span><b>${sk}</b><small>gün seri</small></div><div><span class="ic">⭐</span><b>${fmt(S.xp)}</b><small>puan</small></div>`
     + `<div class="goal">${ring(fr)}<small>${done ? "Hedef tamam" : "Günlük hedef"}</small></div></section>`;
-  /* ezber için önce eskiler: zamanı gelen tekrar varsa seviyenin önünde durur */
-  if (t.rev.length) h += `<button class="revbtn due" data-act="start" data-k="gun"><b>🔁 Günlük tekrar</b><small>${t.rev.length} kelime · yaklaşık ${Math.max(1, Math.round(t.sec / 60))} dakika</small><em>Önce bunu yap: eski kelimeler unutulmadan sorulur</em></button>`;
-  if (cur) {
-    h += `<button class="main" data-act="lv" data-k="${cur.key}"><span>${esc(cur.ad)}</span><small>${cur.r ? `Kaldığın yerden devam · Tur ${cur.r + 1} / ${cur.R}` : `${cur.ws.length} yeni kelime · yaklaşık 15 dakika`}</small></button>`
-      + `<p class="goalnote">${done ? "✓ Bugünün hedefi tamam. İstersen devam et." : t.rev.length ? "Bugünün hedefi: günlük tekrar ya da 1 seviye" : "Bugünün hedefi: 1 seviye"}</p>`;
-  } else h += (c.avail >= c.N
-      ? `<div class="donebox"><b>✓ ${ready.length} seviyenin hepsini bitirdin, tebrikler!</b><span>${c.N} kelimenin tamamını gördün. Ezberin oturması için günlük tekrarı sürdür; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</span></div>`
-      : `<div class="donebox"><b>✓ Hazır olan ${ready.length} seviyenin hepsini bitirdin</b><span>Yeni seviyeler sırayla eklenecek. O zamana kadar günlük tekrarı yap; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</span></div>`)
-      + `<p class="goalnote">${done ? "✓ Bugünün hedefi tamam." : t.rev.length ? "Bugünün hedefi: günlük tekrar" : "Bugünün hedefi: bitirdiğin bir seviyeyi yeniden yap ya da tekrar et"}</p>`;
-  if (!t.rev.length && c.intro) {
-    const fn = M.freeList().length;
-    h += `<div class="note">🔁 ${nextText(T)}` + (fn ? `<button class="secondary wide" data-act="start" data-k="serbest">Karışık tekrar yap (${fn} kelime)</button><small>Beklemeden çalışmak istersen: öğrendiğin kelimelerden, en uzun süredir sorulmayanlar.</small>` : "") + `</div>`;
+  /* tek büyük düğme (15 Aralık 2026): sırada ne varsa onu uygulama seçer. Önce zamanı gelen günlük tekrar ("önce tekrar, sonra yeni":
+     tekrar bitmeden yeni kelime getiren seviye başlamaz), sonra sıradaki seviye; hepsi bittiyse karışık tekrar. Ötekiler alttaki menüde. */
+  if (due) {
+    h += `<button class="main revbtn" data-act="start" data-k="gun"><span>Devam et</span><small>Günlük tekrar · ${due} kelime · yaklaşık ${Math.max(1, Math.round(t.sec / 60))} dakika</small></button>`
+      + `<p class="goalnote">Önce tekrar: eski kelimeler unutulmadan sorulur.${cur && !cur.fin ? ` Bitince ${esc(cur.ad)} açılır.` : ""}</p>`;
+  } else if (cur) {
+    h += `<button class="main" data-act="lv" data-k="${cur.key}"><span>${started ? "Devam et" : "Başla"}</span><small>${esc(cur.ad)} · ${cur.fin ? "son adım: ezber sınavı" : cur.r ? `Tur ${cur.r + 1} / ${cur.R}` : `${cur.ws.length} yeni kelime · yaklaşık 20 dakika`}</small></button>`
+      + `<p class="goalnote">${done ? "✓ Bugünün hedefi tamam. İstersen devam et." : "Bugünün hedefi: 1 seviye"}${started ? `<br>${nextText(T)}` : ""}</p>`;
+  } else {
+    h += (c.avail >= c.N
+      ? `<div class="donebox"><b>✓ ${ready.length} seviyenin hepsini bitirdin, tebrikler!</b><span>${c.N} kelimenin tamamını gördün. Ezberin oturması için günlük tekrarı sürdür.</span></div>`
+      : `<div class="donebox"><b>✓ Hazır olan ${ready.length} seviyenin hepsini bitirdin</b><span>Yeni seviyeler sırayla eklenecek. O zamana kadar günlük tekrarı yap.</span></div>`)
+      + (fn ? `<button class="main" data-act="start" data-k="serbest"><span>Devam et</span><small>Karışık tekrar · ${fn} kelime</small></button>` : "")
+      + `<p class="goalnote">${done ? "✓ Bugünün hedefi tamam." : "Bugünün hedefi: bitirdiğin bir seviyeyi yeniden yap ya da tekrar et"}<br>${nextText(T)}</p>`;
   }
   if (remAsk(T)) h += `<section class="panel remc"><div class="lh">🔔 Her gün hatırlatma ister misin?</div><p class="foot">Ezber her gün birkaç dakikalık tekrarla olur. Telefonunun takvimi sana her gün seçtiğin saatte haber versin.</p>`
     + `<div class="two"><button class="primary" data-act="remgo">Hatırlatma kur</button><button class="secondary" data-act="remlater">Şimdi değil</button></div></section>`;
-  const ex = M.exams().find(e => e.open && !e.r);
-  if (ex) h += `<button class="exambar" data-act="exam" data-n="${ex.n}">🎓 <b>${ex.big ? "Büyük sınav" : ex.n + ". sınav"} hazır</b><span>${ex.from}–${ex.to}. kelimeler · ${ex.q} soru</span></button>`;
-  /* bonus bölümler (15 Aralık 2026): içerik hazırsa ana ekrandan tek dokunuşla Seviyeler'in altındaki bonus bölümlere gider */
-  const LB = M.levels().filter(l => l.bonus && l.avail);
-  if (LB.length) h += `<button class="exambar bonusbar" data-act="go" data-v="words" data-b="1">🎁 <b>Bonus bölümler</b><span>`
-    + (LB.some(l => l.r) ? `${c.bonusN} kelime · biten ${LB.filter(l => l.done).length} / ${LB.length} bölüm` : `${LB.length} bölüm · ${c.bonusN} kelime · günlük hayat, sayılar, günler, aylar`) + `</span></button>`;
-  const wr = M.wrongs().length;
-  h += `<nav class="grid"><button data-act="go" data-v="words"><span>🧳</span>Seviyeler${fin || (cur && cur.r) ? `<small>bitirdiğini yeniden yap</small>` : ""}</button><button data-act="go" data-v="exams"><span>🎓</span>Sınavlar</button>`
-    + `<button data-act="go" data-v="wrongs"><span>✍️</span>Yanlışlarım${wr ? `<em>${wr}</em>` : ""}</button><button data-act="go" data-v="tools"><span>🧰</span>Araçlar</button></nav>`;
-  if (!missing && DLOK && dl.have >= 0) h += vOffline(false);
-  h += c.avail >= c.N ? `<p class="foot">${ready.length} seviyenin hepsi (${c.N} kelime) hazır. ${LB.length ? `Bonus bölümler de hazır (${LB.length} bölüm, ${c.bonusN} kelime: ${LB.map(l => esc(l.ad)).join(", ")}): 450'nin dışında, istediğin zaman başlayabilirsin.` : "Bonus bölümler yakında eklenecek."}</p>`
+  /* küçük menü: ana düğmenin dışındaki her şey */
+  const ex = M.exams().find(e => e.open && !e.r), wr = M.wrongs().length, LB = M.levels().filter(l => l.bonus && l.avail);
+  const row = (attr, ic, ad, sub, em) => `<button ${attr}><span>${ic}</span><div><b>${ad}</b>${sub ? `<small>${sub}</small>` : ""}</div>${em ? `<em>${em}</em>` : ""}<i>›</i></button>`;
+  h += `<div class="menuh">Menü</div><nav class="menu">`
+    + row(`data-act="go" data-v="words"`, "🧳", "Seviyeler", fin || (cur && cur.r) ? "bitirdiğini yeniden yap, kelimelerine bak" : `${LS.length} seviye, ${fmt(c.N)} kelime`)
+    + (fn && !due && cur ? row(`data-act="start" data-k="serbest"`, "🔁", "Karışık tekrar", `beklemeden çalış · ${fn} kelime`) : "")
+    + (LB.length ? row(`class="bonusbar" data-act="go" data-v="words" data-b="1"`, "🎁", "Bonus bölümler", LB.some(l => l.r) ? `${c.bonusN} kelime · biten ${LB.filter(l => l.done).length} / ${LB.length} bölüm` : `${LB.map(l => esc(l.ad)).join(", ")} · ${c.bonusN} kelime`) : "")
+    + row(`data-act="go" data-v="exams"`, "🎓", "Sınavlar", ex ? `${ex.big ? "Büyük sınav" : ex.n + ". sınav"} hazır` : "her 50 kelimede bir", ex ? "hazır" : "")
+    + row(`data-act="go" data-v="wrongs"`, "✍️", "Yanlışlarım", wr ? "yanlış yaptığın kelimeleri çalış" : "", wr ? String(wr) : "")
+    + row(`data-act="go" data-v="tools"`, "🧰", "Araçlar", "sesleri indir, hatırlatma, yedek, nasıl çalışır")
+    + `</nav>`;
+  if (DLOK && dl.have >= 0) h += vOffline(false);
+  h += c.avail >= c.N ? `<p class="foot">${ready.length} seviyenin hepsi (${fmt(c.N)} kelime) hazır.</p>`
     : `<p class="foot">Deneme sürümü · Şimdilik ${ready.length} seviye (${c.avail} kelime) hazır, kalanlar sırayla eklenecek.</p>`;
   return h;
 }
@@ -155,6 +163,12 @@ function vRun(){
     const tag = L.kind === "lv" ? `${it.r < L.r0 ? "Kelime" : "Yeni kelime"} ${it.j + 1}/${it.n} · Tur ${it.r + 1}/${L.R}${it.r < L.r0 ? " · yeniden" : ""}` : "Yeni kelime";
     return h + `<div class="newtag">${tag}</div>` + cardHtml(it.w, true) + `<button class="primary wide" data-act="next">Devam</button>`;
   }
+  if (it.k === "info") {      /* ezber sınavının girişi: turlar bitti, seviyenin bütün kelimeleri tek tek sorulacak */
+    return h + `<section class="endc finintro"><div class="big">🏁</div><h2>Son adım: ezber sınavı</h2>`
+      + `<p class="lead">Bu ${L.kind === "lv" && M.levels().find(l => l.key === L.arg).bonus ? "bölümün" : "seviyenin"} <b>${it.n} kelimesi</b> tek tek sorulacak. Hepsini doğru yapınca biter.</p>`
+      + `<p class="foot">Yanlış yaptığın kelime, iki kez doğru yapana kadar geri gelir. Acele etme; ezber burada oturur.</p></section>`
+      + `<button class="primary wide" data-act="next" id="nextb">Sınava başla</button>`;
+  }
   const q = Q;
   if (q.t === 7) return h + vMatch(it);
   h += `<div class="q"><div class="ql">${rtag(it)}${it.hat ? "Hatırla: " : ""}${esc(q.label)}</div>`;
@@ -184,12 +198,13 @@ function vRun(){
       + `<div class="fbr">${right}${q.t === 5 ? `<div class="kt">${esc(q.k.t)}</div>` : ""}</div>`
       + `<div class="fbo">${sayBtn(q.t === 4 || q.t === 5 ? q.k.a : x.af, "Dinle")}<span>Okunuş: <b>${x.oh}</b></span></div>`
       + (A.msg ? `<div class="fbm">${A.msg}</div>` : "")
+      + (!A.ok && !exam ? `<div class="fbm">Bu kelime, iki kez doğru yapana kadar yeniden sorulacak.</div>` : "")
       + `<button class="primary wide" data-act="next" id="nextb">Devam</button></div>`;
   }
   return h;
 }
 /* seviyede soru başlığının önündeki küçük etiket: hangi tur / hangi bölüm */
-const rtag = it => L && it && it.r !== undefined && (L.kind === "lv" || L.kind === "lvt") ? `<span class="rt">${L.kind === "lv" ? "Tur" : "Bölüm"} ${it.r + 1}/${L.R}</span>` : "";
+const rtag = it => L && it && it.r !== undefined && (L.kind === "lv" || L.kind === "lvt") ? `<span class="rt">${it.fin ? "Ezber sınavı" : (L.kind === "lv" ? "Tur" : "Bölüm") + " " + (it.r + 1) + "/" + L.R}</span>` : "";
 /* eşleştirme: soldaki İngilizceye, sonra sağdaki Türkçesine dokunulur; yanlış çift kırmızı yanıp söner */
 function vMatch(it){
   const q = Q, n = q.ws.length, good = n - q.bad.size;
@@ -202,7 +217,7 @@ function vMatch(it){
   if (A) {
     h += `<div class="fb ${A.ok ? "good" : "bad"}"><div class="fbh">${A.ok ? "✓ Hepsini ilk denemede doğru eşleştirdin!" : `${good} / ${n} ilk denemede doğru`} <small>+${10 * good}</small></div>`
       + `<div class="fbr">${q.ws.map(x => `<div class="mr">${sayBtn(x.af, x.w + " dinle")}<span><b>${esc(x.w)}</b> = ${esc(x.tr)}${q.bad.has(x.w) ? ' <em class="xm">✗</em>' : ""}</span></div>`).join("")}</div>`
-      + (A.ok ? "" : `<div class="fbm">✗ işaretli kelimeler ${L.kind === "lvt" ? "bu bölümün" : "turun"} sonunda bir kez daha sorulacak.</div>`)
+      + (A.ok ? "" : `<div class="fbm">✗ işaretli kelimeler ${L.kind === "lvt" ? "bu bölümün" : "turun"} sonunda, iki kez doğru yapana kadar yeniden sorulacak.</div>`)
       + (A.msg ? `<div class="fbm">${A.msg}</div>` : "")
       + `<button class="primary wide" data-act="next" id="nextb">Devam</button></div>`;
   }
@@ -236,6 +251,7 @@ function showItem(){
   if (!it) return endLesson();
   const k0 = L.k, L0 = L, still = () => L === L0 && L.k === k0 && view === "run";      /* gecikmeli ses, kişi o arada ilerlediyse çalmaz */
   if (it.k === "card") { M.introduce(it.w); persist(); view = "run"; draw(true); setTimeout(() => { if (still()) play(it.w.af); }, 250); return; }
+  if (it.k === "info") { view = "run"; draw(true); return; }
   if (it.k === "m") { Q = Object.assign(M.matchQ(it, L), {sl: -1, sr: -1, ok: new Set(), bad: new Set(), fl: null}); view = "run"; draw(true); return; }
   Q = M.question(it); if (Q.t === 33) Q.built = [];
   view = "run"; draw(true);
@@ -265,6 +281,11 @@ function endLesson(){
 }
 function start(kind, arg, arg2){
   const from = view;
+  /* önce tekrar, sonra yeni (15 Aralık 2026): zamanı gelen günlük tekrar varken yeni kelime getiren seviye başlamaz; tekrar açılır */
+  if (kind === "lv" || kind === "lvb") {
+    const due = M.reviewFirst(arg);
+    if (due) { const lv = M.levels().find(l => l.key === String(arg)); toast(`Önce günlük tekrar: ${due} kelime. Bitince ${lv ? lv.ad : "seviye"} açılır.`); kind = "gun"; arg = undefined; }
+  }
   L = kind === "sinav" ? M.exam(arg) : kind === "lv" ? M.levelLesson(arg, "ders") : kind === "lvb" ? M.levelLesson(arg, "bastan") : kind === "tur" ? M.levelLesson(arg, "tur", arg2)
     : kind === "lvt" ? M.levelLesson(arg, "tekrar") : M.lesson(kind, arg);
   persist();
@@ -291,7 +312,7 @@ function vLvEnd(){
   const lead = r.single ? "Bu turun kelimeleri günlük tekrarda sorulmaya devam edecek. İstediğin turu istediğin kadar yeniden yapabilirsin."
     : rev ? goal + "Bu kelimeler günlük tekrarda yeniden sorulacak."
     : again ? goal + "Seviyeyi baştan sona bir kez daha yaptın. Kelimeler günlük tekrarda sorulmaya devam edecek."
-    : goal + `Bu ${n} kelime yarından itibaren günlük tekrarda sorulacak. İstersen şimdi bir kez daha tekrar et${nx ? ", sonra sıradaki seviyeye geç" : ""}.`;
+    : goal + `Ezber sınavında ${n} kelimenin hepsini doğru yaptın. Yarından itibaren günlük tekrarda sorulacaklar; ezber orada kalıcı olur.`;
   let h = `<section class="endc"><div class="big">${rev || r.single || again ? "🔁" : "🎉"}</div><h2>${title}</h2>`
     + `<div class="endst"><div><b>+${r.xp}</b><small>puan</small></div><div><b>${r.streak}</b><small>gün seri 🔥</small></div><div><b>${M.levels().filter(l => !l.bonus && l.done).length}</b><small>biten seviye</small></div></div>`
     + `<p>${r.ok} doğru · ${r.bad} yanlış</p><p class="lead">${lead}</p></section>`;
@@ -302,9 +323,9 @@ function vLvEnd(){
     else if (lv.cur) h += `<button class="secondary wide" data-act="lv" data-k="${lv.key}">Seviyeye kaldığın yerden devam et (Tur ${lv.r + 1})</button>`;
     return h + `<button class="secondary wide" data-act="go" data-v="words">Seviyeler</button><button class="ghost wide" data-act="go" data-v="home">Ana ekran</button>`;
   }
-  if (!rev) h += `<button class="primary wide" data-act="lvt" data-k="${lv.key}">${n} kelimeyi tekrar et</button>`;
-  if (nx) h += `<button class="${rev ? "primary" : "secondary"} wide" data-act="lv" data-k="${nx.key}">${again || (rev && r.was && nx.n !== lv.n + 1) ? `Kaldığın seviyeye dön (${esc(nx.ad)})` : `${rev ? "Sonraki" : "Tekrarı atla, sonraki"} seviyeye geç (${esc(nx.ad)})`}</button>`;
-  else if (!lv.bonus) h += M.counts().avail >= M.counts().N
+  if (nx) h += `<button class="primary wide" data-act="lv" data-k="${nx.key}">${again || (rev && r.was && nx.n !== lv.n + 1) ? `Kaldığın seviyeye dön (${esc(nx.ad)})` : `Sıradaki seviyeye geç (${esc(nx.ad)})`}</button>`;
+  if (!rev) h += `<button class="${nx ? "secondary" : "primary"} wide" data-act="lvt" data-k="${lv.key}">${n} kelimeyi bir kez daha tekrar et</button>`;
+  if (!nx && !lv.bonus) h += M.counts().avail >= M.counts().N
     ? `<p class="note">Bu son seviyeydi: ${M.counts().N} kelimenin tamamını gördün. Ezberin oturması için günlük tekrarı sürdür; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</p>`
     : `<p class="note">Sıradaki seviye yakında eklenecek. O zamana kadar günlük tekrarı yap; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</p>`;
   if (rev) h += `<button class="secondary wide" data-act="lvt" data-k="${lv.key}">Bir kez daha tekrar et</button>`;
@@ -318,7 +339,7 @@ function vExams(){
   let h = `<div class="bk"><button class="x" data-act="go" data-v="home" aria-label="Geri">←</button><h2>Sınavlar</h2></div>`
     + `<p class="lead">Her 50 yeni kelimede bir karışık sınav açılır: 25 soru (20'si o 50 kelimeden, 5'i öncekilerden), bütün soru türleri, ipucu yok. Sınavda yanlış yaptığın kelime yeniden sık sorulmaya başlar ve Yanlışlarım'a girer. Sonda 60 soruluk büyük sınav var.</p><div class="exl">`;
   M.exams().forEach(e => {
-    h += `<div class="exr${e.open ? "" : " lock"}"><div><b>${e.big ? "🏆 Büyük sınav" : "🎓 " + e.n + ". sınav"}</b><small>${e.big ? "450 kelimenin hepsinden" : e.from + "–" + e.to + ". kelimeler"} · ${e.q} soru</small></div>`
+    h += `<div class="exr${e.open ? "" : " lock"}"><div><b>${e.big ? "🏆 Büyük sınav" : "🎓 " + e.n + ". sınav"}</b><small>${e.big ? D.N + " kelimenin hepsinden" : e.from + "–" + e.to + ". kelimeler"} · ${e.q} soru</small></div>`
       + (e.open ? `<button class="secondary" data-act="exam" data-n="${e.n}">${e.r ? `Yeniden (en iyi %${e.r.b})` : "Başla"}</button>` : `<span class="lk">🔒 ${e.to} kelimede açılır</span>`) + `</div>`;
   });
   return h + `</div>`;
@@ -326,7 +347,7 @@ function vExams(){
 function vExIntro(){
   const e = M.exams().find(x => x.n === back.n);
   return `<div class="bk"><button class="x" data-act="go" data-v="exams" aria-label="Geri">←</button><h2>${e.big ? "Büyük sınav" : e.n + ". sınav"}</h2></div>`
-    + `<section class="panel"><p class="lead">${e.q} soru · ${e.big ? "450 kelimenin hepsinden" : e.from + "–" + e.to + ". kelimelerden"}. İpucu ve yavaş dinleme yok. Her doğru +20 puan.</p>`
+    + `<section class="panel"><p class="lead">${e.q} soru · ${e.big ? D.N + " kelimenin hepsinden" : e.from + "–" + e.to + ". kelimelerden"}. İpucu ve yavaş dinleme yok. Her doğru +20 puan.</p>`
     + `<p class="foot">Yanlış yaptığın kelimeler ertesi gün yeniden sorulur ve Yanlışlarım listesine girer. %80 ve üstü rozet kazandırır.</p></section>`
     + `<button class="primary wide" data-act="exstart" data-n="${e.n}">Sınava başla</button>`;
 }
@@ -342,14 +363,14 @@ function vExRes(){
 function vWords(){
   const c = M.counts(), LS = M.levels(), anyCur = LS.some(l => l.cur);
   let h = `<div class="bk"><button class="x" data-act="go" data-v="home" aria-label="Geri">←</button><h2>Seviyeler</h2></div>`
-    + `<p class="foot">Her seviye 15 kelime, 3'er kelimelik 5 tur. <b>Bitirdiğin her turu ve her seviyeyi istediğin zaman yeniden yapabilirsin:</b> seviyeye dokun, turun yanındaki “Yeniden” düğmesine ya da alttaki düğmelere bas. Yeniden yapmak ilerlemeni silmez.</p>`
+    + `<p class="foot">Her seviye 15 kelime: 3'er kelimelik 5 tur, sonunda ezber sınavı. <b>Bitirdiğin her turu ve her seviyeyi istediğin zaman yeniden yapabilirsin:</b> seviyeye dokun, turun yanındaki “Yeniden” düğmesine ya da alttaki düğmelere bas. Yeniden yapmak ilerlemeni silmez.</p>`
     + `<div class="legend"><span class="ch ezber">ezberlendi</span><span class="ch ogren">öğreniliyor</span><span class="ch yok">başlanmadı</span><span class="ch lock">yakında</span></div>`
     + `<p class="foot">Ezberlenen <b>${c.mem}</b> · öğreniliyor <b>${c.intro - c.mem}</b> · hazır <b>${c.avail}</b> / ${c.N}. Bir kelimeye dokununca kartı açılır.</p>`;
   const lastDone = LS.filter(l => !l.bonus && l.done).pop();
   LS.filter(l => !l.bonus).forEach(l => {
     /* kendiliğinden açık gelen: sıradaki seviye (hepsi bittiyse son biten); ötekiler dokununca açılır */
     const open = openDay[l.n] !== undefined ? openDay[l.n] : l.cur || (!anyCur && lastDone === l);
-    const st = !l.avail ? "yakında" : l.done ? `✓ bitti · ${l.mem} / ${l.ws.length} ezber` : l.cur ? (l.r ? `devam: tur ${l.r + 1} / ${l.R}` : "sıradaki") : "🔒 kilitli";
+    const st = !l.avail ? "yakında" : l.done ? `✓ bitti · ${l.mem} / ${l.ws.length} ezber` : l.cur ? (l.fin ? "son adım: ezber sınavı" : l.r ? `devam: tur ${l.r + 1} / ${l.R}` : "sıradaki") : "🔒 kilitli";
     h += `<section class="day${l.avail ? "" : " locked"}${l.cur ? " cur" : ""}${l.done ? " fin" : ""}" id="lv${l.n}"><button class="dh" data-act="day" data-g="${l.n}" aria-expanded="${open ? "true" : "false"}"><b>${esc(l.ad)}</b><span>${st}</span><i>${open ? "▾" : "▸"}</i></button>`;
     if (open) {
       const chip = x => `<button class="ch ${M.status(x)}" data-act="det" data-w="${esc(x.w)}">${esc(x.w)}</button>`;
@@ -357,7 +378,7 @@ function vWords(){
         h += `<div class="rnds">` + M.rounds(l.ws).map((g, ri) => `<div class="rnd${ri < l.r ? " ok" : ""}"><span class="rn">Tur ${ri + 1}${ri < l.r ? " ✓" : ""}</span><div class="chips cl">${g.map(chip).join("")}</div>`
           + (ri < l.r ? `<button class="rb" data-act="tur" data-k="${l.key}" data-r="${ri}" aria-label="${esc(l.ad)}, Tur ${ri + 1}: yeniden yap">Yeniden</button>` : ri === l.r ? `<span class="rs">sıradaki</span>` : `<span class="rs"></span>`) + `</div>`).join("") + `</div>`;
         h += `<div class="lva">` + (l.done ? `<button class="secondary" data-act="lvt" data-k="${l.key}">${l.ws.length} kelimeyi tekrar et</button><button class="secondary" data-act="lv" data-k="${l.key}">Baştan yap</button>`
-          : `<button class="primary" data-act="lv" data-k="${l.key}">${l.r ? `Devam et (Tur ${l.r + 1})` : "Başla"}</button>` + (l.r ? `<button class="secondary" data-act="lvb" data-k="${l.key}">Baştan başla</button>` : "")) + `</div>`;
+          : `<button class="primary" data-act="lv" data-k="${l.key}">${l.fin ? "Ezber sınavına başla" : l.r ? `Devam et (Tur ${l.r + 1})` : "Başla"}</button>` + (l.r ? `<button class="secondary" data-act="lvb" data-k="${l.key}">Baştan başla</button>` : "")) + `</div>`;
       } else {
         h += `<div class="chips">` + D.ALL.filter(a => a[1] === l.n).map(a => { const x = BY[a[0]]; return x ? chip(x) : `<span class="ch lock">${esc(a[0])}</span>`; }).join("") + `</div>`;
         if (l.avail) h += `<div class="lva"><p class="foot">🔒 Seviye ${l.n - 1} bitince açılır.</p></div>`;
@@ -365,10 +386,10 @@ function vWords(){
     }
     h += `</section>`;
   });
-  h += `<section class="panel" id="bonus"><div class="lh">Bonus bölümler</div><p class="foot">450 kelimenin dışında; ayrı sayılır. İstediğin zaman başlayabilirsin.</p>`;
+  h += `<section class="panel" id="bonus"><div class="lh">Bonus bölümler</div><p class="foot">${fmt(c.N)} kelimenin dışında; ayrı sayılır. İstediğin zaman başlayabilirsin.</p>`;
   LS.filter(l => l.bonus).forEach(l => {
     const b = D.B.find(y => y.id === l.id);
-    h += `<div class="exr${l.avail ? "" : " lock"}"><div><b>${esc(l.ad)}</b><small>${b.n} kelime${l.avail ? (l.done ? " · ✓ bitti" : l.r ? ` · tur ${l.r + 1} / ${l.R}` : "") + ` · ezber ${l.mem} / ${l.ws.length}` : ""}</small></div>`
+    h += `<div class="exr${l.avail ? "" : " lock"}"><div><b>${esc(l.ad)}</b><small>${b.n} kelime${l.avail ? (l.done ? " · ✓ bitti" : l.fin ? " · ezber sınavı kaldı" : l.r ? ` · tur ${l.r + 1} / ${l.R}` : "") + ` · ezber ${l.mem} / ${l.ws.length}` : ""}</small></div>`
       + (l.avail ? (l.done ? `<span class="bb"><button class="secondary" data-act="lvt" data-k="${l.key}">Tekrar et</button><button class="secondary" data-act="lv" data-k="${l.key}">Baştan yap</button></span>`
         : `<button class="secondary" data-act="lv" data-k="${l.key}">${l.r ? "Devam et" : "Başla"}</button>`) : `<span class="lk">yakında</span>`) + `</div>`;
     if (l.avail) h += `<div class="chips bch">` + l.ws.map(x => `<button class="ch ${M.status(x)}" data-act="det" data-w="${esc(x.w)}">${esc(x.w)}</button>`).join("") + `</div>`;
@@ -584,22 +605,40 @@ function vTools(){
 }
 function vHow(){
   return `<div class="bk"><button class="x" data-act="go" data-v="tools" aria-label="Geri">←</button><h2>Nasıl çalışır?</h2></div>`
-  + `<section class="panel prose"><div class="lh">Hangi kelimeler?</div><p>İngilizce konuşmada en sık geçen 450 kelime. İki kaynak birlikte kullanıldı: gerçek, senaryosuz konuşmalardan çıkarılmış <b>NGSL-Spoken 1.2</b> ve 51 milyon kelimelik Amerikan film ve dizi altyazısından çıkarılmış <b>SUBTLEX-US</b>. Bir kelimenin iki listedeki sırasının ortalaması alındı. Bu 450 kelime, gündelik konuşmada geçen kelimelerin yaklaşık %80'ini oluşturur. 30 seviyeye bölündü, en sık olanlar önce gelir.</p></section>`
-  + `<section class="panel prose"><div class="lh">Seviyeler</div><p>Her seviye 15 kelime ve 3'er kelimelik 5 turdan oluşur. Her turda önce 3 kelimenin kartını görürsün (anlamı, okunuşu, sesi, kalıpları). Sonra her kelimeye bir telaffuz sorusu gelir: sırayla ya sesi dinleyip kelimeyi bulursun ya da kelimeyi görüp doğru okunuşunu seçersin. Ardından kelimeleri Türkçeleriyle eşleştirirsin. 2. turdan itibaren bu eşleştirmeye önceki turlardan 3 kelime de karışır; böylece seviye boyunca eski kelimeler tekrar tekrar karşına çıkar. Turun en sonunda <b>hatırlama</b> gelir: her kelimenin Türkçesini görür, İngilizcesini kendin bulursun. Ezber en çok burada, kelimeyi akıldan çağırırken yerleşir. Yanlış yaptığın kelime turun sonunda bir kez daha sorulur.</p><p>Seviye bitince istersen 15 kelimeyi bir kez daha tekrar edersin (eşleştirme ve karışık sorular), sonra sıradaki seviyeye geçersin. Seviyeler sırayla açılır. Günde istediğin kadar seviye yapabilirsin.</p></section>`
-  + `<section class="panel prose"><div class="lh">Bitirdiğini yeniden yapmak</div><p>“Seviyeler” ekranında bir seviyeye dokununca turları ayrı ayrı görünür. Bitirdiğin her turun yanında <b>Yeniden</b> düğmesi vardır: yalnız o 3 kelimeyi baştan çalışırsın. Bitmiş seviyede <b>Baştan yap</b> (5 turun hepsi) ve <b>15 kelimeyi tekrar et</b>; yarıda duran seviyede <b>Baştan başla</b> düğmesi çıkar. Yeniden yapmak ilerlemeni silmez; yalnız yanlış yaptığın kelime ertesi gün yeniden sorulur.</p></section>`
+  + `<section class="panel prose"><div class="lh">Hangi kelimeler?</div><p>İlk 450 kelime, İngilizce konuşmada en sık geçenlerdir (Seviye 1–30). İki kaynak birlikte kullanıldı: gerçek, senaryosuz konuşmalardan çıkarılmış <b>NGSL-Spoken 1.2</b> ve 51 milyon kelimelik Amerikan film ve dizi altyazısından çıkarılmış <b>SUBTLEX-US</b>. Bir kelimenin iki listedeki sırasının ortalaması alındı. Bu 450 kelime, gündelik konuşmada geçen kelimelerin yaklaşık %80'ini oluşturur; en sık olanlar önce gelir.</p><p>Son 60 kelime (Seviye 31–34) sıklık listesinden değil, <b>günlük hayattan</b> seçildi: yurt dışına yeni giden birinin ilk günlerde en çok ihtiyaç duyacağı kelimeler (yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para).</p></section>`
+  + `<section class="panel prose"><div class="lh">Seviyeler</div><p>Her seviye 15 kelime ve 3'er kelimelik 5 turdan oluşur. Her turda önce 3 kelimenin kartını görürsün (anlamı, okunuşu, sesi, kalıpları). Sonra her kelimeye bir telaffuz sorusu gelir: sırayla ya sesi dinleyip kelimeyi bulursun ya da kelimeyi görüp doğru okunuşunu seçersin. Ardından kelimeleri Türkçeleriyle eşleştirirsin. 2. turdan itibaren bu eşleştirmeye önceki turlardan 3 kelime de karışır; böylece seviye boyunca eski kelimeler tekrar tekrar karşına çıkar. Turun en sonunda <b>yazarak hatırlama</b> gelir: her kelimenin Türkçesini görür, İngilizcesini harflerden kendin dizersin (seçenek yok). Ezber en çok burada, kelimeyi akıldan çağırırken yerleşir.</p><p><b>Yanlış kelime peşini bırakmaz:</b> yanlış yaptığın kelime, aynı derste iki kez doğru yapana kadar yeniden sorulur.</p><p><b>Ezber sınavı:</b> 5 tur bitince seviyenin 15 kelimesi tek tek sorulur. Hepsini doğru yapmadan seviye bitmiş sayılmaz. Bitince istersen 15 kelimeyi bir kez daha tekrar edersin ya da sıradaki seviyeye geçersin. Seviyeler sırayla açılır.</p></section>`
+  + `<section class="panel prose"><div class="lh">Bitirdiğini yeniden yapmak</div><p>“Seviyeler” ekranında bir seviyeye dokununca turları ayrı ayrı görünür. Bitirdiğin her turun yanında <b>Yeniden</b> düğmesi vardır: yalnız o 3 kelimeyi baştan çalışırsın. Bitmiş seviyede <b>Baştan yap</b> (5 tur ve ezber sınavı) ve <b>15 kelimeyi tekrar et</b>; yarıda duran seviyede <b>Baştan başla</b> düğmesi çıkar. Yeniden yapmak ilerlemeni silmez; yalnız yanlış yaptığın kelime ertesi gün yeniden sorulur.</p></section>`
   + `<section class="panel prose"><div class="lh">Günlük hedef ve seri</div><p>Günlük hedef şunlardan biriyle tamamlanır: <b>günlük tekrarı bitirmek</b>, <b>bir seviyeyi bitirmek</b> (yeni ya da baştan) ya da bir seviyenin 15 kelimelik tekrarını bitirmek. Hedefi üst üste tamamladığın günler “gün seri” olarak sayılır. Yeni kelimeye yetişemediğin gün yalnız tekrarı yapman da seriyi korur.</p></section>`
-  + `<section class="panel prose"><div class="lh">Günlük tekrar</div><p>Seviyede öğrendiğin her kelime ertesi gün günlük tekrara girer. Ana ekrandaki “Günlük tekrar” yalnız zamanı gelen kelimeleri sorar, yeni kelime getirmez. Böylece eski kelimeler unutulmaz. <b>Ezberin asıl yapıldığı yer burasıdır:</b> tekrar varsa önce onu yap, sonra yeni seviyeye geç.</p><p>O gün sorulacak kelime yoksa ana ekranda <b>Karışık tekrar</b> çıkar: öğrendiğin kelimelerden, en uzun süredir sorulmayan 20 tanesi. İstediğin kadar tur atabilirsin. Buradaki doğru cevaplar kelimenin sıradaki tekrar gününü değiştirmez; yanlış yaptığın kelime ertesi gün yeniden sorulur.</p></section>`
-  + `<section class="panel prose"><div class="lh">Kutu sistemi (aralıklı tekrar)</div><p>Her kelime bir kutudadır. Doğru bildikçe bir üst kutuya çıkar ve daha seyrek sorulur: 1 gün, 2 gün, 4 gün, 7 gün, 14 gün, 30 gün sonra. Yanlış yaparsan aynı derste birkaç soru sonra yeniden sorulur ve ertesi gün yine gelir. Böylece her kelime tam unutulmaya başlarken karşına çıkar.</p><p>Sorular kolaydan zora gider: önce kelimeyi görüp duyarak anlamını seçersin, sonra <b>yalnız duyarak</b> (yazısı olmadan) anlamını bulursun, Türkçesinden İngilizcesini seçersin, cümledeki boşluğu doldurursun; kelime oturdukça harflerinden dizersin.</p></section>`
+  + `<section class="panel prose"><div class="lh">Günlük tekrar</div><p>Seviyede öğrendiğin her kelime ertesi gün günlük tekrara girer. Ana ekrandaki “Günlük tekrar” yalnız zamanı gelen kelimeleri sorar, yeni kelime getirmez. Böylece eski kelimeler unutulmaz. <b>Ezberin asıl yapıldığı yer burasıdır.</b> Bu yüzden kural şudur: <b>önce tekrar, sonra yeni kelime.</b> Zamanı gelen tekrar bitmeden yeni seviye açılmaz; ana ekrandaki büyük düğme seni önce tekrara götürür.</p><p>O gün sorulacak kelime yoksa menüde <b>Karışık tekrar</b> çıkar: öğrendiğin kelimelerden, en uzun süredir sorulmayan 20 tanesi. İstediğin kadar tur atabilirsin. Buradaki doğru cevaplar kelimenin sıradaki tekrar gününü değiştirmez; yanlış yaptığın kelime ertesi gün yeniden sorulur.</p></section>`
+  + `<section class="panel prose"><div class="lh">Kutu sistemi (aralıklı tekrar)</div><p>Her kelime bir kutudadır. Doğru bildikçe bir üst kutuya çıkar ve daha seyrek sorulur: 1 gün, 2 gün, 4 gün, 7 gün, 14 gün, 30 gün sonra. Yanlış yaparsan aynı derste, iki kez doğru yapana kadar yeniden sorulur ve ertesi gün yine gelir. Böylece her kelime tam unutulmaya başlarken karşına çıkar.</p><p>Sorular kolaydan zora gider: önce kelimeyi görüp duyarak anlamını seçersin, sonra <b>yalnız duyarak</b> (yazısı olmadan) anlamını bulursun, Türkçesinden İngilizcesini seçersin, cümledeki boşluğu doldurursun; kelime oturdukça harflerinden dizersin.</p></section>`
   + `<section class="panel prose"><div class="lh">Ne zaman “ezberlendi” sayılır?</div><p>Şu dördü birlikte olunca:</p><ul><li>En az 3 farklı günde doğru bildin.</li><li>En az bir kez Türkçesini görüp İngilizcesini buldun.</li><li>En az bir kez sesini duyup doğru seçtin.</li><li>Son doğru cevabı en az 4 gün aradan sonra verdin (kalıcı hafıza).</li></ul><p>En erken yaklaşık bir hafta sürer. Ezberlenmiş bir kelimeyi yanlış bilirsen sayaç 1 düşer; yeniden ezberlenince geri sayılır. Sayaç her zaman o anki gerçeği gösterir.</p></section>`
   + `<section class="panel prose"><div class="lh">Okunuş ve sesler</div><p>Türkçe harfli okunuş <b>yaklaşıktır</b>; vurgulu hece kalın yazılır. Türkçede olmayan seslerde (th, w, geniş e, Amerikan r…) kartta uyarı ve ipucu çıkar. En doğrusu sesi dinlemek.</p><p>Sesler insan kaydı değildir; <b>Kokoro</b> adlı yapay ses motoruyla üretildi (Amerikan okunuşu, bir kadın ve bir erkek sesi). Her kayıt bir konuşma tanıma programıyla (Whisper) dinlenip denetlendi.</p></section>`
   + `<section class="panel prose"><div class="lh">Gizlilik</div><p>Hiçbir veri toplanmaz: hesap, e-posta ya da kişisel bilgi yok. İlerlemen yalnız bu telefonda saklanır. Uygulama başka bir siteye bağlanmaz.</p><p>Günlük hatırlatmayı uygulama değil, telefonunun kendi takvimi yapar (Araçlar → Günlük hatırlatma). “Google Takvim'e ekle”ye basarsan Google Takvim açılır; etkinliği sen kaydedersin.</p></section>`
   + `<section class="panel prose"><div class="lh">Kaynaklar</div><p>Browne, C. ve Culligan, B. (2013, sürüm 1.2: 2017). <i>The New General Service List – Spoken</i>. newgeneralservicelist.com — Creative Commons Attribution-ShareAlike 4.0 lisansıyla. Bu uygulamadaki kelime listesi de aynı lisansla paylaşılır.</p><p>Brysbaert, M. ve New, B. (2009). Moving beyond Kučera and Francis: SUBTLEX-US. <i>Behavior Research Methods</i>, 41(4), 977–990.</p><p>Fonetik yazım: CMU Pronouncing Dictionary. Ses: Kokoro (kokoro-onnx).</p></section>`;
 }
 
+/* ---------- ilk açılış tanıtımı (15 Aralık 2026) ---------- */
+/* Hiç ilerlemesi olmayan kişiye, ilk açılışta üç kısa ekran. Bitince ya da geçilince bir daha çıkmaz (S.cfg.intro). Denemeler tanıtımı
+   localStorage'daki KEY + "-intro" işaretiyle atlar. */
+const INTRO = [
+  ["🧳", "Hoş geldin!", `Kelime Bavulu, konuşmada en çok lazım olan <b>${D.N} İngilizce kelimeyi</b> ezberletir.`, "Her kelime sesli; okunuşu Türkçe harflerle yazılı. Ücretsiz, hesap yok."],
+  ["🔁", "Ezber tekrarla olur", "Kelimeler 3'er 3'er gelir: dinlersin, eşleştirirsin, harflerinden dizersin.", "Yanlış yaptığın kelime, doğru yapana kadar geri gelir. Her gün önce dünün tekrarı, sonra yeni kelimeler."],
+  ["👆", "Tek düğme yeter", "Ana ekranda <b>Devam et</b>'e bas; sırada ne varsa uygulama onu açar.", "Günde 15–20 dakika yeter. Her gün aç; ezber azar azar, tekrar ede ede oturur."]
+];
+let introK = 0;
+const needIntro = () => { try { return !S.cfg.intro && !Object.keys(S.w).length && !localStorage.getItem(KEY + "-intro"); } catch (e) { return false; } };
+function vIntro(){
+  const x = INTRO[introK], last = introK === INTRO.length - 1;
+  return `<div class="introtop"><button class="ghost" data-act="introskip">Geç</button></div>`
+    + `<section class="endc intro"><div class="big">${x[0]}</div><h2>${x[1]}</h2><p class="lead">${x[2]}</p><p class="foot">${x[3]}</p>`
+    + `<div class="dots">${INTRO.map((_, i) => `<i class="${i === introK ? "on" : ""}"></i>`).join("")}</div></section>`
+    + `<button class="primary wide" data-act="intronext" id="nextb">${last ? "Başla" : "İleri"}</button>`;
+}
+
 /* ---------- çizim ---------- */
 function draw(top){
   const app = $("app");
-  app.innerHTML = view === "home" ? vHome() : view === "run" ? vRun() : view === "end" ? vEnd() : view === "lvend" ? vLvEnd() : view === "exams" ? vExams() : view === "exintro" ? vExIntro()
+  app.innerHTML = view === "intro" ? vIntro() : view === "home" ? vHome() : view === "run" ? vRun() : view === "end" ? vEnd() : view === "lvend" ? vLvEnd() : view === "exams" ? vExams() : view === "exintro" ? vExIntro()
     : view === "exres" ? vExRes() : view === "words" ? vWords() : view === "det" ? vDet() : view === "wrongs" ? vWrongs() : view === "tools" ? vTools() : view === "how" ? vHow() : vHome();
   app.className = "v-" + view;
   if (top) window.scrollTo(0, 0);
@@ -626,6 +665,10 @@ function go(v, bonus){
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
   const act = b.dataset.act;
+  if (act === "intronext" || act === "introskip") {
+    if (act === "intronext" && introK < INTRO.length - 1) { introK++; return draw(true); }
+    S.cfg.intro = 1; persist(); view = "home"; return draw(true);
+  }
   if (act === "say") return play(+b.dataset.n);
   if (act === "slow") return play(+b.dataset.n, .8);
   if (act === "go") { if (b.dataset.v === "home") L = null; return go(b.dataset.v, !!b.dataset.b); }
@@ -637,9 +680,9 @@ document.addEventListener("click", e => {
   if (act === "ml") return mTap("l", +b.dataset.i);
   if (act === "mr") return mTap("r", +b.dataset.i);
   if (act === "next") {
-    if (!A && L.items[L.k].k !== "card") return;
+    if (!A && L.items[L.k].k !== "card" && L.items[L.k].k !== "info") return;
     const r = M.next(L); persist();
-    if (r.round >= 0 && !r.last) toast(`✓ Tur ${r.round + 1} / ${L.R} bitti`);
+    if (r.round >= 0 && !r.last) toast(r.round + 1 >= L.R ? `✓ ${L.R} turun hepsi bitti` : `✓ Tur ${r.round + 1} / ${L.R} bitti`);
     return showItem();
   }
   if (act === "pick") { if (A) return; const i = +b.dataset.i; return answer(i === Q.ans, i); }
@@ -653,7 +696,7 @@ document.addEventListener("click", e => {
     if (origin === "words") go("words"); else { view = "home"; draw(true); }
     return toast(kind === "sinav" ? "Sınav yarıda bırakıldı." : kind === "lv" && L0.single ? "Tur yarıda bırakıldı. Verdiğin cevaplar kaydedildi."
       : kind === "lv" && L0.was ? "Yarıda bırakıldı. Seviyen bitmiş olarak duruyor; verdiğin cevaplar kaydedildi."
-      : kind === "lv" ? "Seviye yarıda kaldı. Biten turlar kaydedildi; kaldığın turdan devam edersin." : "Yarıda bırakıldı. Verdiğin cevaplar kaydedildi.");
+      : kind === "lv" ? "Yarıda kaldı. Biten turlar kaydedildi; kaldığın yerden devam edersin." : "Yarıda bırakıldı. Verdiğin cevaplar kaydedildi.");
   }
   if (act === "exam") { back = {n: +b.dataset.n}; view = "exintro"; return draw(true); }
   if (act === "exstart") return start("sinav", +b.dataset.n);
@@ -702,4 +745,5 @@ if (WEB && "serviceWorker" in navigator) {
 }
 if (DLOK) dlCount().then(() => { if (view === "home" || view === "tools") draw(); }).catch(() => {});
 window.KB = {M, S, D, play, start, remGoogle, REMH, get L(){ return L; }, get Q(){ return Q; }, get A(){ return A; }, get view(){ return view; }, get lvR(){ return lvR; }, get dl(){ return dl; }, get ANUMS(){ return ANUMS; }, bkMake, bkLoad, bkText, BUILD};
+if (needIntro()) view = "intro";
 draw();

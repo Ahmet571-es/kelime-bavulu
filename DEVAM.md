@@ -89,11 +89,16 @@ python3 kaynak/offtest.py        # "HEPSİ TAMAM"
 python3 kaynak/gecistest.py      # "HEPSİ TAMAM" — eski sürümdeki telefonun yeni sürüme geçişi (commit'ten ÖNCE çalıştır)
 python3 kaynak/yenikart.py 151 180 …   # "HATA YOK" — yeni seviyeler ekranda baştan sona (kart, ses / okunuş sorusu, eşleştirme), Seviyeler'deki kartlar, her yeni kelimeye boşluk sorusu
 python3 kaynak/bonustest.py      # "HATA YOK" — bonus bölümler ekranda baştan sona (15 Aralık 2026; uygulama ya da bonus içeriği değişince)
+python3 kaynak/ezbertest.py --shots   # "HATA YOK" — ezber kuralları ekrandan (15 Aralık 2026): ilk açılış tanıtımı, tek büyük düğme, yanlışın iki kez doğru yapılana kadar gelmesi, yazarak hatırlama, ezber sınavı, önce tekrar kuralı, 34 seviye / 510 kelime
 python3 kaynak/claudepaket.py && python3 kaynak/claudetest.py   # "HEPSİ TAMAM" — Claude bağlantısının paketi (bölüm 6)
 ```
 uitest.py ~70 kelimeye kadar ilerler; yeni günlerin kartları orada çıkmaz. Bu yüzden `yenikart.py` (Gün 7–8'de eklendi): ilk iki sayı yeni
 kelimelerin sıra aralığı, ardından ekran görüntüsü alınacak kelimeler. Görüntüler `/home/claude/work/shots/yeni_*.png`; en az ikisine bak
 (`yeni_eslestir_*` uzun Türkçelerle eşleştirme ekranı, `yeni_okunus_*` okunuş sorusu).
+**15 Aralık 2026'dan beri ezber odaklı düzen** (PLAN.md 6.11): seviye = 5 tur + ezber sınavı; turun sonunda harflerden dizme; yanlış
+kelime iki kez doğru yapılana kadar geri gelir; tekrar beklerken yeni seviye açılmaz. Ekran denemelerinde ilk açılış tanıtımı
+`localStorage['kelime-bavulu-v1-intro'] = '1'` ile atlanır (her denemenin başında init script); ders çözen döngüler `k: "info"` öğesini
+(ezber sınavı girişi) "#nextb" ile geçer. Seviye kaydı: turlar bitince `r = R`, ezber sınavı da bitince `r = R + 1` ve `d` (bitiş günü).
 **12 Aralık 2026'dan beri uygulama seviye düzeninde** (PLAN.md 6.8): yeni gün = yeni seviye, içerik dosyalarının biçimi değişmedi.
 Yeni içerik yazarken ek dikkat: bir tur = listedeki ardışık 3 kelime; aynı turda Türkçesi çok yakın (kar) iki kelime ya da aynı okunuşlu
 (`o`) iki kelime olursa eşleştirme / dinleme sorusu belirsizleşir — motortest bunu yakalamaz, derlemeden sonra şununla bak:
@@ -319,3 +324,27 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
     başındaki büyük harfli bonus seçeneğini tanıyor ("Dinner is ready!" → Lunch). bonustest.py bölüm ve kelime sayısına göre genellendi.
   - Denemeler: motortest 329.043 denetim 0 hata, uitest, offtest, gecistest, bonustest (8 bölüm, 90 kelime × 7 soru türü, 390 + 360 px),
     claudetest (bonus paketi p/g99.mp3, 360 ses). gh-pages, çalışma dalı ve Claude bağlantısı güncellendi.
+- **15 Aralık 2026 (gece) — ezber odaklı düzen + 60 kelime ana seviyelere** (Mehmet: "ana seviyelere katılsın… kullanımı çok kolay olsun…
+  tam bir ezber odaklı uygulama olsun"; seçimleri: 60 kelime sonda sırayla; dört ezber kuralının dördü; tek büyük düğme + ilk açılış tanıtımı).
+  - İçerik: beş bonus bölümün 60 kelimesi `veri/liste.json`'a sıra 451–510, gün 31–34 olarak taşındı (`kaynak/icerik/gun31_34.py`;
+    `bonus.py` ve `veri/bonus.json` yine 30 kelime). Kelime içeriği, kalıplar ve **ses numaraları değişmedi** (yeni kayıt yok; 2160 ses).
+    Seviye 31 yolculuk, 32 otel-şehir-yemek, 33 yemek-sağlık, 34 acil durum-alışveriş-para. Aynı tura benzer anlamlı / aynı okunuşlu iki
+    kelime düşmüyor (bölüm 5'teki denetim `[]`). Sayaç 510; 10 sınav + büyük sınav. build.py: 31+ seviyelerde boşluk seçeneğinin kelimesi
+    yazımdan bulunur (bu kelimeler sıklık listesinin biçim tablosunda yok).
+  - Motor (motor.js): `NEED = 2` (yanlış kelime aynı derste iki kez doğru yapılana kadar yeniden; ilk yeniden sorma yanlış yapılan türle,
+    ikincisi harflerden dizerek; yeni yanlış sayacı baştan başlatır; sınavlarda yok). Turun sonundaki hatırlama tür 33 (harflerden dizme;
+    tek harfli I / a seçenekli kalır). Ezber sınavı: turlardan sonra `k: "info"` + her kelimeye bir soru (turda sesi sorulana Türkçeden
+    seçenekli 3, okunuşu sorulana "dinle, Türkçesini seç" 8); sahte tur `r = R`. `lvDone`: `r >= R` ve (`d` var ya da `r > R`) — eski
+    sürümde biten seviyelerde `d` olduğu için bitmiş kalırlar. `reviewFirst(key)`: bekleyen günlük tekrar sayısı (yeni kelime getiren
+    seviye için). Sınavlar artık "ilk n × 50 kelimenin hepsi görülmüş" ise açılır (taşınan kelimeleri bonus bölümde görmüş kişide boş
+    sınav açılmasın).
+  - Uygulama (app.js): ana ekranda tek `button.main` (tekrar varsa `revbtn` "Devam et · Günlük tekrar", yoksa sıradaki seviye, hepsi
+    bittiyse karışık tekrar) + `.menu` (Seviyeler, Karışık tekrar, Bonus bölümler, Sınavlar, Yanlışlarım, Araçlar); ses indirme paneli
+    menünün altında. `start()` tekrar beklerken "lv" / "lvb" isteğini günlük tekrara çevirir ve haber verir. Görünüm `intro` (üç ekran;
+    `S.cfg.intro`). Seviye sonunda asıl düğme "Sıradaki seviyeye geç". Kapak görseli ve açıklama 510 kelime.
+  - Eski kullanıcı: ilerleme aynen kalır; tanıtım çıkmaz; biten seviyeler bitmiş kalır; yarım seviye kaldığı turdan sürer ve sonunda ezber
+    sınavı gelir. Taşınan 60 kelimeye bonus bölümde başlamış kişide kelime kayıtları kalır, kelimeler ana sayaçta sayılır, 31–34'te
+    baştan itibaren görülmüş turlar bitmiş görünür (gecistest bunu "Yolculuk" bölümüyle dener). Eski `b:yolculuk` … kayıtları durur, kullanılmaz.
+  - Denemeler: motortest 567.622 denetim 0 hata (510 kelimelik benzetim; yeni kurallar ve geçiş durumları), uitest, **ezbertest (yeni)**,
+    yenikart 451–510 (60 kart, yazarak hatırlama ve ezber sınavı ekranda), bonustest, offtest, gecistest, claudetest. Gerçek telefonda
+    ve kulakla denenmedi.

@@ -41,11 +41,11 @@ def cover(path):
     c.set_source_rgb(*NAVY); c.rectangle(0, 0, 430, H); c.fill()
     suitcase(c, 215, 300, 250, outline=WHITE)
     c.set_source_rgb(*ORANGE); c.select_font_face('Inter', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(44)
-    t = '450 kelime'; e = c.text_extents(t); c.move_to(215 - e[4] / 2, 520); c.show_text(t)
+    t = '510 kelime'; e = c.text_extents(t); c.move_to(215 - e[4] / 2, 520); c.show_text(t)
     c.set_source_rgb(*NAVY); c.select_font_face('Inter', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(78)
     c.move_to(490, 200); c.show_text('Kelime Bavulu')
     c.set_source_rgb(*INK); c.select_font_face('Inter', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); c.set_font_size(34)
-    for i, line in enumerate(['Konuşmada en çok kullanılan', '450 İngilizce kelime']):
+    for i, line in enumerate(['Konuşmada en çok lazım olan', '510 İngilizce kelime']):
         c.move_to(492, 268 + i * 46); c.show_text(line)
     chips = ['Sesli', 'Türkçe okunuşlu', 'Aralıklı tekrar', 'İnternetsiz de çalışır']
     c.set_font_size(26); x, y = 492, 420

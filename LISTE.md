@@ -1,6 +1,7 @@
-# Kelime Bavulu — 450 kelime, 30 gün
+# Kelime Bavulu — 510 kelime, 34 seviye
 
-Sıklık sırasıyla. **Okunuş yaklaşıktır** (Türkçe harflerle; vurgulu hece kalın). IPA: Amerikan, Cambridge yazımı.
+Gün 1–30 (450 kelime) sıklık sırasıyladır. Gün 31–34 (60 kelime) sıklık listesinden değil, günlük hayattan seçildi (yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para; 15 Aralık 2026). Uygulamada "Gün" yerine "Seviye" denir.
+**Okunuş yaklaşıktır** (Türkçe harflerle; vurgulu hece kalın). IPA: Amerikan, Cambridge yazımı.
 Türkçe anlamlar ve kalıplar içerik aşamalarında eklenecek. Nasıl seçildiği: [KAYNAK.md](KAYNAK.md). Bu dosya `kaynak/liste_md.py` ile üretilir; elle düzenlenmez.
 
 ## Gün 1
@@ -603,9 +604,89 @@ Türkçe anlamlar ve kalıplar içerik aşamalarında eklenecek. Nasıl seçildi
 | 449 | **win** | uin | /wɪn/ | w Türkçede yok |
 | 450 | **card** | kard | /kɑːrd/ | Amerikan r Türkçede yok |
 
-# Bonus bölümler (450'nin dışında)
+## Gün 31
 
-Sıklık yönteminin dışında kalan, yolcu için gerekli 30 kelime (Mehmet'in seçimi, 11 Aralık 2026). 450 sayacına girmez; ayrı bölümlerde öğretilir.
+| Sıra | Kelime | Okunuş | IPA | Not |
+|---|---|---|---|---|
+| 451 | **passport** | **pes**port | /ˈpæspɔːrt/ | geniş e (æ) Türkçede yok; Amerikan r Türkçede yok |
+| 452 | **visa** | **vii**zı | /ˈviːzə/ |  |
+| 453 | **ticket** | **ti**kit | /ˈtɪkɪt/ |  |
+| 454 | **airport** | **er**port | /ˈerpɔːrt/ | Amerikan r Türkçede yok |
+| 455 | **flight** | flayt | /flaɪt/ |  |
+| 456 | **gate** | geyt | /ɡeɪt/ |  |
+| 457 | **seat** | siit | /siːt/ |  |
+| 458 | **bag** | beg | /bæɡ/ | geniş e (æ) Türkçede yok |
+| 459 | **customs** | **kas**tımz | /ˈkʌstəmz/ |  |
+| 460 | **luggage** | **la**gic | /ˈlʌɡɪdʒ/ |  |
+| 461 | **taxi** | **tek**si | /ˈtæksi/ | geniş e (æ) Türkçede yok |
+| 462 | **bus** | bas | /bʌs/ |  |
+| 463 | **hotel** | hou**tel** | /hoʊˈtel/ |  |
+| 464 | **reservation** | rezır**vey**şın | /ˌrezɚˈveɪʃən/ | Amerikan r Türkçede yok |
+| 465 | **key** | kii | /kiː/ |  |
+
+## Gün 32
+
+| Sıra | Kelime | Okunuş | IPA | Not |
+|---|---|---|---|---|
+| 466 | **bathroom** | **be**trum | /ˈbæθrum/ | th (θ) Türkçede yok; geniş e (æ) Türkçede yok |
+| 467 | **elevator** | **e**liveydır | /ˈeləveɪt̬ɚ/ | Amerikan r Türkçede yok; Amerikan hızlı t |
+| 468 | **floor** | flor | /flɔːr/ | Amerikan r Türkçede yok |
+| 469 | **address** | ı**dres** | /əˈdres/ | Amerikan r Türkçede yok |
+| 470 | **street** | striit | /striːt/ | Amerikan r Türkçede yok |
+| 471 | **station** | **stey**şın | /ˈsteɪʃən/ |  |
+| 472 | **left** | left | /left/ |  |
+| 473 | **straight** | streyt | /streɪt/ | Amerikan r Türkçede yok |
+| 474 | **corner** | **kor**nır | /ˈkɔːrnɚ/ | Amerikan r Türkçede yok |
+| 475 | **restaurant** | **res**trant | /ˈrestrɑːnt/ | Amerikan r Türkçede yok |
+| 476 | **menu** | **men**yu | /ˈmenju/ |  |
+| 477 | **table** | **tey**bıl | /ˈteɪbəl/ |  |
+| 478 | **breakfast** | **brek**fıst | /ˈbrekfəst/ | Amerikan r Türkçede yok |
+| 479 | **lunch** | lanç | /lʌntʃ/ |  |
+| 480 | **dinner** | **di**nır | /ˈdɪnɚ/ | Amerikan r Türkçede yok |
+
+## Gün 33
+
+| Sıra | Kelime | Okunuş | IPA | Not |
+|---|---|---|---|---|
+| 481 | **food** | fuud | /fuːd/ |  |
+| 482 | **hungry** | **han**gri | /ˈhʌŋɡri/ | Amerikan r Türkçede yok |
+| 483 | **bread** | bred | /bred/ | Amerikan r Türkçede yok |
+| 484 | **chicken** | **çi**kin | /ˈtʃɪkən/ |  |
+| 485 | **meat** | miit | /miːt/ |  |
+| 486 | **pork** | pork | /pɔːrk/ | Amerikan r Türkçede yok |
+| 487 | **hospital** | **has**pidıl | /ˈhɑːspɪt̬əl/ | Amerikan hızlı t |
+| 488 | **pharmacy** | **far**mısi | /ˈfɑːrməsi/ | Amerikan r Türkçede yok |
+| 489 | **medicine** | **me**dısın | /ˈmedəsən/ |  |
+| 490 | **sick** | sik | /sɪk/ |  |
+| 491 | **pain** | peyn | /peɪn/ |  |
+| 492 | **fever** | **fii**vır | /ˈfiːvɚ/ | Amerikan r Türkçede yok |
+| 493 | **hurt** | hört | /hɝːt/ | Amerikan r Türkçede yok |
+| 494 | **emergency** | i**mör**cınsi | /ɪˈmɝːdʒənsi/ | Amerikan r Türkçede yok |
+| 495 | **ambulance** | **em**byulıns | /ˈæmbjələns/ | geniş e (æ) Türkçede yok |
+
+## Gün 34
+
+| Sıra | Kelime | Okunuş | IPA | Not |
+|---|---|---|---|---|
+| 496 | **police** | pı**liis** | /pəˈliːs/ |  |
+| 497 | **insurance** | in**şu**rıns | /ˌɪnˈʃʊrəns/ | Amerikan r Türkçede yok |
+| 498 | **appointment** | ı**poynt**mınt | /əˈpɔɪntmənt/ |  |
+| 499 | **store** | stor | /stɔːr/ | Amerikan r Türkçede yok |
+| 500 | **price** | prays | /praɪs/ | Amerikan r Türkçede yok |
+| 501 | **cash** | keş | /kæʃ/ | geniş e (æ) Türkçede yok |
+| 502 | **cheap** | çiip | /tʃiːp/ |  |
+| 503 | **expensive** | eks**pen**siv | /ɪkˈspensɪv/ |  |
+| 504 | **discount** | **dis**kaunt | /ˈdɪskaʊnt/ |  |
+| 505 | **size** | sayz | /saɪz/ |  |
+| 506 | **receipt** | ri**siit** | /rɪˈsiːt/ | Amerikan r Türkçede yok |
+| 507 | **sale** | seyl | /seɪl/ |  |
+| 508 | **free** | frii | /friː/ | Amerikan r Türkçede yok |
+| 509 | **tax** | teks | /tæks/ | geniş e (æ) Türkçede yok |
+| 510 | **tip** | tip | /tɪp/ |  |
+
+# Bonus bölümler (510 kelimenin dışında)
+
+Sıklık yönteminin dışında kalan, yolcu için gerekli 30 kelime (Mehmet'in seçimi, 11 Aralık 2026). Ana sayaca girmez; ayrı bölümlerde öğretilir.
 
 ## Sayılar
 
@@ -651,88 +732,3 @@ Sıklık yönteminin dışında kalan, yolcu için gerekli 30 kelime (Mehmet'in 
 | **October** | ak**tou**bır | /ɑːkˈtoʊbɚ/ | Amerikan r Türkçede yok |
 | **November** | nou**vem**bır | /noʊˈvembɚ/ | Amerikan r Türkçede yok |
 | **December** | di**sem**bır | /dɪˈsembɚ/ | Amerikan r Türkçede yok |
-
-## Yolculuk
-
-| Kelime | Okunuş | IPA | Not |
-|---|---|---|---|
-| **passport** | **pes**port | /ˈpæspɔːrt/ | geniş e (æ) Türkçede yok; Amerikan r Türkçede yok |
-| **visa** | **vii**zı | /ˈviːzə/ |  |
-| **ticket** | **ti**kit | /ˈtɪkɪt/ |  |
-| **airport** | **er**port | /ˈerpɔːrt/ | Amerikan r Türkçede yok |
-| **flight** | flayt | /flaɪt/ |  |
-| **gate** | geyt | /ɡeɪt/ |  |
-| **seat** | siit | /siːt/ |  |
-| **bag** | beg | /bæɡ/ | geniş e (æ) Türkçede yok |
-| **customs** | **kas**tımz | /ˈkʌstəmz/ |  |
-| **luggage** | **la**gic | /ˈlʌɡɪdʒ/ |  |
-| **taxi** | **tek**si | /ˈtæksi/ | geniş e (æ) Türkçede yok |
-| **bus** | bas | /bʌs/ |  |
-
-## Otel ve şehir
-
-| Kelime | Okunuş | IPA | Not |
-|---|---|---|---|
-| **hotel** | hou**tel** | /hoʊˈtel/ |  |
-| **reservation** | rezır**vey**şın | /ˌrezɚˈveɪʃən/ | Amerikan r Türkçede yok |
-| **key** | kii | /kiː/ |  |
-| **bathroom** | **be**trum | /ˈbæθrum/ | th (θ) Türkçede yok; geniş e (æ) Türkçede yok |
-| **elevator** | **e**liveydır | /ˈeləveɪt̬ɚ/ | Amerikan r Türkçede yok; Amerikan hızlı t |
-| **floor** | flor | /flɔːr/ | Amerikan r Türkçede yok |
-| **address** | ı**dres** | /əˈdres/ | Amerikan r Türkçede yok |
-| **street** | striit | /striːt/ | Amerikan r Türkçede yok |
-| **station** | **stey**şın | /ˈsteɪʃən/ |  |
-| **left** | left | /left/ |  |
-| **straight** | streyt | /streɪt/ | Amerikan r Türkçede yok |
-| **corner** | **kor**nır | /ˈkɔːrnɚ/ | Amerikan r Türkçede yok |
-
-## Yemek
-
-| Kelime | Okunuş | IPA | Not |
-|---|---|---|---|
-| **restaurant** | **res**trant | /ˈrestrɑːnt/ | Amerikan r Türkçede yok |
-| **menu** | **men**yu | /ˈmenju/ |  |
-| **table** | **tey**bıl | /ˈteɪbəl/ |  |
-| **breakfast** | **brek**fıst | /ˈbrekfəst/ | Amerikan r Türkçede yok |
-| **lunch** | lanç | /lʌntʃ/ |  |
-| **dinner** | **di**nır | /ˈdɪnɚ/ | Amerikan r Türkçede yok |
-| **food** | fuud | /fuːd/ |  |
-| **hungry** | **han**gri | /ˈhʌŋɡri/ | Amerikan r Türkçede yok |
-| **bread** | bred | /bred/ | Amerikan r Türkçede yok |
-| **chicken** | **çi**kin | /ˈtʃɪkən/ |  |
-| **meat** | miit | /miːt/ |  |
-| **pork** | pork | /pɔːrk/ | Amerikan r Türkçede yok |
-
-## Sağlık ve acil durum
-
-| Kelime | Okunuş | IPA | Not |
-|---|---|---|---|
-| **hospital** | **has**pidıl | /ˈhɑːspɪt̬əl/ | Amerikan hızlı t |
-| **pharmacy** | **far**mısi | /ˈfɑːrməsi/ | Amerikan r Türkçede yok |
-| **medicine** | **me**dısın | /ˈmedəsən/ |  |
-| **sick** | sik | /sɪk/ |  |
-| **pain** | peyn | /peɪn/ |  |
-| **fever** | **fii**vır | /ˈfiːvɚ/ | Amerikan r Türkçede yok |
-| **hurt** | hört | /hɝːt/ | Amerikan r Türkçede yok |
-| **emergency** | i**mör**cınsi | /ɪˈmɝːdʒənsi/ | Amerikan r Türkçede yok |
-| **ambulance** | **em**byulıns | /ˈæmbjələns/ | geniş e (æ) Türkçede yok |
-| **police** | pı**liis** | /pəˈliːs/ |  |
-| **insurance** | in**şu**rıns | /ˌɪnˈʃʊrəns/ | Amerikan r Türkçede yok |
-| **appointment** | ı**poynt**mınt | /əˈpɔɪntmənt/ |  |
-
-## Alışveriş ve para
-
-| Kelime | Okunuş | IPA | Not |
-|---|---|---|---|
-| **store** | stor | /stɔːr/ | Amerikan r Türkçede yok |
-| **price** | prays | /praɪs/ | Amerikan r Türkçede yok |
-| **cash** | keş | /kæʃ/ | geniş e (æ) Türkçede yok |
-| **cheap** | çiip | /tʃiːp/ |  |
-| **expensive** | eks**pen**siv | /ɪkˈspensɪv/ |  |
-| **discount** | **dis**kaunt | /ˈdɪskaʊnt/ |  |
-| **size** | sayz | /saɪz/ |  |
-| **receipt** | ri**siit** | /rɪˈsiːt/ | Amerikan r Türkçede yok |
-| **sale** | seyl | /seɪl/ |  |
-| **free** | frii | /friː/ | Amerikan r Türkçede yok |
-| **tax** | teks | /tæks/ | geniş e (æ) Türkçede yok |
-| **tip** | tip | /tɪp/ |  |

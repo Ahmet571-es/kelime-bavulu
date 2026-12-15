@@ -30,6 +30,7 @@ def run(width):
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
         c = b.new_context(viewport={'width': width, 'height': 780}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        c.add_init_script("try { localStorage.setItem('kelime-bavulu-v1-intro', '1'); } catch (e) {}")      # ilk açılış tanıtımı atlanır
         pg = c.new_page()
         pg.on('pageerror', lambda e: errs.append('%d px sayfa hatası: %s' % (width, e)))
         bad_audio = []
@@ -46,6 +47,11 @@ def run(width):
             cards, kinds = [], {}
             while pg.evaluate("KB.view") == 'run':
                 it = pg.evaluate("(() => { const it = KB.L.items[KB.L.k]; return {k: it.k, w: it.w ? it.w.w : ''}; })()")
+                if it['k'] == 'info':
+                    kinds['info'] = kinds.get('info', 0) + 1; over('%s ezber sınavı girişi' % tag)
+                    if 'bölümün' not in text(): E('%s: bonus bölümde ezber sınavı girişi "bu bölümün" demiyor' % tag)
+                    if snap: shot('ezber_giris_' + tag)
+                    pg.click('#nextb'); continue
                 if it['k'] == 'card':
                     cards.append(it['w']); over('%s kartı %s' % (tag, it['w']))
                     if snap and it['w'] in snap: shot('kart_' + it['w'])
@@ -102,10 +108,10 @@ def run(width):
             if R != want_r[s['n']]: E('%s: tur sayısı %s, beklenen %s' % (s['ad'], R, want_r[s['n']]))
             cards, kinds = solve(s['id'], snap=(s['ws'][0], s['ws'][-1]))
             if cards != s['ws']: E('%s: kartlar bonus.json sırasıyla gelmedi: %s' % (s['ad'], cards))
-            if kinds.get(1, 0) + kinds.get(6, 0) != s['n'] or kinds.get(3, 0) != s['n'] or kinds.get('m', 0) != R: E('%s: soru sayıları beklenenden farklı: %s' % (s['ad'], kinds))
+            if kinds.get(1, 0) + kinds.get(6, 0) != s['n'] or kinds.get(33, 0) != s['n'] or kinds.get(3, 0) + kinds.get(8, 0) != s['n'] or kinds.get('m', 0) != R or kinds.get('info', 0) != 1: E('%s: soru sayıları beklenenden farklı (telaffuz, yazarak hatırlama, ezber sınavı birer kez): %s' % (s['ad'], kinds))
             t = text(); over('%s bitiş ekranı' % s['ad']); shot('bitis_' + s['id'])
             if (s['ad'] + ' bitti!') not in t: E('%s: bitiş başlığı yok' % s['ad'])
-            if 'sıradaki seviyeye geç' in t: E('%s: bitiş ekranında "sıradaki seviyeye geç" yazıyor' % s['ad'])
+            if 'ıradaki seviyeye geç' in t: E('%s: bitiş ekranında "sıradaki seviyeye geç" yazıyor' % s['ad'])
             if pg.locator('button[data-act=go][data-b="1"]').count() != 1: E('%s: "Bonus bölümlere dön" düğmesi yok' % s['ad'])
             pg.click('button[data-act=go][data-b="1"]'); pg.wait_for_selector('#bonus')
             row = pg.evaluate("(k => { const b = document.querySelector('#bonus button[data-act=lvt][data-k=\"' + k + '\"]'); return b ? b.closest('.exr').innerText : ''; })", 'b:' + s['id'])
@@ -117,7 +123,7 @@ def run(width):
         if c0 != {'intro': 0, 'mem': 0, 'lv': 0, 'cur': '1', 'bi': NB}: E('bonus kelimeler ana sayaçlara karıştı ya da eksik tanıtıldı: %s' % c0)
         t = text(); over('ana ekran, bonus bitmiş'); shot('ana_ekran_bonus_bitti')
         if 'biten %d / %d' % (NS, NS) not in t: E('ana ekran satırında "biten %d / %d" yok' % (NS, NS))
-        if 'Biten seviye: 0 / 30' not in t.replace('\n', ' '): E('ana ekranda seviye sayısı değişmiş')
+        if 'Biten seviye: 0 / 34' not in t.replace('\n', ' '): E('ana ekranda seviye sayısı değişmiş')
         # 4. boşluk soruları: yalnız bonus kelimeler bilinirken
         allb = [w for s in secs for w in s['ws']]
         weak = pg.evaluate("""(ws) => { const out = []; ws.forEach(w => { const x = KB.M.BY[w]; x.k.filter(k => k.bl).forEach(k => {

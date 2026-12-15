@@ -183,6 +183,20 @@ b{font-weight:700}
 @media (max-width:370px){#app{padding:10px 10px 36px}.counter .big b{font-size:38px}.card .cw{font-size:38px}.show b{font-size:32px}.tile{width:42px;height:48px}.opt{font-size:16px}}
 /* seviye düzeni (12 Aralık 2026) */
 .goalnote{text-align:center;font-size:14px;color:var(--soft);margin:4px 0 8px}
+.menuh{font-size:13px;font-weight:700;color:var(--soft);margin:18px 4px 6px;text-transform:uppercase;letter-spacing:.4px}
+.menu{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 0 12px;overflow:hidden}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;text-align:left;border-top:1px solid var(--line);min-height:52px}
+.menu button:first-child{border-top:0}
+.menu button>span{font-size:21px;flex:none;width:28px;text-align:center}
+.menu button>div{display:flex;flex-direction:column;min-width:0;flex:1}
+.menu b{font-size:15.5px;color:var(--navy)}
+.menu small{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.menu em{background:var(--bad);color:#fff;font-style:normal;font-size:12px;border-radius:10px;padding:1px 8px;flex:none}
+.menu i{color:var(--soft);font-style:normal;font-size:20px;flex:none}
+.menu button:active{background:#f3ece0}
+.main.revbtn{background:var(--navy);border:0;color:#fff;border-radius:18px;padding:18px 14px;margin:14px 0 6px;box-shadow:0 4px 0 #142844}
+.main.revbtn small{color:#fff;opacity:.95;font-size:15px}
+.main.revbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #142844}
 .revbtn{display:flex;flex-direction:column;align-items:center;width:100%;background:var(--card);border:2px solid var(--navy);color:var(--navy);border-radius:16px;padding:12px 14px;margin:8px 0 4px;font:inherit}
 .revbtn b{font-size:18px}.revbtn small{font-size:13.5px;color:var(--soft);margin-top:2px;text-align:center}
 .revbtn:active{transform:translateY(1px)}
@@ -224,3 +238,11 @@ b{font-weight:700}
 .rl select{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
 .remc{border:2px solid var(--blue)}
 .remc .two{margin-top:8px}
+.introtop{display:flex;justify-content:flex-end;min-height:36px}
+.intro{padding:28px 18px 20px;margin-top:6px}
+.intro .big{font-size:64px}
+.intro h2{margin:10px 0 8px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.finintro{padding:22px 16px}

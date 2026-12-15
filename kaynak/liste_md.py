@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""veri/liste.json + veri/okunus.json -> LISTE.md (30 gün, her kelimenin okunuşu, IPA'sı, uyarıları).
+"""veri/liste.json + veri/okunus.json -> LISTE.md (34 seviye, her kelimenin okunuşu, IPA'sı, uyarıları).
 Kullanım: python3 kaynak/liste_md.py"""
 import json, os
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -12,8 +12,10 @@ def notlar(r):
     if any('PHON' in x for x in r['isaret']): n.append('⚙ kayıtta okunuş düzeltilecek')
     return '; '.join(n)
 
-out = ['# Kelime Bavulu — 450 kelime, 30 gün', '',
-       'Sıklık sırasıyla. **Okunuş yaklaşıktır** (Türkçe harflerle; vurgulu hece kalın). IPA: Amerikan, Cambridge yazımı.',
+out = ['# Kelime Bavulu — %d kelime, %d seviye' % (len(L), max(x['gun'] for x in L)), '',
+       'Gün 1–30 (450 kelime) sıklık sırasıyladır. Gün 31–34 (60 kelime) sıklık listesinden değil, günlük hayattan seçildi '
+       '(yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para; 15 Aralık 2026). Uygulamada "Gün" yerine "Seviye" denir.',
+       '**Okunuş yaklaşıktır** (Türkçe harflerle; vurgulu hece kalın). IPA: Amerikan, Cambridge yazımı.',
        'Türkçe anlamlar ve kalıplar içerik aşamalarında eklenecek. Nasıl seçildiği: [KAYNAK.md](KAYNAK.md). '
        'Bu dosya `kaynak/liste_md.py` ile üretilir; elle düzenlenmez.', '']
 for g in range(1, max(x['gun'] for x in L) + 1):
@@ -23,9 +25,9 @@ for g in range(1, max(x['gun'] for x in L) + 1):
         out.append('| %d | **%s** | %s | %s | %s |' % (x['sira'], x.get('yazim', x['kelime']), r.get('tr_md', ''), r.get('ipa', ''), notlar(r)))
     out.append('')
 B = json.load(open(os.path.join(KOK, 'veri', 'bonus.json'), encoding='utf-8'))
-out += ['# Bonus bölümler (450\'nin dışında)', '',
+out += ['# Bonus bölümler (%d kelimenin dışında)' % len(L), '',
         'Sıklık yönteminin dışında kalan, yolcu için gerekli 30 kelime (Mehmet\'in seçimi, 11 Aralık 2026). '
-        '450 sayacına girmez; ayrı bölümlerde öğretilir.', '']
+        'Ana sayaca girmez; ayrı bölümlerde öğretilir.', '']
 for kod in dict.fromkeys(b['bolum'] for b in B):
     bb = [b for b in B if b['bolum'] == kod]
     out += ['## %s' % bb[0]['bolum_adi'], '', '| Kelime | Okunuş | IPA | Not |', '|---|---|---|---|']

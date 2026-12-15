@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 ERKEK = 'am_michael'      # erkek ses (Aşama 2'de konuşma tanıma denemesiyle seçildi; PLAN.md bölüm 5)
 SITE = 'https://ahmet571-es.github.io/kelime-bavulu/'
 TITLE = 'Kelime Bavulu'
-DESC = 'Konuşmada en çok kullanılan 450 İngilizce kelime — sesli, Türkçe okunuşlu, aralıklı tekrarla. Ücretsiz, internetsiz de çalışır.'
+DESC = 'Konuşmada en çok lazım olan 510 İngilizce kelime — sesli, Türkçe okunuşlu, ezberletene kadar tekrarla. Ücretsiz, internetsiz de çalışır.'
 SEARCH = ('Kelime Bavulu, İngilizce konuşmada en sık kullanılan kelimeleri sesli kartlar ve kısa sorularla ezberleten bir telefon uygulaması. '
           'Her gün yeni kelimeler ve aralıklı tekrar; Türkçe harflerle okunuş, dinleme, boşluk doldurma ve harflerden dizme soruları. '
           'Turuncu bavul simgeli, sayaçlı ve puanlı bir kelime kartı (flashcard) uygulaması.')
@@ -103,9 +103,17 @@ def main():
         for f in BK[w].get('bic', '').split():
             if f in BF: die('bonus biçimi iki kelimede: ' + f)
             BF[f] = w
+    OWN = {w: set([w.lower()] + [f.lower() for f in c.get('bic', '').split()]) for w, c in K.items()}
+    YAZ = {x['yazim'].lower(): x['yazim'] for x in LISTE}
     def lemma(tok, w):      # seçeneğin / boşluğun ait olduğu kelime; bonus kartında önce bonus biçimleri
-        # (cümle başındaki büyük harfli seçenek — "Dinner is ready!" → Lunch — küçük harfli bonus biçimiyle de eşleşir; May önce harfi harfine aranır)
-        return (BF.get(tok) or BF.get(tok[:1].lower() + tok[1:]) or forms.get(tok.lower())) if w in BK else forms.get(tok.lower())
+        # (cümle başındaki büyük harfli seçenek küçük harfli bonus biçimiyle de eşleşir; May önce harfi harfine aranır)
+        if w in BK: return BF.get(tok) or BF.get(tok[:1].lower() + tok[1:]) or forms.get(tok.lower())
+        # ana kart: kelimenin kendi biçimi önce o karta sayılır (left hem ayrı bir kart — sol — hem leave'in geçmişi; 15 Aralık 2026)
+        if tok.lower() in OWN[w]: return w
+        # Seviye 31+ kartlarında seçenek önce kelimenin kendisi olarak aranır (corner kartındaki "left" seçeneği sol demektir, leave'in
+        # geçmişi değil); Gün 1–30 kartlarının araması değişmedi (o kartların verisi aynı kalsın).
+        if BYW[w]['gun'] >= 31 and tok.lower() in YAZ: return YAZ[tok.lower()]
+        return forms.get(tok.lower())
     trs = {}
     for w in order + border:
         c = ALLK[w]

@@ -16,7 +16,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 errs = []; notes = []
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
-    c = b.new_context(viewport={'width': 390, 'height': 780})
+    c = b.new_context(viewport={'width': 390, 'height': 780}); c.add_init_script("try { localStorage.setItem('kelime-bavulu-v1-intro', '1'); } catch (e) {}")
     pg = c.new_page()
     pg.on('pageerror', lambda e: errs.append('sayfa hatası: %s' % e))
     pg.on('response', lambda r: errs.append('bulunamadı: %s (%d)' % (r.url, r.status)) if r.status >= 400 else None)

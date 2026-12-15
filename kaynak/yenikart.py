@@ -30,6 +30,7 @@ def run(width):
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
         c = b.new_context(viewport={'width': width, 'height': 780}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        c.add_init_script("try { localStorage.setItem('kelime-bavulu-v1-intro', '1'); } catch (e) {}")      # ilk açılış tanıtımı atlanır
         pg = c.new_page()
         pg.on('pageerror', lambda e: errs.append('%d px sayfa hatası: %s' % (width, e)))
         bad_audio = []
@@ -55,6 +56,7 @@ def run(width):
             else: pg.click('button[data-act=lv]')
             while pg.evaluate("KB.view") == 'run':
                 it = pg.evaluate("(() => { const it = KB.L.items[KB.L.k]; return {k: it.k, w: it.w ? it.w.w : ''}; })()")
+                if it['k'] == 'info': over('ezber sınavı girişi'); pg.click('#nextb'); continue
                 if it['k'] == 'card':
                     cards.append(it['w']); over('ders kartı ' + it['w'])
                     if len(cards) <= 2: shot('derskarti_' + it['w'])
@@ -67,16 +69,26 @@ def run(width):
                     pg.wait_for_selector('.fb'); over('eşleştirme sonucu'); nq[7] += 1
                     if not pg.evaluate("KB.A.ok"): errs.append('%d px: doğru eşleştirme yanlış sayıldı: %s' % (width, q['L']))
                     pg.click('#nextb'); continue
-                q = pg.evaluate("(() => { const q = KB.Q; return {t: q.t, ans: q.ans, w: q.w.w}; })()")
+                q = pg.evaluate("(() => { const q = KB.Q; return {t: q.t, ans: q.ans, w: q.w.w, tiles: q.tiles || null, target: q.target || ''}; })()")
                 over('soru t=%d %s' % (q['t'], q['w'])); nq[q['t']] = nq.get(q['t'], 0) + 1
                 if q['t'] == 6 and nq[6] == 1: shot('okunus_' + q['w'])
-                pg.click('.opts .opt[data-i="%d"]' % q['ans']); pg.wait_for_selector('.fb')
+                if q['tiles']:      # turun sonundaki yazarak hatırlama: harflerden dizilir
+                    used = set()
+                    for ch in q['target']:
+                        i = next(i for i, t in enumerate(q['tiles']) if t == ch and i not in used); used.add(i)
+                        pg.click('.tiles .tile[data-i="%d"]' % i)
+                    over('harf dizme ' + q['w'])
+                    if nq[33] == 1 or q['w'] in PICK: shot('diz_' + q['w'])
+                    pg.click('[data-act=chk]')
+                else: pg.click('.opts .opt[data-i="%d"]' % q['ans'])
+                pg.wait_for_selector('.fb')
                 if not pg.evaluate("KB.A.ok"): errs.append('%d px: doğru cevap yanlış sayıldı: %s' % (width, q['w']))
                 over('geri bildirim ' + q['w']); pg.click('#nextb')
             over('seviye sonu')
             if pg.locator('button[data-act=lv]').count() == 0: break
         if cards != new or nq[7] != len(new) // 3: errs.append('%d px: yeni seviyelerde kartlar / eşleştirmeler eksik ya da sırasız: %d kart, %d eşleştirme' % (width, len(cards), nq[7]))
         if nq[1] + nq[6] != len(new) or not nq[6]: errs.append('%d px: her yeni kelimeye bir telaffuz sorusu çıkmadı: %s' % (width, nq))
+        if nq.get(33, 0) != len(new) or nq.get(3, 0) + nq.get(8, 0) != len(new): errs.append('%d px: her yeni kelimeye bir yazarak hatırlama ve bir ezber sınavı sorusu çıkmadı: %s' % (width, nq))
         pg.goto(URL); pg.wait_for_selector('.counter')
         # 2. Seviyeler ekranında her yeni kelimenin kartı
         for w in new:

@@ -48,14 +48,14 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
     errs = []
     def ctxpage(w=390):
-        c = b.new_context(viewport={'width': w, 'height': 800}); pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); return c, pg
+        c = b.new_context(viewport={'width': w, 'height': 800}); c.add_init_script("try { localStorage.setItem('kelime-bavulu-v1-intro', '1'); } catch (e) {}"); pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); return c, pg
     def load(pg): pg.goto(URL, wait_until='domcontentloaded'); pg.wait_for_selector('.counter'); time.sleep(.8)
-    print('1) İlk açılış: üstte "Sesleri telefona indir" paneli')
+    print('1) İlk açılış: menünün altında "Sesleri telefona indir" paneli')
     c1, pg = ctxpage(); load(pg); time.sleep(2.5); load(pg)
     t = text(pg); n = pg.evaluate("KB.ANUMS.length")
     check('service worker kuruldu ve sayfayı yönetiyor', pg.evaluate("!!navigator.serviceWorker.controller"), '')
     check('panel görünüyor, boyut yazıyor', 'Sesleri telefona indir' in t and 'MB' in t, re.findall(r'İndirilecek[^.]*\.', t))
-    check('panel ana düğmenin üstünde (en üstte)', t.index('İnternetsiz kullanım') < t.index('Seviye 1'), '')
+    check('panel ana düğmenin ve menünün altında (15 Aralık 2026: tek büyük düğme önde)', t.index('İnternetsiz kullanım') > t.index('Araçlar') > t.index('Seviye 1'), '')
     print('2) Hepsini indir')
     pg.click('[data-act="dl"]'); time.sleep(.6)
     sec = wait_dl(pg); have = pg.evaluate("KB.dl.have"); k = ses_count(pg)
@@ -91,14 +91,14 @@ with sync_playwright() as p:
     check('kaldığı yerden tamamlandı, yalnız eksikler indi', pg2.evaluate("KB.dl.have") == n and STATE['n'] <= n - h1 + 5, 'ikinci turda %d istek (eksik %d)' % (STATE['n'], n - h1))
     print('5) Sesleri sil')
     pg2.click('[data-act="dldel"]'); time.sleep(.3); pg2.click('[data-act="dldel2"]'); time.sleep(1)
-    check('silindi, panel yeniden üstte', ses_count(pg2) == 0 and 'Sesleri telefona indir' in text(pg2), ses_count(pg2))
+    check('silindi, panel yeniden "indir" diyor', ses_count(pg2) == 0 and 'Sesleri telefona indir' in text(pg2), ses_count(pg2))
     c2.close()
     print('6) İlerleme yedeği')
     c3, a = ctxpage(); load(a)
     a.evaluate("""() => { const M = KB.M; ['1', '2'].forEach((key, n) => { const L = M.levelLesson(key, 'ders'); let k = 0;
         while (L.k < L.items.length && !(n === 1 && k++ > 12)) { const it = L.items[L.k];
-          if (it.k === 'card') M.introduce(it.w); else if (it.k === 'm') M.answerMatch(L, it, new Set(Math.random() < .3 ? [it.ws[0].w] : []));
-          else M.answer(L, it, M.question(it), Math.random() < .8);
+          if (it.k === 'card') M.introduce(it.w); else if (it.k === 'info') {} else if (it.k === 'm') M.answerMatch(L, it, new Set(n === 0 && Math.random() < .3 ? [it.ws[0].w] : []));
+          else M.answer(L, it, M.question(it), n === 1 || Math.random() < .8);
           M.next(L); }
         if (n === 0) M.levelFinish(L); }); localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""")
     load(a)
@@ -114,7 +114,7 @@ with sync_playwright() as p:
     check('eksik yapıştırılan kodda uyarı', 'Kod okunamadı' in text(bpg), '')
     bpg.fill('#bkt', 'Tamam işte yedeğim:\n' + msg); bpg.click('[data-act="bkload"]'); time.sleep(1.2)
     got = bpg.evaluate("JSON.parse(JSON.stringify({w: KB.S.w, xp: KB.S.xp, gd: KB.S.gd, lv: KB.S.lv}))")
-    check('başka telefonda geri yüklendi: kelimeler, kutular, puan, hedef günleri, seviyeler aynı', got == ref and ref['lv'].get('1', {}).get('r') == 5 and ref['lv'].get('2', {}).get('r', 0) >= 1, {k: got[k] == ref[k] for k in ref})
+    check('başka telefonda geri yüklendi: kelimeler, kutular, puan, hedef günleri, seviyeler aynı', got == ref and ref['lv'].get('1', {}).get('r') == 6 and isinstance(ref['lv']['1'].get('d'), int) and ref['lv'].get('2', {}).get('r', 0) == 1, {k: got[k] == ref[k] for k in ref})
     load(bpg); check('sayfa yenilenince de duruyor', bpg.evaluate("Object.keys(KB.S.w).length") == len(ref['w']) and bpg.evaluate("KB.S.xp") == ref['xp'], '')
     bpg.click('button[data-v=tools]'); bpg.click('[data-act="bkput"]'); time.sleep(.3); bpg.fill('#bkt', msg); bpg.click('[data-act="bkload"]'); time.sleep(.8)
     check('aynı yedek ikinci kez: "zaten var" deniyor', 'zaten bu telefonda var' in text(bpg), '')

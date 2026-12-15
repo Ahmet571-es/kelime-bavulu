@@ -9,6 +9,9 @@ kelime kartı, Yanlışlarım, Sınavlar, sınav, sonuç, Araçlar, Nasıl çal�
 14 Aralık 2026: karışık tekrar (tekrar yokken ana ekrandan), yalnız günlük tekrarla günlük hedef, Seviyeler ekranında turların ayrı
 görünmesi, biten turu "Yeniden" ile tek başına yapma, bitmiş seviyede "Baştan yap"ı yarıda bırakma, yarıda duran seviyede "Baştan başla",
 ✕ ile çıkınca Seviyeler ekranına (kaldığı yere) dönme.
+15 Aralık 2026 (ezber odaklı düzen): ana ekranda tek büyük düğme + menü; turun sonunda yazarak hatırlama; seviye sonunda ezber sınavı
+(giriş ekranı, "Ezber sınavı" etiketi); yanlışlar iki kez doğru yapılana kadar geri gelir (dersler uzar); zamanı gelen tekrar varken ana
+düğme yalnız günlük tekrardır. İlk açılış tanıtımı burada atlanır (ezbertest.py dener).
 Kullanım: python3 kaynak/uitest.py [--shots]   (önce python3 kaynak/build.py)"""
 import sys, os, re, json, time, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -63,8 +66,12 @@ def solve_lesson(pg, tag, wrong_every=0, stop=0):
     while pg.evaluate("KB.view") == 'run':
         steps += 1
         if stop and steps > stop: return qn
-        it = pg.evaluate("(() => { const L = KB.L, it = L.items[L.k]; return {k: it.k, w: it.w ? it.w.w : it.ws.map(x => x.w).join('/'), ph: it.ph || '', hat: !!it.hat}; })()")
+        it = pg.evaluate("(() => { const L = KB.L, it = L.items[L.k]; return {k: it.k, w: it.w ? it.w.w : it.ws ? it.ws.map(x => x.w).join('/') : '', ph: it.ph || '', hat: !!it.hat, fin: !!it.fin}; })()")
         over(pg, '%s %s %s' % (tag, it['k'], it['w']))
+        if it['k'] == 'info':      # ezber sınavının giriş ekranı
+            if 'ezber_giris' not in seen_types: seen_types['ezber_giris'] = tag; shot(pg, 'ezber_sinavi_giris')
+            if 'Son adım: ezber sınavı' not in text(pg) or 'Sınava başla' not in text(pg): errs.append('%s: ezber sınavı giriş ekranı beklenmedik: %s' % (tag, text(pg)[:200]))
+            pg.click('#nextb'); continue
         if it['k'] == 'card':
             if 'card' not in seen_types: seen_types['card'] = tag; shot(pg, 'kart')
             pg.click('button[data-act=next]'); continue
@@ -74,9 +81,13 @@ def solve_lesson(pg, tag, wrong_every=0, stop=0):
         qn += 1
         bad = wrong_every and qn % wrong_every == 0
         if q['t'] not in seen_types: seen_types[q['t']] = tag; shot(pg, 'soru%d' % q['t'])
-        if it.get('hat') and 'hatirla' not in seen_types:
+        if it.get('hat') and len(it['w']) > 1 and 'hatirla' not in seen_types:      # tek harfli kelimede (I, a) harf dizme kurulamaz; seçenekli sorulur
             seen_types['hatirla'] = tag; shot(pg, 'hatirla')
             if 'Hatırla' not in text(pg): errs.append('hatırlama sorusunda "Hatırla" etiketi yok')
+            if q['t'] != 33 or not pg.locator('.tiles .tile').count(): errs.append('turun sonundaki hatırlama harflerden dizme değil (%s, tür %s)' % (it['w'], q['t']))
+        if it.get('fin') and 'ezber' not in seen_types:
+            seen_types['ezber'] = tag; shot(pg, 'ezber_sinavi_soru')
+            if 'Ezber sınavı' not in text(pg): errs.append('ezber sınavı sorusunda "Ezber sınavı" etiketi yok: ' + text(pg)[:120])
         if q['t'] == 8 and pg.locator('.show').count(): errs.append('%s: "duy, Türkçesini seç" sorusunda kelimenin yazısı görünüyor' % tag)
         if q['t'] == 33:
             if bad: pg.click('.tiles .tile[data-i="0"]')
@@ -104,7 +115,7 @@ def run(width):
     with sync_playwright() as p:
         b = p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
         c = b.new_context(viewport={'width': width, 'height': 780}, device_scale_factor=2, is_mobile=True, has_touch=True)
-        c.add_init_script(CLOCK)
+        c.add_init_script(CLOCK); c.add_init_script("try { localStorage.setItem('kelime-bavulu-v1-intro', '1'); } catch (e) {}")
         pg = c.new_page()
         pg.on('pageerror', lambda e: errs.append('sayfa hatası: %s | %s' % (e, (e.stack or '').split(chr(10))[1:3])))
         pg.on('console', lambda m: errs.append('konsol: %s' % m.text) if m.type == 'error' else None)
@@ -113,13 +124,17 @@ def run(width):
         pg.goto(URL); pg.wait_for_selector('.counter'); pg.evaluate("localStorage.clear()"); set_day(pg, 0)
         t = text(pg)
         if 'Seviye 1' not in t or '15 yeni kelime' not in t or 'Günlük tekrar' in t: errs.append('ilk açılış: "Seviye 1 · 15 yeni kelime" yok ya da boş günlük tekrar var: ' + t[:240])
+        if pg.locator('button.main').count() != 1 or 'Başla' not in pg.inner_text('button.main') or '510 İngilizce kelime' not in t: errs.append('ilk açılış: tek büyük "Başla" düğmesi / 510 kelime yazısı yok: ' + t[:240])
+        if pg.locator('.menu button').count() < 5 or pg.locator('.menu button[data-act=start]').count(): errs.append('ilk açılış: menü satırları beklenmedik (%d satır)' % pg.locator('.menu button').count())
         over(pg, 'ana ekran'); shot(pg, 'ana_ekran')
         stats = {}
         # 1. gün: Seviye 1 → seviye tekrarı → Seviye 2 (yarıda bırak, devam et)
         pg.click('button.main[data-act=lv]')
         n = solve_lesson(pg, 'seviye 1', 4)
         t = text(pg); over(pg, 'seviye sonu'); shot(pg, 'seviye_sonu')
-        if 'Seviye 1 bitti' not in t or '15 kelimeyi tekrar et' not in t or 'Seviye 2' not in t: errs.append('seviye sonu ekranı beklenmedik: ' + t[:300])
+        if 'Seviye 1 bitti' not in t or '15 kelimeyi bir kez daha tekrar et' not in t or 'Sıradaki seviyeye geç (Seviye 2)' not in t or 'Ezber sınavında 15 kelimenin hepsini doğru yaptın' not in t: errs.append('seviye sonu ekranı beklenmedik: ' + t[:300])
+        if pg.evaluate("(() => { const a = document.querySelector('button[data-act=lv]'), b = document.querySelector('button[data-act=lvt]'); return a.classList.contains('primary') && a.getBoundingClientRect().top < b.getBoundingClientRect().top; })()") is not True: errs.append('seviye sonunda "Sıradaki seviyeye geç" asıl (üstteki) düğme değil')
+        if pg.evaluate("KB.S.lv['1'].r === 6 && KB.S.lv['1'].d === KB.M.today() && Object.values(KB.L.need).every(v => v === 0)") is not True: errs.append('seviye 1 kaydı / iki doğru sayaçları beklenmedik: ' + pg.evaluate("JSON.stringify([KB.S.lv['1'], KB.L.need])"))
         pg.click('button[data-act=lvt]')
         n2 = solve_lesson(pg, 'seviye 1 tekrarı', 5)
         t = text(pg); over(pg, 'seviye tekrarı sonu'); shot(pg, 'seviye_tekrari_sonu')
@@ -128,7 +143,7 @@ def run(width):
         solve_lesson(pg, 'seviye 2 (yarım)', 0, stop=11)
         pg.click('button.x[data-act=quit]'); t = text(pg); over(pg, 'yarıda bırakılmış seviye'); shot(pg, 'ana_ekran_yarim')
         r = pg.evaluate("KB.S.lv['2'] ? KB.S.lv['2'].r : 0")
-        if r < 1 or ('Tur %d / 5' % (r + 1)) not in t or 'Kaldığın yerden devam' not in t: errs.append('yarıda bırakınca ana ekranda "Kaldığın yerden devam · Tur %d / 5" yok: %s' % (r + 1, t[:300]))
+        if r < 1 or ('Seviye 2 · Tur %d / 5' % (r + 1)) not in t or 'Devam et' not in pg.inner_text('button.main') or pg.locator('button.main').count() != 1: errs.append('yarıda bırakınca ana ekranda "Devam et · Seviye 2 · Tur %d / 5" yok: %s' % (r + 1, t[:300]))
         pg.click('button.main[data-act=lv]')
         if pg.evaluate("KB.L.items[0].r") != r: errs.append('seviye 2 kaldığı turdan başlamadı')
         solve_lesson(pg, 'seviye 2 (devam)', 6)
@@ -137,7 +152,7 @@ def run(width):
         if 'Bugünün hedefi tamam' not in text(pg): errs.append('1. gün: ana ekranda "Bugünün hedefi tamam" yok')
         # karışık tekrar: bugün sorulacak tekrar yokken ana ekranda çıkar
         over(pg, 'ana ekran (karışık tekrar düğmesi)'); shot(pg, 'ana_ekran_karisik')
-        if pg.locator('button[data-act=start][data-k=serbest]').count() != 1 or 'Karışık tekrar yap (20 kelime)' not in text(pg): errs.append('1. gün: "Karışık tekrar yap (20 kelime)" düğmesi yok: ' + text(pg)[:400])
+        if pg.locator('.menu button[data-act=start][data-k=serbest]').count() != 1 or 'Karışık tekrar' not in text(pg) or '20 kelime' not in pg.inner_text('.menu button[data-k=serbest]'): errs.append('1. gün: menüde "Karışık tekrar · 20 kelime" yok: ' + text(pg)[:400])
         else:
             due0 = pg.evaluate("JSON.stringify(Object.keys(KB.S.w).map(k => [k, KB.S.w[k].due]))")
             pg.click('button[data-act=start][data-k=serbest]')
@@ -151,10 +166,16 @@ def run(width):
         for day, wr in [(1, 7), (3, 0), (7, 6), (14, 0)]:
             set_day(pg, day)
             t = text(pg)
-            m = re.search(r'Günlük tekrar\s*\n?\s*(\d+) kelime', t)
+            m = re.search(r'Günlük tekrar · (\d+) kelime', t)
             if not m: errs.append('gün %d: "Günlük tekrar" düğmesi yok: %s' % (day + 1, t[:200])); continue
             stats[day + 1] = '%s tekrar' % m.group(1)
             if day == 1: shot(pg, 'ana_ekran_tekrar')
+            if pg.locator('button.main').count() != 1 or pg.locator('button.main.revbtn').count() != 1 or pg.locator('.menu button[data-k=serbest]').count(): errs.append('gün %d: tekrar varken ana ekranda tek büyük düğme günlük tekrar olmalı' % (day + 1))
+            if day == 1:      # önce tekrar, sonra yeni: Seviyeler'den sıradaki seviyeye basınca günlük tekrar açılır
+                cur = pg.evaluate("KB.M.current().key")
+                pg.click('button[data-v=words]'); pg.click('#lv%s .lva button[data-act=lv]' % cur)
+                if pg.evaluate("KB.L && KB.L.kind") != 'gun' or 'Önce günlük tekrar' not in pg.evaluate("document.getElementById('toast').textContent"): errs.append('tekrar beklerken seviyeye basınca günlük tekrar açılmadı: ' + pg.evaluate("document.getElementById('toast').textContent"))
+                shot(pg, 'once_tekrar', False); pg.click('button.x[data-act=quit]'); pg.click('.bk .x'); pg.wait_for_selector('.counter')
             pg.click('button.revbtn[data-act=start]')
             n = solve_lesson(pg, 'gün %d tekrar' % (day + 1), wr)
             if 'Günlük tekrar bitti' not in text(pg): errs.append('gün %d: günlük tekrar sonu ekranı yok' % (day + 1))
@@ -186,7 +207,7 @@ def run(width):
         lv0 = pg.evaluate("JSON.stringify(KB.S.lv)")
         pg.locator('#lv1 .rb[data-r="1"]').scroll_into_view_if_needed(); y0 = pg.evaluate("window.scrollY")
         pg.click('#lv1 .rb[data-r="1"]')
-        if pg.evaluate("KB.L.items.length") != 10 or pg.evaluate("KB.L.items.every(it => it.r === 1) && KB.L.items.slice(7).every(it => it.hat && it.t === 3)") is not True: errs.append('tur tekrarı 3 kart + 3 soru + eşleştirme + 3 hatırlama değil')
+        if pg.evaluate("KB.L.items.length") != 10 or pg.evaluate("KB.L.items.every(it => it.r === 1 && !it.fin) && KB.L.items.slice(7).every(it => it.hat && it.t === 33)") is not True: errs.append('tur tekrarı 3 kart + 3 soru + eşleştirme + 3 yazarak hatırlama değil')
         if 'yeniden' not in text(pg) or 'Tur 2/5' not in text(pg): errs.append('tur tekrarında kart etiketi "Kelime 1/3 · Tur 2/5 · yeniden" değil: ' + text(pg)[:80])
         solve_lesson(pg, 'Seviye 1 Tur 2 yeniden', 3)
         t = text(pg); over(pg, 'tur tekrarı sonu'); shot(pg, 'tur_tekrari_sonu')
@@ -212,11 +233,12 @@ def run(width):
         pg.click('#lv1 .lva button[data-act=lvt]'); solve_lesson(pg, 'Seviyeler → Seviye 1 tekrarı')
         if 'Seviyeler' not in text(pg): errs.append('seviye tekrarı sonunda "Seviyeler" düğmesi yok')
         pg.click('button[data-act=go][data-v=home]')
-        if 'Kaldığın yerden devam · Tur 2 / 5' not in text(pg): errs.append('ana ekranda yarım seviye "Tur 2 / 5" görünmüyor')
+        if '· Tur 2 / 5' not in pg.inner_text('button.main') or 'Devam et' not in pg.inner_text('button.main'): errs.append('ana ekranda yarım seviye "Devam et · Tur 2 / 5" görünmüyor: ' + pg.inner_text('button.main'))
         # yalnız günlük tekrar → günlük hedef (seviye yapmadan)
         set_day(pg, 16); t = text(pg); over(pg, 'ana ekran (tekrar önde)'); shot(pg, 'ana_ekran_tekrar_onde')
-        if 'Bugünün hedefi: günlük tekrar ya da 1 seviye' not in t or 'Önce bunu yap' not in t: errs.append('16. gün: hedef notu / "Önce bunu yap" yok: ' + t[:400])
-        if pg.evaluate("(() => { const a = document.querySelector('.revbtn'), b = document.querySelector('button.main'); return a && b && a.getBoundingClientRect().top < b.getBoundingClientRect().top; })()") is not True: errs.append('günlük tekrar düğmesi seviye düğmesinin üstünde değil')
+        if 'Önce tekrar: eski kelimeler unutulmadan sorulur' not in t or 'Bitince Seviye' not in t: errs.append('16. gün: "Önce tekrar … Bitince Seviye … açılır" notu yok: ' + t[:400])
+        if pg.locator('button.main').count() != 1 or pg.locator('button.main.revbtn').count() != 1 or pg.locator('button.main[data-act=lv]').count(): errs.append('16. gün: tek büyük düğme günlük tekrar olmalı, seviye düğmesi olmamalı')
+        if pg.evaluate("(() => { const a = document.querySelector('button.main'), m = document.querySelector('.menu'); return a && m && a.getBoundingClientRect().top < m.getBoundingClientRect().top && a.getBoundingClientRect().bottom < 700; })()") is not True: errs.append('büyük düğme menünün üstünde / ilk ekranda değil')
         pg.click('button.revbtn[data-act=start]'); solve_lesson(pg, 'gün 17 tekrar', 9)
         if 'Bugünün hedefi tamam' not in text(pg): errs.append('günlük tekrar bitince "Bugünün hedefi tamam" yazmadı: ' + text(pg)[:300])
         pg.click('button[data-act=go][data-v=home]')
@@ -280,7 +302,7 @@ if __name__ == '__main__':
         st, code = run(w)
         print('%d px: günler %s · yedek kodu %d karakter' % (w, st, len(code)))
     print('görülen soru türleri:', sorted(str(k) for k in seen_types))
-    need = {'card', 1, 2, 3, 33, 4, 5, 6, 7, 8, 'hatirla', 'esles_yanlis'}
+    need = {'card', 1, 2, 3, 33, 4, 5, 6, 7, 8, 'hatirla', 'esles_yanlis', 'ezber_giris', 'ezber'}
     miss = [x for x in need if x not in seen_types]
     if miss: errs.append('çıkmayan soru türü: %s' % miss)
     print('süre %ds' % (time.time() - t0))
