@@ -254,4 +254,14 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   past.", yayınlanmamış 1628 numarası yeni kalıba verildi; takılan 0, fonem uyuşmayan 0; tıslama şüphelisi 0). record: isim (REkırd) ve
   fiil (riKORD) okunuşu birer kalıpta; ses motoru ikisini de doğru okuyor (fonem dökümü). İkinci okumada 1 düzeltme. Bütün denemeler
   geçti (motortest 325.380 denetim 0 hata, uitest, gecistest, offtest, yenikart 391–420, claudetest; tur çakışması []). gh-pages güncellendi.
+- 15 Aralık 2026 — **Gün 29–30 (421–450. kelimeler): 450 kelime tamamlandı.** 120 yeni kayıt (1681–1800; 112'si ilk denemede; Marry
+  erkek kaydı tek başına "Mary" yazıldı (aynı okunur), taşıyıcıda "marry"; 1 kayıt takıldı: "Can you change a twenty-dollar bill?" —
+  konuşma tanıma "a $20 bill" yazdı, kayıt doğruydu; ses.py variants() artık para simgesinden sonra isim gelirse tekil okunuşu da
+  kabul ediyor ("It's $20." yine yalnız "twenty dollars" ile eşleşir; beş örnekle denendi); takılan 0, fonem uyuşmayan 0; tıslama
+  şüphelisi 0). İkinci okumada 2 düzeltme. Uygulamadaki "kalanlar sırayla eklenecek" yazıları 450 kelime hazır olunca değişiyor
+  (ana ekran alt yazısı, hepsi bitince kutu, son seviyenin bitiş ekranı). Bütün denemeler geçti (motortest 329.043 denetim 0 hata,
+  uitest, gecistest, offtest, yenikart 421–450, claudetest; tur çakışması []). gh-pages güncellendi.
+  **Kalan iş:** üç bonus bölüm (sayılar 11, haftanın günleri 7, aylar 12 = 30 kelime). build.py henüz bonus kelime üretmiyor
+  (yalnız bölüm adlarını yazıyor); motor `bs` alanını destekliyor. Önce build.py'ye bonus içerik + ses numarası desteği gerekir.
+  thirteen–eighteen için `'w:<kelime>'` PHON (vurgu -teen'de) gerekecek (nineteen örneği: gun23_24.py).
 

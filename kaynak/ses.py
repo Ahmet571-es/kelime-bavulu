@@ -65,13 +65,19 @@ def numforms(d):
         f += [asr.num(h) + ' ' + (asr.num(mi) if mi >= 10 else 'oh ' + asr.ONES[mi])]
     return list(dict.fromkeys(f))
 def variants(t, cap=64):
+    # Gün 29–30: para simgesinden sonra isim geliyorsa ("a $20 bill") okunuş tekildir ("a twenty-dollar bill"); çoğul okunuşun yanına
+    # tekil okunuş da eklenir. Yalnız bu sıfat kullanımında; "It's $20." yine yalnız "twenty dollars" ile eşleşir.
+    r = _variants(t, cap)
+    if re.search(r'[$€£]\s*\d+\s+[A-Za-z]', t): r = r | _variants(t, cap, True)
+    return r
+def _variants(t, cap=64, tekil=False):
     import itertools
     t = t.replace('’', "'")
     t = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', t)                                    # 1,200 -> 1200
     t = re.sub(r'(\d+)\s*%', r'\1 percent ', t)
     t = re.sub(r'\b(\d+)(st|nd|rd|th)\b', lambda m: ' ' + ordw(int(m.group(1))) + ' ', t, flags=re.I)      # 5th -> fifth
     t = re.sub(r'\b(\d{1,2})\s+(?=(?:of\s+)?(?:%s)\b)' % MONTHS, lambda m: ordw(int(m.group(1))) + ' ', t, flags=re.I)      # 5 June -> fifth June
-    t = re.sub(r'([$€£])\s*(\d+)', lambda m: m.group(2) + ' ' + PARA[m.group(1)][m.group(2) != '1'] + ' ', t)
+    t = re.sub(r'([$€£])\s*(\d+)', lambda m: m.group(2) + ' ' + PARA[m.group(1)][0 if tekil else m.group(2) != '1'] + ' ', t)
     t = re.sub(r'(\d+)\s*([€£])', lambda m: m.group(1) + ' ' + PARA[m.group(2)][m.group(1) != '1'] + ' ', t)
     parts = re.split(r'(\d+)', t)
     opts = [[p] if i % 2 == 0 else numforms(p) for i, p in enumerate(parts)]

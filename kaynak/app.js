@@ -99,7 +99,9 @@ function vHome(){
   if (cur) {
     h += `<button class="main" data-act="lv" data-k="${cur.key}"><span>${esc(cur.ad)}</span><small>${cur.r ? `Kaldığın yerden devam · Tur ${cur.r + 1} / ${cur.R}` : `${cur.ws.length} yeni kelime · yaklaşık 15 dakika`}</small></button>`
       + `<p class="goalnote">${done ? "✓ Bugünün hedefi tamam. İstersen devam et." : t.rev.length ? "Bugünün hedefi: günlük tekrar ya da 1 seviye" : "Bugünün hedefi: 1 seviye"}</p>`;
-  } else h += `<div class="donebox"><b>✓ Hazır olan ${ready.length} seviyenin hepsini bitirdin</b><span>Yeni seviyeler sırayla eklenecek. O zamana kadar günlük tekrarı yap; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</span></div>`
+  } else h += (c.avail >= c.N
+      ? `<div class="donebox"><b>✓ ${ready.length} seviyenin hepsini bitirdin, tebrikler!</b><span>${c.N} kelimenin tamamını gördün. Ezberin oturması için günlük tekrarı sürdür; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</span></div>`
+      : `<div class="donebox"><b>✓ Hazır olan ${ready.length} seviyenin hepsini bitirdin</b><span>Yeni seviyeler sırayla eklenecek. O zamana kadar günlük tekrarı yap; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</span></div>`)
       + `<p class="goalnote">${done ? "✓ Bugünün hedefi tamam." : t.rev.length ? "Bugünün hedefi: günlük tekrar" : "Bugünün hedefi: bitirdiğin bir seviyeyi yeniden yap ya da tekrar et"}</p>`;
   if (!t.rev.length && c.intro) {
     const fn = M.freeList().length;
@@ -113,7 +115,8 @@ function vHome(){
   h += `<nav class="grid"><button data-act="go" data-v="words"><span>🧳</span>Seviyeler${fin || (cur && cur.r) ? `<small>bitirdiğini yeniden yap</small>` : ""}</button><button data-act="go" data-v="exams"><span>🎓</span>Sınavlar</button>`
     + `<button data-act="go" data-v="wrongs"><span>✍️</span>Yanlışlarım${wr ? `<em>${wr}</em>` : ""}</button><button data-act="go" data-v="tools"><span>🧰</span>Araçlar</button></nav>`;
   if (!missing && DLOK && dl.have >= 0) h += vOffline(false);
-  h += `<p class="foot">Deneme sürümü · Şimdilik ${ready.length} seviye (${c.avail} kelime) hazır, kalanlar sırayla eklenecek.</p>`;
+  h += c.avail >= c.N ? `<p class="foot">${ready.length} seviyenin hepsi (${c.N} kelime) hazır. Bonus bölümler (sayılar, günler, aylar) yakında eklenecek.</p>`
+    : `<p class="foot">Deneme sürümü · Şimdilik ${ready.length} seviye (${c.avail} kelime) hazır, kalanlar sırayla eklenecek.</p>`;
   return h;
 }
 
@@ -297,7 +300,9 @@ function vLvEnd(){
   }
   if (!rev) h += `<button class="primary wide" data-act="lvt" data-k="${lv.key}">${n} kelimeyi tekrar et</button>`;
   if (nx) h += `<button class="${rev ? "primary" : "secondary"} wide" data-act="lv" data-k="${nx.key}">${again || (rev && r.was && nx.n !== lv.n + 1) ? `Kaldığın seviyeye dön (${esc(nx.ad)})` : `${rev ? "Sonraki" : "Tekrarı atla, sonraki"} seviyeye geç (${esc(nx.ad)})`}</button>`;
-  else if (!lv.bonus) h += `<p class="note">Sıradaki seviye yakında eklenecek. O zamana kadar günlük tekrarı yap; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</p>`;
+  else if (!lv.bonus) h += M.counts().avail >= M.counts().N
+    ? `<p class="note">Bu son seviyeydi: ${M.counts().N} kelimenin tamamını gördün. Ezberin oturması için günlük tekrarı sürdür; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</p>`
+    : `<p class="note">Sıradaki seviye yakında eklenecek. O zamana kadar günlük tekrarı yap; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</p>`;
   if (rev) h += `<button class="secondary wide" data-act="lvt" data-k="${lv.key}">Bir kez daha tekrar et</button>`;
   if (again || rev) h += `<button class="secondary wide" data-act="go" data-v="words">Seviyeler</button>`;
   return h + `<button class="ghost wide" data-act="go" data-v="home">Ana ekran</button>`;

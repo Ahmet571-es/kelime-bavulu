@@ -11889,6 +11889,846 @@
 "kind": "k",
 "word": "record",
 "phon": []
+},
+"1681": {
+"text": "Pull.",
+"voice": "f",
+"kind": "w",
+"word": "pull",
+"phon": []
+},
+"1682": {
+"text": "Pull.",
+"voice": "m",
+"kind": "w",
+"word": "pull",
+"phon": []
+},
+"1683": {
+"text": "Do I push or pull?",
+"voice": "f",
+"kind": "k",
+"word": "pull",
+"phon": []
+},
+"1684": {
+"text": "I pulled a muscle.",
+"voice": "m",
+"kind": "k",
+"word": "pull",
+"phon": []
+},
+"1685": {
+"text": "Dear.",
+"voice": "f",
+"kind": "w",
+"word": "dear",
+"phon": []
+},
+"1686": {
+"text": "Dear.",
+"voice": "m",
+"kind": "w",
+"word": "dear",
+"phon": []
+},
+"1687": {
+"text": "Oh dear, I'm so sorry.",
+"voice": "f",
+"kind": "k",
+"word": "dear",
+"phon": []
+},
+"1688": {
+"text": "Dear Sir or Madam,",
+"voice": "m",
+"kind": "k",
+"word": "dear",
+"phon": []
+},
+"1689": {
+"text": "Everyone.",
+"voice": "f",
+"kind": "w",
+"word": "everyone",
+"phon": []
+},
+"1690": {
+"text": "Everyone.",
+"voice": "m",
+"kind": "w",
+"word": "everyone",
+"phon": []
+},
+"1691": {
+"text": "Hello, everyone!",
+"voice": "f",
+"kind": "k",
+"word": "everyone",
+"phon": []
+},
+"1692": {
+"text": "Is everyone here?",
+"voice": "m",
+"kind": "k",
+"word": "everyone",
+"phon": []
+},
+"1693": {
+"text": "Bed.",
+"voice": "f",
+"kind": "w",
+"word": "bed",
+"phon": []
+},
+"1694": {
+"text": "Bed.",
+"voice": "m",
+"kind": "w",
+"word": "bed",
+"phon": []
+},
+"1695": {
+"text": "I'm going to bed.",
+"voice": "f",
+"kind": "k",
+"word": "bed",
+"phon": []
+},
+"1696": {
+"text": "One room with two beds, please.",
+"voice": "m",
+"kind": "k",
+"word": "bed",
+"phon": []
+},
+"1697": {
+"text": "Sign.",
+"voice": "f",
+"kind": "w",
+"word": "sign",
+"phon": []
+},
+"1698": {
+"text": "Sign.",
+"voice": "m",
+"kind": "w",
+"word": "sign",
+"phon": []
+},
+"1699": {
+"text": "Where do I sign?",
+"voice": "f",
+"kind": "k",
+"word": "sign",
+"phon": []
+},
+"1700": {
+"text": "What does that sign say?",
+"voice": "m",
+"kind": "k",
+"word": "sign",
+"phon": []
+},
+"1701": {
+"text": "Fun.",
+"voice": "f",
+"kind": "w",
+"word": "fun",
+"phon": []
+},
+"1702": {
+"text": "Fun.",
+"voice": "m",
+"kind": "w",
+"word": "fun",
+"phon": []
+},
+"1703": {
+"text": "Have fun!",
+"voice": "f",
+"kind": "k",
+"word": "fun",
+"phon": []
+},
+"1704": {
+"text": "That was so much fun.",
+"voice": "m",
+"kind": "k",
+"word": "fun",
+"phon": []
+},
+"1705": {
+"text": "Marry.",
+"voice": "f",
+"kind": "w",
+"word": "marry",
+"phon": []
+},
+"1706": {
+"text": "Marry.",
+"voice": "m",
+"kind": "w",
+"word": "marry",
+"phon": []
+},
+"1707": {
+"text": "Are you married?",
+"voice": "f",
+"kind": "k",
+"word": "marry",
+"phon": []
+},
+"1708": {
+"text": "Will you marry me?",
+"voice": "m",
+"kind": "k",
+"word": "marry",
+"phon": []
+},
+"1709": {
+"text": "Dollar.",
+"voice": "f",
+"kind": "w",
+"word": "dollar",
+"phon": []
+},
+"1710": {
+"text": "Dollar.",
+"voice": "m",
+"kind": "w",
+"word": "dollar",
+"phon": []
+},
+"1711": {
+"text": "Just a few dollars.",
+"voice": "f",
+"kind": "k",
+"word": "dollar",
+"phon": []
+},
+"1712": {
+"text": "Can you change a twenty-dollar bill?",
+"voice": "m",
+"kind": "k",
+"word": "dollar",
+"phon": []
+},
+"1713": {
+"text": "Outside.",
+"voice": "f",
+"kind": "w",
+"word": "outside",
+"phon": []
+},
+"1714": {
+"text": "Outside.",
+"voice": "m",
+"kind": "w",
+"word": "outside",
+"phon": []
+},
+"1715": {
+"text": "It's cold outside.",
+"voice": "f",
+"kind": "k",
+"word": "outside",
+"phon": []
+},
+"1716": {
+"text": "Can we sit outside?",
+"voice": "m",
+"kind": "k",
+"word": "outside",
+"phon": []
+},
+"1717": {
+"text": "Sleep.",
+"voice": "f",
+"kind": "w",
+"word": "sleep",
+"phon": []
+},
+"1718": {
+"text": "Sleep.",
+"voice": "m",
+"kind": "w",
+"word": "sleep",
+"phon": []
+},
+"1719": {
+"text": "I can't sleep.",
+"voice": "f",
+"kind": "k",
+"word": "sleep",
+"phon": []
+},
+"1720": {
+"text": "Did you sleep well?",
+"voice": "m",
+"kind": "k",
+"word": "sleep",
+"phon": []
+},
+"1721": {
+"text": "Rest.",
+"voice": "f",
+"kind": "w",
+"word": "rest",
+"phon": []
+},
+"1722": {
+"text": "Rest.",
+"voice": "m",
+"kind": "w",
+"word": "rest",
+"phon": []
+},
+"1723": {
+"text": "I need to rest.",
+"voice": "f",
+"kind": "k",
+"word": "rest",
+"phon": []
+},
+"1724": {
+"text": "Where is the rest of the group?",
+"voice": "m",
+"kind": "k",
+"word": "rest",
+"phon": []
+},
+"1725": {
+"text": "Teach.",
+"voice": "f",
+"kind": "w",
+"word": "teach",
+"phon": []
+},
+"1726": {
+"text": "Teach.",
+"voice": "m",
+"kind": "w",
+"word": "teach",
+"phon": []
+},
+"1727": {
+"text": "Can you teach me?",
+"voice": "f",
+"kind": "k",
+"word": "teach",
+"phon": []
+},
+"1728": {
+"text": "My wife teaches English.",
+"voice": "m",
+"kind": "k",
+"word": "teach",
+"phon": []
+},
+"1729": {
+"text": "Cover.",
+"voice": "f",
+"kind": "w",
+"word": "cover",
+"phon": []
+},
+"1730": {
+"text": "Cover.",
+"voice": "m",
+"kind": "w",
+"word": "cover",
+"phon": []
+},
+"1731": {
+"text": "Does my insurance cover this?",
+"voice": "f",
+"kind": "k",
+"word": "cover",
+"phon": []
+},
+"1732": {
+"text": "Is there a cover charge?",
+"voice": "m",
+"kind": "k",
+"word": "cover",
+"phon": []
+},
+"1733": {
+"text": "Concern.",
+"voice": "f",
+"kind": "w",
+"word": "concern",
+"phon": []
+},
+"1734": {
+"text": "Concern.",
+"voice": "m",
+"kind": "w",
+"word": "concern",
+"phon": []
+},
+"1735": {
+"text": "Thank you for your concern.",
+"voice": "f",
+"kind": "k",
+"word": "concern",
+"phon": []
+},
+"1736": {
+"text": "I'm concerned about the weather.",
+"voice": "m",
+"kind": "k",
+"word": "concern",
+"phon": []
+},
+"1737": {
+"text": "Obviously.",
+"voice": "f",
+"kind": "w",
+"word": "obviously",
+"phon": []
+},
+"1738": {
+"text": "Obviously.",
+"voice": "m",
+"kind": "w",
+"word": "obviously",
+"phon": []
+},
+"1739": {
+"text": "Obviously, I was wrong.",
+"voice": "f",
+"kind": "k",
+"word": "obviously",
+"phon": []
+},
+"1740": {
+"text": "It's obviously a mistake.",
+"voice": "m",
+"kind": "k",
+"word": "obviously",
+"phon": []
+},
+"1741": {
+"text": "Hit.",
+"voice": "f",
+"kind": "w",
+"word": "hit",
+"phon": []
+},
+"1742": {
+"text": "Hit.",
+"voice": "m",
+"kind": "w",
+"word": "hit",
+"phon": []
+},
+"1743": {
+"text": "I hit my head.",
+"voice": "f",
+"kind": "k",
+"word": "hit",
+"phon": []
+},
+"1744": {
+"text": "We hit traffic.",
+"voice": "m",
+"kind": "k",
+"word": "hit",
+"phon": []
+},
+"1745": {
+"text": "Type.",
+"voice": "f",
+"kind": "w",
+"word": "type",
+"phon": []
+},
+"1746": {
+"text": "Type.",
+"voice": "m",
+"kind": "w",
+"word": "type",
+"phon": []
+},
+"1747": {
+"text": "What type of room do you want?",
+"voice": "f",
+"kind": "k",
+"word": "type",
+"phon": []
+},
+"1748": {
+"text": "Type your password here.",
+"voice": "m",
+"kind": "k",
+"word": "type",
+"phon": []
+},
+"1749": {
+"text": "Road.",
+"voice": "f",
+"kind": "w",
+"word": "road",
+"phon": []
+},
+"1750": {
+"text": "Road.",
+"voice": "m",
+"kind": "w",
+"word": "road",
+"phon": []
+},
+"1751": {
+"text": "Is this the road to the airport?",
+"voice": "f",
+"kind": "k",
+"word": "road",
+"phon": []
+},
+"1752": {
+"text": "The road is closed.",
+"voice": "m",
+"kind": "k",
+"word": "road",
+"phon": []
+},
+"1753": {
+"text": "Wish.",
+"voice": "f",
+"kind": "w",
+"word": "wish",
+"phon": []
+},
+"1754": {
+"text": "Wish.",
+"voice": "m",
+"kind": "w",
+"word": "wish",
+"phon": []
+},
+"1755": {
+"text": "I wish I could.",
+"voice": "f",
+"kind": "k",
+"word": "wish",
+"phon": []
+},
+"1756": {
+"text": "Best wishes!",
+"voice": "m",
+"kind": "k",
+"word": "wish",
+"phon": []
+},
+"1757": {
+"text": "Term.",
+"voice": "f",
+"kind": "w",
+"word": "term",
+"phon": []
+},
+"1758": {
+"text": "Term.",
+"voice": "m",
+"kind": "w",
+"word": "term",
+"phon": []
+},
+"1759": {
+"text": "I agree to the terms.",
+"voice": "f",
+"kind": "k",
+"word": "term",
+"phon": []
+},
+"1760": {
+"text": "What does this term mean?",
+"voice": "m",
+"kind": "k",
+"word": "term",
+"phon": []
+},
+"1761": {
+"text": "Eighty.",
+"voice": "f",
+"kind": "w",
+"word": "eighty",
+"phon": []
+},
+"1762": {
+"text": "Eighty.",
+"voice": "m",
+"kind": "w",
+"word": "eighty",
+"phon": []
+},
+"1763": {
+"text": "It's eighty dollars.",
+"voice": "f",
+"kind": "k",
+"word": "eighty",
+"phon": []
+},
+"1764": {
+"text": "He's eighty years old.",
+"voice": "m",
+"kind": "k",
+"word": "eighty",
+"phon": []
+},
+"1765": {
+"text": "Less.",
+"voice": "f",
+"kind": "w",
+"word": "less",
+"phon": []
+},
+"1766": {
+"text": "Less.",
+"voice": "m",
+"kind": "w",
+"word": "less",
+"phon": []
+},
+"1767": {
+"text": "A little less, please.",
+"voice": "f",
+"kind": "k",
+"word": "less",
+"phon": []
+},
+"1768": {
+"text": "It takes less than an hour.",
+"voice": "m",
+"kind": "k",
+"word": "less",
+"phon": []
+},
+"1769": {
+"text": "Cost.",
+"voice": "f",
+"kind": "w",
+"word": "cost",
+"phon": []
+},
+"1770": {
+"text": "Cost.",
+"voice": "m",
+"kind": "w",
+"word": "cost",
+"phon": []
+},
+"1771": {
+"text": "It costs too much.",
+"voice": "f",
+"kind": "k",
+"word": "cost",
+"phon": []
+},
+"1772": {
+"text": "What's the total cost?",
+"voice": "m",
+"kind": "k",
+"word": "cost",
+"phon": []
+},
+"1773": {
+"text": "Foot.",
+"voice": "f",
+"kind": "w",
+"word": "foot",
+"phon": []
+},
+"1774": {
+"text": "Foot.",
+"voice": "m",
+"kind": "w",
+"word": "foot",
+"phon": []
+},
+"1775": {
+"text": "My foot hurts.",
+"voice": "f",
+"kind": "k",
+"word": "foot",
+"phon": []
+},
+"1776": {
+"text": "I came on foot.",
+"voice": "m",
+"kind": "k",
+"word": "foot",
+"phon": []
+},
+"1777": {
+"text": "Absolutely.",
+"voice": "f",
+"kind": "w",
+"word": "absolutely",
+"phon": []
+},
+"1778": {
+"text": "Absolutely.",
+"voice": "m",
+"kind": "w",
+"word": "absolutely",
+"phon": []
+},
+"1779": {
+"text": "Absolutely not.",
+"voice": "f",
+"kind": "k",
+"word": "absolutely",
+"phon": []
+},
+"1780": {
+"text": "You're absolutely right.",
+"voice": "m",
+"kind": "k",
+"word": "absolutely",
+"phon": []
+},
+"1781": {
+"text": "Grow.",
+"voice": "f",
+"kind": "w",
+"word": "grow",
+"phon": []
+},
+"1782": {
+"text": "Grow.",
+"voice": "m",
+"kind": "w",
+"word": "grow",
+"phon": []
+},
+"1783": {
+"text": "I grew up in Turkey.",
+"voice": "f",
+"kind": "k",
+"word": "grow",
+"phon": []
+},
+"1784": {
+"text": "Kids grow up so fast.",
+"voice": "m",
+"kind": "k",
+"word": "grow",
+"phon": []
+},
+"1785": {
+"text": "Level.",
+"voice": "f",
+"kind": "w",
+"word": "level",
+"phon": []
+},
+"1786": {
+"text": "Level.",
+"voice": "m",
+"kind": "w",
+"word": "level",
+"phon": []
+},
+"1787": {
+"text": "Parking is on level two.",
+"voice": "f",
+"kind": "k",
+"word": "level",
+"phon": []
+},
+"1788": {
+"text": "My English is beginner level.",
+"voice": "m",
+"kind": "k",
+"word": "level",
+"phon": []
+},
+"1789": {
+"text": "Brother.",
+"voice": "f",
+"kind": "w",
+"word": "brother",
+"phon": []
+},
+"1790": {
+"text": "Brother.",
+"voice": "m",
+"kind": "w",
+"word": "brother",
+"phon": []
+},
+"1791": {
+"text": "This is my brother.",
+"voice": "f",
+"kind": "k",
+"word": "brother",
+"phon": []
+},
+"1792": {
+"text": "I have two brothers.",
+"voice": "m",
+"kind": "k",
+"word": "brother",
+"phon": []
+},
+"1793": {
+"text": "Win.",
+"voice": "f",
+"kind": "w",
+"word": "win",
+"phon": []
+},
+"1794": {
+"text": "Win.",
+"voice": "m",
+"kind": "w",
+"word": "win",
+"phon": []
+},
+"1795": {
+"text": "Who is winning?",
+"voice": "f",
+"kind": "k",
+"word": "win",
+"phon": []
+},
+"1796": {
+"text": "You win!",
+"voice": "m",
+"kind": "k",
+"word": "win",
+"phon": []
+},
+"1797": {
+"text": "Card.",
+"voice": "f",
+"kind": "w",
+"word": "card",
+"phon": []
+},
+"1798": {
+"text": "Card.",
+"voice": "m",
+"kind": "w",
+"word": "card",
+"phon": []
+},
+"1799": {
+"text": "Do you take credit cards?",
+"voice": "f",
+"kind": "k",
+"word": "card",
+"phon": []
+},
+"1800": {
+"text": "My card was declined.",
+"voice": "m",
+"kind": "k",
+"word": "card",
+"phon": []
 }
 }
 }
