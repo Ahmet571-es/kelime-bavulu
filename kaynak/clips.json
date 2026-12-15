@@ -4961,7 +4961,11 @@
 "voice": "f",
 "kind": "k",
 "word": "hi",
-"phon": []
+"phon": [],
+"yol": [
+"doğrudan",
+1.0
+]
 },
 "700": {
 "text": "Hi there!",
@@ -8140,7 +8144,11 @@
 "voice": "f",
 "kind": "k",
 "word": "half",
-"phon": []
+"phon": [],
+"yol": [
+"doğrudan",
+1.0
+]
 },
 "1152": {
 "text": "It's half price.",
@@ -11538,7 +11546,11 @@
 "voice": "m",
 "kind": "w",
 "word": "class",
-"phon": []
+"phon": [],
+"yol": [
+"noktasız",
+1.05
+]
 },
 "1631": {
 "text": "I have a class at nine.",
@@ -12728,6 +12740,930 @@
 "voice": "m",
 "kind": "k",
 "word": "card",
+"phon": []
+},
+"1801": {
+"text": "Zero.",
+"voice": "f",
+"kind": "w",
+"word": "zero",
+"phon": []
+},
+"1802": {
+"text": "Zero.",
+"voice": "m",
+"kind": "w",
+"word": "zero",
+"phon": []
+},
+"1803": {
+"text": "It's zero degrees outside.",
+"voice": "f",
+"kind": "k",
+"word": "zero",
+"phon": []
+},
+"1804": {
+"text": "The number starts with zero.",
+"voice": "m",
+"kind": "k",
+"word": "zero",
+"phon": []
+},
+"1805": {
+"text": "Eleven.",
+"voice": "f",
+"kind": "w",
+"word": "eleven",
+"phon": []
+},
+"1806": {
+"text": "Eleven.",
+"voice": "m",
+"kind": "w",
+"word": "eleven",
+"phon": []
+},
+"1807": {
+"text": "Checkout is at eleven.",
+"voice": "f",
+"kind": "k",
+"word": "eleven",
+"phon": []
+},
+"1808": {
+"text": "I have eleven dollars left.",
+"voice": "m",
+"kind": "k",
+"word": "eleven",
+"phon": []
+},
+"1809": {
+"text": "Thirteen.",
+"voice": "f",
+"kind": "w",
+"word": "thirteen",
+"phon": [
+[
+"θˈɜːtiːn",
+"θˌɜːtˈiːn"
+]
+]
+},
+"1810": {
+"text": "Thirteen.",
+"voice": "m",
+"kind": "w",
+"word": "thirteen",
+"phon": [
+[
+"θˈɜːtiːn",
+"θˌɜːtˈiːn"
+]
+]
+},
+"1811": {
+"text": "My daughter is thirteen.",
+"voice": "f",
+"kind": "k",
+"word": "thirteen",
+"phon": [
+[
+"θˈɜːtiːn",
+"θˌɜːtˈiːn"
+]
+]
+},
+"1812": {
+"text": "Go to gate thirteen.",
+"voice": "m",
+"kind": "k",
+"word": "thirteen",
+"phon": [
+[
+"θˈɜːtiːn",
+"θˌɜːtˈiːn"
+]
+],
+"yol": [
+"doğrudan",
+1.0
+]
+},
+"1813": {
+"text": "Fourteen.",
+"voice": "f",
+"kind": "w",
+"word": "fourteen",
+"phon": [
+[
+"fˈɔːɹtiːn",
+"fˌɔːɹtˈiːn"
+]
+]
+},
+"1814": {
+"text": "Fourteen.",
+"voice": "m",
+"kind": "w",
+"word": "fourteen",
+"phon": [
+[
+"fˈɔːɹtiːn",
+"fˌɔːɹtˈiːn"
+]
+]
+},
+"1815": {
+"text": "The bus leaves in fourteen minutes.",
+"voice": "f",
+"kind": "k",
+"word": "fourteen",
+"phon": []
+},
+"1816": {
+"text": "I'm on the fourteenth floor.",
+"voice": "m",
+"kind": "k",
+"word": "fourteen",
+"phon": []
+},
+"1817": {
+"text": "Fifteen.",
+"voice": "f",
+"kind": "w",
+"word": "fifteen",
+"phon": [
+[
+"fˈɪftiːn",
+"fˌɪftˈiːn"
+]
+]
+},
+"1818": {
+"text": "Fifteen.",
+"voice": "m",
+"kind": "w",
+"word": "fifteen",
+"phon": [
+[
+"fˈɪftiːn",
+"fˌɪftˈiːn"
+]
+]
+},
+"1819": {
+"text": "I'll be ready in fifteen minutes.",
+"voice": "f",
+"kind": "k",
+"word": "fifteen",
+"phon": []
+},
+"1820": {
+"text": "That's fifteen dollars, please.",
+"voice": "m",
+"kind": "k",
+"word": "fifteen",
+"phon": []
+},
+"1821": {
+"text": "Sixteen.",
+"voice": "f",
+"kind": "w",
+"word": "sixteen",
+"phon": [
+[
+"sˈɪkstiːn",
+"sˌɪkstˈiːn"
+]
+]
+},
+"1822": {
+"text": "Sixteen.",
+"voice": "m",
+"kind": "w",
+"word": "sixteen",
+"phon": [
+[
+"sˈɪkstiːn",
+"sˌɪkstˈiːn"
+]
+]
+},
+"1823": {
+"text": "My seat is sixteen A.",
+"voice": "f",
+"kind": "k",
+"word": "sixteen",
+"phon": []
+},
+"1824": {
+"text": "You must be sixteen to drive.",
+"voice": "m",
+"kind": "k",
+"word": "sixteen",
+"phon": []
+},
+"1825": {
+"text": "Seventeen.",
+"voice": "f",
+"kind": "w",
+"word": "seventeen",
+"phon": [
+[
+"sˈɛvəntˌiːn",
+"sˌɛvəntˈiːn"
+]
+]
+},
+"1826": {
+"text": "Seventeen.",
+"voice": "m",
+"kind": "w",
+"word": "seventeen",
+"phon": [
+[
+"sˈɛvəntˌiːn",
+"sˌɛvəntˈiːn"
+]
+]
+},
+"1827": {
+"text": "It's seventeen dollars and fifty cents.",
+"voice": "f",
+"kind": "k",
+"word": "seventeen",
+"phon": []
+},
+"1828": {
+"text": "The train leaves from platform seventeen.",
+"voice": "m",
+"kind": "k",
+"word": "seventeen",
+"phon": [
+[
+"sˈɛvəntˌiːn",
+"sˌɛvəntˈiːn"
+]
+]
+},
+"1829": {
+"text": "Eighteen.",
+"voice": "f",
+"kind": "w",
+"word": "eighteen",
+"phon": [
+[
+"ˈeɪtiːn",
+"ˌeɪtˈiːn"
+]
+]
+},
+"1830": {
+"text": "Eighteen.",
+"voice": "m",
+"kind": "w",
+"word": "eighteen",
+"phon": [
+[
+"ˈeɪtiːn",
+"ˌeɪtˈiːn"
+]
+]
+},
+"1831": {
+"text": "You have to be eighteen.",
+"voice": "f",
+"kind": "k",
+"word": "eighteen",
+"phon": [
+[
+"ˈeɪtiːn",
+"ˌeɪtˈiːn"
+]
+]
+},
+"1832": {
+"text": "My son is eighteen years old.",
+"voice": "m",
+"kind": "k",
+"word": "eighteen",
+"phon": []
+},
+"1833": {
+"text": "Sixty.",
+"voice": "f",
+"kind": "w",
+"word": "sixty",
+"phon": []
+},
+"1834": {
+"text": "Sixty.",
+"voice": "m",
+"kind": "w",
+"word": "sixty",
+"phon": []
+},
+"1835": {
+"text": "The speed limit is sixty.",
+"voice": "f",
+"kind": "k",
+"word": "sixty",
+"phon": []
+},
+"1836": {
+"text": "It's sixty dollars a night.",
+"voice": "m",
+"kind": "k",
+"word": "sixty",
+"phon": []
+},
+"1837": {
+"text": "Seventy.",
+"voice": "f",
+"kind": "w",
+"word": "seventy",
+"phon": []
+},
+"1838": {
+"text": "Seventy.",
+"voice": "m",
+"kind": "w",
+"word": "seventy",
+"phon": []
+},
+"1839": {
+"text": "It's seventy degrees today.",
+"voice": "f",
+"kind": "k",
+"word": "seventy",
+"phon": []
+},
+"1840": {
+"text": "My father is seventy.",
+"voice": "m",
+"kind": "k",
+"word": "seventy",
+"phon": []
+},
+"1841": {
+"text": "Million.",
+"voice": "f",
+"kind": "w",
+"word": "million",
+"phon": []
+},
+"1842": {
+"text": "Million.",
+"voice": "m",
+"kind": "w",
+"word": "million",
+"phon": []
+},
+"1843": {
+"text": "Thanks a million!",
+"voice": "f",
+"kind": "k",
+"word": "million",
+"phon": []
+},
+"1844": {
+"text": "It costs two million dollars.",
+"voice": "m",
+"kind": "k",
+"word": "million",
+"phon": []
+},
+"1845": {
+"text": "Monday.",
+"voice": "f",
+"kind": "w",
+"word": "Monday",
+"phon": []
+},
+"1846": {
+"text": "Monday.",
+"voice": "m",
+"kind": "w",
+"word": "Monday",
+"phon": []
+},
+"1847": {
+"text": "See you on Monday!",
+"voice": "f",
+"kind": "k",
+"word": "Monday",
+"phon": []
+},
+"1848": {
+"text": "We're closed on Mondays.",
+"voice": "m",
+"kind": "k",
+"word": "Monday",
+"phon": []
+},
+"1849": {
+"text": "Tuesday.",
+"voice": "f",
+"kind": "w",
+"word": "Tuesday",
+"phon": []
+},
+"1850": {
+"text": "Tuesday.",
+"voice": "m",
+"kind": "w",
+"word": "Tuesday",
+"phon": []
+},
+"1851": {
+"text": "I arrive on Tuesday.",
+"voice": "f",
+"kind": "k",
+"word": "Tuesday",
+"phon": []
+},
+"1852": {
+"text": "Are you free Tuesday night?",
+"voice": "m",
+"kind": "k",
+"word": "Tuesday",
+"phon": []
+},
+"1853": {
+"text": "Wednesday.",
+"voice": "f",
+"kind": "w",
+"word": "Wednesday",
+"phon": []
+},
+"1854": {
+"text": "Wednesday.",
+"voice": "m",
+"kind": "w",
+"word": "Wednesday",
+"phon": []
+},
+"1855": {
+"text": "The meeting is on Wednesday.",
+"voice": "f",
+"kind": "k",
+"word": "Wednesday",
+"phon": []
+},
+"1856": {
+"text": "I'm here until Wednesday.",
+"voice": "m",
+"kind": "k",
+"word": "Wednesday",
+"phon": []
+},
+"1857": {
+"text": "Thursday.",
+"voice": "f",
+"kind": "w",
+"word": "Thursday",
+"phon": []
+},
+"1858": {
+"text": "Thursday.",
+"voice": "m",
+"kind": "w",
+"word": "Thursday",
+"phon": []
+},
+"1859": {
+"text": "My flight is on Thursday.",
+"voice": "f",
+"kind": "k",
+"word": "Thursday",
+"phon": []
+},
+"1860": {
+"text": "See you next Thursday.",
+"voice": "m",
+"kind": "k",
+"word": "Thursday",
+"phon": []
+},
+"1861": {
+"text": "Friday.",
+"voice": "f",
+"kind": "w",
+"word": "Friday",
+"phon": []
+},
+"1862": {
+"text": "Friday.",
+"voice": "m",
+"kind": "w",
+"word": "Friday",
+"phon": []
+},
+"1863": {
+"text": "Thank God it's Friday!",
+"voice": "f",
+"kind": "k",
+"word": "Friday",
+"phon": []
+},
+"1864": {
+"text": "I leave on Friday morning.",
+"voice": "m",
+"kind": "k",
+"word": "Friday",
+"phon": []
+},
+"1865": {
+"text": "Saturday.",
+"voice": "f",
+"kind": "w",
+"word": "Saturday",
+"phon": []
+},
+"1866": {
+"text": "Saturday.",
+"voice": "m",
+"kind": "w",
+"word": "Saturday",
+"phon": []
+},
+"1867": {
+"text": "Are you open on Saturday?",
+"voice": "f",
+"kind": "k",
+"word": "Saturday",
+"phon": []
+},
+"1868": {
+"text": "Let's meet on Saturday night.",
+"voice": "m",
+"kind": "k",
+"word": "Saturday",
+"phon": []
+},
+"1869": {
+"text": "Sunday.",
+"voice": "f",
+"kind": "w",
+"word": "Sunday",
+"phon": []
+},
+"1870": {
+"text": "Sunday.",
+"voice": "m",
+"kind": "w",
+"word": "Sunday",
+"phon": []
+},
+"1871": {
+"text": "I don't work on Sundays.",
+"voice": "f",
+"kind": "k",
+"word": "Sunday",
+"phon": []
+},
+"1872": {
+"text": "See you Sunday morning.",
+"voice": "m",
+"kind": "k",
+"word": "Sunday",
+"phon": []
+},
+"1873": {
+"text": "January.",
+"voice": "f",
+"kind": "w",
+"word": "January",
+"phon": []
+},
+"1874": {
+"text": "January.",
+"voice": "m",
+"kind": "w",
+"word": "January",
+"phon": []
+},
+"1875": {
+"text": "I was born in January.",
+"voice": "f",
+"kind": "k",
+"word": "January",
+"phon": []
+},
+"1876": {
+"text": "The class starts in January.",
+"voice": "m",
+"kind": "k",
+"word": "January",
+"phon": []
+},
+"1877": {
+"text": "February.",
+"voice": "f",
+"kind": "w",
+"word": "February",
+"phon": []
+},
+"1878": {
+"text": "February.",
+"voice": "m",
+"kind": "w",
+"word": "February",
+"phon": []
+},
+"1879": {
+"text": "It's very cold in February.",
+"voice": "f",
+"kind": "k",
+"word": "February",
+"phon": []
+},
+"1880": {
+"text": "My visa ends in February.",
+"voice": "m",
+"kind": "k",
+"word": "February",
+"phon": []
+},
+"1881": {
+"text": "March.",
+"voice": "f",
+"kind": "w",
+"word": "March",
+"phon": []
+},
+"1882": {
+"text": "March.",
+"voice": "m",
+"kind": "w",
+"word": "March",
+"phon": []
+},
+"1883": {
+"text": "I'm coming back in March.",
+"voice": "f",
+"kind": "k",
+"word": "March",
+"phon": []
+},
+"1884": {
+"text": "Spring starts in March.",
+"voice": "m",
+"kind": "k",
+"word": "March",
+"phon": []
+},
+"1885": {
+"text": "April.",
+"voice": "f",
+"kind": "w",
+"word": "April",
+"phon": []
+},
+"1886": {
+"text": "April.",
+"voice": "m",
+"kind": "w",
+"word": "April",
+"phon": []
+},
+"1887": {
+"text": "My birthday is in April.",
+"voice": "f",
+"kind": "k",
+"word": "April",
+"phon": []
+},
+"1888": {
+"text": "It rains a lot in April.",
+"voice": "m",
+"kind": "k",
+"word": "April",
+"phon": []
+},
+"1889": {
+"text": "May.",
+"voice": "f",
+"kind": "w",
+"word": "May",
+"phon": []
+},
+"1890": {
+"text": "May.",
+"voice": "m",
+"kind": "w",
+"word": "May",
+"phon": []
+},
+"1891": {
+"text": "The wedding is in May.",
+"voice": "f",
+"kind": "k",
+"word": "May",
+"phon": []
+},
+"1892": {
+"text": "School ends in May.",
+"voice": "m",
+"kind": "k",
+"word": "May",
+"phon": []
+},
+"1893": {
+"text": "June.",
+"voice": "f",
+"kind": "w",
+"word": "June",
+"phon": []
+},
+"1894": {
+"text": "June.",
+"voice": "m",
+"kind": "w",
+"word": "June",
+"phon": []
+},
+"1895": {
+"text": "We're going on vacation in June.",
+"voice": "f",
+"kind": "k",
+"word": "June",
+"phon": []
+},
+"1896": {
+"text": "I graduate in June.",
+"voice": "m",
+"kind": "k",
+"word": "June",
+"phon": []
+},
+"1897": {
+"text": "July.",
+"voice": "f",
+"kind": "w",
+"word": "July",
+"phon": []
+},
+"1898": {
+"text": "July.",
+"voice": "m",
+"kind": "w",
+"word": "July",
+"phon": []
+},
+"1899": {
+"text": "Happy Fourth of July!",
+"voice": "f",
+"kind": "k",
+"word": "July",
+"phon": []
+},
+"1900": {
+"text": "It's very hot in July.",
+"voice": "m",
+"kind": "k",
+"word": "July",
+"phon": []
+},
+"1901": {
+"text": "August.",
+"voice": "f",
+"kind": "w",
+"word": "August",
+"phon": []
+},
+"1902": {
+"text": "August.",
+"voice": "m",
+"kind": "w",
+"word": "August",
+"phon": []
+},
+"1903": {
+"text": "I'm on vacation in August.",
+"voice": "f",
+"kind": "k",
+"word": "August",
+"phon": []
+},
+"1904": {
+"text": "School starts in August.",
+"voice": "m",
+"kind": "k",
+"word": "August",
+"phon": []
+},
+"1905": {
+"text": "September.",
+"voice": "f",
+"kind": "w",
+"word": "September",
+"phon": []
+},
+"1906": {
+"text": "September.",
+"voice": "m",
+"kind": "w",
+"word": "September",
+"phon": []
+},
+"1907": {
+"text": "My lease ends in September.",
+"voice": "f",
+"kind": "k",
+"word": "September",
+"phon": []
+},
+"1908": {
+"text": "I moved here in September.",
+"voice": "m",
+"kind": "k",
+"word": "September",
+"phon": []
+},
+"1909": {
+"text": "October.",
+"voice": "f",
+"kind": "w",
+"word": "October",
+"phon": []
+},
+"1910": {
+"text": "October.",
+"voice": "m",
+"kind": "w",
+"word": "October",
+"phon": []
+},
+"1911": {
+"text": "Halloween is in October.",
+"voice": "f",
+"kind": "k",
+"word": "October",
+"phon": []
+},
+"1912": {
+"text": "I have an appointment in October.",
+"voice": "m",
+"kind": "k",
+"word": "October",
+"phon": []
+},
+"1913": {
+"text": "November.",
+"voice": "f",
+"kind": "w",
+"word": "November",
+"phon": []
+},
+"1914": {
+"text": "November.",
+"voice": "m",
+"kind": "w",
+"word": "November",
+"phon": []
+},
+"1915": {
+"text": "Thanksgiving is in November.",
+"voice": "f",
+"kind": "k",
+"word": "November",
+"phon": []
+},
+"1916": {
+"text": "It gets dark early in November.",
+"voice": "m",
+"kind": "k",
+"word": "November",
+"phon": []
+},
+"1917": {
+"text": "December.",
+"voice": "f",
+"kind": "w",
+"word": "December",
+"phon": []
+},
+"1918": {
+"text": "December.",
+"voice": "m",
+"kind": "w",
+"word": "December",
+"phon": []
+},
+"1919": {
+"text": "Christmas is in December.",
+"voice": "f",
+"kind": "k",
+"word": "December",
+"phon": []
+},
+"1920": {
+"text": "I'm going home in December.",
+"voice": "m",
+"kind": "k",
+"word": "December",
 "phon": []
 }
 }

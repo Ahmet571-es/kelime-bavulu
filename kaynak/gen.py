@@ -54,7 +54,8 @@ def word_phon_ok(word, ph, fix=()):
         ipa = STRESS.sub('', o.get('ipa_guclu') or o['ipa']).strip('/ ').replace('ɔɪ', 'oɪ')
         # Gün 21–22: ses motorunun Amerikan yazımı r'li ünlüyü ɜː (work wˈɜːk), ünlü önünde ɜːɹ (hurry hˈɜːɹi) diye yazar; kartın IPA'sı
         # aynı sesi ɝː diye gösterir (worry /ˈwɝːi/). Yalnız bu karşılaştırmada ikisi aynı sayılır.
-        rc = lambda s: s.replace('ɜːɹ', 'ɝː').replace('ɜː', 'ɝː')
+        # 15 Aralık 2026 (bonus sayılar): ses motoru ɛ ve ɹ yazar, kartın IPA'sı aynı sesleri e ve r ile gösterir (seventeen, fourteen).
+        rc = lambda s: s.replace('ɜːɹ', 'ɝː').replace('ɜː', 'ɝː').replace('ɛ', 'e').replace('ɹ', 'r')
         if rc(want) != rc(ipa): return False, '%s / düzeltme kartın IPA\'sıyla uyuşmuyor (%s)' % (want, ipa)
     return got == want, '%s / beklenen %s' % (got, want)
 
@@ -85,6 +86,21 @@ def edgecut(x, sr, z0=.3):
     if len(hi) < 4: return None
     y = x[max(0, (hi[0] - 1) * fr):(hi[-1] + 2) * fr].copy()
     f = int(.006 * sr); y[:f] *= np.linspace(0, 1, f); g = int(.02 * sr); y[-g:] *= np.linspace(1, 0, g)
+    return y
+
+def headcut(x, sr):
+    """Baş kırpma (15 Aralık 2026, bonus sayılar): ses motoru s / ş ile başlayan tek kelimenin önüne bazen kısa bir ünlü ekliyor
+    ("ı-sixteen"; ikinci ve üçüncü konuşma tanıma programı "A sixteen", "The system", "Zix" yazdı, Whisper fark etmiyor). İlk sürtünme
+    diliminden (sıfır geçişi yüksek) önce en az 30 ms süren ve enerjisinin yarıdan çoğu 1 kHz'in altında olan ses varsa atılır.
+    Böyle bir ses yoksa None döner (kayda dokunulmaz)."""
+    fr = int(.01 * sr); n = len(x) // fr
+    env = np.array([np.sqrt(np.mean(x[i * fr:(i + 1) * fr] ** 2)) for i in range(n)])
+    zcr = np.array([np.mean(np.abs(np.diff(np.sign(x[i * fr:(i + 1) * fr])))) / 2 for i in range(n)])
+    act = np.where(env > .01)[0]; hi = np.where((zcr > .3) & (env > .01))[0]
+    if not len(act) or not len(hi) or hi[0] - act[0] < 3: return None
+    s = x[act[0] * fr:hi[0] * fr]; F = np.abs(np.fft.rfft(s * np.hanning(len(s)))) ** 2; f = np.fft.rfftfreq(len(s), 1 / sr)
+    if F[(f > 80) & (f < 1000)].sum() < .5 * F.sum(): return None
+    y = x[max(0, (hi[0] - 1) * fr):].copy(); k = int(.006 * sr); y[:k] *= np.linspace(0, 1, k)
     return y
 
 def check(x, sr, c, voice, sp):
@@ -122,6 +138,7 @@ def make(n, c, male):
     # Kelime sürtünmeli bir sesle başlayıp bitiyorsa (s, z, ş, f, θ…) sonu "..." ile (sondaki s uzar) üretilir, ilk ve son sürtünme
     # diliminin dışında kalan ünlüler kırpılır. Yalnız böyle kelimelerde ve en sonda denenir: önceki yollarla tanınan kayıtlar değişmez.
     if c['kind'] == 'w' and re.match(r'^[szʃʒfvθð].*[szʃʒfvθð]$', STRESS.sub('', ph.rstrip('.!?'))): plan += [('kırpma', sp, None) for sp in (.92, 1.0, .85)]
+    if c.get('yol'): plan = [(c['yol'][0], c['yol'][1], None)] + plan      # icerik/yol.py: üç programın da doğru duyduğu yol önce denenir
     for how, sp, lead in plan:
         if how == 'vurgulu': x, sr = tts.synth(vph, voice=voice, speed=sp, phon=True)
         elif how == 'kırpma':
@@ -133,6 +150,13 @@ def make(n, c, male):
             if x is None or len(x) / sr < .15: tried.append((how, sp, 'kesilemedi')); continue
         else: x, sr = tts.synth(ph, voice=voice, speed=sp, phon=True)
         x = tts.peaknorm(tts.trim(x, sr))
+        if c['kind'] == 'w' and how != 'kırpma' and STRESS.sub('', ph)[:1] in ('s', 'ʃ'):      # baştaki fazladan ünlü atılmış hâl önce denenir
+            y = headcut(x, sr)
+            if y is not None:
+                y = tts.peaknorm(tts.trim(y, sr)); lvl, got = check(y, sr, c, voice, sp); tried.append((how + ' + baş kırpma', sp, got))
+                if lvl == 2:
+                    os.replace('/tmp/_kb.mp3', ROOT + '/a/%s.mp3' % n)
+                    return {'ok': True, 'phon_ok': pok, 'phon': pinfo, 'voice': voice, 'speed': sp, 'got': got, 'how': how + ' + baş kırpma, tek başına tanındı', 'n': len(tried), 'text': c['text']}
         lvl, got = check(x, sr, c, voice, sp); tried.append((how, sp, got))
         if lvl == 2:
             os.replace('/tmp/_kb.mp3', ROOT + '/a/%s.mp3' % n)

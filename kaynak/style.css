@@ -200,6 +200,7 @@ b{font-weight:700}
 .lva{display:flex;gap:8px;padding:0 12px 12px;flex-wrap:wrap}.lva button{flex:1 1 40%}.lva .foot{margin:0}
 .day.cur{border:2px solid var(--accent)}
 .chips.cl{padding:0}
+.chips.bch{padding:2px 2px 10px}
 @media (max-width:370px){.mb.en{font-size:16.5px}.mb.tr{font-size:13.5px}.mb{padding:9px 6px}}
 /* ezber odağı (14 Aralık 2026): tekrar önde, karışık tekrar, turlar ayrı ayrı */
 .revbtn.due{background:var(--navy);color:#fff;border-color:var(--navy);padding:14px;margin:14px 0 4px;box-shadow:0 4px 0 #14273f}

@@ -15,6 +15,7 @@ import os, re, json, shutil, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = '/home/claude/work/claude'
 OLD = 'new Audio("a/" + n + ".mp3")'
+BONUS = 99      # bonus bölümlerin paket numarası (15 Aralık 2026)
 
 def main():
     html = open(ROOT + '/index.html', encoding='utf-8').read()
@@ -22,8 +23,8 @@ def main():
     day = {}
     for x in D['W']:
         for n in [x['af'], x['am']] + [k['a'] for k in x['k']]:
-            if n: day[n] = x['g']
-    # clips.json'daki her ses bir pakete girmeli (ileride bonus bölümlerin sesleri gelince burada kural yazılmalı; sessizce atlanmasın)
+            if n: day[n] = x['g'] or BONUS      # bonus kelimelerde gün 0'dır: hepsi tek pakette (p/g99.mp3), gün paketlerinden SONRA iner
+    # clips.json'daki her ses bir pakete girmeli (sessizce atlanmasın)
     eksik = sorted(int(n) for n in json.load(open(ROOT + '/kaynak/clips.json'))['clips'] if int(n) not in day)
     if eksik: raise SystemExit('pakete girmeyen sesler var (kelime verisinde yok): %s' % eksik[:20])
     shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + '/p')
@@ -59,7 +60,7 @@ def main():
             f.seek(off)
             if f.read(ln) != open(ROOT + '/a/%d.mp3' % n, 'rb').read(): raise SystemExit('paket bozuk: %d' % n)
     tot = sum(os.path.getsize(OUT + '/' + f) for f in files.values())
-    print('paket: %d ses → %d gün dosyası (%.1f MB), Claude bağlantısında toplam %d dosya; baytlar özgün dosyalarla aynı. Klasör: %s'
+    print('paket: %d ses → %d paket dosyası (%.1f MB), Claude bağlantısında toplam %d dosya; baytlar özgün dosyalarla aynı. Klasör: %s'
           % (len(idx), len(files), tot / 1e6, len(files) + 4, OUT))
 
 if __name__ == '__main__':

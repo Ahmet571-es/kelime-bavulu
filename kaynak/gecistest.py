@@ -17,6 +17,7 @@ git = lambda f: subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:' + f], capture
 OLD_HTML, OLD_SW = git('index.html'), git('sw.js')
 data = lambda h: json.loads(re.search(r'const D = (\{.*?\});\n', h, re.S).group(1))
 OD, ND = data(OLD_HTML), data(open(ROOT + '/index.html', encoding='utf-8').read())
+MAINN = lambda D: len([x for x in D['W'] if not x.get('bs')])      # 15 Aralık 2026: bonus kelimeler W'de ama "avail" (ana kelime) sayısına girmez
 NEWW = len(ND['W']) > len(OD['W'])      # yeni gün eklenmeden yalnız uygulama değiştiyse (12 Aralık 2026 seviye düzeni) yeni kelime denetimleri atlanır
 for f in ['manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'kapak.jpg']: shutil.copy(ROOT + '/' + f, SITE)
 need = {n for x in OD['W'] for n in [x['af'], x['am']] + [k['a'] for k in x['k']]}
@@ -52,7 +53,7 @@ with sync_playwright() as p:
             else if (i < 100) { s.b = 1; s.d = [T - 2]; s.due = T; } });
         KB.S.xp = 1234; localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""")
     before = json.loads(pg.evaluate("localStorage.getItem('kelime-bavulu-v1')")); c0 = pg.evaluate('KB.M.counts()')
-    ok(c0['avail'] == len(OD['W']) and c0['intro'] == 104 and not before.get('lv'), 'eski sürümde %d kelime, 104 kelimeye başlanmış, seviye kaydı yok (ya da boş)' % len(OD['W']), {k: c0[k] for k in ('avail', 'intro', 'mem')})
+    ok(c0['avail'] == MAINN(OD) and c0['intro'] == 104 and not before.get('lv'), 'eski sürümde %d kelime, 104 kelimeye başlanmış, seviye kaydı yok (ya da boş)' % MAINN(OD), {k: c0[k] for k in ('avail', 'intro', 'mem')})
     # yayın: yeni derleme sunucuya konur
     shutil.copy(ROOT + '/manifest.json', SITE + '/manifest.json')
     for f in glob.glob(ROOT + '/a/*.mp3'): shutil.copy(f, SITE + '/a/')
@@ -66,8 +67,8 @@ with sync_playwright() as p:
     same = all(after['w'].get(w, {}).get(k) == v[k] for w, v in before['w'].items() for k in ('b', 'd', 't3', 'au', 'in', 'due'))
     ok(same and after.get('xp') == 1234, 'eski ilerleme aynen duruyor (kutular, doğru günler, tarihler, puan)')
     c1 = pg.evaluate('KB.M.counts()')
-    ok(c1['avail'] == len(ND['W']) and c1['intro'] == c0['intro'] and c1['mem'] == c0['mem'],
-       'yeni sürümde %d kelime; başlanmış ve ezberlenmiş sayısı değişmedi' % len(ND['W']), {k: c1[k] for k in ('avail', 'intro', 'mem')})
+    ok(c1['avail'] == MAINN(ND) and c1['intro'] == c0['intro'] and c1['mem'] == c0['mem'],
+       'yeni sürümde %d ana kelime; başlanmış ve ezberlenmiş sayısı değişmedi' % MAINN(ND), {k: c1[k] for k in ('avail', 'intro', 'mem')})
     lv = after.get('lv', {})
     ok(all(lv.get(str(g), {}).get('r') == 5 for g in range(1, 7)) and lv.get('7', {}).get('r') == 3 and '8' not in lv,
        'seviyeler eski ilerlemeden çıkarıldı: 1–6 bitti, 7. seviyenin 3 turu bitti', {k: lv[k].get('r') for k in sorted(lv, key=lambda s: int(s))})

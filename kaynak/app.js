@@ -111,11 +111,15 @@ function vHome(){
     + `<div class="two"><button class="primary" data-act="remgo">Hatırlatma kur</button><button class="secondary" data-act="remlater">Şimdi değil</button></div></section>`;
   const ex = M.exams().find(e => e.open && !e.r);
   if (ex) h += `<button class="exambar" data-act="exam" data-n="${ex.n}">🎓 <b>${ex.big ? "Büyük sınav" : ex.n + ". sınav"} hazır</b><span>${ex.from}–${ex.to}. kelimeler · ${ex.q} soru</span></button>`;
+  /* bonus bölümler (15 Aralık 2026): içerik hazırsa ana ekrandan tek dokunuşla Seviyeler'in altındaki bonus bölümlere gider */
+  const LB = M.levels().filter(l => l.bonus && l.avail);
+  if (LB.length) h += `<button class="exambar bonusbar" data-act="go" data-v="words" data-b="1">🎁 <b>Bonus bölümler</b><span>`
+    + (LB.some(l => l.r) ? `${c.bonusN} kelime · biten ${LB.filter(l => l.done).length} / ${LB.length} bölüm` : `${LB.map(l => esc(l.ad)).join(" · ")} · ${c.bonusN} kelime`) + `</span></button>`;
   const wr = M.wrongs().length;
   h += `<nav class="grid"><button data-act="go" data-v="words"><span>🧳</span>Seviyeler${fin || (cur && cur.r) ? `<small>bitirdiğini yeniden yap</small>` : ""}</button><button data-act="go" data-v="exams"><span>🎓</span>Sınavlar</button>`
     + `<button data-act="go" data-v="wrongs"><span>✍️</span>Yanlışlarım${wr ? `<em>${wr}</em>` : ""}</button><button data-act="go" data-v="tools"><span>🧰</span>Araçlar</button></nav>`;
   if (!missing && DLOK && dl.have >= 0) h += vOffline(false);
-  h += c.avail >= c.N ? `<p class="foot">${ready.length} seviyenin hepsi (${c.N} kelime) hazır. Bonus bölümler (sayılar, günler, aylar) yakında eklenecek.</p>`
+  h += c.avail >= c.N ? `<p class="foot">${ready.length} seviyenin hepsi (${c.N} kelime) hazır. ${LB.length ? `Bonus bölümler (sayılar, günler, aylar; ${c.bonusN} kelime) de hazır: 450'nin dışında, istediğin zaman başlayabilirsin.` : "Bonus bölümler (sayılar, günler, aylar) yakında eklenecek."}</p>`
     : `<p class="foot">Deneme sürümü · Şimdilik ${ready.length} seviye (${c.avail} kelime) hazır, kalanlar sırayla eklenecek.</p>`;
   return h;
 }
@@ -287,7 +291,7 @@ function vLvEnd(){
   const lead = r.single ? "Bu turun kelimeleri günlük tekrarda sorulmaya devam edecek. İstediğin turu istediğin kadar yeniden yapabilirsin."
     : rev ? goal + "Bu kelimeler günlük tekrarda yeniden sorulacak."
     : again ? goal + "Seviyeyi baştan sona bir kez daha yaptın. Kelimeler günlük tekrarda sorulmaya devam edecek."
-    : goal + `Bu ${n} kelime yarından itibaren günlük tekrarda sorulacak. İstersen şimdi bir kez daha tekrar et, sonra sıradaki seviyeye geç.`;
+    : goal + `Bu ${n} kelime yarından itibaren günlük tekrarda sorulacak. İstersen şimdi bir kez daha tekrar et${nx ? ", sonra sıradaki seviyeye geç" : ""}.`;
   let h = `<section class="endc"><div class="big">${rev || r.single || again ? "🔁" : "🎉"}</div><h2>${title}</h2>`
     + `<div class="endst"><div><b>+${r.xp}</b><small>puan</small></div><div><b>${r.streak}</b><small>gün seri 🔥</small></div><div><b>${M.levels().filter(l => !l.bonus && l.done).length}</b><small>biten seviye</small></div></div>`
     + `<p>${r.ok} doğru · ${r.bad} yanlış</p><p class="lead">${lead}</p></section>`;
@@ -304,7 +308,8 @@ function vLvEnd(){
     ? `<p class="note">Bu son seviyeydi: ${M.counts().N} kelimenin tamamını gördün. Ezberin oturması için günlük tekrarı sürdür; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</p>`
     : `<p class="note">Sıradaki seviye yakında eklenecek. O zamana kadar günlük tekrarı yap; bitirdiğin seviyeleri Seviyeler'den yeniden yapabilirsin.</p>`;
   if (rev) h += `<button class="secondary wide" data-act="lvt" data-k="${lv.key}">Bir kez daha tekrar et</button>`;
-  if (again || rev) h += `<button class="secondary wide" data-act="go" data-v="words">Seviyeler</button>`;
+  if (lv.bonus) h += `<button class="secondary wide" data-act="go" data-v="words" data-b="1">Bonus bölümlere dön</button>`;
+  else if (again || rev) h += `<button class="secondary wide" data-act="go" data-v="words">Seviyeler</button>`;
   return h + `<button class="ghost wide" data-act="go" data-v="home">Ana ekran</button>`;
 }
 
@@ -360,12 +365,13 @@ function vWords(){
     }
     h += `</section>`;
   });
-  h += `<section class="panel"><div class="lh">Bonus bölümler</div><p class="foot">450 kelimenin dışında; ayrı sayılır. İstediğin zaman başlayabilirsin.</p>`;
+  h += `<section class="panel" id="bonus"><div class="lh">Bonus bölümler</div><p class="foot">450 kelimenin dışında; ayrı sayılır. İstediğin zaman başlayabilirsin.</p>`;
   LS.filter(l => l.bonus).forEach(l => {
     const b = D.B.find(y => y.id === l.id);
-    h += `<div class="exr${l.avail ? "" : " lock"}"><div><b>${esc(l.ad)}</b><small>${b.n} kelime${l.avail ? ` · ezber ${l.mem} / ${l.ws.length}` : ""}</small></div>`
+    h += `<div class="exr${l.avail ? "" : " lock"}"><div><b>${esc(l.ad)}</b><small>${b.n} kelime${l.avail ? (l.done ? " · ✓ bitti" : l.r ? ` · tur ${l.r + 1} / ${l.R}` : "") + ` · ezber ${l.mem} / ${l.ws.length}` : ""}</small></div>`
       + (l.avail ? (l.done ? `<span class="bb"><button class="secondary" data-act="lvt" data-k="${l.key}">Tekrar et</button><button class="secondary" data-act="lv" data-k="${l.key}">Baştan yap</button></span>`
         : `<button class="secondary" data-act="lv" data-k="${l.key}">${l.r ? "Devam et" : "Başla"}</button>`) : `<span class="lk">yakında</span>`) + `</div>`;
+    if (l.avail) h += `<div class="chips bch">` + l.ws.map(x => `<button class="ch ${M.status(x)}" data-act="det" data-w="${esc(x.w)}">${esc(x.w)}</button>`).join("") + `</div>`;
   });
   return h + `</section>`;
 }
@@ -598,14 +604,16 @@ function draw(top){
   app.className = "v-" + view;
   if (top) window.scrollTo(0, 0);
 }
-function go(v){
+function go(v, bonus){
   if (v === "home" && L && !L.done && view === "run") L = null;
   const from = view;
   if (v === "home") wordsY = -1;
   view = v;
-  if (v === "words") {      /* karttan ya da dersten dönünce kaldığı yere; ana ekrandan gelince sıradaki seviyeye */
+  if (v === "words") {      /* karttan ya da dersten dönünce kaldığı yere; ana ekrandan gelince sıradaki seviyeye; "Bonus bölümler" düğmesinden gelince bonus bölümlere */
     draw(false);
-    if (wordsY >= 0 && from !== "home") window.scrollTo(0, wordsY);
+    const bp = bonus && document.getElementById("bonus");
+    if (bp) window.scrollTo(0, Math.max(0, bp.getBoundingClientRect().top + window.scrollY - 70));
+    else if (wordsY >= 0 && from !== "home") window.scrollTo(0, wordsY);
     else {
       const dh = document.querySelector('.dh[aria-expanded="true"]'), el = document.querySelector(".day.cur") || (dh && dh.parentNode);
       window.scrollTo(0, 0);
@@ -620,7 +628,7 @@ document.addEventListener("click", e => {
   const act = b.dataset.act;
   if (act === "say") return play(+b.dataset.n);
   if (act === "slow") return play(+b.dataset.n, .8);
-  if (act === "go") { if (b.dataset.v === "home") L = null; return go(b.dataset.v); }
+  if (act === "go") { if (b.dataset.v === "home") L = null; return go(b.dataset.v, !!b.dataset.b); }
   if (act === "start") return start(b.dataset.k);
   if (act === "lv") return start("lv", b.dataset.k);
   if (act === "lvt") return start("lvt", b.dataset.k);

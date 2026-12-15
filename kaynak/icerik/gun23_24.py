@@ -140,7 +140,7 @@ K = {
                     kar=['night'],
                     kal=[('Do you have a room for [tonight]?', 'Bu gece için odanız var mı?', ['night', 'ago']),
                          ('What are you doing [tonight]?', 'Bu akşam ne yapıyorsun?', ['night', 'ago'])]),
-    'nineteen': dict(tr='on dokuz', ac="Tek başına söylenirken vurgu sonda: \"nayn-TİİN\". ninety (doksan) ile karıştırma: onda vurgu başta (NAYNdi). Fiyat ve saat dinlerken en çok karışan çiftlerden. nineteenth = on dokuzuncu.",
+    'nineteen': dict(tr='on dokuz', ac="Tek başına söylenirken vurgu sonda: \"nayn-TİİN\". ninety (doksan) ile karıştırma: onda vurgu başta (NAYNti). Fiyat ve saat dinlerken en çok karışan çiftlerden. nineteenth = on dokuzuncu.",
                      cek='nineteenth (on dokuzuncu)', bic='nineteenth nineteenths',
                      kal=[("It's [nineteen] dollars each.", 'Tanesi on dokuz dolar.', ['one', 'a']),
                           ("She's [nineteen] years old.", 'On dokuz yaşında.', ['one', 'a'])]),

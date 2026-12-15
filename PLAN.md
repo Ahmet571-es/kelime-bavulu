@@ -339,6 +339,9 @@ Bir kelime şu dördü **birlikte** sağlanınca ezberlenmiş sayılır:
 - -teen / -ty farkı (thirteen / thirty) dinleme sorularında ayrıca çalıştırılır (fiyat ve saat dinlerken en sık karışan çift).
 - 12 Aralık 2026'dan beri her bonus bölüm bir **bonus seviyesi** (Seviyeler ekranının altında, sırayla açılma şartı yok; 11 → 3+3+3+2,
   7 → 3+4, 12 → 3+3+3+3 tur). İçerik yazılınca kendiliğinden görünür.
+- **15 Aralık 2026: bonus içeriği yazıldı ve yayınlandı** (`kaynak/icerik/bonus.py`, sesler 1801–1920). Ana ekranda "Bonus bölümler"
+  satırı; Seviyeler'in altında üç bölüm, kelimeleriyle. Boşluk sorularında yanlış seçenek aynı bölümden başka gün / ay / sayıdır
+  (tek doğru cevabı cümlenin altındaki Türkçe belirler); sayılarda ilk seçenek -teen / -ty eşidir. Ayrıntı: DEVAM.md günlüğü.
 
 ### 6.8 Seviye düzeni (Mehmet'in isteği ve seçimleri, 12 Aralık 2026)
 Mehmet uygulamayı kullandı, eski günlük dersi kullanışlı bulmadı; seviye seviye, sürekli tekrar ettiren bir düzen istedi.

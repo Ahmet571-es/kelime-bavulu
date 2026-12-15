@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Kelime Bavulu derlemesi (Aşama 2, 11 Aralık 2026).
 
-Girdi:  veri/liste.json, veri/okunus.json, veri/bonus.json, kaynak/icerik/*.py (içerik), kaynak/motor.js, kaynak/app.js, kaynak/style.css
+Girdi:  veri/liste.json, veri/okunus.json, veri/bonus.json, kaynak/icerik/*.py (içerik; bonus bölümler icerik/bonus.py), kaynak/motor.js,
+        kaynak/app.js, kaynak/style.css
 Çıktı:  index.html, sw.js, manifest.json, h/<saat>.ics (depo kökü) · kaynak/clips.json (gen.py için) · kaynak/audiomap.json (kalıcı ses numaraları)
 Kullanım: python3 kaynak/build.py            (doğrular ve derler)
 
 Ses numaraları kalıcıdır: audiomap.json'da "w:<kelime>:f|m" (kelime, kadın / erkek sesi) ve "k:<kalıbın tam metni>" anahtarları vardır;
 var olan numara asla değişmez, yeni kayıt sondan numara alır. Kalıp metni değişirse yeni numara alır (eski kaydın numarası boşta kalır).
+
+Bonus bölümler (15 Aralık 2026): icerik/bonus.py'deki BK sözlüğü, veri/bonus.json sırasıyla, ana kelimelerden SONRA eklenir (s = 0, g = 0,
+bs = bölüm kimliği). Anahtar kelimenin yazımıdır ve büyük / küçük harf ayrılır: May (mayıs) ile may (-ebilir) iki ayrı karttır.
+Bonus kartlarının boşluk seçenekleri önce bonus biçimlerinde (harfi harfine), sonra ana listede aranır; ana kartların araması değişmedi.
 """
 import sys, os, re, json, glob, hashlib, importlib.util, html
 sys.dont_write_bytecode = True
@@ -55,19 +60,21 @@ BONUS = json.load(open(ROOT + '/veri/bonus.json'))
 BYW = {x['yazim']: x for x in LISTE}
 
 def load_content():
-    K, SIRA, PHON = {}, {}, {}
+    K, SIRA, PHON, BK, YOL = {}, {}, {}, {}, {}
     for p in sorted(glob.glob(HERE + '/icerik/*.py')):
         spec = importlib.util.spec_from_file_location(os.path.basename(p)[:-3], p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         for w in m.K:
             if w in K: die('kelime iki içerik dosyasında: ' + w)
-        K.update(m.K); SIRA.update(m.SIRA); PHON.update(getattr(m, 'PHON', {}))
-    return K, SIRA, PHON
+        for w in getattr(m, 'BK', {}):
+            if w in BK or w in K: die('bonus kelime iki kez: ' + w)
+        K.update(m.K); SIRA.update(m.SIRA); PHON.update(getattr(m, 'PHON', {})); BK.update(getattr(m, 'BK', {})); YOL.update(getattr(m, 'YOL', {}))
+    return K, SIRA, PHON, BK, YOL
 
 def oku(w): return OKU.get(w) or OKU.get(w.lower())
 def md(s): return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(s))
 
 def main():
-    K, SIRA, PHON = load_content()
+    K, SIRA, PHON, BK, YOL = load_content()
     # ---- doğrulama ----
     days = sorted(SIRA)
     if days != list(range(1, len(days) + 1)): die('günler 1\'den başlayıp kesintisiz olmalı: %s' % days)
@@ -77,6 +84,12 @@ def main():
         if sorted(SIRA[g]) != want: die('Gün %d tanıtım sırası listedeki kelimelerle aynı değil: fazla %s eksik %s' % (g, set(SIRA[g]) - set(want), set(want) - set(SIRA[g])))
         order += SIRA[g]
     if set(order) != set(K): die('SIRA ile K aynı kelimeleri içermeli: %s' % (set(order) ^ set(K)))
+    # bonus kelimeler: bölüm ve sıra veri/bonus.json'daki gibi; içerik yazılmamışsa (BK boş) bölümler "yakında" kalır
+    border = [b['yazim'] for b in BONUS] if BK else []
+    BSEC = {b['yazim']: b['bolum'] for b in BONUS}
+    if BK and set(border) != set(BK): die('bonus içeriği bonus.json ile aynı kelimeleri içermeli: %s' % (set(border) ^ set(BK)))
+    if set(BK) & set(K): die('bonus kelime ana içerikte de var: %s' % (set(BK) & set(K)))
+    ALLK = dict(K); ALLK.update(BK)
     forms = {}      # biçim → kelime (boşluk seçeneklerinin hangi kelimeye ait olduğu)
     for x in LISTE:
         forms.setdefault(x['yazim'].lower(), x['yazim'])
@@ -84,9 +97,17 @@ def main():
         for f in c.get('bic', '').split(): forms[f.lower()] = w
     for x in LISTE:
         for f in x['bicimler']: forms.setdefault(f.lower(), x['yazim'])
+    BF = {}         # bonus biçimi (harfi harfine: Mondays, fourteenth, May) → bonus kelime
+    for w in border:
+        BF[w] = w
+        for f in BK[w].get('bic', '').split():
+            if f in BF: die('bonus biçimi iki kelimede: ' + f)
+            BF[f] = w
+    def lemma(tok, w):      # seçeneğin / boşluğun ait olduğu kelime; bonus kartında önce bonus biçimleri
+        return (BF.get(tok) or forms.get(tok.lower())) if w in BK else forms.get(tok.lower())
     trs = {}
-    for w in order:
-        c = K[w]
+    for w in order + border:
+        c = ALLK[w]
         if not c.get('tr'): die('Türkçe anlam yok: ' + w)
         if c['tr'].count('/') > 1: die('en çok iki anlam: ' + w)
         if c['tr'] in trs: die('aynı Türkçe anlam iki kelimede: %s, %s' % (w, trs[c['tr']]))
@@ -100,24 +121,25 @@ def main():
             if not 2 <= words <= 7: die('kalıp 2–7 kelime olmalı: ' + e)
             if n:
                 bl = re.search(r'\[([^\]]+)\]', e).group(1)
-                lem = forms.get(bl.lower())
+                lem = lemma(bl, w)
                 if lem != w: die('boşluktaki biçim (%s) kartın kelimesine (%s) ait değil: %s' % (bl, w, e))
                 if len(alt) < 2: die('boşluk için en az iki yanlış seçenek: ' + e)
                 for a in alt:
                     if a == bl: die('yanlış seçenek doğru cevapla aynı: ' + e)
-                    if a.lower() not in forms: die('yanlış seçenek listede yok (%s): %s' % (a, e))
+                    if not lemma(a, w): die('yanlış seçenek listede yok (%s): %s' % (a, e))
+                    if lemma(a, w) == 'may' and w in BK: die('bonus kartında küçük harfli may seçenek olmaz: ' + e)
                     if 'I' not in (a, bl) and bl[0].isupper() != a[0].isupper(): die('seçeneğin büyük/küçük harfi boşlukla uyuşmuyor (%s): %s' % (a, e))
             if not t.strip(): die('kalıbın Türkçesi yok: ' + e)
-    KAR = {w: set() for w in order}      # Türkçesi çok yakın kelimeler (iki yönlü): "Türkçesi / İngilizcesi hangisi?" sorularında birbirine seçenek olmaz
-    for w in order:
-        for z in K[w].get('kar', []):
-            if z not in K or z == w: die('kar alanındaki kelime içerikte yok: %s → %s' % (w, z))
+    KAR = {w: set() for w in order + border}      # Türkçesi çok yakın kelimeler (iki yönlü): "Türkçesi / İngilizcesi hangisi?" sorularında birbirine seçenek olmaz
+    for w in order + border:
+        for z in ALLK[w].get('kar', []):
+            if z not in ALLK or z == w: die('kar alanındaki kelime içerikte yok: %s → %s' % (w, z))
             KAR[w].add(z); KAR[z].add(w)
-    texts = [e.replace('[', '').replace(']', '') for w in order for e, t, a in K[w]['kal']]
+    texts = [e.replace('[', '').replace(']', '') for w in order + border for e, t, a in ALLK[w]['kal']]
     if len(texts) != len(set(texts)): die('aynı kalıp iki kez: %s' % [x for x in texts if texts.count(x) > 1])
     for k in PHON:
         if k.startswith('w:'):      # kelimenin kendi kaydı (kadın + erkek), ör. 'w:use' (Gün 7–8'de eklendi)
-            if k[2:] not in K: die('PHON kelime anahtarı içerikte yok: ' + k)
+            if k[2:] not in ALLK: die('PHON kelime anahtarı içerikte yok: ' + k)
         elif k not in texts: die('PHON anahtarı hiçbir kalıpla eşleşmiyor: ' + k)
 
     # ---- ses numaraları ----
@@ -130,8 +152,8 @@ def main():
         return AM[key]
     clips = {}
     W = []; ki = 0
-    for w in order:
-        c = K[w]; o = oku(w); x = BYW[w]
+    for w in order + border:      # bonus kelimeler sonda: numaraları ana kelimelerden sonra gelir
+        c = ALLK[w]; o = oku(w); x = BYW[w] if w in K else {'sira': 0, 'gun': 0}
         af = num('w:%s:f' % w); am = num('w:%s:m' % w)
         say = w if w == 'I' else w[0].upper() + w[1:]
         wp = PHON.get('w:' + w, [])
@@ -144,7 +166,7 @@ def main():
             clips[str(a)] = {'text': full, 'voice': 'f' if ki % 2 == 0 else 'm', 'kind': 'k', 'word': w, 'phon': PHON.get(full, [])}
             ki += 1
             m = re.search(r'\[([^\]]+)\]', e)
-            if m: ks.append({'e': full, 'pre': e[:m.start()], 'bl': m.group(1), 'post': e[m.end():], 't': t, 'alt': alt, 'altl': [forms[z.lower()] for z in alt], 'a': a})
+            if m: ks.append({'e': full, 'pre': e[:m.start()], 'bl': m.group(1), 'post': e[m.end():], 't': t, 'alt': alt, 'altl': [lemma(z, w) for z in alt], 'a': a})
             else: ks.append({'e': full, 'pre': '', 'bl': '', 'post': '', 't': t, 'alt': [], 'altl': [], 'a': a})
         us = sorted(o.get('uyari_metin', []), key=lambda u: WARN_ORDER.index(u['kod']) if u['kod'] in WARN_ORDER else 99)[:2]
         ipa = o['ipa']
@@ -152,7 +174,11 @@ def main():
         W.append({'w': w, 's': x['sira'], 'g': x['gun'], 'tr': c['tr'], 'ac': c.get('ac', ''), 'cek': c.get('cek', ''),
                   'o': o['tr'], 'oh': md(o['tr_md']), 'z': o.get('zayif') if o.get('zayif') and o.get('guclu') else '',
                   'ipa': ipa, 'u': [{'s': u['ses'], 'e': u['etiket'], 'i': u['ipucu']} for u in us], 'k': ks, 'af': af, 'am': am})
+        if w in BK: W[-1]['bs'] = BSEC[w]
         if KAR[w]: W[-1]['x'] = sorted(KAR[w])
+    for key, yol in YOL.items():      # belirli kayıtlar için önce denenecek üretim yolu (icerik/yol.py)
+        if key not in AM: die('YOL anahtarı hiçbir kayıtla eşleşmiyor: ' + key)
+        clips[str(AM[key])]['yol'] = list(yol)
     json.dump(AM, open(amp, 'w'), ensure_ascii=False, indent=0)
     json.dump({'male': ERKEK, 'clips': clips}, open(HERE + '/clips.json', 'w'), ensure_ascii=False, indent=0)
 
@@ -191,8 +217,8 @@ def main():
                'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},
                          {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]},
               open(ROOT + '/manifest.json', 'w'), ensure_ascii=False)
-    print('derlendi: %d kelime, %d kalıp, %d ses (%d var, %.1f MB), sayfa %d KB, sürüm kb-%s'
-          % (len(W), sum(len(x['k']) for x in W), len(nums), len(have), amb, len(page) // 1024, h))
+    print('derlendi: %d kelime + %d bonus, %d kalıp, %d ses (%d var, %.1f MB), sayfa %d KB, sürüm kb-%s'
+          % (len(order), len(border), sum(len(x['k']) for x in W), len(nums), len(have), amb, len(page) // 1024, h))
 
 if __name__ == '__main__':
     main()

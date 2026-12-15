@@ -69,6 +69,13 @@ def variants(t, cap=64):
     # tekil okunuş da eklenir. Yalnız bu sıfat kullanımında; "It's $20." yine yalnız "twenty dollars" ile eşleşir.
     r = _variants(t, cap)
     if re.search(r'[$€£]\s*\d+\s+[A-Za-z]', t): r = r | _variants(t, cap, True)
+    # 15 Aralık 2026 (bonus sayılar): konuşma tanıma "seventeen dollars and fifty cents"i "$17.50", "two million dollars"ı "$2 million" yazıyor.
+    # Kuruşlu fiyat: "N dollars and MM cents" (and'li, and'siz) ve kısa söyleyiş "N MM"; yalnız sayılar aynıysa eşleşir.
+    if re.search(r'\$\s*\d+\.\d\d(?!\d)', t):
+        for f in (r'\1 dollars and \2 cents ', r'\1 dollars \2 cents ', r'\1 \2 '):
+            r = r | _variants(re.sub(r'\$\s*(\d+)\.(\d\d)(?!\d)', f, t), cap)
+    if re.search(r'\$\s*\d+\s+(?:million|billion|thousand)\b', t, re.I):
+        r = r | _variants(re.sub(r'\$\s*(\d+)\s+(million|billion|thousand)\b', r'\1 \2 dollars ', t, flags=re.I), cap)
     return r
 def _variants(t, cap=64, tekil=False):
     import itertools

@@ -135,7 +135,7 @@ K = {
                   cek='agrees · agreed · agreeing', bic='agrees agreed agreeing',
                   kal=[('I [agree] with you.', 'Size katılıyorum.', ['agrees', 'agreeing']),
                        ("I don't [agree].", 'Katılmıyorum.', ['agrees', 'agreed'])]),
-    'ninety': dict(tr='doksan', ac="nineteen (on dokuz) ile karıştırma: ninety'de vurgu başta (NAYNdi), nineteen'de sonda (nayn-TİİN). ninety-nine = doksan dokuz · ninetieth = doksanıncı. Amerikan okunuşunda t yumuşar.",
+    'ninety': dict(tr='doksan', ac="nineteen (on dokuz) ile karıştırma: ninety'de vurgu başta (NAYNti), nineteen'de sonda (nayn-TİİN). ninety-nine = doksan dokuz · ninetieth = doksanıncı.",
                    cek='ninetieth (doksanıncı)', bic='nineties ninetieth',
                    kal=[("It's [ninety] dollars.", 'Doksan dolar.', ['one', 'a']),
                         ("It's [ninety] miles away.", 'Doksan mil uzakta.', ['one', 'a'])]),

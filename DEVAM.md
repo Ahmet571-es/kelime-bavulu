@@ -71,6 +71,12 @@ Gün 15–16'dan beri en sonda noktasız, Gün 21–22'den beri s/z/f ile başla
 duyuluyorsa (ör. sit → "set", quite → "quiet") `gen.py <numara>` ile yeniden üret; noktasız yol çoğu zaman tek başına tanınır.
 gen.py yarıda kesilirse son 20'lik grubun kayıtları dosya olarak durur ama raporda yoktur: sonda "kayıt" sayısı istenen sesten azsa
 raporda olmayan numaraları bul ve `gen.py <numaralar>` ile yeniden üret (Gün 15–16'da 6 kayıt böyle bulundu).
+**İkinci görüş (15 Aralık 2026'dan beri, yeni seslerde zorunlu):** `python3 kaynak/ikincigorus.py <ilk> <son>` yeni kayıtları başka bir
+konuşma tanıma programına (Parakeet; hazırlığı dosyanın başında, ~630 MB) dinletir. Kalıplarda "farklı yazılan 0" olmalı; farklı çıkan
+kalıp için başka hız / yol denenir ve üç programın da (Whisper, Parakeet, Moonshine) doğru yazdığı yol `kaynak/icerik/yol.py`'ye yazılır
+(örnekler orada), sonra `gen.py <numara>`. Tek kelimelik kayıtlarda farklı yazım olağandır (eş sesliler; Parakeet tek başına sayıyı hiç
+yazmıyor), yalnız iki programın AYNI yanlışı yazdığı kayda bakılır. s / ş ile başlayan kelimede baştaki fazladan ünlüyü gen.py artık
+kendisi kırpıyor ("baş kırpma", gen.py headcut()).
 Ardından `python3 kaynak/tislama.py <ilk yeni numara> <son yeni numara>` → "şüpheli 0" olmalı. Ses motoru bazen soru sonuna tıslama ekliyor;
 konuşma tanıma bunu her zaman yakalamıyor (Gün 5–6'da "What do you mean?" böyle çıktı). Şüpheli kayıtta PHON ile okunuşu düzelt
 (gun05_06.py sonundaki iki örnek), `gen.py <numara>` ile yeniden üret, taramayı tekrarla.
@@ -82,6 +88,7 @@ python3 kaynak/uitest.py --shots # "HATA YOK" (390 + 360 px, bütün soru türle
 python3 kaynak/offtest.py        # "HEPSİ TAMAM"
 python3 kaynak/gecistest.py      # "HEPSİ TAMAM" — eski sürümdeki telefonun yeni sürüme geçişi (commit'ten ÖNCE çalıştır)
 python3 kaynak/yenikart.py 151 180 …   # "HATA YOK" — yeni seviyeler ekranda baştan sona (kart, ses / okunuş sorusu, eşleştirme), Seviyeler'deki kartlar, her yeni kelimeye boşluk sorusu
+python3 kaynak/bonustest.py      # "HATA YOK" — bonus bölümler ekranda baştan sona (15 Aralık 2026; uygulama ya da bonus içeriği değişince)
 python3 kaynak/claudepaket.py && python3 kaynak/claudetest.py   # "HEPSİ TAMAM" — Claude bağlantısının paketi (bölüm 6)
 ```
 uitest.py ~70 kelimeye kadar ilerler; yeni günlerin kartları orada çıkmaz. Bu yüzden `yenikart.py` (Gün 7–8'de eklendi): ilk iki sayı yeni
@@ -265,3 +272,27 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   (yalnız bölüm adlarını yazıyor); motor `bs` alanını destekliyor. Önce build.py'ye bonus içerik + ses numarası desteği gerekir.
   thirteen–eighteen için `'w:<kelime>'` PHON (vurgu -teen'de) gerekecek (nineteen örneği: gun23_24.py).
 
+- 15 Aralık 2026 — **Bonus bölümler eklendi: Sayılar (11), Haftanın günleri (7), Aylar (12) = 30 kelime; uygulamada eksik içerik kalmadı.**
+  Mehmet, bağımsız kontrol raporunun ardından "bonus bölümleri de yapıp canlıya alalım" dedi (kontrolde bulunan küçük kusurlarla birlikte).
+  - İçerik `kaynak/icerik/bonus.py` (BK sözlüğü; anahtar kelimenin yazımı: Monday, May, zero). build.py bonus kelimeleri ana kelimelerden
+    sonra ekliyor (s = 0, g = 0, bs = bölüm; ses numaraları 1801–1920, eskiler değişmedi). May (mayıs) ile may (-ebilir) iki ayrı kart;
+    birbirine seçenek olmuyor (kar). **Boşluk seçeneklerinde bonusa özel kural:** yanlış seçenek aynı bölümden başka gün / ay / sayı
+    (sayılarda ilk seçenek -teen / -ty eşi); tek doğru cevabı cümlenin altındaki Türkçe belirler — gerekçesi bonus.py'nin başında.
+  - Uygulama: ana ekranda "🎁 Bonus bölümler" satırı (Seviyeler'in altındaki bonus bölümüne götürür), Seviyeler'de bonus kelimelerin
+    listesi (dokununca kart), bonus bitiş ekranında "Bonus bölümlere dön". Sıradaki seviye yokken (Seviye 30, bonus) bitiş yazısından
+    "sonra sıradaki seviyeye geç" çıkarıldı. ninety / nineteen notlarındaki "NAYNdi" karttaki okunuşla aynı yapıldı ("NAYNti").
+  - Ses: 120 yeni kayıt (118'i ilk denemede; Fifteen kadın taşıyıcıdan kesilerek, Sixty erkek 0,85 hızda tek başına tanındı; takılan 0,
+    fonem uyuşmayan 0, tıslama şüphelisi 0). thirteen–eighteen kelime kayıtlarında ve cümle sonundaki dört kalıpta vurgu -teen'e alındı
+    (PHON); Whisper bütün sayıları doğru rakamla yazdı (13 / 30 karışmıyor). ses.py artık "$17.50" ve "$2 million" yazımlarını tanıyor;
+    gen.py PHON denetimi ɛ = e, ɹ = r sayıyor. İkinci görüş (ikincigorus.py, Parakeet): 60 kalıbın 60'ı aynı; kelimelerde yalnız tek
+    başına sayılar boş dönüyor (olağan), Moonshine yazdıklarını doğru yazdı.
+  - **Eski kayıtlarda düzeltilenler (numaralar aynı, ilerleme etkilenmez):** üç programla seçilen yeni yol — 1630 Class (erkek; "glass"
+    duyuluyordu), 699 "Hi, how are you?" ve 1151 "Half an hour." (başta patlamalı ses) → `icerik/yol.py`. Baş kırpma (kelimenin önündeki
+    40–130 ms'lik fazladan ünlü; "The system", "A sixteen", "Zix" diye duyuluyordu) — 594 six (e), 1614 system (e), 898 suppose (e),
+    970 second (e), 814 stop (e), 537 start (k), 741 show (k), 1001 sort (k), 1033 speak (k), 1417 state (k). Aynı ölçümde çıkan ama
+    kırpılmış hâli Whisper'dan geçmeyen ya da daha iyi olmayan dört kayıt eskisi gibi bırakıldı: 1834 sixty (e), 1202 such (e), 74 she (e),
+    841 sit (k), ayrıca 1658 service (e; kırpılınca Parakeet "servicing" yazdı, eski dosyaya dönüldü).
+  - Denemeler: motortest 329.043 denetim 0 hata, uitest, offtest, gecistest (bonus kelimeler "ana kelime" sayısına girmediği için
+    karşılaştırma düzeltildi), yenikart 421–450, yeni **bonustest.py** (390 + 360 px: üç bölüm baştan sona, 30 kelime × 7 soru türü,
+    yalnız bonus bilinirken boşluk seçenekleri, seviye tekrarı, günlük tekrar), claudetest (bonus sesleri p/g99.mp3 paketinde).
+  **Kalan iş yok** (içerik tamam). İleride: gerçek telefonda deneme Mehmet'te (hatırlatma bildirimi dahil).
