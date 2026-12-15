@@ -348,3 +348,8 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   - Denemeler: motortest 567.622 denetim 0 hata (510 kelimelik benzetim; yeni kurallar ve geçiş durumları), uitest, **ezbertest (yeni)**,
     yenikart 451–510 (60 kart, yazarak hatırlama ve ezber sınavı ekranda), bonustest, offtest, gecistest, claudetest. Gerçek telefonda
     ve kulakla denenmedi.
+  - Yayın: derleme **kb-f2cdc0c638** — gh-pages `7ca4bf4`, çalışma dalı `40ceab8`, Claude bağlantısı sürüm `1797341769-6dac` (39 dosya:
+    paketler g01–g34 + g99). Canlı adreste doğrulandı: index.html / sw.js / manifest / kapak depodakiyle aynı; 31–34. seviyelerden 49 ses
+    örneği aynı; gerçek Chrome ile yeni kullanıcı (tanıtım → Seviye 1 → ezber sınavı), Seviye 31 baştan sona, önceki sürümden geçiş
+    (ilk açılış eski, ikinci açılış yeni, ilerleme aynen), 2160 / 2160 ses indirme ve uçak modu. Bu canlı denetim aracı depoda değil
+    (sohbetin çalışma klasöründeydi); gerekirse ezbertest.py + gecistest.py + offtest.py aynı şeyleri yerelde dener.
