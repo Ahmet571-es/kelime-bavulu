@@ -1,4 +1,4 @@
-const V = "kb-e28d4127e6";
+const V = "kb-f2cdc0c638";
 const SES = "kb-ses-1";
 /* Kelime Bavulu service worker — Ahmet571-es/ingilizce sw.js'den uyarlandı (11 Aralık 2026). İlk satır build.py tarafından yazılır.
    Sayfa önce cihazdaki kopyadan açılır. Yeni sürüm, bu dosya değişince arkada iner (install) ve bir sonraki açılışta geçerli olur.
