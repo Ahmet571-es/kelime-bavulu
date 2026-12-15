@@ -11049,6 +11049,846 @@
 "kind": "k",
 "word": "train",
 "phon": []
+},
+"1561": {
+"text": "Follow.",
+"voice": "f",
+"kind": "w",
+"word": "follow",
+"phon": []
+},
+"1562": {
+"text": "Follow.",
+"voice": "m",
+"kind": "w",
+"word": "follow",
+"phon": []
+},
+"1563": {
+"text": "Follow me, please.",
+"voice": "f",
+"kind": "k",
+"word": "follow",
+"phon": []
+},
+"1564": {
+"text": "I don't follow you.",
+"voice": "m",
+"kind": "k",
+"word": "follow",
+"phon": []
+},
+"1565": {
+"text": "Company.",
+"voice": "f",
+"kind": "w",
+"word": "company",
+"phon": []
+},
+"1566": {
+"text": "Company.",
+"voice": "m",
+"kind": "w",
+"word": "company",
+"phon": []
+},
+"1567": {
+"text": "It's a big company.",
+"voice": "f",
+"kind": "k",
+"word": "company",
+"phon": []
+},
+"1568": {
+"text": "I work for a Turkish company.",
+"voice": "m",
+"kind": "k",
+"word": "company",
+"phon": []
+},
+"1569": {
+"text": "Full.",
+"voice": "f",
+"kind": "w",
+"word": "full",
+"phon": []
+},
+"1570": {
+"text": "Full.",
+"voice": "m",
+"kind": "w",
+"word": "full",
+"phon": []
+},
+"1571": {
+"text": "I'm full, thank you.",
+"voice": "f",
+"kind": "k",
+"word": "full",
+"phon": []
+},
+"1572": {
+"text": "What's your full name?",
+"voice": "m",
+"kind": "k",
+"word": "full",
+"phon": []
+},
+"1573": {
+"text": "Against.",
+"voice": "f",
+"kind": "w",
+"word": "against",
+"phon": []
+},
+"1574": {
+"text": "Against.",
+"voice": "m",
+"kind": "w",
+"word": "against",
+"phon": []
+},
+"1575": {
+"text": "It's against the law.",
+"voice": "f",
+"kind": "k",
+"word": "against",
+"phon": []
+},
+"1576": {
+"text": "I have nothing against it.",
+"voice": "m",
+"kind": "k",
+"word": "against",
+"phon": []
+},
+"1577": {
+"text": "Front.",
+"voice": "f",
+"kind": "w",
+"word": "front",
+"phon": []
+},
+"1578": {
+"text": "Front.",
+"voice": "m",
+"kind": "w",
+"word": "front",
+"phon": []
+},
+"1579": {
+"text": "It's in front of the hotel.",
+"voice": "f",
+"kind": "k",
+"word": "front",
+"phon": []
+},
+"1580": {
+"text": "Can I sit in the front?",
+"voice": "m",
+"kind": "k",
+"word": "front",
+"phon": []
+},
+"1581": {
+"text": "Bye.",
+"voice": "f",
+"kind": "w",
+"word": "bye",
+"phon": []
+},
+"1582": {
+"text": "Bye.",
+"voice": "m",
+"kind": "w",
+"word": "bye",
+"phon": []
+},
+"1583": {
+"text": "Bye, see you later!",
+"voice": "f",
+"kind": "k",
+"word": "bye",
+"phon": []
+},
+"1584": {
+"text": "Bye for now.",
+"voice": "m",
+"kind": "k",
+"word": "bye",
+"phon": []
+},
+"1585": {
+"text": "Group.",
+"voice": "f",
+"kind": "w",
+"word": "group",
+"phon": []
+},
+"1586": {
+"text": "Group.",
+"voice": "m",
+"kind": "w",
+"word": "group",
+"phon": []
+},
+"1587": {
+"text": "We're a group of six.",
+"voice": "f",
+"kind": "k",
+"word": "group",
+"phon": []
+},
+"1588": {
+"text": "Is there a group discount?",
+"voice": "m",
+"kind": "k",
+"word": "group",
+"phon": []
+},
+"1589": {
+"text": "Almost.",
+"voice": "f",
+"kind": "w",
+"word": "almost",
+"phon": []
+},
+"1590": {
+"text": "Almost.",
+"voice": "m",
+"kind": "w",
+"word": "almost",
+"phon": []
+},
+"1591": {
+"text": "I'm almost ready.",
+"voice": "f",
+"kind": "k",
+"word": "almost",
+"phon": []
+},
+"1592": {
+"text": "We're almost there.",
+"voice": "m",
+"kind": "k",
+"word": "almost",
+"phon": []
+},
+"1593": {
+"text": "Pound.",
+"voice": "f",
+"kind": "w",
+"word": "pound",
+"phon": []
+},
+"1594": {
+"text": "Pound.",
+"voice": "m",
+"kind": "w",
+"word": "pound",
+"phon": []
+},
+"1595": {
+"text": "It's two dollars a pound.",
+"voice": "f",
+"kind": "k",
+"word": "pound",
+"phon": []
+},
+"1596": {
+"text": "I lost ten pounds.",
+"voice": "m",
+"kind": "k",
+"word": "pound",
+"phon": []
+},
+"1597": {
+"text": "Picture.",
+"voice": "f",
+"kind": "w",
+"word": "picture",
+"phon": []
+},
+"1598": {
+"text": "Picture.",
+"voice": "m",
+"kind": "w",
+"word": "picture",
+"phon": []
+},
+"1599": {
+"text": "Can you take our picture?",
+"voice": "f",
+"kind": "k",
+"word": "picture",
+"phon": []
+},
+"1600": {
+"text": "Can I take a picture?",
+"voice": "m",
+"kind": "k",
+"word": "picture",
+"phon": []
+},
+"1601": {
+"text": "Dog.",
+"voice": "f",
+"kind": "w",
+"word": "dog",
+"phon": []
+},
+"1602": {
+"text": "Dog.",
+"voice": "m",
+"kind": "w",
+"word": "dog",
+"phon": []
+},
+"1603": {
+"text": "Is your dog friendly?",
+"voice": "f",
+"kind": "k",
+"word": "dog",
+"phon": []
+},
+"1604": {
+"text": "I'm afraid of dogs.",
+"voice": "m",
+"kind": "k",
+"word": "dog",
+"phon": []
+},
+"1605": {
+"text": "Decide.",
+"voice": "f",
+"kind": "w",
+"word": "decide",
+"phon": []
+},
+"1606": {
+"text": "Decide.",
+"voice": "m",
+"kind": "w",
+"word": "decide",
+"phon": []
+},
+"1607": {
+"text": "I can't decide.",
+"voice": "f",
+"kind": "k",
+"word": "decide",
+"phon": []
+},
+"1608": {
+"text": "Have you decided yet?",
+"voice": "m",
+"kind": "k",
+"word": "decide",
+"phon": []
+},
+"1609": {
+"text": "Information.",
+"voice": "f",
+"kind": "w",
+"word": "information",
+"phon": []
+},
+"1610": {
+"text": "Information.",
+"voice": "m",
+"kind": "w",
+"word": "information",
+"phon": []
+},
+"1611": {
+"text": "Where is the information desk?",
+"voice": "f",
+"kind": "k",
+"word": "information",
+"phon": []
+},
+"1612": {
+"text": "I need more information.",
+"voice": "m",
+"kind": "k",
+"word": "information",
+"phon": []
+},
+"1613": {
+"text": "System.",
+"voice": "f",
+"kind": "w",
+"word": "system",
+"phon": []
+},
+"1614": {
+"text": "System.",
+"voice": "m",
+"kind": "w",
+"word": "system",
+"phon": []
+},
+"1615": {
+"text": "The system is down.",
+"voice": "f",
+"kind": "k",
+"word": "system",
+"phon": []
+},
+"1616": {
+"text": "How does the system work?",
+"voice": "m",
+"kind": "k",
+"word": "system",
+"phon": []
+},
+"1617": {
+"text": "Town.",
+"voice": "f",
+"kind": "w",
+"word": "town",
+"phon": []
+},
+"1618": {
+"text": "Town.",
+"voice": "m",
+"kind": "w",
+"word": "town",
+"phon": []
+},
+"1619": {
+"text": "I'm from a small town.",
+"voice": "f",
+"kind": "k",
+"word": "town",
+"phon": []
+},
+"1620": {
+"text": "Are you in town this week?",
+"voice": "m",
+"kind": "k",
+"word": "town",
+"phon": []
+},
+"1621": {
+"text": "Nobody.",
+"voice": "f",
+"kind": "w",
+"word": "nobody",
+"phon": []
+},
+"1622": {
+"text": "Nobody.",
+"voice": "m",
+"kind": "w",
+"word": "nobody",
+"phon": []
+},
+"1623": {
+"text": "Nobody knows.",
+"voice": "f",
+"kind": "k",
+"word": "nobody",
+"phon": []
+},
+"1624": {
+"text": "There's nobody here.",
+"voice": "m",
+"kind": "k",
+"word": "nobody",
+"phon": []
+},
+"1625": {
+"text": "Past.",
+"voice": "f",
+"kind": "w",
+"word": "past",
+"phon": []
+},
+"1626": {
+"text": "Past.",
+"voice": "m",
+"kind": "w",
+"word": "past",
+"phon": []
+},
+"1627": {
+"text": "It's half past nine.",
+"voice": "f",
+"kind": "k",
+"word": "past",
+"phon": []
+},
+"1628": {
+"text": "That's all in the past.",
+"voice": "m",
+"kind": "k",
+"word": "past",
+"phon": []
+},
+"1629": {
+"text": "Class.",
+"voice": "f",
+"kind": "w",
+"word": "class",
+"phon": []
+},
+"1630": {
+"text": "Class.",
+"voice": "m",
+"kind": "w",
+"word": "class",
+"phon": []
+},
+"1631": {
+"text": "I have a class at nine.",
+"voice": "f",
+"kind": "k",
+"word": "class",
+"phon": []
+},
+"1632": {
+"text": "Is this first class?",
+"voice": "m",
+"kind": "k",
+"word": "class",
+"phon": []
+},
+"1633": {
+"text": "Office.",
+"voice": "f",
+"kind": "w",
+"word": "office",
+"phon": []
+},
+"1634": {
+"text": "Office.",
+"voice": "m",
+"kind": "w",
+"word": "office",
+"phon": []
+},
+"1635": {
+"text": "Where is the post office?",
+"voice": "f",
+"kind": "k",
+"word": "office",
+"phon": []
+},
+"1636": {
+"text": "I'm at the office.",
+"voice": "m",
+"kind": "k",
+"word": "office",
+"phon": []
+},
+"1637": {
+"text": "Chance.",
+"voice": "f",
+"kind": "w",
+"word": "chance",
+"phon": []
+},
+"1638": {
+"text": "Chance.",
+"voice": "m",
+"kind": "w",
+"word": "chance",
+"phon": []
+},
+"1639": {
+"text": "Give me one more chance.",
+"voice": "f",
+"kind": "k",
+"word": "chance",
+"phon": []
+},
+"1640": {
+"text": "Is there any chance of rain?",
+"voice": "m",
+"kind": "k",
+"word": "chance",
+"phon": []
+},
+"1641": {
+"text": "Ring.",
+"voice": "f",
+"kind": "w",
+"word": "ring",
+"phon": []
+},
+"1642": {
+"text": "Ring.",
+"voice": "m",
+"kind": "w",
+"word": "ring",
+"phon": []
+},
+"1643": {
+"text": "My phone is ringing.",
+"voice": "f",
+"kind": "k",
+"word": "ring",
+"phon": []
+},
+"1644": {
+"text": "I lost my ring.",
+"voice": "m",
+"kind": "k",
+"word": "ring",
+"phon": []
+},
+"1645": {
+"text": "Stick.",
+"voice": "f",
+"kind": "w",
+"word": "stick",
+"phon": []
+},
+"1646": {
+"text": "Stick.",
+"voice": "m",
+"kind": "w",
+"word": "stick",
+"phon": []
+},
+"1647": {
+"text": "I'm stuck in traffic.",
+"voice": "f",
+"kind": "k",
+"word": "stick",
+"phon": []
+},
+"1648": {
+"text": "Let's stick to the plan.",
+"voice": "m",
+"kind": "k",
+"word": "stick",
+"phon": []
+},
+"1649": {
+"text": "Piece.",
+"voice": "f",
+"kind": "w",
+"word": "piece",
+"phon": []
+},
+"1650": {
+"text": "Piece.",
+"voice": "m",
+"kind": "w",
+"word": "piece",
+"phon": []
+},
+"1651": {
+"text": "A piece of cake, please.",
+"voice": "f",
+"kind": "k",
+"word": "piece",
+"phon": []
+},
+"1652": {
+"text": "How many pieces of luggage?",
+"voice": "m",
+"kind": "k",
+"word": "piece",
+"phon": []
+},
+"1653": {
+"text": "Pass.",
+"voice": "f",
+"kind": "w",
+"word": "pass",
+"phon": []
+},
+"1654": {
+"text": "Pass.",
+"voice": "m",
+"kind": "w",
+"word": "pass",
+"phon": []
+},
+"1655": {
+"text": "Can you pass the salt?",
+"voice": "f",
+"kind": "k",
+"word": "pass",
+"phon": []
+},
+"1656": {
+"text": "Here's my boarding pass.",
+"voice": "m",
+"kind": "k",
+"word": "pass",
+"phon": []
+},
+"1657": {
+"text": "Service.",
+"voice": "f",
+"kind": "w",
+"word": "service",
+"phon": []
+},
+"1658": {
+"text": "Service.",
+"voice": "m",
+"kind": "w",
+"word": "service",
+"phon": []
+},
+"1659": {
+"text": "Is service included?",
+"voice": "f",
+"kind": "k",
+"word": "service",
+"phon": []
+},
+"1660": {
+"text": "The service was great.",
+"voice": "m",
+"kind": "k",
+"word": "service",
+"phon": []
+},
+"1661": {
+"text": "Alright.",
+"voice": "f",
+"kind": "w",
+"word": "alright",
+"phon": []
+},
+"1662": {
+"text": "Alright.",
+"voice": "m",
+"kind": "w",
+"word": "alright",
+"phon": []
+},
+"1663": {
+"text": "Alright, let's go.",
+"voice": "f",
+"kind": "k",
+"word": "alright",
+"phon": []
+},
+"1664": {
+"text": "Are you alright?",
+"voice": "m",
+"kind": "k",
+"word": "alright",
+"phon": []
+},
+"1665": {
+"text": "Agree.",
+"voice": "f",
+"kind": "w",
+"word": "agree",
+"phon": []
+},
+"1666": {
+"text": "Agree.",
+"voice": "m",
+"kind": "w",
+"word": "agree",
+"phon": []
+},
+"1667": {
+"text": "I agree with you.",
+"voice": "f",
+"kind": "k",
+"word": "agree",
+"phon": []
+},
+"1668": {
+"text": "I don't agree.",
+"voice": "m",
+"kind": "k",
+"word": "agree",
+"phon": []
+},
+"1669": {
+"text": "Ninety.",
+"voice": "f",
+"kind": "w",
+"word": "ninety",
+"phon": []
+},
+"1670": {
+"text": "Ninety.",
+"voice": "m",
+"kind": "w",
+"word": "ninety",
+"phon": []
+},
+"1671": {
+"text": "It's ninety dollars.",
+"voice": "f",
+"kind": "k",
+"word": "ninety",
+"phon": []
+},
+"1672": {
+"text": "It's ninety miles away.",
+"voice": "m",
+"kind": "k",
+"word": "ninety",
+"phon": []
+},
+"1673": {
+"text": "Wife.",
+"voice": "f",
+"kind": "w",
+"word": "wife",
+"phon": []
+},
+"1674": {
+"text": "Wife.",
+"voice": "m",
+"kind": "w",
+"word": "wife",
+"phon": []
+},
+"1675": {
+"text": "This is my wife.",
+"voice": "f",
+"kind": "k",
+"word": "wife",
+"phon": []
+},
+"1676": {
+"text": "My wife is waiting outside.",
+"voice": "m",
+"kind": "k",
+"word": "wife",
+"phon": []
+},
+"1677": {
+"text": "Record.",
+"voice": "f",
+"kind": "w",
+"word": "record",
+"phon": []
+},
+"1678": {
+"text": "Record.",
+"voice": "m",
+"kind": "w",
+"word": "record",
+"phon": []
+},
+"1679": {
+"text": "It's a new world record.",
+"voice": "f",
+"kind": "k",
+"word": "record",
+"phon": []
+},
+"1680": {
+"text": "Can I record this?",
+"voice": "m",
+"kind": "k",
+"word": "record",
+"phon": []
 }
 }
 }

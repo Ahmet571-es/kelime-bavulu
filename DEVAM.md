@@ -248,4 +248,10 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   "Walk along the river.", yayınlanmamış 1528 numarası yeni kalıba verildi; takılan 0, fonem uyuşmayan 0; tıslama şüphelisi 0).
   İkinci okumada 4 düzeltme. Bütün denemeler geçti (motortest 328.372 denetim 0 hata, uitest, gecistest, offtest, yenikart 361–390,
   claudetest; tur çakışması []). gh-pages güncellendi.
+- 15 Aralık 2026 — Gün 27–28 (391–420. kelimeler), 120 yeni kayıt (1561–1680; 112'si ilk denemede; Full erkek kaydı yalnız taşıyıcı
+  cümlede tanındı — tek başına "form" yazılıyor; aynı yolla "fool" ve "form" kontrol kayıtları taşıyıcıda kendi adlarıyla çıktı, test
+  ayırt edici, kayıt kabul edildi; 1 kalıp takıldı: "Go past the bank." erkek seste "Go pass the bank." duyuldu → "That's all in the
+  past.", yayınlanmamış 1628 numarası yeni kalıba verildi; takılan 0, fonem uyuşmayan 0; tıslama şüphelisi 0). record: isim (REkırd) ve
+  fiil (riKORD) okunuşu birer kalıpta; ses motoru ikisini de doğru okuyor (fonem dökümü). İkinci okumada 1 düzeltme. Bütün denemeler
+  geçti (motortest 325.380 denetim 0 hata, uitest, gecistest, offtest, yenikart 391–420, claudetest; tur çakışması []). gh-pages güncellendi.
 
