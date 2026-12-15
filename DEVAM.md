@@ -243,3 +243,9 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   sitede iki bağlantı; dosya service worker üzerinden text/calendar olarak geliyor), icalendar ile dosyalar okundu; motortest,
   gecistest, claudetest geçti. **Gerçek telefonda denenmedi:** iPhone'da "Takvime ekle" ekranının açıldığı ve bildirimin geldiği
   Mehmet'in denemesiyle doğrulanmalı.
+- 15 Aralık 2026 — Gün 25–26 (361–390. kelimeler), 120 yeni kayıt (1441–1560; 111'i ilk denemede; Percent erkek kaydı tek başına "%"
+  diye yazıldı (doğru), taşıyıcı cümlede "percent"; 1 kalıp takıldı: "Walk along this street." erkek seste "the street" duyuldu →
+  "Walk along the river.", yayınlanmamış 1528 numarası yeni kalıba verildi; takılan 0, fonem uyuşmayan 0; tıslama şüphelisi 0).
+  İkinci okumada 4 düzeltme. Bütün denemeler geçti (motortest 328.372 denetim 0 hata, uitest, gecistest, offtest, yenikart 361–390,
+  claudetest; tur çakışması []). gh-pages güncellendi.
+

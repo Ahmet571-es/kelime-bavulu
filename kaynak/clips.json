@@ -10209,6 +10209,846 @@
 "kind": "k",
 "word": "round",
 "phon": []
+},
+"1441": {
+"text": "Light.",
+"voice": "f",
+"kind": "w",
+"word": "light",
+"phon": []
+},
+"1442": {
+"text": "Light.",
+"voice": "m",
+"kind": "w",
+"word": "light",
+"phon": []
+},
+"1443": {
+"text": "The light doesn't work.",
+"voice": "f",
+"kind": "k",
+"word": "light",
+"phon": []
+},
+"1444": {
+"text": "It's very light.",
+"voice": "m",
+"kind": "k",
+"word": "light",
+"phon": []
+},
+"1445": {
+"text": "Funny.",
+"voice": "f",
+"kind": "w",
+"word": "funny",
+"phon": []
+},
+"1446": {
+"text": "Funny.",
+"voice": "m",
+"kind": "w",
+"word": "funny",
+"phon": []
+},
+"1447": {
+"text": "That's so funny!",
+"voice": "f",
+"kind": "k",
+"word": "funny",
+"phon": []
+},
+"1448": {
+"text": "It tastes funny.",
+"voice": "m",
+"kind": "k",
+"word": "funny",
+"phon": []
+},
+"1449": {
+"text": "Percent.",
+"voice": "f",
+"kind": "w",
+"word": "percent",
+"phon": []
+},
+"1450": {
+"text": "Percent.",
+"voice": "m",
+"kind": "w",
+"word": "percent",
+"phon": []
+},
+"1451": {
+"text": "A twenty percent tip is normal.",
+"voice": "f",
+"kind": "k",
+"word": "percent",
+"phon": []
+},
+"1452": {
+"text": "I'm a hundred percent sure.",
+"voice": "m",
+"kind": "k",
+"word": "percent",
+"phon": []
+},
+"1453": {
+"text": "Paper.",
+"voice": "f",
+"kind": "w",
+"word": "paper",
+"phon": []
+},
+"1454": {
+"text": "Paper.",
+"voice": "m",
+"kind": "w",
+"word": "paper",
+"phon": []
+},
+"1455": {
+"text": "Can I have a piece of paper?",
+"voice": "f",
+"kind": "k",
+"word": "paper",
+"phon": []
+},
+"1456": {
+"text": "Is there any toilet paper?",
+"voice": "m",
+"kind": "k",
+"word": "paper",
+"phon": []
+},
+"1457": {
+"text": "Perhaps.",
+"voice": "f",
+"kind": "w",
+"word": "perhaps",
+"phon": []
+},
+"1458": {
+"text": "Perhaps.",
+"voice": "m",
+"kind": "w",
+"word": "perhaps",
+"phon": []
+},
+"1459": {
+"text": "Perhaps another time.",
+"voice": "f",
+"kind": "k",
+"word": "perhaps",
+"phon": []
+},
+"1460": {
+"text": "Perhaps you're right.",
+"voice": "m",
+"kind": "k",
+"word": "perhaps",
+"phon": []
+},
+"1461": {
+"text": "Finish.",
+"voice": "f",
+"kind": "w",
+"word": "finish",
+"phon": []
+},
+"1462": {
+"text": "Finish.",
+"voice": "m",
+"kind": "w",
+"word": "finish",
+"phon": []
+},
+"1463": {
+"text": "Are you finished?",
+"voice": "f",
+"kind": "k",
+"word": "finish",
+"phon": []
+},
+"1464": {
+"text": "What time do you finish?",
+"voice": "m",
+"kind": "k",
+"word": "finish",
+"phon": []
+},
+"1465": {
+"text": "Soon.",
+"voice": "f",
+"kind": "w",
+"word": "soon",
+"phon": []
+},
+"1466": {
+"text": "Soon.",
+"voice": "m",
+"kind": "w",
+"word": "soon",
+"phon": []
+},
+"1467": {
+"text": "See you soon!",
+"voice": "f",
+"kind": "k",
+"word": "soon",
+"phon": []
+},
+"1468": {
+"text": "I'll be back soon.",
+"voice": "m",
+"kind": "k",
+"word": "soon",
+"phon": []
+},
+"1469": {
+"text": "Father.",
+"voice": "f",
+"kind": "w",
+"word": "father",
+"phon": []
+},
+"1470": {
+"text": "Father.",
+"voice": "m",
+"kind": "w",
+"word": "father",
+"phon": []
+},
+"1471": {
+"text": "This is my father.",
+"voice": "f",
+"kind": "k",
+"word": "father",
+"phon": []
+},
+"1472": {
+"text": "What's your father's name?",
+"voice": "m",
+"kind": "k",
+"word": "father",
+"phon": []
+},
+"1473": {
+"text": "Small.",
+"voice": "f",
+"kind": "w",
+"word": "small",
+"phon": []
+},
+"1474": {
+"text": "Small.",
+"voice": "m",
+"kind": "w",
+"word": "small",
+"phon": []
+},
+"1475": {
+"text": "It's too small for me.",
+"voice": "f",
+"kind": "k",
+"word": "small",
+"phon": []
+},
+"1476": {
+"text": "A small coffee, please.",
+"voice": "m",
+"kind": "k",
+"word": "small",
+"phon": []
+},
+"1477": {
+"text": "Kill.",
+"voice": "f",
+"kind": "w",
+"word": "kill",
+"phon": []
+},
+"1478": {
+"text": "Kill.",
+"voice": "m",
+"kind": "w",
+"word": "kill",
+"phon": []
+},
+"1479": {
+"text": "My feet are killing me.",
+"voice": "f",
+"kind": "k",
+"word": "kill",
+"phon": []
+},
+"1480": {
+"text": "It won't kill you.",
+"voice": "m",
+"kind": "k",
+"word": "kill",
+"phon": []
+},
+"1481": {
+"text": "Wear.",
+"voice": "f",
+"kind": "w",
+"word": "wear",
+"phon": []
+},
+"1482": {
+"text": "Wear.",
+"voice": "m",
+"kind": "w",
+"word": "wear",
+"phon": []
+},
+"1483": {
+"text": "What should I wear?",
+"voice": "f",
+"kind": "k",
+"word": "wear",
+"phon": []
+},
+"1484": {
+"text": "Please wear your seat belt.",
+"voice": "m",
+"kind": "k",
+"word": "wear",
+"phon": []
+},
+"1485": {
+"text": "Begin.",
+"voice": "f",
+"kind": "w",
+"word": "begin",
+"phon": []
+},
+"1486": {
+"text": "Begin.",
+"voice": "m",
+"kind": "w",
+"word": "begin",
+"phon": []
+},
+"1487": {
+"text": "When does it begin?",
+"voice": "f",
+"kind": "k",
+"word": "begin",
+"phon": []
+},
+"1488": {
+"text": "The show begins at eight.",
+"voice": "m",
+"kind": "k",
+"word": "begin",
+"phon": []
+},
+"1489": {
+"text": "Fall.",
+"voice": "f",
+"kind": "w",
+"word": "fall",
+"phon": []
+},
+"1490": {
+"text": "Fall.",
+"voice": "m",
+"kind": "w",
+"word": "fall",
+"phon": []
+},
+"1491": {
+"text": "Be careful, don't fall.",
+"voice": "f",
+"kind": "k",
+"word": "fall",
+"phon": []
+},
+"1492": {
+"text": "I fell down the stairs.",
+"voice": "m",
+"kind": "k",
+"word": "fall",
+"phon": []
+},
+"1493": {
+"text": "Party.",
+"voice": "f",
+"kind": "w",
+"word": "party",
+"phon": []
+},
+"1494": {
+"text": "Party.",
+"voice": "m",
+"kind": "w",
+"word": "party",
+"phon": []
+},
+"1495": {
+"text": "Are you going to the party?",
+"voice": "f",
+"kind": "k",
+"word": "party",
+"phon": []
+},
+"1496": {
+"text": "A party of four, please.",
+"voice": "m",
+"kind": "k",
+"word": "party",
+"phon": []
+},
+"1497": {
+"text": "Parent.",
+"voice": "f",
+"kind": "w",
+"word": "parent",
+"phon": []
+},
+"1498": {
+"text": "Parent.",
+"voice": "m",
+"kind": "w",
+"word": "parent",
+"phon": []
+},
+"1499": {
+"text": "My parents are from Turkey.",
+"voice": "f",
+"kind": "k",
+"word": "parent",
+"phon": []
+},
+"1500": {
+"text": "Are you a parent?",
+"voice": "m",
+"kind": "k",
+"word": "parent",
+"phon": []
+},
+"1501": {
+"text": "Wonder.",
+"voice": "f",
+"kind": "w",
+"word": "wonder",
+"phon": []
+},
+"1502": {
+"text": "Wonder.",
+"voice": "m",
+"kind": "w",
+"word": "wonder",
+"phon": []
+},
+"1503": {
+"text": "I wonder why.",
+"voice": "f",
+"kind": "k",
+"word": "wonder",
+"phon": []
+},
+"1504": {
+"text": "I was wondering if you could help.",
+"voice": "m",
+"kind": "k",
+"word": "wonder",
+"phon": []
+},
+"1505": {
+"text": "Student.",
+"voice": "f",
+"kind": "w",
+"word": "student",
+"phon": []
+},
+"1506": {
+"text": "Student.",
+"voice": "m",
+"kind": "w",
+"word": "student",
+"phon": []
+},
+"1507": {
+"text": "I'm a student.",
+"voice": "f",
+"kind": "k",
+"word": "student",
+"phon": []
+},
+"1508": {
+"text": "Is there a student discount?",
+"voice": "m",
+"kind": "k",
+"word": "student",
+"phon": []
+},
+"1509": {
+"text": "Certainly.",
+"voice": "f",
+"kind": "w",
+"word": "certainly",
+"phon": []
+},
+"1510": {
+"text": "Certainly.",
+"voice": "m",
+"kind": "w",
+"word": "certainly",
+"phon": []
+},
+"1511": {
+"text": "I certainly hope so.",
+"voice": "f",
+"kind": "k",
+"word": "certainly",
+"phon": []
+},
+"1512": {
+"text": "Certainly not!",
+"voice": "m",
+"kind": "k",
+"word": "certainly",
+"phon": []
+},
+"1513": {
+"text": "Top.",
+"voice": "f",
+"kind": "w",
+"word": "top",
+"phon": []
+},
+"1514": {
+"text": "Top.",
+"voice": "m",
+"kind": "w",
+"word": "top",
+"phon": []
+},
+"1515": {
+"text": "It's on the top floor.",
+"voice": "f",
+"kind": "k",
+"word": "top",
+"phon": []
+},
+"1516": {
+"text": "It's at the top of the hill.",
+"voice": "m",
+"kind": "k",
+"word": "top",
+"phon": []
+},
+"1517": {
+"text": "Sell.",
+"voice": "f",
+"kind": "w",
+"word": "sell",
+"phon": []
+},
+"1518": {
+"text": "Sell.",
+"voice": "m",
+"kind": "w",
+"word": "sell",
+"phon": []
+},
+"1519": {
+"text": "Do you sell umbrellas?",
+"voice": "f",
+"kind": "k",
+"word": "sell",
+"phon": []
+},
+"1520": {
+"text": "It's sold out.",
+"voice": "m",
+"kind": "k",
+"word": "sell",
+"phon": []
+},
+"1521": {
+"text": "Rather.",
+"voice": "f",
+"kind": "w",
+"word": "rather",
+"phon": []
+},
+"1522": {
+"text": "Rather.",
+"voice": "m",
+"kind": "w",
+"word": "rather",
+"phon": []
+},
+"1523": {
+"text": "I'd rather stay here.",
+"voice": "f",
+"kind": "k",
+"word": "rather",
+"phon": []
+},
+"1524": {
+"text": "I'd rather not.",
+"voice": "m",
+"kind": "k",
+"word": "rather",
+"phon": []
+},
+"1525": {
+"text": "Along.",
+"voice": "f",
+"kind": "w",
+"word": "along",
+"phon": []
+},
+"1526": {
+"text": "Along.",
+"voice": "m",
+"kind": "w",
+"word": "along",
+"phon": []
+},
+"1527": {
+"text": "Can I come along?",
+"voice": "f",
+"kind": "k",
+"word": "along",
+"phon": []
+},
+"1528": {
+"text": "Walk along the river.",
+"voice": "m",
+"kind": "k",
+"word": "along",
+"phon": []
+},
+"1529": {
+"text": "Expect.",
+"voice": "f",
+"kind": "w",
+"word": "expect",
+"phon": []
+},
+"1530": {
+"text": "Expect.",
+"voice": "m",
+"kind": "w",
+"word": "expect",
+"phon": []
+},
+"1531": {
+"text": "I didn't expect that.",
+"voice": "f",
+"kind": "k",
+"word": "expect",
+"phon": []
+},
+"1532": {
+"text": "We're expecting a baby.",
+"voice": "m",
+"kind": "k",
+"word": "expect",
+"phon": []
+},
+"1533": {
+"text": "Whether.",
+"voice": "f",
+"kind": "w",
+"word": "whether",
+"phon": []
+},
+"1534": {
+"text": "Whether.",
+"voice": "m",
+"kind": "w",
+"word": "whether",
+"phon": []
+},
+"1535": {
+"text": "I don't know whether it's open.",
+"voice": "f",
+"kind": "k",
+"word": "whether",
+"phon": []
+},
+"1536": {
+"text": "Whether you like it or not.",
+"voice": "m",
+"kind": "k",
+"word": "whether",
+"phon": []
+},
+"1537": {
+"text": "Twelve.",
+"voice": "f",
+"kind": "w",
+"word": "twelve",
+"phon": []
+},
+"1538": {
+"text": "Twelve.",
+"voice": "m",
+"kind": "w",
+"word": "twelve",
+"phon": []
+},
+"1539": {
+"text": "It's twelve dollars.",
+"voice": "f",
+"kind": "k",
+"word": "twelve",
+"phon": []
+},
+"1540": {
+"text": "I slept twelve hours.",
+"voice": "m",
+"kind": "k",
+"word": "twelve",
+"phon": []
+},
+"1541": {
+"text": "Game.",
+"voice": "f",
+"kind": "w",
+"word": "game",
+"phon": []
+},
+"1542": {
+"text": "Game.",
+"voice": "m",
+"kind": "w",
+"word": "game",
+"phon": []
+},
+"1543": {
+"text": "What time is the game?",
+"voice": "f",
+"kind": "k",
+"word": "game",
+"phon": []
+},
+"1544": {
+"text": "Do you want to play a game?",
+"voice": "m",
+"kind": "k",
+"word": "game",
+"phon": []
+},
+"1545": {
+"text": "Save.",
+"voice": "f",
+"kind": "w",
+"word": "save",
+"phon": []
+},
+"1546": {
+"text": "Save.",
+"voice": "m",
+"kind": "w",
+"word": "save",
+"phon": []
+},
+"1547": {
+"text": "Can you save my seat?",
+"voice": "f",
+"kind": "k",
+"word": "save",
+"phon": []
+},
+"1548": {
+"text": "I'm saving money for a trip.",
+"voice": "m",
+"kind": "k",
+"word": "save",
+"phon": []
+},
+"1549": {
+"text": "Sense.",
+"voice": "f",
+"kind": "w",
+"word": "sense",
+"phon": []
+},
+"1550": {
+"text": "Sense.",
+"voice": "m",
+"kind": "w",
+"word": "sense",
+"phon": []
+},
+"1551": {
+"text": "That makes sense.",
+"voice": "f",
+"kind": "k",
+"word": "sense",
+"phon": []
+},
+"1552": {
+"text": "It doesn't make any sense.",
+"voice": "m",
+"kind": "k",
+"word": "sense",
+"phon": []
+},
+"1553": {
+"text": "Issue.",
+"voice": "f",
+"kind": "w",
+"word": "issue",
+"phon": []
+},
+"1554": {
+"text": "Issue.",
+"voice": "m",
+"kind": "w",
+"word": "issue",
+"phon": []
+},
+"1555": {
+"text": "Is there an issue?",
+"voice": "f",
+"kind": "k",
+"word": "issue",
+"phon": []
+},
+"1556": {
+"text": "There's an issue with my card.",
+"voice": "m",
+"kind": "k",
+"word": "issue",
+"phon": []
+},
+"1557": {
+"text": "Train.",
+"voice": "f",
+"kind": "w",
+"word": "train",
+"phon": []
+},
+"1558": {
+"text": "Train.",
+"voice": "m",
+"kind": "w",
+"word": "train",
+"phon": []
+},
+"1559": {
+"text": "Where is the train station?",
+"voice": "f",
+"kind": "k",
+"word": "train",
+"phon": []
+},
+"1560": {
+"text": "Which platform is the train on?",
+"voice": "m",
+"kind": "k",
+"word": "train",
+"phon": []
 }
 }
 }
