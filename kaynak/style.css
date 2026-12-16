@@ -71,6 +71,9 @@ b{font-weight:700}
 .card .cw{font-size:44px;font-weight:800;color:var(--navy);text-align:center;line-height:1.1;margin:4px 0 10px;overflow-wrap:anywhere}
 .voices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:10px}
 .voices span{font-size:13px;color:var(--soft);margin-right:6px}
+.sayit{text-align:center;font-size:14px;color:var(--soft);margin:-2px 0 10px}
+.sayit b{color:var(--navy)}
+.idk{margin:12px 0 0;font-size:14.5px}
 .tag{display:block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
 .ok{border-top:1px solid var(--line);padding-top:10px}
 .pr{font-size:26px;color:var(--ink);font-weight:500}

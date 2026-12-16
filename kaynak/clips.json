@@ -14445,6 +14445,891 @@
 "word": "tip",
 "phon": []
 },
+"2161": {
+"text": "Excuse.",
+"voice": "f",
+"kind": "w",
+"word": "excuse",
+"phon": [
+[
+"ɛkskjˈuːs",
+"ɪkskjˈuːz"
+]
+]
+},
+"2162": {
+"text": "Excuse.",
+"voice": "m",
+"kind": "w",
+"word": "excuse",
+"phon": [
+[
+"ɛkskjˈuːs",
+"ɪkskjˈuːz"
+]
+]
+},
+"2163": {
+"text": "Excuse me, do you work here?",
+"voice": "f",
+"kind": "k",
+"word": "excuse",
+"phon": [
+[
+"ɛkskjˈuːs",
+"ɪkskjˈuːz"
+]
+]
+},
+"2164": {
+"text": "Excuse me, what time is it?",
+"voice": "m",
+"kind": "k",
+"word": "excuse",
+"phon": [
+[
+"ɛkskjˈuːs",
+"ɪkskjˈuːz"
+]
+]
+},
+"2165": {
+"text": "Welcome.",
+"voice": "f",
+"kind": "w",
+"word": "welcome",
+"phon": []
+},
+"2166": {
+"text": "Welcome.",
+"voice": "m",
+"kind": "w",
+"word": "welcome",
+"phon": []
+},
+"2167": {
+"text": "You're welcome.",
+"voice": "f",
+"kind": "k",
+"word": "welcome",
+"phon": []
+},
+"2168": {
+"text": "Welcome to our home!",
+"voice": "m",
+"kind": "k",
+"word": "welcome",
+"phon": []
+},
+"2169": {
+"text": "Enjoy.",
+"voice": "f",
+"kind": "w",
+"word": "enjoy",
+"phon": []
+},
+"2170": {
+"text": "Enjoy.",
+"voice": "m",
+"kind": "w",
+"word": "enjoy",
+"phon": []
+},
+"2171": {
+"text": "Enjoy your meal!",
+"voice": "f",
+"kind": "k",
+"word": "enjoy",
+"phon": []
+},
+"2172": {
+"text": "I really enjoyed the food.",
+"voice": "m",
+"kind": "k",
+"word": "enjoy",
+"phon": []
+},
+"2173": {
+"text": "Repeat.",
+"voice": "f",
+"kind": "w",
+"word": "repeat",
+"phon": []
+},
+"2174": {
+"text": "Repeat.",
+"voice": "m",
+"kind": "w",
+"word": "repeat",
+"phon": []
+},
+"2175": {
+"text": "Can you repeat that, please?",
+"voice": "f",
+"kind": "k",
+"word": "repeat",
+"phon": []
+},
+"2176": {
+"text": "Repeat after me.",
+"voice": "m",
+"kind": "k",
+"word": "repeat",
+"phon": []
+},
+"2177": {
+"text": "Slowly.",
+"voice": "f",
+"kind": "w",
+"word": "slowly",
+"phon": []
+},
+"2178": {
+"text": "Slowly.",
+"voice": "m",
+"kind": "w",
+"word": "slowly",
+"phon": []
+},
+"2179": {
+"text": "Please speak slowly.",
+"voice": "f",
+"kind": "k",
+"word": "slowly",
+"phon": []
+},
+"2180": {
+"text": "Can you say that more slowly?",
+"voice": "m",
+"kind": "k",
+"word": "slowly",
+"phon": []
+},
+"2181": {
+"text": "Spell.",
+"voice": "f",
+"kind": "w",
+"word": "spell",
+"phon": []
+},
+"2182": {
+"text": "Spell.",
+"voice": "m",
+"kind": "w",
+"word": "spell",
+"phon": []
+},
+"2183": {
+"text": "How do you spell that?",
+"voice": "f",
+"kind": "k",
+"word": "spell",
+"phon": []
+},
+"2184": {
+"text": "Can you spell your last name?",
+"voice": "m",
+"kind": "k",
+"word": "spell",
+"phon": []
+},
+"2185": {
+"text": "Yesterday.",
+"voice": "f",
+"kind": "w",
+"word": "yesterday",
+"phon": []
+},
+"2186": {
+"text": "Yesterday.",
+"voice": "m",
+"kind": "w",
+"word": "yesterday",
+"phon": []
+},
+"2187": {
+"text": "I called you yesterday.",
+"voice": "f",
+"kind": "k",
+"word": "yesterday",
+"phon": []
+},
+"2188": {
+"text": "Where were you yesterday?",
+"voice": "m",
+"kind": "k",
+"word": "yesterday",
+"phon": []
+},
+"2189": {
+"text": "Afternoon.",
+"voice": "f",
+"kind": "w",
+"word": "afternoon",
+"phon": []
+},
+"2190": {
+"text": "Afternoon.",
+"voice": "m",
+"kind": "w",
+"word": "afternoon",
+"phon": []
+},
+"2191": {
+"text": "Good afternoon!",
+"voice": "f",
+"kind": "k",
+"word": "afternoon",
+"phon": []
+},
+"2192": {
+"text": "See you this afternoon.",
+"voice": "m",
+"kind": "k",
+"word": "afternoon",
+"phon": []
+},
+"2193": {
+"text": "Evening.",
+"voice": "f",
+"kind": "w",
+"word": "evening",
+"phon": []
+},
+"2194": {
+"text": "Evening.",
+"voice": "m",
+"kind": "w",
+"word": "evening",
+"phon": []
+},
+"2195": {
+"text": "Good evening, everyone.",
+"voice": "f",
+"kind": "k",
+"word": "evening",
+"phon": [
+[
+"ˈɛvɹɪwˌʌn.",
+"ˈɛvɹɪwˌʌn"
+]
+]
+},
+"2196": {
+"text": "I work in the evening.",
+"voice": "m",
+"kind": "k",
+"word": "evening",
+"phon": []
+},
+"2197": {
+"text": "Weekend.",
+"voice": "f",
+"kind": "w",
+"word": "weekend",
+"phon": []
+},
+"2198": {
+"text": "Weekend.",
+"voice": "m",
+"kind": "w",
+"word": "weekend",
+"phon": []
+},
+"2199": {
+"text": "Have a nice weekend!",
+"voice": "f",
+"kind": "k",
+"word": "weekend",
+"phon": []
+},
+"2200": {
+"text": "What are you doing this weekend?",
+"voice": "m",
+"kind": "k",
+"word": "weekend",
+"phon": []
+},
+"2201": {
+"text": "Hot.",
+"voice": "f",
+"kind": "w",
+"word": "hot",
+"phon": []
+},
+"2202": {
+"text": "Hot.",
+"voice": "m",
+"kind": "w",
+"word": "hot",
+"phon": []
+},
+"2203": {
+"text": "It's too hot in here.",
+"voice": "f",
+"kind": "k",
+"word": "hot",
+"phon": []
+},
+"2204": {
+"text": "Is this food very hot?",
+"voice": "m",
+"kind": "k",
+"word": "hot",
+"phon": []
+},
+"2205": {
+"text": "Cold.",
+"voice": "f",
+"kind": "w",
+"word": "cold",
+"phon": []
+},
+"2206": {
+"text": "Cold.",
+"voice": "m",
+"kind": "w",
+"word": "cold",
+"phon": []
+},
+"2207": {
+"text": "I'm cold.",
+"voice": "f",
+"kind": "k",
+"word": "cold",
+"phon": []
+},
+"2208": {
+"text": "I have a bad cold.",
+"voice": "m",
+"kind": "k",
+"word": "cold",
+"phon": []
+},
+"2209": {
+"text": "Husband.",
+"voice": "f",
+"kind": "w",
+"word": "husband",
+"phon": [
+[
+"hˈʌsbənd",
+"hˈʌzbənd"
+]
+]
+},
+"2210": {
+"text": "Husband.",
+"voice": "m",
+"kind": "w",
+"word": "husband",
+"phon": [
+[
+"hˈʌsbənd",
+"hˈʌzbənd"
+]
+]
+},
+"2211": {
+"text": "This is my husband.",
+"voice": "f",
+"kind": "k",
+"word": "husband",
+"phon": [
+[
+"hˈʌsbənd",
+"hˈʌzbənd"
+]
+]
+},
+"2212": {
+"text": "My husband is at work.",
+"voice": "m",
+"kind": "k",
+"word": "husband",
+"phon": [
+[
+"hˈʌsbənd",
+"hˈʌzbənd"
+]
+]
+},
+"2213": {
+"text": "Son.",
+"voice": "f",
+"kind": "w",
+"word": "son",
+"phon": []
+},
+"2214": {
+"text": "Son.",
+"voice": "m",
+"kind": "w",
+"word": "son",
+"phon": []
+},
+"2215": {
+"text": "He's my son.",
+"voice": "f",
+"kind": "k",
+"word": "son",
+"phon": []
+},
+"2216": {
+"text": "I have two sons.",
+"voice": "m",
+"kind": "k",
+"word": "son",
+"phon": []
+},
+"2217": {
+"text": "Daughter.",
+"voice": "f",
+"kind": "w",
+"word": "daughter",
+"phon": []
+},
+"2218": {
+"text": "Daughter.",
+"voice": "m",
+"kind": "w",
+"word": "daughter",
+"phon": []
+},
+"2219": {
+"text": "She's my daughter.",
+"voice": "f",
+"kind": "k",
+"word": "daughter",
+"phon": []
+},
+"2220": {
+"text": "My daughter goes to school here.",
+"voice": "m",
+"kind": "k",
+"word": "daughter",
+"phon": []
+},
+"2221": {
+"text": "Sister.",
+"voice": "f",
+"kind": "w",
+"word": "sister",
+"phon": []
+},
+"2222": {
+"text": "Sister.",
+"voice": "m",
+"kind": "w",
+"word": "sister",
+"phon": []
+},
+"2223": {
+"text": "She's my older sister.",
+"voice": "f",
+"kind": "k",
+"word": "sister",
+"phon": []
+},
+"2224": {
+"text": "Do you have any brothers or sisters?",
+"voice": "m",
+"kind": "k",
+"word": "sister",
+"phon": []
+},
+"2225": {
+"text": "City.",
+"voice": "f",
+"kind": "w",
+"word": "city",
+"phon": []
+},
+"2226": {
+"text": "City.",
+"voice": "m",
+"kind": "w",
+"word": "city",
+"phon": []
+},
+"2227": {
+"text": "It's a very big city.",
+"voice": "f",
+"kind": "k",
+"word": "city",
+"phon": []
+},
+"2228": {
+"text": "Which city are you from?",
+"voice": "m",
+"kind": "k",
+"word": "city",
+"phon": []
+},
+"2229": {
+"text": "Near.",
+"voice": "f",
+"kind": "w",
+"word": "near",
+"phon": []
+},
+"2230": {
+"text": "Near.",
+"voice": "m",
+"kind": "w",
+"word": "near",
+"phon": []
+},
+"2231": {
+"text": "Is it near here?",
+"voice": "f",
+"kind": "k",
+"word": "near",
+"phon": []
+},
+"2232": {
+"text": "The hotel is near the station.",
+"voice": "m",
+"kind": "k",
+"word": "near",
+"phon": []
+},
+"2233": {
+"text": "Bank.",
+"voice": "f",
+"kind": "w",
+"word": "bank",
+"phon": []
+},
+"2234": {
+"text": "Bank.",
+"voice": "m",
+"kind": "w",
+"word": "bank",
+"phon": []
+},
+"2235": {
+"text": "I need to go to the bank.",
+"voice": "f",
+"kind": "k",
+"word": "bank",
+"phon": []
+},
+"2236": {
+"text": "I want to open a bank account.",
+"voice": "m",
+"kind": "k",
+"word": "bank",
+"phon": []
+},
+"2237": {
+"text": "Apartment.",
+"voice": "f",
+"kind": "w",
+"word": "apartment",
+"phon": []
+},
+"2238": {
+"text": "Apartment.",
+"voice": "m",
+"kind": "w",
+"word": "apartment",
+"phon": []
+},
+"2239": {
+"text": "I'm looking for an apartment.",
+"voice": "f",
+"kind": "k",
+"word": "apartment",
+"phon": []
+},
+"2240": {
+"text": "We live in a small apartment.",
+"voice": "m",
+"kind": "k",
+"word": "apartment",
+"phon": []
+},
+"2241": {
+"text": "Bill.",
+"voice": "f",
+"kind": "w",
+"word": "bill",
+"phon": []
+},
+"2242": {
+"text": "Bill.",
+"voice": "m",
+"kind": "w",
+"word": "bill",
+"phon": []
+},
+"2243": {
+"text": "I have to pay the phone bill.",
+"voice": "f",
+"kind": "k",
+"word": "bill",
+"phon": []
+},
+"2244": {
+"text": "The electric bill is very high.",
+"voice": "m",
+"kind": "k",
+"word": "bill",
+"phon": []
+},
+"2245": {
+"text": "Rent.",
+"voice": "f",
+"kind": "w",
+"word": "rent",
+"phon": []
+},
+"2246": {
+"text": "Rent.",
+"voice": "m",
+"kind": "w",
+"word": "rent",
+"phon": []
+},
+"2247": {
+"text": "How much is the rent?",
+"voice": "f",
+"kind": "k",
+"word": "rent",
+"phon": []
+},
+"2248": {
+"text": "We rent an apartment downtown.",
+"voice": "m",
+"kind": "k",
+"word": "rent",
+"phon": []
+},
+"2249": {
+"text": "Date.",
+"voice": "f",
+"kind": "w",
+"word": "date",
+"phon": []
+},
+"2250": {
+"text": "Date.",
+"voice": "m",
+"kind": "w",
+"word": "date",
+"phon": []
+},
+"2251": {
+"text": "What's the date today?",
+"voice": "f",
+"kind": "k",
+"word": "date",
+"phon": []
+},
+"2252": {
+"text": "What's your date of birth?",
+"voice": "m",
+"kind": "k",
+"word": "date",
+"phon": []
+},
+"2253": {
+"text": "Fill.",
+"voice": "f",
+"kind": "w",
+"word": "fill",
+"phon": []
+},
+"2254": {
+"text": "Fill.",
+"voice": "m",
+"kind": "w",
+"word": "fill",
+"phon": []
+},
+"2255": {
+"text": "Please fill out this form.",
+"voice": "f",
+"kind": "k",
+"word": "fill",
+"phon": []
+},
+"2256": {
+"text": "Fill it up, please.",
+"voice": "m",
+"kind": "k",
+"word": "fill",
+"phon": []
+},
+"2257": {
+"text": "Coffee.",
+"voice": "f",
+"kind": "w",
+"word": "coffee",
+"phon": []
+},
+"2258": {
+"text": "Coffee.",
+"voice": "m",
+"kind": "w",
+"word": "coffee",
+"phon": []
+},
+"2259": {
+"text": "Do you want some coffee?",
+"voice": "f",
+"kind": "k",
+"word": "coffee",
+"phon": []
+},
+"2260": {
+"text": "I drink coffee every morning.",
+"voice": "m",
+"kind": "k",
+"word": "coffee",
+"phon": []
+},
+"2261": {
+"text": "Tea.",
+"voice": "f",
+"kind": "w",
+"word": "tea",
+"phon": []
+},
+"2262": {
+"text": "Tea.",
+"voice": "m",
+"kind": "w",
+"word": "tea",
+"phon": []
+},
+"2263": {
+"text": "I'd like some hot tea.",
+"voice": "f",
+"kind": "k",
+"word": "tea",
+"phon": []
+},
+"2264": {
+"text": "Do you drink tea with sugar?",
+"voice": "m",
+"kind": "k",
+"word": "tea",
+"phon": []
+},
+"2265": {
+"text": "Tired.",
+"voice": "f",
+"kind": "w",
+"word": "tired",
+"phon": []
+},
+"2266": {
+"text": "Tired.",
+"voice": "m",
+"kind": "w",
+"word": "tired",
+"phon": []
+},
+"2267": {
+"text": "I'm really tired today.",
+"voice": "f",
+"kind": "k",
+"word": "tired",
+"phon": []
+},
+"2268": {
+"text": "Are you tired?",
+"voice": "m",
+"kind": "k",
+"word": "tired",
+"phon": []
+},
+"2269": {
+"text": "Password.",
+"voice": "f",
+"kind": "w",
+"word": "password",
+"phon": []
+},
+"2270": {
+"text": "Password.",
+"voice": "m",
+"kind": "w",
+"word": "password",
+"phon": []
+},
+"2271": {
+"text": "What's the wifi password?",
+"voice": "f",
+"kind": "k",
+"word": "password",
+"phon": []
+},
+"2272": {
+"text": "I forgot my password.",
+"voice": "m",
+"kind": "k",
+"word": "password",
+"phon": []
+},
+"2273": {
+"text": "Careful.",
+"voice": "f",
+"kind": "w",
+"word": "careful",
+"phon": []
+},
+"2274": {
+"text": "Careful.",
+"voice": "m",
+"kind": "w",
+"word": "careful",
+"phon": []
+},
+"2275": {
+"text": "Careful, it's hot!",
+"voice": "f",
+"kind": "k",
+"word": "careful",
+"phon": []
+},
+"2276": {
+"text": "Please be careful with that.",
+"voice": "m",
+"kind": "k",
+"word": "careful",
+"phon": []
+},
+"2277": {
+"text": "Safe.",
+"voice": "f",
+"kind": "w",
+"word": "safe",
+"phon": []
+},
+"2278": {
+"text": "Safe.",
+"voice": "m",
+"kind": "w",
+"word": "safe",
+"phon": []
+},
+"2279": {
+"text": "Is it safe to walk here?",
+"voice": "f",
+"kind": "k",
+"word": "safe",
+"phon": []
+},
+"2280": {
+"text": "Have a safe trip!",
+"voice": "m",
+"kind": "k",
+"word": "safe",
+"phon": []
+},
 "1801": {
 "text": "Zero.",
 "voice": "f",

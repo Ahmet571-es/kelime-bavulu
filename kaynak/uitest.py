@@ -124,7 +124,7 @@ def run(width):
         pg.goto(URL); pg.wait_for_selector('.counter'); pg.evaluate("localStorage.clear()"); set_day(pg, 0)
         t = text(pg)
         if 'Seviye 1' not in t or '15 yeni kelime' not in t or 'Günlük tekrar' in t: errs.append('ilk açılış: "Seviye 1 · 15 yeni kelime" yok ya da boş günlük tekrar var: ' + t[:240])
-        if pg.locator('button.main').count() != 1 or 'Başla' not in pg.inner_text('button.main') or '510 İngilizce kelime' not in t: errs.append('ilk açılış: tek büyük "Başla" düğmesi / 510 kelime yazısı yok: ' + t[:240])
+        if pg.locator('button.main').count() != 1 or 'Başla' not in pg.inner_text('button.main') or '540 İngilizce kelime' not in t: errs.append('ilk açılış: tek büyük "Başla" düğmesi / 510 kelime yazısı yok: ' + t[:240])
         if pg.locator('.menu button').count() < 5 or pg.locator('.menu button[data-act=start]').count(): errs.append('ilk açılış: menü satırları beklenmedik (%d satır)' % pg.locator('.menu button').count())
         over(pg, 'ana ekran'); shot(pg, 'ana_ekran')
         stats = {}

@@ -1,6 +1,6 @@
-# Kelime Bavulu — 510 kelime, 34 seviye
+# Kelime Bavulu — 540 kelime, 36 seviye
 
-Gün 1–30 (450 kelime) sıklık sırasıyladır. Gün 31–34 (60 kelime) sıklık listesinden değil, günlük hayattan seçildi (yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para; 15 Aralık 2026). Uygulamada "Gün" yerine "Seviye" denir.
+Gün 1–30 (450 kelime) sıklık sırasıyladır. Gün 31–34 (60 kelime) sıklık listesinden değil, günlük hayattan seçildi (yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para; 15 Aralık 2026). Gün 35–36 (30 kelime) hem çok kullanılan hem en çok lazım olan kelimelerden seçildi (kibarlık, anlaşma, zaman, aile, şehir, banka, ev; 16 Aralık 2026). Uygulamada "Gün" yerine "Seviye" denir.
 **Okunuş yaklaşıktır** (Türkçe harflerle; vurgulu hece kalın). IPA: Amerikan, Cambridge yazımı.
 Türkçe anlamlar ve kalıplar içerik aşamalarında eklenecek. Nasıl seçildiği: [KAYNAK.md](KAYNAK.md). Bu dosya `kaynak/liste_md.py` ile üretilir; elle düzenlenmez.
 
@@ -684,7 +684,47 @@ Türkçe anlamlar ve kalıplar içerik aşamalarında eklenecek. Nasıl seçildi
 | 509 | **tax** | teks | /tæks/ | geniş e (æ) Türkçede yok |
 | 510 | **tip** | tip | /tɪp/ |  |
 
-# Bonus bölümler (510 kelimenin dışında)
+## Gün 35
+
+| Sıra | Kelime | Okunuş | IPA | Not |
+|---|---|---|---|---|
+| 511 | **excuse** | iks**kyuuz** | /ɪkˈskjuːz/ | ⚙ kayıtta okunuş düzeltilecek |
+| 512 | **welcome** | **uel**kam | /ˈwelkəm/ | w Türkçede yok |
+| 513 | **enjoy** | en**coy** | /ˌenˈdʒɔɪ/ |  |
+| 514 | **repeat** | ri**piit** | /rɪˈpiːt/ | Amerikan r Türkçede yok |
+| 515 | **slowly** | **slou**li | /ˈsloʊli/ |  |
+| 516 | **spell** | spel | /spel/ |  |
+| 517 | **yesterday** | **yes**tırdey | /ˈjestɚdeɪ/ | Amerikan r Türkçede yok |
+| 518 | **afternoon** | eftır**nuun** | /ˌæftɚˈnuːn/ | geniş e (æ) Türkçede yok; Amerikan r Türkçede yok |
+| 519 | **evening** | **iiv**ning | /ˈiːvnɪŋ/ | ng (ŋ) Türkçede yok |
+| 520 | **weekend** | **uii**kend | /ˈwiːkend/ | w Türkçede yok |
+| 521 | **hot** | hat | /hɑːt/ |  |
+| 522 | **cold** | kould | /koʊld/ |  |
+| 523 | **husband** | **haz**bınd | /ˈhʌzbənd/ | ⚙ kayıtta okunuş düzeltilecek |
+| 524 | **son** | san | /sʌn/ |  |
+| 525 | **daughter** | **do**dır | /ˈdɔːt̬ɚ/ | Amerikan r Türkçede yok; Amerikan hızlı t |
+
+## Gün 36
+
+| Sıra | Kelime | Okunuş | IPA | Not |
+|---|---|---|---|---|
+| 526 | **sister** | **sis**tır | /ˈsɪstɚ/ | Amerikan r Türkçede yok |
+| 527 | **city** | **si**di | /ˈsɪt̬i/ | Amerikan hızlı t |
+| 528 | **near** | nir | /nɪr/ | Amerikan r Türkçede yok |
+| 529 | **bank** | benk | /bæŋk/ | geniş e (æ) Türkçede yok |
+| 530 | **apartment** | ı**part**mınt | /əˈpɑːrtmənt/ | Amerikan r Türkçede yok |
+| 531 | **bill** | bil | /bɪl/ |  |
+| 532 | **rent** | rent | /rent/ | Amerikan r Türkçede yok |
+| 533 | **date** | deyt | /deɪt/ |  |
+| 534 | **fill** | fil | /fɪl/ |  |
+| 535 | **coffee** | **ko**fi | /ˈkɔːfi/ |  |
+| 536 | **tea** | tii | /tiː/ |  |
+| 537 | **tired** | **tay**ırd | /ˈtaɪɚd/ | Amerikan r Türkçede yok |
+| 538 | **password** | **pes**uörd | /ˈpæswɚd/ | w Türkçede yok; geniş e (æ) Türkçede yok |
+| 539 | **careful** | **ker**fıl | /ˈkerfəl/ | Amerikan r Türkçede yok |
+| 540 | **safe** | seyf | /seɪf/ |  |
+
+# Bonus bölümler (540 kelimenin dışında)
 
 Sıklık yönteminin dışında kalan, yolcu için gerekli 30 kelime (Mehmet'in seçimi, 11 Aralık 2026). Ana sayaca girmez; ayrı bölümlerde öğretilir.
 

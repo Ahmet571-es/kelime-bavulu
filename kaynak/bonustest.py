@@ -123,7 +123,7 @@ def run(width):
         if c0 != {'intro': 0, 'mem': 0, 'lv': 0, 'cur': '1', 'bi': NB}: E('bonus kelimeler ana sayaçlara karıştı ya da eksik tanıtıldı: %s' % c0)
         t = text(); over('ana ekran, bonus bitmiş'); shot('ana_ekran_bonus_bitti')
         if 'biten %d / %d' % (NS, NS) not in t: E('ana ekran satırında "biten %d / %d" yok' % (NS, NS))
-        if 'Biten seviye: 0 / 34' not in t.replace('\n', ' '): E('ana ekranda seviye sayısı değişmiş')
+        if 'Biten seviye: 0 / 36' not in t.replace('\n', ' '): E('ana ekranda seviye sayısı değişmiş')
         # 4. boşluk soruları: yalnız bonus kelimeler bilinirken
         allb = [w for s in secs for w in s['ws']]
         weak = pg.evaluate("""(ws) => { const out = []; ws.forEach(w => { const x = KB.M.BY[w]; x.k.filter(k => k.bl).forEach(k => {

@@ -1,11 +1,11 @@
 # Kelime Bavulu
 
-Konuşmada en çok lazım olan 510 İngilizce kelime: sesli, okunuşlu, kalıp içinde; ezberletene kadar tekrarla.
+Konuşmada en çok lazım olan 540 İngilizce kelime: sesli, okunuşlu, kalıp içinde; ezberletene kadar tekrarla.
 Yurt dışına gidecek, İngilizcesi sıfır ya da çok az olanlar için telefon uygulaması.
 
-- Adres: https://ahmet571-es.github.io/kelime-bavulu/ (510 kelimenin hepsi hazır: 34 seviye + 3 bonus bölüm)
+- Adres: https://ahmet571-es.github.io/kelime-bavulu/ (540 kelimenin hepsi hazır: 36 seviye + 3 bonus bölüm)
 - Plan ve durum: [PLAN.md](PLAN.md)
-- 510 kelime, 34 seviye, okunuşlarıyla: [LISTE.md](LISTE.md)
+- 540 kelime, 36 seviye, okunuşlarıyla: [LISTE.md](LISTE.md)
 - Liste nasıl seçildi: [KAYNAK.md](KAYNAK.md)
 
 Hesap, e-posta ya da kişisel bilgi istemez; hiçbir veri toplamaz.

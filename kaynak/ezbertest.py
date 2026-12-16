@@ -11,7 +11,10 @@ Mehmet'in istediği dört ezber kuralı ile iki kolaylık ekranda, tıklayarak d
      sınavı" diye durur, sonraki seviye kilitli kalır, ders yalnız sınavdan sürer; sınavdaki yanlış iki kez doğru yapılınca seviye biter.
   F. Önce tekrar, sonra yeni: ertesi gün ana düğme yalnız günlük tekrardır; Seviyeler'den yeni seviyeye ya da bonus bölüme basınca
      günlük tekrar açılır; biten seviyeyi / turu yeniden yapmak engellenmez; tekrar bitince seviye açılır.
-  G. Hepsi bitmiş telefon: 34 seviye, 510 kelime, 10 sınav + büyük sınav; ana düğme karışık tekrar.
+  G. Hepsi bitmiş telefon: 36 seviye, 540 kelime, 11 sınav (sonuncusu 501–540) + büyük sınav; ana düğme karışık tekrar.
+  H. (16 Aralık 2026) Günlük tekrar akıldan çağırmaya dayanır: ertesi günün tekrarında yalnız harflerden dizme ve "dinle, Türkçesini
+     seç" soruları; harflerden dizmede "Hatırlamadım, cevabı göster" düğmesi (yanlış sayar, doğrusunu gösterir, kelime yeniden gelir);
+     yeni kelime kartında "yüksek sesle söyle" ipucu.
 Kullanım: python3 kaynak/ezbertest.py [--shots]   (önce python3 kaynak/build.py)"""
 import sys, os, json, threading, http.server, socketserver, functools
 from playwright.sync_api import sync_playwright
@@ -91,7 +94,7 @@ def run(width, full):
         # ---------- A. ilk açılış tanıtımı ----------
         c, pg = ctx(True); pg.goto(URL); pg.wait_for_selector('.intro')
         t = text(pg); over(pg, 'tanıtım 1'); shot(pg, 'tanitim1')
-        if pg.evaluate("KB.view") != 'intro' or 'Hoş geldin' not in t or '510 İngilizce kelimeyi' not in t or pg.locator('.counter').count(): E('ilk açılışta tanıtımın 1. ekranı yok: ' + t[:160])
+        if pg.evaluate("KB.view") != 'intro' or 'Hoş geldin' not in t or '540 İngilizce kelimeyi' not in t or pg.locator('.counter').count(): E('ilk açılışta tanıtımın 1. ekranı yok: ' + t[:160])
         if pg.inner_text('#nextb') != 'İleri' or pg.locator('[data-act=introskip]').count() != 1 or pg.locator('.dots i').count() != 3 or pg.locator('.dots i.on').count() != 1: E('tanıtım: İleri / Geç / üç nokta yok')
         pg.click('#nextb'); t = text(pg); over(pg, 'tanıtım 2'); shot(pg, 'tanitim2')
         if 'Ezber tekrarla olur' not in t or 'doğru yapana kadar geri gelir' not in t: E('tanıtımın 2. ekranı beklenmedik: ' + t[:160])
@@ -119,16 +122,16 @@ def run(width, full):
         pg.evaluate("""() => { const T = KB.M.today(); KB.D.W.filter(x => !x.bs).forEach(x => { KB.M.introduce(x); const s = KB.S.w[x.w]; s.b = 2; s.d = [T - 2, T - 1]; s.due = T + 5; s.in = T - 3; });
             KB.M.levels().forEach(l => { if (!l.bonus) KB.S.lv[l.key] = {r: l.R, d: T - 1}; }); localStorage.setItem('kelime-bavulu-v1', JSON.stringify(KB.S)); }""")
         pg.reload(); pg.wait_for_selector('.counter'); t = text(pg); over(pg, 'ana ekran (hepsi bitmiş)'); shot(pg, 'ana_hepsi_bitti')
-        if '34 seviyenin hepsini bitirdin' not in t or '510 kelimenin tamamını gördün' not in t or 'Biten seviye: 34 / 34' not in t.replace('\n', ' '): E('hepsi bitmiş ana ekran beklenmedik: ' + t[:300])
+        if '36 seviyenin hepsini bitirdin' not in t or '540 kelimenin tamamını gördün' not in t or 'Biten seviye: 36 / 36' not in t.replace('\n', ' '): E('hepsi bitmiş ana ekran beklenmedik: ' + t[:300])
         if pg.locator('button.main').count() != 1 or 'Karışık tekrar' not in pg.inner_text('button.main') or pg.locator('.menu button[data-k=serbest]').count(): E('hepsi bitince tek büyük düğme karışık tekrar olmalı')
-        pg.click('button[data-v=words]'); over(pg, 'Seviyeler (34)'); shot(pg, 'seviyeler34')
-        if pg.locator('.day').count() < 34 or pg.locator('#lv34').count() != 1 or pg.locator('#lv31 .dh').count() != 1: E('Seviyeler ekranında 34 seviye yok: %d' % pg.locator('.day').count())
-        if pg.get_attribute('#lv34 .dh', 'aria-expanded') != 'true': pg.click('#lv34 .dh')
-        over(pg, 'Seviye 34 açık')
-        if pg.locator('#lv34 .rnd .ch').count() != 15 or pg.locator('#lv34 .ch[data-w="tip"]').count() != 1: E('Seviye 34 kelimeleri (… tip) görünmüyor')
-        pg.click('.bk .x'); pg.click('button[data-v=exams]'); t = text(pg); over(pg, 'Sınavlar (510)'); shot(pg, 'sinavlar510')
+        pg.click('button[data-v=words]'); over(pg, 'Seviyeler (36)'); shot(pg, 'seviyeler36')
+        if pg.locator('.day').count() < 36 or pg.locator('#lv36').count() != 1 or pg.locator('#lv31 .dh').count() != 1: E('Seviyeler ekranında 36 seviye yok: %d' % pg.locator('.day').count())
+        if pg.get_attribute('#lv36 .dh', 'aria-expanded') != 'true': pg.click('#lv36 .dh')
+        over(pg, 'Seviye 36 açık')
+        if pg.locator('#lv36 .rnd .ch').count() != 15 or pg.locator('#lv36 .ch[data-w="safe"]').count() != 1 or pg.locator('#lv34 .dh').count() != 1: E('Seviye 36 kelimeleri (… safe) görünmüyor')
+        pg.click('.bk .x'); pg.click('button[data-v=exams]'); t = text(pg); over(pg, 'Sınavlar (540)'); shot(pg, 'sinavlar540')
         ne = pg.evaluate("KB.M.exams().map(e => [e.n, e.open, e.from, e.to])")
-        if len(ne) != 11 or not all(e[1] for e in ne) or ne[9][2:] != [451, 500] or ne[10][2:] != [1, 510] or '510 kelimenin hepsinden' not in t: E('sınavlar: 10 sınav + büyük sınav (1–510) açık olmalı: %s' % ne)
+        if len(ne) != 12 or not all(e[1] for e in ne) or ne[9][2:] != [451, 500] or ne[10][2:] != [501, 540] or ne[11][2:] != [1, 540] or '540 kelimenin hepsinden' not in t or '501–540. kelimeler' not in t: E('sınavlar: 11 sınav (sonuncusu 501–540) + büyük sınav (1–540) açık olmalı: %s' % ne)
         c.close()
         if not full: b.close(); return
 
@@ -136,6 +139,8 @@ def run(width, full):
         c, pg = ctx(False); pg.goto(URL); pg.wait_for_selector('.counter')
         if pg.locator('button.main').count() != 1 or 'Başla' not in pg.inner_text('button.main'): E('yeni kullanıcıda tek büyük "Başla" düğmesi yok')
         pg.click('button.main')
+        if pg.locator('.card .sayit').count() != 1 or 'yüksek sesle' not in pg.inner_text('.card .sayit'): E('yeni kelime kartında "yüksek sesle söyle" ipucu yok')
+        over(pg, 'yeni kelime kartı (sesli söyle ipucu)')
         for _ in range(3): ans(pg)      # 3 kart
         it = cur(pg); badw, badt, n0 = it['w'], it['t'], it['n']
         fb = ans(pg, wrong=True); shot(pg, 'yanlis')
@@ -178,7 +183,7 @@ def run(width, full):
         if json.loads(lv) != {'r': 5}: E('turlar bitince seviye kaydı {r: 5} olmalı (bitiş günü yok): ' + lv)
         if pg.evaluate("KB.M.levels()[0].done") or pg.evaluate("KB.M.goalDone()"): E('ezber sınavı yapılmadan seviye bitmiş / hedef tamam sayıldı')
         pg.click('button.x[data-act=quit]'); pg.wait_for_selector('.counter'); t = text(pg); over(pg, 'ana ekran (sınav kaldı)'); shot(pg, 'ana_sinav_kaldi')
-        if 'son adım: ezber sınavı' not in pg.inner_text('button.main') or 'Devam et' not in pg.inner_text('button.main') or 'Biten seviye: 0 / 34' not in t.replace('\n', ' '): E('sınavı kalan seviye ana ekranda "Devam et · son adım: ezber sınavı" değil: ' + pg.inner_text('button.main'))
+        if 'son adım: ezber sınavı' not in pg.inner_text('button.main') or 'Devam et' not in pg.inner_text('button.main') or 'Biten seviye: 0 / 36' not in t.replace('\n', ' '): E('sınavı kalan seviye ana ekranda "Devam et · son adım: ezber sınavı" değil: ' + pg.inner_text('button.main'))
         pg.click('button[data-v=words]'); t = pg.inner_text('#lv1'); over(pg, 'Seviyeler (sınav kaldı)'); shot(pg, 'seviyeler_sinav_kaldi', False)
         if 'son adım: ezber sınavı' not in t or 'Ezber sınavına başla' not in t or pg.locator('#lv1 .rb').count() != 5: E('Seviyeler: sınavı kalan seviye beklenmedik: ' + t[:200])
         if pg.locator('#lv2 .lva button[data-act=lv]').count() or '🔒' not in pg.inner_text('#lv2'): E('ezber sınavı bitmeden Seviye 2 açıldı')
@@ -216,8 +221,26 @@ def run(width, full):
         pg.click('#bonus button[data-act=lv][data-k="b:gunler"]')      # bonus bölüm de yeni kelime getirir: önce tekrar
         if pg.evaluate("KB.L && KB.L.kind") != 'gun': E('tekrar beklerken bonus bölüme basınca günlük tekrar açılmadı')
         pg.click('button.x[data-act=quit]'); pg.click('.bk .x'); pg.wait_for_selector('.counter')
-        pg.click('button.main.revbtn'); n = pg.evaluate("KB.L.items.length"); finish(pg); t = text(pg)
-        if n != 15 or 'Günlük tekrar bitti' not in t or 'Seviyelere devam et (Seviye 2)' not in t: E('günlük tekrar sonu beklenmedik (%d soru): %s' % (n, t[:200]))
+        pg.click('button.main.revbtn'); n = pg.evaluate("KB.L.items.length")
+        # ---------- H. günlük tekrar akıldan çağırmaya dayanır (16 Aralık 2026) ----------
+        seen = []; idk = None
+        while pg.evaluate("KB.view") == 'run':
+            it = cur(pg); qt = pg.evaluate("KB.Q.t"); seen.append((it['ph'], qt, it['w']))
+            if qt == 33 and idk is None and it['ph'] == 'rev':      # hatırlamadım: yanlış sayılır, doğrusu gösterilir, kelime yeniden gelir
+                if pg.locator('button.idk[data-act=idk]').count() != 1 or 'Hatırlamadım' not in pg.inner_text('button.idk'): E('harflerden dizme sorusunda "Hatırlamadım, cevabı göster" düğmesi yok')
+                over(pg, 'harflerden dizme (Hatırlamadım düğmesi)'); shot(pg, 'hatirlamadim', False)
+                n1 = pg.evaluate("KB.L.items.length"); pg.click('button.idk'); pg.wait_for_selector('.fb'); fb = text(pg); idk = it['w']
+                if pg.evaluate("KB.A.ok") is not False or 'Doğrusu' not in fb or idk not in fb or 'iki kez doğru yapana kadar yeniden sorulacak' not in fb: E('"Hatırlamadım" yanlış sayıp doğrusunu göstermedi: ' + fb[-200:])
+                if pg.locator('button.idk').count(): E('cevaptan sonra "Hatırlamadım" düğmesi duruyor')
+                re = pg.evaluate("w => KB.L.items.filter(x => x.ph === 're' && x.w.w === w).map(x => x.t)", idk)
+                if pg.evaluate("KB.L.items.length") != n1 + 1 or re != [33] or pg.evaluate("w => KB.S.w[w].b", idk) != 1: E('"Hatırlamadım"dan sonra kelime harflerden dizmeyle yeniden sorulmuyor: %s' % re)
+                shot(pg, 'hatirlamadim_sonuc', False); pg.click('#nextb')
+            else: ans(pg)
+        t = text(pg); rv = [q for ph, q, w in seen if ph == 'rev']; one = lambda w: len(w) < 2
+        if len(rv) != 15 or any(q not in (33, 8) and not (one(w) and q == 3) for ph, q, w in seen if ph == 'rev') or rv.count(33) < 4 or rv.count(8) < 4: E('ertesi günün tekrarı harflerden dizme + dinleme sorularından oluşmuyor: %s' % rv)
+        if idk is None or [q for ph, q, w in seen if ph == 're' and w == idk] != [33, 33]: E('hatırlanmayan kelime iki kez (harflerden dizerek) yeniden sorulmadı: %s' % [(ph, q) for ph, q, w in seen if w == idk])
+        notes.append('%d px: ertesi günün tekrarı: %d harflerden dizme, %d dinleme; "Hatırlamadım" (%s) yanlış sayıldı, kelime iki kez yeniden soruldu' % (width, rv.count(33), rv.count(8), idk))
+        if n != 15 or len(seen) != 17 or 'Günlük tekrar bitti' not in t or 'Seviyelere devam et (Seviye 2)' not in t: E('günlük tekrar sonu beklenmedik (%d soru): %s' % (n, t[:200]))
         pg.click('button[data-act=lv]')
         if pg.evaluate("KB.L && KB.L.kind + ':' + KB.L.arg") != 'lv:2' or cur(pg)['k'] != 'card': E('tekrar bitince Seviye 2 açılmadı')
         pg.click('button.x[data-act=quit]'); pg.wait_for_selector('.counter')

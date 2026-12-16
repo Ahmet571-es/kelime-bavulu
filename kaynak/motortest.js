@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Motor benzetimi (PLAN.md 8.2; 12 Aralık 2026'da seviye düzenine göre yeniden yazıldı). 510 kelimelik (34 seviye) sahte veriyle (yazılmış
-   gerçek içerik 510'a varana kadar çoğaltılarak) farklı kullanıcılar 40+ gün çalıştırılır.
+/* Motor benzetimi (PLAN.md 8.2; 12 Aralık 2026'da seviye düzenine göre yeniden yazıldı). 540 kelimelik (36 seviye) sahte veriyle (yazılmış
+   gerçek içerik 540'a varana kadar çoğaltılarak) farklı kullanıcılar 40+ gün çalıştırılır.
    15 Aralık 2026 (ezber odaklı düzen): turun sonundaki hatırlama harflerden dizerek (33); seviye sonunda ezber sınavı (her kelime bir kez,
    hepsi doğru yapılmadan seviye bitmez); yanlış kelime aynı derste iki kez doğru yapılana kadar yeniden sorulur; önce tekrar, sonra yeni
    (reviewFirst); turları bitip sınavı kalan seviye bitmiş sayılmaz; eski sürümde biten seviyeler bitmiş kalır.
@@ -22,8 +22,8 @@ const REAL = JSON.parse(/const D = (\{.*?\});\n/s.exec(page)[1]);
 let fails = 0, checks = 0, karSeen = 0;
 function ok(c, msg) { checks++; if (!c) { fails++; if (fails <= 40) console.log("  HATA:", msg); } }
 
-/* ---------- sahte veri: 510 ana kelime + 30 bonus ---------- */
-const NW = 510, NL = NW / 15, NX = Math.floor(NW / 50) + 1;      /* kelime, seviye, sınav (50'de bir + büyük sınav) sayısı */
+/* ---------- sahte veri: 540 ana kelime + 30 bonus ---------- */
+const NW = 540, NL = NW / 15, NX = Math.floor(NW / 50) + (NW % 50 >= 15 ? 1 : 0) + 1;      /* kelime, seviye, sınav (50'de bir + sondaki yarım blok + büyük sınav) sayısı */
 function fake() {
   const W = [];
   const R = REAL.W.filter(x => !x.bs).length;      /* gerçek içerik (şu an R kelime) NW'ye varana kadar çoğaltılır */
@@ -253,7 +253,7 @@ function runUser(name, o) {
     ok(!!q, name + " soru üretilemedi " + it.w.w);
     if (!q) return;
     const s = M.st(it.w), b = s ? Math.min(3, s.b) : 0;
-    const allowed = it.t ? [it.t] : exam ? [1, 2, 3, 33, 4, 5, 6, 8] : ({0: [1, 2], 1: [2, 8, 1, 3, 6], 2: [3, 8, 4, 5, 6], 3: [33, 5, 4, 8, 1]})[b];
+    const allowed = it.t ? [it.t] : exam ? [1, 2, 3, 33, 4, 5, 6, 8] : ({0: [1, 2], 1: [33, 8], 2: [33, 8, 4], 3: [33, 8, 4]})[b];      /* 16 Aralık 2026: tekrar akıldan çağırmaya dayanır */
     if (q.t === 8) t8++;
     if (allowed.indexOf(q.t) < 0) { fallback++; }
     if (q.t === 33) { ok(q.target === it.w.w, "diz hedefi"); return; }
@@ -537,6 +537,67 @@ console.log("A ilk 10 gün [gün, sorulan tekrar, tanıtılan, ezber, biten sevi
   ok(M6.counts().intro === 60 && M6.exams().every(e => !e.open), "yalnız son 60 kelimeyi görmüş kişide hiçbir sınav açılmamalı");
   ok(M6.current().key === "1" && M6.levels().filter(l => !l.bonus && l.done).map(l => l.key).join() === "31,32,33,34", "taşınan 60 kelimeyi bitirmiş kişide 31–34 bitmiş, sıradaki seviye 1 olmalı: " + M6.levels().filter(l => !l.bonus && l.done).map(l => l.key));
   ok(M6.todo(T0 + 1).rev.length === 60, "taşınan kelimeler günlük tekrarda sorulmaya devam etmeli");
+}
+/* ---------- 16 Aralık 2026: ezber odağı incelemesi (tekrar akıldan çağırmaya dayanır) + 540 kelime ---------- */
+{
+  const D = fake(); let day = 0, tick = 0;
+  const mk = S => Motor(D, S, {now: () => BASE + day * 86400000 + (tick++ % 3600000), rnd: mulberry(11)});
+  const S = {}, M = mk(S);
+  /* oyuncu: wrong(it, q) doğruysa o soru yanlış cevaplanır; her sorunun türü kayda geçer */
+  const run = (L, wrong, seen) => {
+    while (L.k < L.items.length) {
+      const it = L.items[L.k];
+      if (it.k === "card") M.introduce(it.w);
+      else if (it.k === "info") {}
+      else if (it.k === "m") { const q = M.matchQ(it, L); M.answerMatch(L, it, new Set()); }
+      else { const q = M.question(it), bad = !!(wrong && wrong(it, q)); if (seen) seen(it, q, !bad); M.answer(L, it, q, !bad); }
+      M.next(L);
+    }
+    return L;
+  };
+  /* 1) günlük tekrarın türleri: Seviye 1 bitince 1., 3. ve 7. gün tekrarları (hep doğru). Her soru 33 (harflerden diz), 8 (duy, Türkçesini
+        seç) ya da 4 (boşluk); tek harfli kelimede (I, a) harf dizilemez, 33'ün yerine 8 ya da seçenekli 3 gelir. Kelime "ezberlendi"
+        olduğunda (7. gün) seviyeden SONRA hem akıldan çağrılmış (33) hem yalnız sesinden tanınmış (8) olmalı. */
+  run(M.levelLesson("1", "ders"));
+  const one = w => w.replace(/[^A-Za-z]/g, "").length < 2, byDay = {}, types = {};
+  [1, 3, 7].forEach(d => {
+    day = d; const L = M.lesson("gun"); byDay[d] = [];
+    ok(L.items.length === 15, "ezber: " + d + ". gün 15 kelime tekrar edilmeli: " + L.items.length);
+    run(L, null, (it, q) => { byDay[d].push(q.t); (types[it.w.w] = types[it.w.w] || []).push(q.t);
+      ok([33, 8, 4].indexOf(q.t) >= 0 || (one(it.w.w) && q.t === 3), "ezber: günlük tekrarda beklenmeyen soru türü " + q.t + " (" + it.w.w + ", gün " + d + ")"); });
+    M.finish(L);
+  });
+  ok(byDay[1].every(t => t === 33 || t === 8 || t === 3) && byDay[1].filter(t => t === 33).length >= 4 && byDay[1].filter(t => t === 8).length >= 4, "ezber: 1. gün tekrarı harflerden dizme + dinleme olmalı: " + byDay[1]);
+  ok(byDay[3].filter(t => t === 4).length >= 10, "ezber: 3. gün tekrarında boşluk doldurma (cümle içinde kullanma) ağırlıkta olmalı: " + byDay[3]);
+  const ws1 = D.W.filter(x => !x.bs).slice(0, 15);
+  ok(ws1.every(x => M.memo(x)), "ezber: hep doğru yapılan Seviye 1, 7. gün tekrarından sonra ezberlenmiş olmalı");
+  ok(ws1.every(x => one(x.w) || (types[x.w].indexOf(33) >= 0 && types[x.w].indexOf(8) >= 0)), "ezber: ezberlenen her kelime tekrarlarda hem harflerden dizilmiş hem yalnız sesinden tanınmış olmalı: " + JSON.stringify(types));
+  ok(M.consts.REV_SEC === 10, "tekrar süresi tahmini soru başına 10 saniye olmalı");
+  /* 2) günlük tekrarda yeniden sorma: önce yanlış yapılan türle, o doğru yapılınca harflerden dizerek (kalıp soruları kendi türüyle) */
+  run(M.levelLesson("2", "ders")); day = 8;
+  {
+    const L = M.lesson("gun"); let badW = null, badT = 0; const re = [];
+    run(L, (it, q) => { if (!badW && it.ph === "rev" && q.t === 8 && !one(it.w.w)) { badW = it.w.w; badT = q.t; return true; } return false; },
+        (it, q) => { if (it.ph === "re") re.push([it.w.w, it.t, q.t]); });
+    ok(!!badW && re.length === 2 && re.every(r => r[0] === badW) && re[0][1] === badT && re[0][2] === badT && re[1][1] === 33 && re[1][2] === 33 && L.need[badW] === 0,
+       "ezber: günlük tekrarda yanlış (tür 8) önce aynı türle, sonra harflerden dizerek yeniden sorulmalı: " + JSON.stringify(re));
+    ok(M.st(badW).b === 1 && M.st(badW).due === M.today() + 1, "ezber: günlük tekrarda yanlış yapılan kelime kutu 1'e inip ertesi gün gelmeli");
+  }
+  /* 3) sınavlar: 540 kelimede 10 tam blok + sondaki 40 kelimenin sınavı (501–540) + büyük sınav; son rozet */
+  const ex = M.exams();
+  ok(ex.length === NX && ex[NX - 2].n === 11 && ex[NX - 2].from === 501 && ex[NX - 2].to === NW && ex[NX - 2].q === 25 && ex[NX - 1].big && ex[NX - 1].to === NW && ex.slice(0, 10).every((e, i) => e.from === i * 50 + 1 && e.to === (i + 1) * 50 && e.q === 25),
+     "sınavlar: 10 sınav + 501–540 sınavı + büyük sınav olmalı: " + ex.map(e => e.n + ":" + e.from + "-" + e.to + "/" + e.q));
+  ok(M.badgeList().some(b => b.id === "m" + NW) && M.badgeList().some(b => b.id === "s11") && M.badgeList().filter(b => /^m/.test(b.id)).length === 11, "rozetler: 50'şer 10 rozet + " + NW + " kelime rozeti + 11. sınav rozeti olmalı");
+  const S2 = {w: {}}; D.W.filter(x => !x.bs).forEach((x, i) => { S2.w[x.w] = {b: 5, due: 1e9, in: 1, d: [1, 2, 3], t3: 1, au: 1, lt: {}, u: 1}; });
+  const M2 = mk(S2);
+  ok(M2.exams().every(e => e.open), "bütün kelimeler görülünce 12 sınavın hepsi açık olmalı");
+  const E = M2.exam(11), blk = new Set(D.W.filter(x => !x.bs).slice(500).map(x => x.w));
+  ok(E.items.length === 25 && E.items.filter(it => blk.has(it.w.w)).length === 20 && new Set(E.items.map(it => it.w.w)).size === 25, "11. sınav: 501–540'tan 20 + öncekilerden 5 soru olmalı: " + E.items.length);
+  ok(M2.counts().mem === NW && M2.badges().indexOf("m" + NW) >= 0 && S2.bd.indexOf("m500") >= 0, NW + " kelime ezberlenince son rozet verilmeli: " + S2.bd);
+  const S3 = {w: {}}; D.W.filter(x => !x.bs).slice(0, 510).forEach(x => { S3.w[x.w] = {b: 5, due: 1e9, in: 1, d: [1, 2, 3], t3: 1, au: 1, lt: {}, u: 1}; });
+  const M3 = mk(S3);
+  ok(M3.exams().slice(0, 10).every(e => e.open) && !M3.exams()[10].open && !M3.exams()[11].open && M3.current().key === "35" && M3.badges().indexOf("m" + NW) < 0,
+     "510 kelimeyi bitirmiş eski kullanıcı: ilk 10 sınav açık, 11. ve büyük sınav kapalı, sıradaki Seviye 35");
 }
 if (REAL.W.some(x => x.x)) { ok(karSeen > 0, "yakın anlamlı kelimeler için anlam sorusu hiç denenmedi"); console.log("yakın anlamlı kelimelerde denenen anlam sorusu:", karSeen); }
 console.log(`\n${checks} denetim, ${fails} hata`);

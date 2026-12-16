@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 ERKEK = 'am_michael'      # erkek ses (Aşama 2'de konuşma tanıma denemesiyle seçildi; PLAN.md bölüm 5)
 SITE = 'https://ahmet571-es.github.io/kelime-bavulu/'
 TITLE = 'Kelime Bavulu'
-DESC = 'Konuşmada en çok lazım olan 510 İngilizce kelime — sesli, Türkçe okunuşlu, ezberletene kadar tekrarla. Ücretsiz, internetsiz de çalışır.'
+DESC = 'Konuşmada en çok lazım olan 540 İngilizce kelime — sesli, Türkçe okunuşlu, ezberletene kadar tekrarla. Ücretsiz, internetsiz de çalışır.'
 SEARCH = ('Kelime Bavulu, İngilizce konuşmada en sık kullanılan kelimeleri sesli kartlar ve kısa sorularla ezberleten bir telefon uygulaması. '
           'Her gün yeni kelimeler ve aralıklı tekrar; Türkçe harflerle okunuş, dinleme, boşluk doldurma ve harflerden dizme soruları. '
           'Turuncu bavul simgeli, sayaçlı ve puanlı bir kelime kartı (flashcard) uygulaması.')

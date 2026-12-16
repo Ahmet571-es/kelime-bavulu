@@ -13,7 +13,7 @@
            x (isteğe bağlı: Türkçesi çok yakın kelimeler; anlam sorularında birbirine seçenek olmaz),
            k: [{e (tam cümle), pre, bl (boşluk; yoksa ""), post, t (Türkçesi), alt: [yanlış seçenek…], altl: [seçeneğin kelimesi…], a}], af, am}
      D.B  bonus bölümleri: [{id, ad, n (kelime sayısı)}]
-     D.N  toplam ana kelime sayısı (450; hepsinin içeriği henüz yazılmamış olabilir)
+     D.N  toplam ana kelime sayısı (16 Aralık 2026'dan beri 540: 450 sıklık + 60 günlük hayat + 30 "en çok lazım olan")
    Durum (S, telefonda saklanır):
      S.w[kelime] = {b kutu 0–6, due sonraki soru günü, in tanıtıldığı gün, d [doğru bilindiği günler], t3 Türkçeden İngilizceye doğru (1),
                     au sesle doğru (1), lt {tür: son sorulduğu gün}, lw son yanlış günü, u son değişiklik zamanı (ms)}
@@ -32,13 +32,27 @@
      Türkçeden İngilizceye sorulur (tür 3). Eşleştirme eleyerek de çözülür; bu soru kelimeyi tek başına akıldan çağırtır.
    - Yeni soru türü 8: kelimeyi yalnız DUY (yazısı yok), Türkçesini seç. Konuşmada lazım olan beceri; günlük tekrarda, seviye tekrarında
      ve sınavda çıkar. Sesteş kelimeler (to / two / too) birbirine seçenek olmaz.
+
+   16 Aralık 2026 (Mehmet: "uygulama tamamen kelime ezberleme odaklı olacak; tespit ettiğin eksikleri sormadan hallet"; PLAN.md 6.12):
+   - Günlük tekrar, karışık tekrar ve Yanlışlarım artık kelimeyi AKILDAN ÇAĞIRTIR: 33 (harflerden diz) ↔ 8 (duy, Türkçesini seç) ↔
+     4 (boşluk doldur). Eski sıralama tanımaya dayanıyordu (ayrıntı TYPES'ın üstünde). Eksik şart da bu türlerle tamamlanır.
+   - Bu derslerde yanlış yapılan kelime, seviyelerdeki gibi, önce yanlış yapılan türle sonra harflerden dizerek yeniden sorulur.
+   - Sınavlar: sonda kalan yarım blok (en az bir seviye) kendi sınavını alır (540 kelimede 11. sınav: 501–540). Son rozet: D.N kelime.
 */
 (function (root) {
 "use strict";
 const INT = [0, 1, 2, 4, 7, 14, 30];          /* kutu → sonraki soruya kadar gün */
-const DAY_SEC = 900, REV_SEC = 7, NEW_SEC = 45, NEW_MAX = 15, REV_CAP = 100, MORE = 5;
+const DAY_SEC = 900, REV_SEC = 10, NEW_SEC = 45, NEW_MAX = 15, REV_CAP = 100, MORE = 5;      /* REV_SEC: bir tekrar sorusu yaklaşık kaç saniye (harflerden dizme seçenekten uzun sürer) */
 const EXAM_EVERY = 50, EXAM_Q = 25, EXAM_OLD = 5, FINAL_Q = 60, FREE_N = 20;
-const TYPES = {0: [1, 2], 1: [2, 8, 1, 3, 6], 2: [3, 8, 4, 5, 6], 3: [33, 5, 4, 8, 1]};      /* 3 = Türkçeden seçenekli, 33 = harflerden diz, 6 = okunuşu bul, 8 = duy, Türkçesini seç */
+/* Türü önceden belli olmayan sorular (günlük tekrar, karışık tekrar, Yanlışlarım) kutuya göre şu türlerden seçilir; en uzun süredir
+   sorulmayan tür öne geçer (chooseType). 16 Aralık 2026 (Mehmet: "uygulama tamamen kelime ezberleme odaklı olacak"): tekrar artık hazır
+   seçenekten TANIMAYA değil, kelimeyi AKILDAN ÇAĞIRMAYA dayanır. Önceki sıralamada bir kelime "görüp duy, Türkçesini seç" (2), boşluk
+   doldurma (4) ve "duyduğun cümle hangisi" (5) sorularıyla, seviyeden sonra İngilizcesini bir kez bile kendisi kurmadan "ezberlendi"
+   sayılabiliyordu. Şimdi üç tür dönüşümlü gelir: 33 = Türkçesini gör, İngilizcesini harflerden diz (üretme) · 8 = yalnız duy, Türkçesini
+   seç (dinleyip anlama) · 4 = kalıptaki boşluğu doldur (cümle içinde kullanma; kutu 2'den itibaren). Bir kelime en erken 7. gündeki
+   tekrarda "ezberlendi" olur; o güne kadar üçü de sorulmuş olur. Ötekiler (1, 2, 3, 5, 6) seviyelerde, seviye tekrarında, sınavlarda ve
+   bir tür kurulamadığında yedek olarak durur. */
+const TYPES = {0: [1, 2], 1: [33, 8], 2: [33, 8, 4], 3: [33, 8, 4]};      /* 3 = Türkçeden seçenekli, 33 = harflerden diz, 6 = okunuşu bul, 8 = duy, Türkçesini seç */
 const AUDIO_T = {1: 1, 5: 1, 8: 1}, TR2EN_T = {3: 1, 33: 1};
 const NEED = 2;      /* yanlış yapılan kelime aynı derste kaç kez doğru yapılana kadar yeniden sorulur (15 Aralık 2026: "yanlış kelime peşini bırakmaz") */
 
@@ -303,8 +317,10 @@ function Motor(D, S, opt) {
     const s = st(x), b = Math.min(3, s ? s.b : 0);
     let list = TYPES[b].slice();
     if (s && s.b >= 1) {      /* eksik şart varsa eksik tür zorla seçilir (6.4) */
-      if (!s.t3) list = b >= 3 ? [33, 3] : [3];
-      else if (!s.au) list = [b >= 2 ? 5 : 1, 1];
+      /* 16 Aralık 2026: eksik şart da akıldan çağırtan türle tamamlanır — Türkçeden İngilizceye harflerden dizerek (tek harfli kelimede
+         seçenekli 3), ses şartı "yalnız duy, Türkçesini seç" ile (eskiden: seçenekli 3; dinleyip yazılı kelimeyi seçme 1 / cümle 5) */
+      if (!s.t3) list = [33, 3];
+      else if (!s.au) list = [8, 1];
     }
     if (list.length > 1) {      /* en uzun süredir sorulmayan tür öne geçer */
       const lt = (s && s.lt) || {};
@@ -459,7 +475,8 @@ function Motor(D, S, opt) {
        Sayılan, yeniden sorma sorularına ("re") verilen doğru cevaptır; her yeni yanlış sayacı baştan başlatır. Sınavda uygulanmaz.
        Seviyede yeniden sorma turun (tekrarda 5'li bölümün, ezber sınavında sınavın) sonuna eklenir, öteki derslerde 3–5 soru sonraya.
        İlk yeniden sorma yanlış yapılan türle (eşleştirme yanlışında Türkçeden İngilizceye seçenekli), ikincisi harflerden dizerek
-       (yazarak) sorulur: aynı soru art arda iki kez gelmez, kelime bir de akıldan çağrılır. Kalıp soruları (4, 5) kendi türüyle kalır. */
+       (yazarak) sorulur: aynı soru art arda iki kez gelmez, kelime bir de akıldan çağrılır. Kalıp soruları (4, 5) kendi türüyle kalır.
+       16 Aralık 2026'dan beri seviye dışındaki derslerde de (günlük tekrar, karışık tekrar, Yanlışlarım) türler böyle seçilir. */
     if (it.ph !== "ex") {
       const nd = L.need || (L.need = {}), ft = L.ft || (L.ft = {});
       if (!ok) { nd[x.w] = NEED; if (it.ph !== "re" || ft[x.w] === undefined) ft[x.w] = q.t === 7 ? 3 : q.t; }
@@ -470,8 +487,11 @@ function Motor(D, S, opt) {
         if (lvl) while (j + 1 < L.items.length && L.items[j + 1].r === it.r) j++; else j = L.items.length - 1;
         const pend = L.items.slice(L.k + 1, j + 1).some(y => y.w === x && y.ph === "re");
         if (!pend) {
-          if (lvl) { const t0 = ft[x.w], t = ok && t0 !== 4 && t0 !== 5 ? 33 : t0; L.items.splice(j + 1, 0, {k: "q", w: x, ph: "re", t, r: it.r, pool: it.pool, fin: it.fin}); }
-          else L.items.splice(Math.min(L.items.length, L.k + 4 + Math.floor(rnd() * 3)), 0, {k: "q", w: x, ph: "re"});
+          const t0 = ft[x.w], t = ok && t0 !== 4 && t0 !== 5 ? 33 : t0;
+          if (lvl) L.items.splice(j + 1, 0, {k: "q", w: x, ph: "re", t, r: it.r, pool: it.pool, fin: it.fin});
+          /* günlük tekrar, karışık tekrar, Yanlışlarım (16 Aralık 2026): tür artık rastgele değil, seviyelerdeki gibi — önce yanlış yapılan
+             türle, o doğru yapılınca harflerden dizerek. Eskiden yeniden sorma başka (çoğu zaman daha kolay) bir türle geliyordu. */
+          else L.items.splice(Math.min(L.items.length, L.k + 4 + Math.floor(rnd() * 3)), 0, {k: "q", w: x, ph: "re", t});
         }
       }
     }
@@ -493,9 +513,15 @@ function Motor(D, S, opt) {
   }
 
   /* ---------- sınavlar (6.5): her 50 yeni kelimede bir; sonda büyük sınav ---------- */
+  function examBlocks() { return Math.floor(D.N / EXAM_EVERY) + (D.N % EXAM_EVERY >= 15 ? 1 : 0); }
   function exams() {
     const c = counts(), out = [];
-    for (let n = 1; n * EXAM_EVERY <= D.N; n++) out.push({n, from: (n - 1) * EXAM_EVERY + 1, to: n * EXAM_EVERY, q: EXAM_Q, open: MAIN.length >= n * EXAM_EVERY && MAIN.slice(0, n * EXAM_EVERY).every(x => !!st(x)), r: S.ex[n] || null});      /* sınavın kelimelerinin hepsi görülmüş olmalı (kelimeler sırayla gelir; sayıya değil kelimelere bakılır) */
+    /* 16 Aralık 2026: 50'ye tam bölünmeyen sonda bir seviye (15 kelime) ya da daha fazlası kalıyorsa onlar da kendi sınavını alır
+       (540 kelimede 11. sınav: 501–540). Eskiden son 10 / 40 kelime yalnız büyük sınavda, şansa bağlı soruluyordu. */
+    for (let n = 1; n <= examBlocks(); n++) {
+      const to = Math.min(n * EXAM_EVERY, D.N), from = (n - 1) * EXAM_EVERY + 1;
+      out.push({n, from, to, q: Math.min(EXAM_Q, to - from + 1 + EXAM_OLD), open: MAIN.length >= to && MAIN.slice(0, to).every(x => !!st(x)), r: S.ex[n] || null});      /* sınavın kelimelerinin hepsi görülmüş olmalı (kelimeler sırayla gelir; sayıya değil kelimelere bakılır) */
+    }
     out.push({n: 99, from: 1, to: D.N, q: FINAL_Q, open: c.intro >= D.N, r: S.ex[99] || null, big: true});
     return out;
   }
@@ -524,6 +550,7 @@ function Motor(D, S, opt) {
   function badgeList() {
     const out = [];
     for (let m = 50; m <= D.N; m += 50) out.push({id: "m" + m, ic: "🧳", ad: m + " kelime", ac: m + " kelime ezberledin"});
+    if (D.N % 50) out.push({id: "m" + D.N, ic: "👑", ad: D.N + " kelime", ac: D.N + " kelimenin hepsini ezberledin"});
     exams().forEach(e => out.push({id: "s" + e.n, ic: e.big ? "🏆" : "🎓", ad: e.big ? "Büyük sınav" : e.n + ". sınav", ac: (e.big ? "Büyük sınavı" : e.n + ". sınavı") + " %80 ve üstüyle geçtin"}));
     return out;
   }
@@ -531,6 +558,7 @@ function Motor(D, S, opt) {
     const c = counts(), got = [];
     const add = id => { if (S.bd.indexOf(id) < 0) { S.bd.push(id); got.push(id); } };
     for (let m = 50; m <= c.mem; m += 50) add("m" + m);
+    if (D.N % 50 && c.mem >= D.N) add("m" + D.N);
     Object.keys(S.ex).forEach(n => { if (S.ex[n].b >= 80) add("s" + n); });
     return got;
   }

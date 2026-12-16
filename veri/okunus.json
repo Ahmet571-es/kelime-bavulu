@@ -12542,5 +12542,720 @@
   "tr": "tip",
   "tr_md": "tip",
   "uyari_metin": []
+ },
+ {
+  "kelime": "excuse",
+  "isaret": [
+   "sözlük ile ses motoru farklı (uzaklık 1.0)",
+   "eş yazımlı: ses motoru ɛkskjˈuːs okuyor, öğretilecek okunuş /ɪkˈskjuːz/ (fiil: affetmek (excuse me)) — seste PHON düzeltmesi gerekir"
+  ],
+  "bilgi": [
+   "sözlükte 2 okunuş var (1. seçildi)"
+  ],
+  "kokoro": "ɛkskjˈuːs",
+  "heceler": [
+   "iks",
+   "kyuuz"
+  ],
+  "vurgu": 1,
+  "uyari": [],
+  "mesafe": 1,
+  "ipa": "/ɪkˈskjuːz/",
+  "cmu": "IH0 K S K Y UW1 Z",
+  "tr": "ikskyuuz",
+  "tr_md": "iks**kyuuz**",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "welcome",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "wˈɛlkʌm",
+  "heceler": [
+   "uel",
+   "kam"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "w"
+  ],
+  "mesafe": 0.3,
+  "ipa": "/ˈwelkəm/",
+  "cmu": "W EH1 L K AH0 M",
+  "tr": "uelkam",
+  "tr_md": "**uel**kam",
+  "uyari_metin": [
+   {
+    "kod": "w",
+    "ses": "w",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dudaklarını “u” der gibi öne yuvarla; alt dudağın dişine değmesin, “v” deme."
+   }
+  ]
+ },
+ {
+  "kelime": "enjoy",
+  "isaret": [],
+  "bilgi": [
+   "sözlükte 2 okunuş var (1. seçildi)"
+  ],
+  "kokoro": "ɛndʒˈɔɪ",
+  "heceler": [
+   "en",
+   "coy"
+  ],
+  "vurgu": 1,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/ˌenˈdʒɔɪ/",
+  "cmu": "EH2 N JH OY1",
+  "tr": "encoy",
+  "tr_md": "en**coy**",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "repeat",
+  "isaret": [],
+  "bilgi": [
+   "sözlükte 2 okunuş var (1. seçildi)"
+  ],
+  "kokoro": "ɹᵻpˈiːt",
+  "heceler": [
+   "ri",
+   "piit"
+  ],
+  "vurgu": 1,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0.4,
+  "ipa": "/rɪˈpiːt/",
+  "cmu": "R IH0 P IY1 T",
+  "tr": "ripiit",
+  "tr_md": "ri**piit**",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "slowly",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "slˈoʊli",
+  "heceler": [
+   "slou",
+   "li"
+  ],
+  "vurgu": 0,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/ˈsloʊli/",
+  "cmu": "S L OW1 L IY0",
+  "tr": "slouli",
+  "tr_md": "**slou**li",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "spell",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "spˈɛl",
+  "heceler": [
+   "spel"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/spel/",
+  "cmu": "S P EH1 L",
+  "tr": "spel",
+  "tr_md": "spel",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "yesterday",
+  "isaret": [],
+  "bilgi": [
+   "sözlükte 2 okunuş var (1. seçildi)"
+  ],
+  "kokoro": "jˈɛstɚdˌeɪ",
+  "heceler": [
+   "yes",
+   "tır",
+   "dey"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈjestɚdeɪ/",
+  "cmu": "Y EH1 S T ER0 D EY2",
+  "tr": "yestırdey",
+  "tr_md": "**yes**tırdey",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "afternoon",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "ˌæftɚnˈuːn",
+  "heceler": [
+   "ef",
+   "tır",
+   "nuun"
+  ],
+  "vurgu": 2,
+  "uyari": [
+   "æ",
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˌæftɚˈnuːn/",
+  "cmu": "AE2 F T ER0 N UW1 N",
+  "tr": "eftırnuun",
+  "tr_md": "eftır**nuun**",
+  "uyari_metin": [
+   {
+    "kod": "æ",
+    "ses": "geniş e (æ)",
+    "etiket": "Türkçede yok",
+    "ipucu": "Bu “e”yi ağzını iyice açarak söyle: e ile a arası bir ses."
+   },
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "evening",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "ˈiːvnɪŋ",
+  "heceler": [
+   "iiv",
+   "ning"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "ŋ"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈiːvnɪŋ/",
+  "cmu": "IY1 V N IH0 NG",
+  "tr": "iivning",
+  "tr_md": "**iiv**ning",
+  "uyari_metin": [
+   {
+    "kod": "ŋ",
+    "ses": "ng (ŋ)",
+    "etiket": "Türkçede yok",
+    "ipucu": "Sondaki “g”yi neredeyse hiç söyleme; ses burundan çıkar."
+   }
+  ]
+ },
+ {
+  "kelime": "weekend",
+  "isaret": [],
+  "bilgi": [
+   "sözlükte 2 okunuş var (1. seçildi)"
+  ],
+  "kokoro": "wˈiːkɛnd",
+  "heceler": [
+   "uii",
+   "kend"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "w"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈwiːkend/",
+  "cmu": "W IY1 K EH2 N D",
+  "tr": "uiikend",
+  "tr_md": "**uii**kend",
+  "uyari_metin": [
+   {
+    "kod": "w",
+    "ses": "w",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dudaklarını “u” der gibi öne yuvarla; alt dudağın dişine değmesin, “v” deme."
+   }
+  ]
+ },
+ {
+  "kelime": "hot",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "hˈɑːt",
+  "heceler": [
+   "hat"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/hɑːt/",
+  "cmu": "HH AA1 T",
+  "tr": "hat",
+  "tr_md": "hat",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "cold",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "kˈoʊld",
+  "heceler": [
+   "kould"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/koʊld/",
+  "cmu": "K OW1 L D",
+  "tr": "kould",
+  "tr_md": "kould",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "husband",
+  "isaret": [
+   "sözlük ile ses motoru farklı (uzaklık 1.0)",
+   "elle düzeltildi: ses motoru hˈʌsbənd (s) okuyor; sözlük /ˈhʌzbənd/ (z) — kayıt PHON ile z okutulur (16 Aralık 2026)"
+  ],
+  "bilgi": [],
+  "kokoro": "hˈʌsbənd",
+  "heceler": [
+   "haz",
+   "bınd"
+  ],
+  "vurgu": 0,
+  "uyari": [],
+  "mesafe": 1,
+  "ipa": "/ˈhʌzbənd/",
+  "cmu": "HH AH1 Z B AH0 N D",
+  "tr": "hazbınd",
+  "tr_md": "**haz**bınd",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "son",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "sˈʌn",
+  "heceler": [
+   "san"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/sʌn/",
+  "cmu": "S AH1 N",
+  "tr": "san",
+  "tr_md": "san",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "daughter",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "dˈɔːɾɚ",
+  "heceler": [
+   "do",
+   "dır"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "r",
+   "ɾ"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈdɔːt̬ɚ/",
+  "cmu": "D AO1 T ER0",
+  "tr": "dodır",
+  "tr_md": "**do**dır",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   },
+   {
+    "kod": "ɾ",
+    "ses": "t",
+    "etiket": "ipucu",
+    "ipucu": "İki ünlü arasındaki “t”, Amerikan konuşmasında hızlı ve hafif bir “d” gibi çıkar."
+   }
+  ]
+ },
+ {
+  "kelime": "sister",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "sˈɪstɚ",
+  "heceler": [
+   "sis",
+   "tır"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈsɪstɚ/",
+  "cmu": "S IH1 S T ER0",
+  "tr": "sistır",
+  "tr_md": "**sis**tır",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "city",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "sˈɪɾi",
+  "heceler": [
+   "si",
+   "di"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "ɾ"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈsɪt̬i/",
+  "cmu": "S IH1 T IY0",
+  "tr": "sidi",
+  "tr_md": "**si**di",
+  "uyari_metin": [
+   {
+    "kod": "ɾ",
+    "ses": "t",
+    "etiket": "ipucu",
+    "ipucu": "İki ünlü arasındaki “t”, Amerikan konuşmasında hızlı ve hafif bir “d” gibi çıkar."
+   }
+  ]
+ },
+ {
+  "kelime": "near",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "nˈɪɹ",
+  "heceler": [
+   "nir"
+  ],
+  "vurgu": null,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/nɪr/",
+  "cmu": "N IH1 R",
+  "tr": "nir",
+  "tr_md": "nir",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "bank",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "bˈæŋk",
+  "heceler": [
+   "benk"
+  ],
+  "vurgu": null,
+  "uyari": [
+   "æ"
+  ],
+  "mesafe": 0,
+  "ipa": "/bæŋk/",
+  "cmu": "B AE1 NG K",
+  "tr": "benk",
+  "tr_md": "benk",
+  "uyari_metin": [
+   {
+    "kod": "æ",
+    "ses": "geniş e (æ)",
+    "etiket": "Türkçede yok",
+    "ipucu": "Bu “e”yi ağzını iyice açarak söyle: e ile a arası bir ses."
+   }
+  ]
+ },
+ {
+  "kelime": "apartment",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "ɐpˈɑːɹtmənt",
+  "heceler": [
+   "ı",
+   "part",
+   "mınt"
+  ],
+  "vurgu": 1,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/əˈpɑːrtmənt/",
+  "cmu": "AH0 P AA1 R T M AH0 N T",
+  "tr": "ıpartmınt",
+  "tr_md": "ı**part**mınt",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "bill",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "bˈɪl",
+  "heceler": [
+   "bil"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/bɪl/",
+  "cmu": "B IH1 L",
+  "tr": "bil",
+  "tr_md": "bil",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "rent",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "ɹˈɛnt",
+  "heceler": [
+   "rent"
+  ],
+  "vurgu": null,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/rent/",
+  "cmu": "R EH1 N T",
+  "tr": "rent",
+  "tr_md": "rent",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "date",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "dˈeɪt",
+  "heceler": [
+   "deyt"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/deɪt/",
+  "cmu": "D EY1 T",
+  "tr": "deyt",
+  "tr_md": "deyt",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "fill",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "fˈɪl",
+  "heceler": [
+   "fil"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/fɪl/",
+  "cmu": "F IH1 L",
+  "tr": "fil",
+  "tr_md": "fil",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "coffee",
+  "isaret": [],
+  "bilgi": [
+   "sözlükte 2 okunuş var (2. seçildi)"
+  ],
+  "kokoro": "kˈɔfi",
+  "heceler": [
+   "ko",
+   "fi"
+  ],
+  "vurgu": 0,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/ˈkɔːfi/",
+  "cmu": "K AO1 F IY0",
+  "tr": "kofi",
+  "tr_md": "**ko**fi",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "tea",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "tˈiː",
+  "heceler": [
+   "tii"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/tiː/",
+  "cmu": "T IY1",
+  "tr": "tii",
+  "tr_md": "tii",
+  "uyari_metin": []
+ },
+ {
+  "kelime": "tired",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "tˈaɪɚd",
+  "heceler": [
+   "tay",
+   "ırd"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈtaɪɚd/",
+  "cmu": "T AY1 ER0 D",
+  "tr": "tayırd",
+  "tr_md": "**tay**ırd",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "password",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "pˈæswɜːd",
+  "heceler": [
+   "pes",
+   "uörd"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "w",
+   "æ",
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈpæswɚd/",
+  "cmu": "P AE1 S W ER2 D",
+  "tr": "pesuörd",
+  "tr_md": "**pes**uörd",
+  "uyari_metin": [
+   {
+    "kod": "w",
+    "ses": "w",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dudaklarını “u” der gibi öne yuvarla; alt dudağın dişine değmesin, “v” deme."
+   },
+   {
+    "kod": "æ",
+    "ses": "geniş e (æ)",
+    "etiket": "Türkçede yok",
+    "ipucu": "Bu “e”yi ağzını iyice açarak söyle: e ile a arası bir ses."
+   }
+  ]
+ },
+ {
+  "kelime": "careful",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "kˈɛɹfəl",
+  "heceler": [
+   "ker",
+   "fıl"
+  ],
+  "vurgu": 0,
+  "uyari": [
+   "r"
+  ],
+  "mesafe": 0,
+  "ipa": "/ˈkerfəl/",
+  "cmu": "K EH1 R F AH0 L",
+  "tr": "kerfıl",
+  "tr_md": "**ker**fıl",
+  "uyari_metin": [
+   {
+    "kod": "r",
+    "ses": "Amerikan r",
+    "etiket": "Türkçede yok",
+    "ipucu": "Dilinin ucunu geriye kıvır; damağa değdirme, titretme."
+   }
+  ]
+ },
+ {
+  "kelime": "safe",
+  "isaret": [],
+  "bilgi": [],
+  "kokoro": "sˈeɪf",
+  "heceler": [
+   "seyf"
+  ],
+  "vurgu": null,
+  "uyari": [],
+  "mesafe": 0,
+  "ipa": "/seɪf/",
+  "cmu": "S EY1 F",
+  "tr": "seyf",
+  "tr_md": "seyf",
+  "uyari_metin": []
  }
 ]

@@ -108,6 +108,20 @@ bölümü seçti. Bu 30 kelime 450 sayacına girmez, ayrı bölümlerde öğreti
 - **Haftanın günleri (7):** Monday – Sunday
 - **Aylar (12):** January – December
 
+## 8b. Sıklık yönteminin dışından eklenen kelimeler (Seviye 31–36)
+
+İlk 450 kelime (Seviye 1–30) yalnız yönteme göre seçildi. Sonradan Mehmet'in isteğiyle 90 kelime daha eklendi; bunlar ana sayaçta sayılır:
+- **Seviye 31–34 (60 kelime, 15 Aralık 2026) — günlük hayat:** yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para.
+  Ölçüt: yurt dışına yeni giden birinin ilk günlerde en çok ihtiyaç duyacağı, 450'de kartı olmayan somut kelimeler.
+- **Seviye 35–36 (30 kelime, 16 Aralık 2026) — çok kullanılan ve en çok lazım olan:** iki ölçüt birlikte arandı.
+  - 15 kelime, bu belgedeki ortak sıralamada 450'nin ardından gelenlerden (parantezde ortak sıra): yesterday (458), date (464),
+    enjoy (467), city (475), husband (479), sister (523), hot (553), afternoon (554), near (569), cold (572), bill (573), weekend (596),
+    evening (609), fill (638), tea (664). Aradaki soyut kelimeler (government, situation, item, involve, certain, general, program…)
+    yolcunun gündelik ihtiyacı olmadığı için bilerek atlandı; yani bu 30 kelimede "sıra yönteme göre kesindir" kuralı geçerli değildir.
+  - 15 kelime NGSL-Spoken'ın 721 köklük listesinde yok, ama SUBTLEX-US'ta (film ve dizi konuşmaları) sık geçiyor ve her gün lazım:
+    excuse, welcome, repeat, slowly, spell, son, daughter, bank, apartment, rent, coffee, tired, password, careful, safe.
+  Gerekçe ve tur düzeni: `kaynak/icerik/gun35_36.py` başındaki açıklama.
+
 ## 9. Okunuş ve fonetik yazım (IPA)
 
 - **Türkçe harfli okunuş:** ses motorunun (Kokoro) o kelimeyi okurken kullandığı seslerden üretildi. Kartta yazan okunuş,

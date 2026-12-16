@@ -28,6 +28,15 @@ cd /home/claude/kelime-bavulu && python3 kaynak/build.py && python3 kaynak/sesch
 tabloları) ve `veri/liste.json` (`gun` alanı). Okunuş, IPA, uyarılar, "tek başına / cümlede" okunuşu `veri/okunus.json`'dan **kendiliğinden**
 gelir; elle yazılmaz. O kelimelerde `isaret` alanı doluysa oku (ör. yeah: ses motoru "jˈɛh" okuyor, `kaynak/gen.py genel()` düzeltiyor).
 
+**450'den sonra yeni seviye eklemek (16 Aralık 2026'da Seviye 35–36 böyle eklendi; sıklık listesinde yeni gün yoktur):**
+1. `veri/liste.json` sonuna kelimeler (sira sürer, `gun` = seviye, `ek` alanına neden eklendiği; sıklık sırası varsa `veri/liste_rapor.md`'den).
+2. Okunuşlar: kelimeleri bir dosyaya yaz, `python3 kaynak/okunus.py --json <dosya>` çıktısını `veri/okunus.json`'un sonuna ekle (işaretli
+   kelimeye PHON; ses motoru yanlış ses veriyorsa okunus.py ELLE — ör. husband).
+3. İçerik `kaynak/icerik/gunAA_BB.py` (örnek: gun35_36.py; boşluk seçeneği kuralı gun31_34.py'deki gibi).
+4. Sayıyı taşıyan yerler: `build.py` DESC, `gorsel.py` (kapak; `python3 kaynak/gorsel.py`), README.md, `liste_md.py` (`python3 kaynak/liste_md.py`),
+   app.js "Nasıl çalışır?" metni, denemelerdeki seviye / kelime / sınav sayıları (ezbertest, uitest, bonustest, gecistest, motortest NW).
+5. Sınavlar kendiliğinden uyar: her 50 kelimeye bir sınav, sonda en az 15 kelime kalıyorsa onlara da bir sınav (motor.js examBlocks).
+
 ## 3. İçerik: `kaynak/icerik/gunCC_DD.py` (ör. gun03_04.py)
 **Örnek ve biçim: `kaynak/icerik/gun01_02.py`** — baştaki açıklamayı oku, tarzı aynen sürdür. Her kelime:
 `tr` (en sık anlam, en çok iki, "/" ile; kısa, soru seçeneği olarak da çıkar), `ac` (kısa açıklama), `cek` (kartta biçimler), `bic` (biçimler,
@@ -92,6 +101,11 @@ python3 kaynak/bonustest.py      # "HATA YOK" — bonus bölümler ekranda başt
 python3 kaynak/ezbertest.py --shots   # "HATA YOK" — ezber kuralları ekrandan (15 Aralık 2026): ilk açılış tanıtımı, tek büyük düğme, yanlışın iki kez doğru yapılana kadar gelmesi, yazarak hatırlama, ezber sınavı, önce tekrar kuralı, 34 seviye / 510 kelime
 python3 kaynak/claudepaket.py && python3 kaynak/claudetest.py   # "HEPSİ TAMAM" — Claude bağlantısının paketi (bölüm 6)
 ```
+**16 Aralık 2026'dan beri günlük tekrar akıldan çağırmaya dayanır** (PLAN.md 6.12): türü belli olmayan sorular (günlük tekrar, karışık
+tekrar, Yanlışlarım) 33 (harflerden diz) / 8 (duy, Türkçesini seç) / 4 (boşluk) türlerinden gelir; ekran denemesinde tekrar çözen döngü
+harflerden dizmeyi de bilmelidir (ezbertest.py `ans()` örneği). Harflerden dizme sorusunda `button.idk` ("Hatırlamadım, cevabı göster")
+vardır. gecistest.py'de eski sürüm (HEAD) ilk açılışta tanıtım gösterir; `load()` "Geç"e basar. Denemeler arka arkaya ~15 dakika sürer
+(uitest ve bonustest en uzunları); deneme sürerken `build.py` çalıştırma (denemeler depo kökündeki index.html'i açar).
 uitest.py ~70 kelimeye kadar ilerler; yeni günlerin kartları orada çıkmaz. Bu yüzden `yenikart.py` (Gün 7–8'de eklendi): ilk iki sayı yeni
 kelimelerin sıra aralığı, ardından ekran görüntüsü alınacak kelimeler. Görüntüler `/home/claude/work/shots/yeni_*.png`; en az ikisine bak
 (`yeni_eslestir_*` uzun Türkçelerle eşleştirme ekranı, `yeni_okunus_*` okunuş sorusu).
@@ -353,3 +367,30 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
     örneği aynı; gerçek Chrome ile yeni kullanıcı (tanıtım → Seviye 1 → ezber sınavı), Seviye 31 baştan sona, önceki sürümden geçiş
     (ilk açılış eski, ikinci açılış yeni, ilerleme aynen), 2160 / 2160 ses indirme ve uçak modu. Bu canlı denetim aracı depoda değil
     (sohbetin çalışma klasöründeydi); gerekirse ezbertest.py + gecistest.py + offtest.py aynı şeyleri yerelde dener.
+- **16 Aralık 2026 — 30 kelime daha (Seviye 35–36; 540 kelime) + ezber odağı incelemesi** (Mehmet: "en çok kullanılan, insanlara en çok
+  lazım olacak 30 kelime daha ekle… uygulama tamamen kelime ezberleme odaklı olacak şekilde tespit ettiğin tüm eksiklikleri sormadan hallet,
+  canlıya al"). Seçim ve kararlar Claude'da; ayrıntı PLAN.md 6.12, KAYNAK.md 8b.
+  - Kelimeler (sıra 511–540): excuse, welcome, enjoy, repeat, slowly, spell, yesterday, afternoon, evening, weekend, hot, cold, husband, son,
+    daughter · sister, city, near, bank, apartment, bill, rent, date, fill, coffee, tea, tired, password, careful, safe. 15'i uygulamanın
+    kendi sıklık sıralamasında 450'nin ardından gelenlerden, 15'i SUBTLEX-US'ta sık geçen ve her gün lazım olanlardan
+    (`kaynak/icerik/gun35_36.py` başı). İkinci okumada 2 düzeltme (yanlış seçenek doğru cümle veriyordu: "You're sorry.", "I really enjoy the food.").
+  - Ses: 120 yeni kayıt (2161–2280; 111'i ilk denemede, 7'si taşıyıcı cümleden kesilerek, 4'üne baş kırpma; takılan 0, fonem uyuşmayan 0).
+    1 kayıt (2205 Cold, kadın) Whisper'da yalnız taşıyıcı cümlede tanındı; ikinci program (Parakeet) tek başına doğru yazdı. PHON: `'w:excuse'`
+    (fiil okunuşu, z ile) ve `'w:husband'` (ses motoru s ile okuyor; doğrusu z — okunus.py ELLE: "HAZbınd") + dört kalıp. Tıslama: 1 şüpheli
+    (2195 "Good evening, everyone.", 0,60) → sondaki nokta çıkarıldı → şüpheli 0. İkinci görüş: 60 kalıbın 60'ı aynı; kelimelerde yalnız
+    Fill → "Phil" (eş sesli, olağan).
+  - Ezber odağında bulunan eksikler ve yapılanlar (motor.js TYPES / answer / exams, app.js): (1) günlük tekrar, karışık tekrar ve Yanlışlarım
+    artık kelimeyi akıldan çağırtıyor: 33 harflerden diz ↔ 8 duy, Türkçesini seç ↔ 4 boşluk (eskiden bir kelime seviyeden sonra İngilizcesini
+    hiç kurmadan, 2 / 4 / 5 türleriyle "ezberlendi" olabiliyordu); eksik şartlar da 33 / 8 ile tamamlanıyor; (2) bu derslerde yanlış kelime
+    önce yanlış yapılan türle, sonra harflerden dizerek yeniden soruluyor; (3) harflerden dizmede "Hatırlamadım, cevabı göster" düğmesi;
+    (4) ders kartında "Dinle, sonra yüksek sesle 3 kez söyle" satırı; (5) 11. sınav (501–540) ve 540 kelime rozeti; tekrar süresi tahmini
+    soru başına 10 saniye. Mehmet'in 15 Aralık'ta seçmedikleri (kendiliğinden geçme, yazıları azaltma) yine yapılmadı.
+  - Denemeler (hepsi son derlemede): motortest 533.705 denetim 0 hata (540 kelimelik benzetim; yeni bölüm: tekrar türleri, yeniden sorma,
+    11. sınav, rozet, 510'u bitirmiş eski kullanıcı), uitest, ezbertest (H bölümü eklendi), yenikart 511–540 (30 kart, 30 boşluk sorusu),
+    bonustest, offtest, gecistest (yayındaki 510 sürümü → 540: ilerleme aynen, sıradaki seviye doğru), claudetest. Ekran görüntülerine
+    bakıldı (yeni kartlar, Hatırlamadım, Sınavlar, kapak). **Gerçek telefonda ve kulakla denenmedi.**
+  - Yayın: derleme **kb-d0b9ee83fd** — gh-pages `d902447` (index.html, sw.js, manifest, kapak, h/, 120 yeni ses; eski sesler değişmedi),
+    Claude bağlantısı sürüm `1797415863-c6e3` (41 dosya; index.html, manifest, p/g35, p/g36 yüklendi, öteki paketlerin sha256'sı aynıydı).
+    Canlı adreste doğrulandı: sw.js sürümü kb-d0b9ee83fd, sayfa açıklaması "540 İngilizce kelime", a/2280.mp3 açılıyor (a/2281.mp3 yok → kıyas).
+    Not: WhatsApp bağlantı önizlemesini (kapak görseli "510 kelime") bir süre önbellekten gösterebilir; kendiliğinden yenilenir.
+  **Kalan iş yok.** Sıradaki fikirler (istenirse): Play Store paketi (15 Aralık'ta soruldu), seviye tekrarında da harflerden dizme.

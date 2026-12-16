@@ -421,6 +421,34 @@ olsun." Soruldu, şunları seçti:
 - **İlk açılışta kısa tanıtım:** hiç ilerlemesi olmayan kişiye üç ekran; "Geç" ile atlanır; bir daha çıkmaz.
 Seçilmeyenler (yapılmadı): doğru cevaptan sonra kendiliğinden geçme; yazıları azaltma.
 
+### 6.12 Ezber odağı incelemesi ve 30 kelime daha (16 Aralık 2026)
+Mehmet: "uygulamaya en çok kullanılan, insanlara en çok lazım olacak 30 kelime daha ekle… uygulama tamamen kelime ezberleme odaklı
+olacak şekilde tespit ettiğin tüm eksiklikleri sormadan hallet, canlıya al." Seçim ve kararlar Claude'a bırakıldı.
+
+**30 kelime (Seviye 35–36, sıra 511–540; sayaç 510 → 540).** İki ölçüt birlikte: çok kullanılan (15'i uygulamanın kendi sıklık
+sıralamasında 450'nin hemen ardından gelenlerden; kalan 15'i SUBTLEX-US'ta çok sık) ve her gün lazım olan. Soyut kelimeler (government,
+situation, involve…) alınmadı. Liste ve gerekçe: `kaynak/icerik/gun35_36.py` başı, KAYNAK.md bölüm 8b.
+- Seviye 35: excuse, welcome, enjoy · repeat, slowly, spell · yesterday, afternoon, evening · weekend, hot, cold · husband, son, daughter
+- Seviye 36: sister, city, near · bank, apartment, bill · rent, date, fill · coffee, tea, tired · password, careful, safe
+
+**Ezber odağında bulunan eksikler ve yapılanlar**
+1. **Günlük tekrar tanımaya dayanıyordu.** Bir kelime ertesi gün "gör ve duy, Türkçesini seç" (en kolay tür), 3. gün boşluk doldurma,
+   7. gün "duyduğun cümle hangisi" sorularıyla — yani seviyeden sonra İngilizcesini bir kez bile kendisi kurmadan — "ezberlendi"
+   sayılabiliyordu. Şimdi günlük tekrar, karışık tekrar ve Yanlışlarım kelimeyi **akıldan çağırtır**: üç tür dönüşümlü gelir —
+   Türkçesini gör, İngilizcesini **harflerden diz** (33) · yalnız **duy**, Türkçesini seç (8) · kalıptaki **boşluğu doldur** (4, kutu
+   2'den itibaren). Hep doğru yapan kişide: 1. gün dizme ya da dinleme, 3. gün boşluk, 7. gün öteki; kelime "ezberlendi" olduğunda üçü
+   de sorulmuş olur. Eksik şartlar da bu türlerle tamamlanır (Türkçeden İngilizceye: dizme; ses: tür 8). Kolay türler (1, 2, 3, 5, 6)
+   seviyelerde, seviye tekrarında ve sınavlarda durur. Tekrar süresi tahmini soru başına 7 → 10 saniye.
+2. **Tekrarda yanlış yapılan kelime başka (çoğu zaman daha kolay) bir türle yeniden soruluyordu.** Artık seviyelerdeki kural her derste
+   geçerli: önce yanlış yapılan türle, o doğru yapılınca harflerden dizerek.
+3. **Hatırlamayan kişi rastgele harf dizmek zorundaydı.** Harflerden dizme sorusuna "Hatırlamadım, cevabı göster" düğmesi eklendi:
+   yanlış sayılır, doğrusu gösterilir ve okunur, kelime aynı derste yeniden sorulur.
+4. **Kartta kelimeyi sesli söyleme yönlendirmesi yoktu.** Ders kartına tek satır: "Dinle, sonra yüksek sesle 3 kez söyle."
+5. **Son kelimelerin sınavı yoktu.** 50'ye tam bölünmeyen sonda en az bir seviye kalıyorsa kendi sınavını alır: 11. sınav = 501–540.
+   (510 kelimede son 10 kelime yalnız büyük sınavda, şansa bağlı soruluyordu.) Bütün kelimeler ezberlenince son rozet (540 kelime).
+Dokunulmayanlar: Mehmet'in 15 Aralık'ta seçmedikleri (doğru cevaptan sonra kendiliğinden geçme, yazıları azaltma), seviyenin iç düzeni,
+"ezberlendi" kuralı, kutu aralıkları. Eski kullanıcının ilerlemesi aynen kalır; 510'u bitiren kişide sıradaki Seviye 35 olur.
+
 ### 6.10 Günlük hatırlatma (14 Aralık 2026)
 Uygulama kendisi bildirim gönderemez: gerçek bildirim için bir sunucu ve her telefonun kaydı gerekir; uygulama hiçbir veri toplamıyor
 (Mehmet'in baştan seçimi). Çözüm: hatırlatmayı **telefonun kendi takvimi** yapar.
@@ -539,3 +567,6 @@ motor benzetimi; 360 px; internetsiz; yedek; sınavlar; WhatsApp önizlemesi →
   ("tamamen ezber odaklı; isteyen bitirdiği bölümü tekrardan yapabilsin"). Bölüm 6.9'a yazıldı: tur tekrarı, baştan başla, Seviyeler
   ekranının tur tur düzeni, günlük hedefin günlük tekrarla da tamamlanması, tekrarın ana ekranda öne alınması, karışık tekrar.
   Yeni kelime ve ses yok (330 kelime, 1320 ses aynı; Gün 23–30 hâlâ yazılacak).
+- **16 Aralık 2026 — 30 kelime daha ve ezber odağı incelemesi.** Mehmet en çok kullanılan / en çok lazım olan 30 kelimenin eklenmesini ve
+  ezber odağındaki eksiklerin sorulmadan giderilip yayınlanmasını istedi. Seviye 35–36 (540 kelime, 2280 ses); günlük tekrar akıldan
+  çağırmaya dayanır; "Hatırlamadım" düğmesi; kartta sesli söyleme satırı; 11. sınav (501–540). Bölüm 6.12, DEVAM.md günlüğü.

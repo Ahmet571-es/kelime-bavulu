@@ -43,7 +43,12 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = 'http://127.0.0.1:%d/' % PORT
 res = []
 def ok(c, m, x=''): res.append(bool(c)); print(('TAMAM ' if c else 'HATA  ') + m, x if x != '' else '')
-def load(pg, wait): pg.reload() if pg.url.startswith('http') else pg.goto(URL); pg.wait_for_selector('.counter'); pg.wait_for_timeout(wait)
+def load(pg, wait):
+    pg.reload() if pg.url.startswith('http') else pg.goto(URL)
+    # 16 Aralık 2026: eski sürüm (HEAD) artık ilk açılış tanıtımlı sürümdür; yeni profilde önce tanıtım çıkar, gerçek kullanıcı gibi "Geç" ile geçilir
+    pg.wait_for_selector('.counter, .introtop')
+    if pg.locator('.introtop').count(): pg.click('[data-act=introskip]')
+    pg.wait_for_selector('.counter'); pg.wait_for_timeout(wait)
 with sync_playwright() as p:
     ctx = p.chromium.launch_persistent_context(W + '/profil', viewport={'width': 390, 'height': 800})
     pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -90,7 +95,7 @@ with sync_playwright() as p:
         ok(pg.evaluate("KB.M.exams().filter(e => e.open).map(e => e.n).join()") == '1,2', 'sınavlar: yalnız 1. ve 2. sınav açık (104 kelime sırayla görülmüş; taşınan kelimeler sınav açmıyor)', pg.evaluate("KB.M.exams().filter(e => e.open).map(e => e.n).join()"))
     t = pg.evaluate("document.getElementById('app').innerText")
     ok(pg.evaluate("KB.view") == 'home' and pg.locator('.intro').count() == 0, 'ilerlemesi olan kullanıcıya ilk açılış tanıtımı çıkmadı')
-    ok('Bitince Seviye 7 açılır' in t and 'Biten seviye: 6 / 34' in t.replace('\n', ' '), 'ana ekranda "Biten seviye: 6 / 34" ve "Önce tekrar … Bitince Seviye 7 açılır"')
+    ok('Bitince Seviye 7 açılır' in t and 'Biten seviye: 6 / 36' in t.replace('\n', ' '), 'ana ekranda "Biten seviye: 6 / 36" ve "Önce tekrar … Bitince Seviye 7 açılır"')
     ok(pg.locator('button.main').count() == 1 and pg.locator('button.main.revbtn').count() == 1 and '90 kelime' in pg.inner_text('button.main'), 'ana ekranda tek büyük düğme: zamanı gelen 90 kelime için "Devam et · Günlük tekrar"', pg.inner_text('button.main').replace('\n', ' · '))
     pg.click('button[data-v=words]'); pg.click('#lv7 .lva button[data-act=lv]')
     ok(pg.evaluate("KB.L && KB.L.kind") == 'gun' and 'Önce günlük tekrar' in pg.evaluate("document.getElementById('toast').textContent"), 'önce tekrar: Seviyeler\'den Seviye 7\'ye basınca günlük tekrar açıldı', pg.evaluate("document.getElementById('toast').textContent"))

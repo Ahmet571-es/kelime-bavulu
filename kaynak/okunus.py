@@ -308,6 +308,7 @@ HOMOGRAF = {
 # ----------------------------------------------------------------------------------------------------------
 ELLE = {   # yalnız ses motorunun okuyuşu Türkçe harflerle yanıltıcı olacaksa; okunuş kayıtla aynı kalmalı
     'yeah': (['yea'], None, 'ses motoru jˈɛh; sondaki h duyulmaz, "yea" gibi duyulur'),
+    'husband': (['haz', 'bınd'], 0, 'ses motoru hˈʌsbənd (s) okuyor; sözlük /ˈhʌzbənd/ (z) — kayıt PHON ile z okutulur (16 Aralık 2026)'),
 }
 ELLE_IPA = {   # CMU sözlüğünün okunuşu öğrenci sözlüklerinden farklıysa (Cambridge Amerikan)
     'yeah': ('/jeə/', 'CMU /jæ/; Cambridge /jeə/'),

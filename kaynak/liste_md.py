@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""veri/liste.json + veri/okunus.json -> LISTE.md (34 seviye, her kelimenin okunuşu, IPA'sı, uyarıları).
+"""veri/liste.json + veri/okunus.json -> LISTE.md (36 seviye, her kelimenin okunuşu, IPA'sı, uyarıları).
 Kullanım: python3 kaynak/liste_md.py"""
 import json, os
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -14,7 +14,8 @@ def notlar(r):
 
 out = ['# Kelime Bavulu — %d kelime, %d seviye' % (len(L), max(x['gun'] for x in L)), '',
        'Gün 1–30 (450 kelime) sıklık sırasıyladır. Gün 31–34 (60 kelime) sıklık listesinden değil, günlük hayattan seçildi '
-       '(yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para; 15 Aralık 2026). Uygulamada "Gün" yerine "Seviye" denir.',
+       '(yolculuk, otel ve şehir, yemek, sağlık ve acil durum, alışveriş ve para; 15 Aralık 2026). Gün 35–36 (30 kelime) hem çok kullanılan hem en çok '
+       'lazım olan kelimelerden seçildi (kibarlık, anlaşma, zaman, aile, şehir, banka, ev; 16 Aralık 2026). Uygulamada "Gün" yerine "Seviye" denir.',
        '**Okunuş yaklaşıktır** (Türkçe harflerle; vurgulu hece kalın). IPA: Amerikan, Cambridge yazımı.',
        'Türkçe anlamlar ve kalıplar içerik aşamalarında eklenecek. Nasıl seçildiği: [KAYNAK.md](KAYNAK.md). '
        'Bu dosya `kaynak/liste_md.py` ile üretilir; elle düzenlenmez.', '']
