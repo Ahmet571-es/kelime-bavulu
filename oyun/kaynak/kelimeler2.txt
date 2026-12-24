@@ -1,0 +1,462 @@
+# Kibar Adası|welcome|#F2B84B
+hi|selam (kısa)|🙌
+hey|hey, baksana|📣
+~thank|teşekkür etmek|💐2
+welcome|hoş geldin|🤗
+~excuse|affedersiniz|🙋‍♂️
+okay|tamam|🙆‍♂️
+~alright|peki, olur|🤙
+~fine|iyiyim, sorun yok|😌
+~dear|canım, sayın|💌
+~sure|emin|😎
+# Kişi Adası|you|#E98FB0
+I|ben|🙋‍♀️
+you|sen, siz|🫵
+he|o (erkek)|🧔
+she|o (kadın)|👱‍♀️
+~it|o (eşya, hayvan)|📦
+we|biz|👫
+they|onlar|👨‍👩‍👧‍👦
+everyone|hepiniz, herkes|👥
+~somebody|birisi|👤2
+~nobody|hiç kimse|🫥
+# Gün Adası|weekend|#7FB2F0
+Monday|pazartesi|@Pzt
+Tuesday|salı|@Sal
+Wednesday|çarşamba|@Çar
+Thursday|perşembe|@Per
+Friday|cuma|@Cum
+Saturday|cumartesi|@Cmt
+Sunday|pazar (gün)|@Paz
+weekend|hafta sonu|🏖️
+afternoon|öğleden sonra|🌤️
+tonight|bu gece|🌌
+# Yön Adası|left|#F08A5D
+left|sol|⬅️
+right|sağ, doğru|➡️
+straight|dümdüz|⬆️
+near|yakın|🤏
+far|uzak|🔭
+side|taraf, yan|↔️
+front|ön taraf|🚙
+back|arka, geri|🪃
+~around|etrafında|🔄
+line|sıra, kuyruk|🚶‍♂️
+# Konum Adası|in|#6CC5B0
+in|içinde|#in
+on|üstünde|#on
+under|altında|#under
+between|ikisinin arasında|#between
+over|üzerinden|#over
+into|içine doğru|#into
+through|içinden geçerek|#through
+up|yukarı|#up
+down|aşağı|#down
+at|-de (tam o yerde)|#at
+# Akraba Adası|daughter|#C79BE6
+husband|koca, eş|🤵
+wife|karı, eş|👰
+son|oğul|👨‍👦
+daughter|kız evlat|👩‍👧
+parent|anne ya da baba|👪
+dad|babacığım|👨‍👧
+kid|ufaklık|🛝
+child|çocuk|🚸
+family|aile|👨‍👩‍👧
+guy|adam (samimi)|🧑
+# Onlu Sayılar Adası|twelve|#5FB3E6
+zero|sıfır|=0
+eleven|on bir|=11
+twelve|on iki|=12
+thirteen|on üç|=13
+fourteen|on dört|=14
+fifteen|on beş|=15
+sixteen|on altı|=16
+seventeen|on yedi|=17
+eighteen|on sekiz|=18
+nineteen|on dokuz|=19
+# Uçuş Adası|flight|#7DA7E8
+flight|uçuş|🛬
+gate|biniş kapısı|🚏
+seat|koltuk|💺
+customs|gümrük|🛃
+luggage|bagaj|🧳
+visa|vize|📜
+reservation|rezervasyon|📝
+insurance|sigorta|☂️
+date|tarih (gün, ay)|📇
+name|ad, isim|📛
+# Gidiş Adası|go|#7BC47F
+go|gitmek|🟢
+come|gelmek|🫴
+get|edinmek, varmak|🎣
+put|koymak|📥
+bring|getirmek|🛍️
+move|taşınmak|🚚
+leave|ayrılmak|🚶‍♀️
+turn|dönmek|↩️
+follow|takip etmek|🐾
+pull|çekmek|🪢
+# Kasa Adası|cash|#8CCB6B
+cash|nakit para|💶
+discount|indirim|✂️
+size|beden, boy|👕
+receipt|fiş|🧾
+sale|indirimli satış|🎪
+free|ücretsiz, boş|🕊️
+tax|vergi|🏛️
+tip|bahşiş|🫙
+bill|fatura|📃
+rent|kira|🏘️
+# Onluklar Adası|hundred|#4FA9D8
+twenty|yirmi|=20
+thirty|otuz|=30
+forty|kırk|=40
+fifty|elli|=50
+sixty|altmış|=60
+seventy|yetmiş|=70
+eighty|seksen|=80
+ninety|doksan|=90
+hundred|yüz (100)|=100
+thousand|bin (1000)|=1000
+# Adres Adası|elevator|#E5A663
+address|adres|✉️
+street|sokak, cadde|🛵
+station|istasyon|🚉
+corner|köşe|📐
+floor|kat, zemin|🏢
+elevator|asansör|🛗
+apartment|daire (ev)|🌇
+room|oda|🛋️
+bathroom|tuvalet, banyo|🚽
+home|ev, yuva|🏡
+# Konuşma Adası|call|#F0997D
+say|demek, söylemek|💬
+tell|anlatmak|👨‍🏫
+ask|sormak|⁉️
+answer|cevap vermek|✔️
+call|aramak (telefon)|📞
+talk|sohbet etmek|👯
+show|göstermek|👆
+send|göndermek|📤
+repeat|tekrar etmek|🔁
+spell|harf harf söylemek|🔤
+# Ay Adası|July|#F2A2C0
+January|ocak ayı|@Oca
+February|şubat|@Şub
+March|mart|@Mar
+April|nisan|@Nis
+May|mayıs|@May
+June|haziran|@Haz
+July|temmuz|@Tem
+August|ağustos|@Ağu
+September|eylül|@Eyl
+October|ekim ayı|@Eki
+# Usta Adası|build|#E3B04B
+make|hazırlamak|🧑‍🍳
+do|yapmak|💪
+use|kullanmak|🔌
+cut|kesmek|🔪
+break|kırmak, mola|💔
+build|inşa etmek|🏗️
+fill|doldurmak|⛽
+cover|örtmek|🧣
+hold|tutmak|🤝
+pick|seçmek|☝️
+# Az Çok Adası|more|#8BC27A
+more|daha fazla|➕
+less|daha az|➖
+most|çoğu, en çok|📈
+least|en az|📉
+~much|çok (miktar)|🌊
+~many|çok (sayıca)|🐜2
+~lot|bir sürü|📚2
+~little|azıcık|🐭
+enough|yeterli|🙅
+all|hepsi, bütün|💯
+# Takvim Adası|minute|#9CA9EC
+November|kasım ayı|@Kas
+December|aralık ayı|@Ara
+soon|birazdan|⌚
+early|erken|🐓
+late|geç|🐌
+ago|… önce|🕰️
+moment|an, kısa süre|📸
+second|saniye, ikinci|⏱️
+minute|dakika|⏲️
+year|yıl|🎆
+# Sıklık Adası|always|#6FBFC9
+~always|her zaman|♾️
+~never|asla|🚫
+~sometimes|bazen|🌦️
+~ever|hiç (soruda)|🦖2
+~already|çoktan, zaten|☑️
+~still|hâlâ|🗿
+~yet|henüz|🥚2
+~again|yine, tekrar|🔃
+~once|bir kez|🥇2
+~until|-e kadar|🏁
+# Yetenek Adası|can|#F3A53C
+~can|-ebilmek|🏋️
+~could|-ebilir misin|🙏2
+~will|-ecek (gelecek)|🔮
+~would|ister misin (kibar)|☕2
+~should|-meli (tavsiye)|👨‍⚕️
+~must|-meli (zorunlu)|❗
+~may|izin var mı|✋2
+~might|belki olur|🎰
+~able|yapabilecek durumda|🦸
+~not|değil|✖️
+# Yaşam Adası|live|#74C08A
+live|yaşamak|🌱
+stay|kalmak|⛺
+meet|tanışmak, buluşmak|🫱
+marry|evlenmek|💒
+grow|büyümek|🌻
+become|olmak (dönüşmek)|🐛
+rest|dinlenmek|🛌
+wear|giymek|👗
+teach|öğretmek|🧑‍🏫
+try|denemek|🧪
+# İşaret Adası|this|#EE9F9F
+~a|bir (herhangi)|🍏
+~the|o belli olan|🎯
+~this|bu|👇2
+~that|şu|👉2
+~some|biraz, bazı|🍪
+~any|herhangi|🎱
+~every|her|📿
+~such|böylesi, öyle|🤩
+~same|aynı|👯‍♀️
+~different|farklı|🍐
+# Bağlaç Adası|and|#A6B5F2
+~and|ve|🖇️
+~or|veya|⚖️
+~but|ama|🤨
+~because|çünkü|🔗
+~if|eğer|🎲2
+~so|öyle, bu yüzden|🫡
+~then|sonra, o zaman|⏭️
+~though|gerçi|🙃
+~while|-ken, bir süre|⌛
+~whether|olup olmadığı|🤷
+# Hesap Adası|dollar|#7CC36A
+million|milyon|=1M
+percent|yüzde|=%
+half|yarım|=½
+dollar|dolar|💲
+pound|pound (yarım kilo)|🧱
+number|numara|🔢
+each|her biri|🍡
+both|ikisi de|🧦
+few|birkaç|🍒
+couple|çift, birkaç|💑
+# Akıl Adası|remember|#F0A7C6
+remember|hatırlamak|🐘2
+forget|unutmak|🤦
+believe|inanmak|😇
+hope|umut etmek|🤞
+guess|tahmin etmek|🃏
+suppose|sanmak|😶
+wonder|merak etmek|🧐
+decide|karar vermek|🔘
+worry|endişelenmek|😟
+agree|katılmak (fikre)|🙆
+# Zamir Adası|mine|#D9A3E8
+~someone|biri|🕴️
+~anybody|herhangi biri|🧑‍🦱
+~everybody|bütün herkes|🎊
+~myself|kendim|🤳
+~yourself|kendin|🪞
+~mine|benimki|💍2
+~own|kendi|🔐
+~other|öbür, diğer|🧤
+~another|bir tane daha|🍩2
+people|insanlar|👨‍👨‍👦
+# Duygu Adası|enjoy|#F58F7C
+feel|hissetmek|🥹
+enjoy|tadını çıkarmak|🏄
+miss|özlemek|🥺
+care|önemsemek|❤️‍🩹
+wish|dilemek, keşke|🌠
+mind|akıl, aldırmak|🤯
+hurt|acımak|🩹
+hear|duymak|🦻
+see|görmek|👓
+watch|izlemek|📺
+# İş Adası|office|#7F9FD6
+work|çalışmak|👷
+job|iş, meslek|💼
+company|şirket|🏭
+business|ticaret|📊
+office|ofis|🖥️
+class|ders, sınıf|🔔
+service|hizmet|🛎️
+group|grup|👨‍👩‍👦‍👦
+party|parti|🎉
+person|kişi|🧑‍💼
+# Bağ Adası|with|#72C2A8
+~of|-in (bir şeyin)|🧩
+~for|için|💝
+~with|ile|🥨
+~without|-siz, olmadan|🈚
+~from|-den (nereden)|🛫2
+~to|-e doğru|🏹
+~by|yoluyla, yanında|🚲
+~about|hakkında|📰
+~against|karşı|🥊
+~than|-den daha|🥈
+# Hizmet Adası|pay|#E9B872
+pay|ödemek|🤑
+sell|satmak|🏬
+spend|harcamak|💸
+cost|tutmak (fiyatı)|💰
+save|biriktirmek|🐷
+check|kontrol etmek|🔍
+order|sipariş vermek|🍕
+sign|imzalamak|🖊️
+report|bildirmek|🚨
+change|değiştirmek|💱
+# Ne Kadar Adası|very|#F2A65A
+~really|gerçekten|😲
+~very|çok, pek|🌶️
+~too|fazla, de|🍔
+~also|ayrıca|📎
+~just|az önce, sadece|🫰
+~only|yalnızca|🏝️
+~even|bile|😮
+~almost|neredeyse|🥅
+~quite|epey|🧗‍♀️
+~pretty|oldukça, sevimli|🎀2
+# Dünya Adası|world|#5BB6D9
+country|ülke|🚩
+world|dünya|🌍
+town|kasaba|🏞️
+area|bölge|🗺️
+place|yer|📌
+state|eyalet, devlet|🗽
+outside|dışarıda|🏕️
+away|uzağa|🏃‍♀️
+out|dışarı|🥾
+off|kapalı (cihaz)|🔇
+# Başla Bitir Adası|win|#F19C62
+start|başlamak|▶️
+begin|başlamak (resmî)|🌄
+finish|bitirmek|🎬
+end|son|🎞️
+keep|saklamak, tutmak|🗄️
+lose|kaybetmek|😿
+find|bulmak|🔎
+win|kazanmak|🏆
+hit|vurmak|🔨
+fall|düşmek|🍂
+# Parça Adası|piece|#C3B1F0
+~bit|azıcık parça|🧂
+~whole|tamamı|🫓
+piece|dilim, parça|🍰
+~part|kısım|🧩2
+~stuff|eşyalar|🧺
+~thing|şey|🗿2
+~something|bir şey|🎁2
+~anything|herhangi bir şey|🪄
+~nothing|hiçbir şey|🕳️
+~everything|her şey|🌐
+# Sıfat Adası|great|#F0C04F
+nice|hoş, kibar|😊
+great|harika|🤩2
+real|gerçek|🏺
+true|doğru, gerçek|🫀
+wrong|yanlış|❎
+important|önemli|‼️
+funny|komik|😂
+ready|hazır|🚀2
+clear|net, açık|🫧
+careful|dikkatli|⚠️
+# Sıra Adası|first|#EFA94A
+first|ilk, birinci|🥇
+last|son, geçen|🐢2
+next|sonraki|🪜
+~before|-den önce|🐣
+~after|-den sonra|🐥
+~since|-den beri|📅2
+~past|geçmiş, geçe|🦕2
+round|yuvarlak, tur|⭕
+top|en üst|🗼
+level|seviye|🎚️
+# Fikir Adası|idea|#F4C95D
+problem|sorun|🧨
+issue|mesele, konu|🗯️
+question|soru|❔
+~idea|fikir|💡2
+reason|sebep|🧬
+~fact|olgu, gerçek|📖2
+word|kelime|🔠
+story|hikâye|📙
+~way|yol, yöntem|🧭
+~case|durum, kutu|👝
+# Belki Adası|maybe|#9DC0EE
+~maybe|belki|🤔2
+~perhaps|belki (resmî)|🎭
+~probably|muhtemelen|🌂
+~actually|aslında|😏
+~certainly|elbette|🤵‍♂️
+~exactly|aynen, tam olarak|🎯2
+~absolutely|kesinlikle|💥
+~obviously|belli ki|👁️‍🗨️
+~anyway|neyse|🙄
+~rather|tercihen|🍵2
+# Hâl Adası|be|#89BFA0
+~let|izin vermek|🚦
+~have|sahip olmak|🧸2
+~be|olmak|🧘2
+~seem|gibi görünmek|🥸
+~happen|meydana gelmek|🌋
+~mean|anlamına gelmek|📕2
+~expect|ummak, beklemek|🤰
+~pass|geçmek, uzatmak|🧂2
+~set|kurmak, ayarlamak|⚙️
+~stick|yapışmak|🍯
+# Bilgi Adası|password|#7E9BE0
+information|bilgi|ℹ️
+system|sistem|🗃️
+password|şifre|🔏
+record|kayıt|⏺️
+test|sınav, tahlil|💉
+plan|plan|🗒️
+~deal|anlaşma|🤝2
+~sense|mantık, anlam|👃2
+~point|nokta, mesele|🔵
+~kind|tür, nazik|🫶
+# Kısa Söz Adası|together|#E7A0B8
+high|yüksek|🏔️
+slowly|yavaşça|🦥
+together|birlikte|👭2
+~along|boyunca|🛤️
+~either|ikisinden biri|🚻
+~else|başka|🎈
+~whatever|her ne olursa|😒
+~yeah|evet (samimi)|👍2
+~oh|aa!, haa!|😯
+~as|olarak, gibi|🎩2
+# Hayat Adası|life|#76C6A4
+life|hayat|🌈
+chance|şans, fırsat|🍀
+interest|ilgi, faiz|🧲
+~course|elbette (of course)|⛳
+~sort|bir bakıma|🗂️
+type|tip, yazmak|⌨️
+~term|dönem, koşul|📑
+~concern|kaygı|😰
+~matter|önemi olmak|🪨
+fun|eğlence|🎡
+# Son Ada|time|#F18FA8
+time|zaman|🕛
+sound|ses|🔊
+ring|yüzük, çalmak|💍
+emergency|acil durum|🚒
+appointment|randevu|📓
+~figure|çözmek, rakam|🧮
+die|ölmek, bitmek|🪫
+kill|öldürmek|🦟
+pork|domuz eti|🥓
+well|iyi, sağlıklı|🌼
