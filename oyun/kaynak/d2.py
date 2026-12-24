@@ -3,10 +3,10 @@ import random,time
 from PIL import Image
 ARG=dict(a.split('=') for a in sys.argv[1:]); w,h=int(ARG.get('w',390)),int(ARG.get('h',800)); ada=int(ARG.get('ada',0)); hata=float(ARG.get('hata',.15)); ad=ARG.get('ad','x'); sese=ARG.get('ses','1')
 S=[]; gor=set()
-OVER="""()=>{const o=[],W=innerWidth,H=innerHeight;document.querySelectorAll('#alan .hop,#alan .dgm,#alan .hrf,#alan .vg,#alan .kart,#alan .sec button,#alan .yonerge,#alan .ses,#alan h2,#alan .kc,#alan .eksik span,#alan .lalt .dgm,#alan .bk,#alan .ucs button,#alan .cbl,#alan .ctr,#alan .ctas button,#alan .csr span,#alan .cml').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>W+1||r.bottom>H+1||r.top<0))o.push(e.className+' '+[r.left,r.top,r.right,r.bottom].map(Math.round))});document.querySelectorAll('#alan button,#alan b,#alan .en,#alan small').forEach(e=>{if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&getComputedStyle(e).display!='inline')o.push('metin taşıyor: '+e.textContent+' '+e.scrollWidth+'>'+e.clientWidth)});return o}"""
+OVER="""()=>{const o=[],W=innerWidth,H=innerHeight;document.querySelectorAll('#alan .hop,#alan .dgm,#alan .hrf,#alan .vg,#alan .kart,#alan .sec button,#alan .yonerge,#alan .ses,#alan h2,#alan .kc,#alan .eksik span,#alan .lalt .dgm,#alan .bk,#alan .ucs button,#alan .cbl,#alan .ctr,#alan .ctas button,#alan .csr span,#alan .cml,#alan .shn,#alan .kp,#alan .yuva span,#alan .tb').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>W+1||r.bottom>H+1||r.top<0))o.push(e.className+' '+[r.left,r.top,r.right,r.bottom].map(Math.round))});document.querySelectorAll('#alan button,#alan b,#alan .en,#alan small').forEach(e=>{if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&getComputedStyle(e).display!='inline')o.push('metin taşıyor: '+e.textContent+' '+e.scrollWidth+'>'+e.clientWidth)});return o}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); pg=sayfa(b,w,h)
-    pg.evaluate("""([ada,ses])=>{const w={},lv={},t=Math.floor((Date.now()+108e5)/864e5);for(let i=0;i<ada;i++){lv[i]=3;ADALAR[i].k.forEach(k=>w[k[0]]={s:2,d:t+3})};localStorage.setItem('bavi-kelime-oyunu-1',JSON.stringify({hik:1,lv,w,ses:ses=='1'}))}""",[ada,sese]); pg.reload(); pg.wait_for_timeout(500)
+    pg.evaluate("""([ada,ses])=>{const w={},lv={},t=Math.floor((Date.now()+108e5)/864e5);for(let i=0;i<ada;i++){lv[i]=3;ADALAR[i].k.forEach(k=>w[k[0]]={s:2,d:t+3})};localStorage.setItem('bavi-kelime-oyunu-1',JSON.stringify({v:2,hik:1,lv,w,ses:ses=='1'}))}""",[ada,sese]); pg.reload(); pg.wait_for_timeout(500)
     def c(n):
         if n in gor: return
         gor.add(n); pg.wait_for_timeout(350); f='/tmp/z_%s_%d.png'%(ad,len(S)); pg.screenshot(path=f); S.append(f)
@@ -38,6 +38,18 @@ with sync_playwright() as p:
             continue
         if pg.query_selector('.kk'):
             if pg.query_selector('#kn:not([disabled])'): c('tanis'); pg.click('#kn'); pg.wait_for_timeout(300)
+            continue
+        if pg.query_selector('.prd'):
+            if pg.query_selector('.pdg .dgm[data-c]'):
+                pg.wait_for_timeout(450); c('perde-acik'); y=random.random()<hata; pg.evaluate("y=>document.querySelector('.pdg [data-c=\"'+(y?0:1)+'\"]')?.click()",y); pg.wait_for_timeout(250)
+            elif pg.query_selector('.pdg .dgm:not([disabled])'): c('perde'); pg.evaluate("()=>document.querySelector('.pdg .dgm')?.click()")
+            continue
+        if pg.query_selector('.tpl'):
+            if pg.query_selector('.kp'): c('topla-giris')
+            if pg.query_selector('.tpl .sec button'):
+                n=len(pg.query_selector_all('.tpl .yuva .d')); 
+                if n==2: c('topla')
+                y=random.random()<hata; pg.evaluate("""y=>{const a=document.querySelector('#alan').dataset.liste.split(',');const i=document.querySelectorAll('.tpl .yuva .d').length;const B=[...document.querySelectorAll('.tpl .sec button:not(.git)')];const e=y?B.find(b=>b.dataset.w!=a[i]):B.find(b=>b.dataset.w==a[i]);e&&e.click()}""",y); pg.wait_for_timeout(180)
             continue
         if pg.query_selector('.ucs button'):
             y=random.random()<hata; c('cumle')

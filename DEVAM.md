@@ -396,3 +396,5 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   **Kalan iş yok.** Sıradaki fikirler (istenirse): Play Store paketi (15 Aralık'ta soruldu), seviye tekrarında da harflerden dizme.
 - **24 Aralık 2026 — Oyun: Bavi ve Unutkan** (Mehmet: "uygulamayı eğlenceli, ezberletici bir oyun hâline getirmek istiyorum"). Ayrı oyun, ayrı adres: gh-pages `oyun/`, kaynak ve kurallar `oyun/OYUN.md`.
   620 kelime, 62 ada. Kelime Bavulu'nun hiçbir dosyası değişmedi; iki uygulamanın çevrimdışı dosyaları yan yana denendi (`oyun/kaynak/d9.py`).
+  Aynı gün 700 kelimeye çıktı (Mehmet: "bir tık daha eğlenceli, ezber kısmına bir tık daha odaklan"): 20. adadan sonra 8 resimli ada (80 kelime), Perde, Bavulumu topladım, günün görevleri, altın ada, Bavi'ye dokununca soru.
+  Yayın: gh-pages `0f5158c`, derleme bavi-309334765d. Eski kayıtlar ve yedek kodları kendiliğinden taşınır. Botlarla denendi; gerçek telefonda ve kulakla denenmedi.

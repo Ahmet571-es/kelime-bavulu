@@ -2,7 +2,7 @@ from dene import *
 from PIL import Image
 import time,random
 S=[]
-SAVE="""([n,due,fin])=>{const w={},lv={},t=Math.floor((Date.now()+108e5)/864e5);for(let i=0;i<n;i++){lv[i]=1+i%3;ADALAR[i].k.forEach((k,j)=>w[k[0]]={s:1+(i+j)%6,d:(i*10+j)%due==0?t-1:t+2+j})};localStorage.setItem('bavi-kelime-oyunu-1',JSON.stringify({hik:1,lv,w,para:500,gun:t-1,seri:9,final:fin,cik:['c_panda','c_mosque','c_robot']}))}"""
+SAVE="""([n,due,fin])=>{const w={},lv={},t=Math.floor((Date.now()+108e5)/864e5);for(let i=0;i<n;i++){lv[i]=1+i%3;ADALAR[i].k.forEach((k,j)=>w[k[0]]={s:1+(i+j)%6,d:(i*10+j)%due==0?t-1:t+2+j})};localStorage.setItem('bavi-kelime-oyunu-1',JSON.stringify({v:2,hik:1,lv,w,para:500,gun:t-1,seri:9,final:fin,cik:['c_panda','c_mosque','c_robot']}))}"""
 def duello(pg,lim=120):
     t0=time.time()
     while not pg.query_selector('#s2') and time.time()-t0<lim:
@@ -23,7 +23,7 @@ with sync_playwright() as p:
     pg.click('#y4'); pg.click('#y4'); pg.wait_for_timeout(500); print('silindi',pg.inner_text('#hud').replace('\n',' '),'|',pg.inner_text('#ana').replace('\n',' | ')); 
     pg.click('#ayr'); pg.fill('#yk','bozuk kod'); pg.click('#y3'); pg.wait_for_timeout(200); print('bozuk:',pg.inner_text('#tost')); pg.fill('#yk',k); pg.click('#y3'); pg.wait_for_timeout(500)
     son=pg.evaluate("()=>localStorage.getItem('bavi-kelime-oyunu-1')"); import json; A,B=json.loads(once),json.loads(son); print('yedek aynı mı',A['w']==B['w'],A['lv']==B['lv'],all(A.get(x)==B.get(x) for x in A if x not in('w','lv')))
-    yukle(62,500,0); pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('bavi-kelime-oyunu-1'));s.sav=Math.floor((Date.now()+108e5)/864e5);localStorage.setItem('bavi-kelime-oyunu-1',JSON.stringify(s))}"); pg.reload(); pg.wait_for_timeout(700); c('kaleharita'); print('ana',pg.inner_text('#ana').replace('\n',' | ')); pg.click('#ana'); c('kale'); pg.click('#kb'); pg.wait_for_selector('.arena',timeout=20000); print('kale sn',duello(pg,200)); c('diploma'); pg.click('#s2'); pg.wait_for_timeout(500); c('sonharita'); pg.click('#bYil'); pg.wait_for_timeout(300); pg.click('#yb'); pg.wait_for_timeout(1500); c('yil')
+    yukle(70,500,0); pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('bavi-kelime-oyunu-1'));s.sav=Math.floor((Date.now()+108e5)/864e5);localStorage.setItem('bavi-kelime-oyunu-1',JSON.stringify(s))}"); pg.reload(); pg.wait_for_timeout(700); c('kaleharita'); print('ana',pg.inner_text('#ana').replace('\n',' | ')); pg.click('#ana'); c('kale'); pg.click('#kb'); pg.wait_for_selector('.arena',timeout=20000); print('kale sn',duello(pg,200)); c('diploma'); pg.click('#s2'); pg.wait_for_timeout(500); c('sonharita'); pg.click('#bYil'); pg.wait_for_timeout(300); pg.click('#yb'); pg.wait_for_timeout(1500); c('yil')
     b.close()
 for e in dict.fromkeys(errs): print(e)
 im=Image.new('RGB',(390*6,800*((len(S)+5)//6)))

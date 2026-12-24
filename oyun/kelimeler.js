@@ -1,6 +1,7 @@
-// 62 ada, her adada 10 kelime: [İngilizce, Türkçe, okunuş] ve 21. adadan sonra [cümle, cümlenin Türkçesi, yanlış seçenekler]
+// 70 ada, her adada 10 kelime: [İngilizce, Türkçe, okunuş] ve cümleli adalarda [cümle, cümlenin Türkçesi, yanlış seçenekler]
+// p: adanın paket numarası (p/a<p>.json). Sıra değişse de numara değişmez; yedek kodu bu numaraya göre yazılır.
 const ADALAR = [
-  { ad: "Hayvan Adası", ik: "cat", renk: "#7CC36A", k: [
+  { ad: "Hayvan Adası", ik: "cat", renk: "#7CC36A", p: 1, k: [
     ["cat", "kedi", "ket"],
     ["dog", "köpek", "dag"],
     ["fish", "balık", "fiş"],
@@ -11,7 +12,7 @@ const ADALAR = [
     ["lion", "aslan", "LAY·ın"],
     ["bear", "ayı", "ber"],
     ["monkey", "maymun", "MAN·ki"] ] },
-  { ad: "Renk Adası", ik: "red", renk: "#F58AA5", k: [
+  { ad: "Renk Adası", ik: "red", renk: "#F58AA5", p: 2, k: [
     ["red", "kırmızı", "red"],
     ["blue", "mavi", "bluu"],
     ["green", "yeşil", "griin"],
@@ -22,7 +23,7 @@ const ADALAR = [
     ["pink", "pembe", "pink"],
     ["big", "büyük", "big"],
     ["small", "küçük", "smol"] ] },
-  { ad: "Lezzet Adası", ik: "cake", renk: "#F4A640", k: [
+  { ad: "Lezzet Adası", ik: "cake", renk: "#F4A640", p: 3, k: [
     ["apple", "elma", "E·pıl"],
     ["banana", "muz", "bı·NE·nı"],
     ["milk", "süt", "milk"],
@@ -33,7 +34,7 @@ const ADALAR = [
     ["bread", "ekmek", "bred"],
     ["meat", "et", "miit"],
     ["water", "su", "UO·dır"] ] },
-  { ad: "Sayı Adası", ik: "three", renk: "#5FB3E6", k: [
+  { ad: "Sayı Adası", ik: "three", renk: "#5FB3E6", p: 4, k: [
     ["one", "bir", "uan"],
     ["two", "iki", "tuu"],
     ["three", "üç", "trii"],
@@ -44,7 +45,7 @@ const ADALAR = [
     ["eight", "sekiz", "eyt"],
     ["nine", "dokuz", "nayn"],
     ["ten", "on", "ten"] ] },
-  { ad: "Vücut Adası", ik: "eye", renk: "#E99C7A", k: [
+  { ad: "Vücut Adası", ik: "eye", renk: "#E99C7A", p: 5, k: [
     ["eye", "göz", "ay"],
     ["ear", "kulak", "ir"],
     ["nose", "burun", "nouz"],
@@ -55,7 +56,7 @@ const ADALAR = [
     ["face", "yüz", "feys"],
     ["hand", "el", "hend"],
     ["foot", "ayak", "fut"] ] },
-  { ad: "Aile Adası", ik: "baby", renk: "#B79AE8", k: [
+  { ad: "Aile Adası", ik: "baby", renk: "#B79AE8", p: 6, k: [
     ["mother", "anne", "MA·dır"],
     ["father", "baba", "FA·dır"],
     ["sister", "kız kardeş", "SİS·tır"],
@@ -66,7 +67,7 @@ const ADALAR = [
     ["man", "adam", "men"],
     ["woman", "kadın", "UU·mın"],
     ["friend", "arkadaş", "frend"] ] },
-  { ad: "Doğa Adası", ik: "tree", renk: "#58BFA0", k: [
+  { ad: "Doğa Adası", ik: "tree", renk: "#58BFA0", p: 7, k: [
     ["sun", "güneş", "san"],
     ["moon", "ay (gökteki)", "muun"],
     ["star", "yıldız", "star"],
@@ -77,7 +78,7 @@ const ADALAR = [
     ["snow", "kar", "snou"],
     ["hot", "sıcak", "hat"],
     ["cold", "soğuk", "kould"] ] },
-  { ad: "Ev Adası", ik: "house", renk: "#E8B65A", k: [
+  { ad: "Ev Adası", ik: "house", renk: "#E8B65A", p: 8, k: [
     ["house", "ev", "haus"],
     ["door", "kapı", "dor"],
     ["window", "pencere", "UİN·dou"],
@@ -88,7 +89,7 @@ const ADALAR = [
     ["phone", "telefon", "foun"],
     ["light", "ışık", "layt"],
     ["picture", "resim", "PİK·çır"] ] },
-  { ad: "Okul Adası", ik: "pencil", renk: "#EF7F6B", k: [
+  { ad: "Okul Adası", ik: "pencil", renk: "#EF7F6B", p: 9, k: [
     ["school", "okul", "skuul"],
     ["teacher", "öğretmen", "Tİİ·çır"],
     ["student", "öğrenci", "STUU·dınt"],
@@ -99,7 +100,7 @@ const ADALAR = [
     ["ball", "top", "bol"],
     ["toy", "oyuncak", "toy"],
     ["game", "oyun", "geym"] ] },
-  { ad: "Hareket Adası", ik: "jump", renk: "#6CC2C9", k: [
+  { ad: "Hareket Adası", ik: "jump", renk: "#6CC2C9", p: 10, k: [
     ["jump", "zıplamak", "camp"],
     ["sing", "şarkı söylemek", "sing"],
     ["dance", "dans etmek", "dens"],
@@ -110,7 +111,7 @@ const ADALAR = [
     ["walk", "yürümek", "uok"],
     ["sleep", "uyumak", "sliip"],
     ["eat", "yemek yemek", "iit"] ] },
-  { ad: "Selam Adası", ik: "hello", renk: "#F2C14B", k: [
+  { ad: "Selam Adası", ik: "hello", renk: "#F2C14B", p: 11, k: [
     ["hello", "selam, merhaba", "hı·LOU"],
     ["bye", "hoşça kal", "bay"],
     ["yes", "evet", "yes"],
@@ -121,7 +122,7 @@ const ADALAR = [
     ["tired", "yorgun", "TAY·ırd"],
     ["hungry", "aç (karnı)", "HAN·gri"],
     ["love", "sevmek", "lav"] ] },
-  { ad: "Yolculuk Adası", ik: "passport", renk: "#6F9CE8", k: [
+  { ad: "Yolculuk Adası", ik: "passport", renk: "#6F9CE8", p: 12, k: [
     ["car", "araba", "kar"],
     ["bus", "otobüs", "bas"],
     ["train", "tren", "treyn"],
@@ -132,7 +133,7 @@ const ADALAR = [
     ["hotel", "otel", "hou·TEL"],
     ["road", "yol", "roud"],
     ["city", "şehir", "Sİ·di"] ] },
-  { ad: "Kafe Adası", ik: "coffee", renk: "#C99067", k: [
+  { ad: "Kafe Adası", ik: "coffee", renk: "#C99067", p: 13, k: [
     ["coffee", "kahve", "KO·fi"],
     ["tea", "çay", "tii"],
     ["food", "yiyecek", "fuud"],
@@ -143,7 +144,7 @@ const ADALAR = [
     ["menu", "menü", "MEN·yu"],
     ["restaurant", "restoran", "RES·trant"],
     ["drink", "içmek, içecek", "drink"] ] },
-  { ad: "Çarşı Adası", ik: "money", renk: "#7FC77B", k: [
+  { ad: "Çarşı Adası", ik: "money", renk: "#7FC77B", p: 14, k: [
     ["money", "para", "MA·ni"],
     ["card", "kart", "kard"],
     ["bank", "banka", "benk"],
@@ -154,7 +155,7 @@ const ADALAR = [
     ["buy", "satın almak", "bay"],
     ["open", "açık, açmak", "OU·pın"],
     ["close", "kapatmak", "klouz"] ] },
-  { ad: "Acil Yardım Adası", ik: "ambulance", renk: "#F0808A", k: [
+  { ad: "Acil Yardım Adası", ik: "ambulance", renk: "#F0808A", p: 15, k: [
     ["doctor", "doktor", "DAK·tır"],
     ["hospital", "hastane", "HAS·pi·dıl"],
     ["police", "polis", "pı·LİİS"],
@@ -165,7 +166,7 @@ const ADALAR = [
     ["fever", "ateş (hastalık)", "Fİİ·vır"],
     ["sick", "hasta", "sik"],
     ["pharmacy", "eczane", "FAR·mı·si"] ] },
-  { ad: "Zaman Adası", ik: "hour", renk: "#9BA6E8", k: [
+  { ad: "Zaman Adası", ik: "hour", renk: "#9BA6E8", p: 16, k: [
     ["day", "gün", "dey"],
     ["night", "gece", "nayt"],
     ["morning", "sabah", "MOR·ning"],
@@ -176,7 +177,7 @@ const ADALAR = [
     ["hour", "saat (60 dakika)", "AU·ır"],
     ["week", "hafta", "uiik"],
     ["month", "ay (30 gün)", "mant"] ] },
-  { ad: "Fiil Adası", ik: "write", renk: "#63BE8D", k: [
+  { ad: "Fiil Adası", ik: "write", renk: "#63BE8D", p: 17, k: [
     ["read", "okumak", "riid"],
     ["write", "yazmak", "rayt"],
     ["sit", "oturmak", "sit"],
@@ -187,7 +188,7 @@ const ADALAR = [
     ["drive", "araba sürmek", "drayv"],
     ["stop", "durmak", "stap"],
     ["wait", "beklemek", "ueyt"] ] },
-  { ad: "Soru Adası", ik: "why", renk: "#EF9A5B", k: [
+  { ad: "Soru Adası", ik: "why", renk: "#EF9A5B", p: 18, k: [
     ["what", "ne", "uat"],
     ["who", "kim", "huu"],
     ["where", "nerede", "uer"],
@@ -198,7 +199,7 @@ const ADALAR = [
     ["here", "burada", "hir"],
     ["there", "orada", "der"],
     ["now", "şimdi", "nau"] ] },
-  { ad: "Zıtlar Adası", ik: "good", renk: "#D98AC9", k: [
+  { ad: "Zıtlar Adası", ik: "good", renk: "#D98AC9", p: 19, k: [
     ["new", "yeni", "nuu"],
     ["old", "yaşlı, eski", "ould"],
     ["young", "genç", "yang"],
@@ -209,7 +210,7 @@ const ADALAR = [
     ["long", "uzun", "long"],
     ["full", "dolu", "ful"],
     ["safe", "güvenli", "seyf"] ] },
-  { ad: "Sohbet Adası", ik: "speak", renk: "#5DB7DB", k: [
+  { ad: "Sohbet Adası", ik: "speak", renk: "#5DB7DB", p: 20, k: [
     ["want", "istemek", "uont"],
     ["need", "ihtiyacı olmak", "niid"],
     ["like", "beğenmek", "layk"],
@@ -220,7 +221,95 @@ const ADALAR = [
     ["learn", "öğrenmek", "lörn"],
     ["give", "vermek", "giv"],
     ["take", "almak", "teyk"] ] },
-  { ad: "Kibar Adası", ik: "welcome", renk: "#F2B84B", k: [
+  { ad: "Giysi Adası", ik: "shirt", renk: "#F08FB0", p: 63, k: [
+    ["shirt", "gömlek", "şört"],
+    ["shoe", "ayakkabı", "şuu"],
+    ["hat", "şapka", "het"],
+    ["dress", "elbise", "dres"],
+    ["coat", "mont, palto", "kout"],
+    ["pants", "pantolon", "pents"],
+    ["sock", "çorap", "sak"],
+    ["glove", "eldiven", "glav"],
+    ["glasses", "gözlük", "GLE·siz"],
+    ["wallet", "cüzdan", "UO·lit"] ] },
+  { ad: "Mevsim Adası", ik: "winter", renk: "#7DB9EE", p: 64, k: [
+    ["summer", "yaz (mevsim)", "SA·mır"],
+    ["winter", "kış", "UİN·tır"],
+    ["spring", "ilkbahar", "spring"],
+    ["autumn", "sonbahar", "O·dam"],
+    ["cloud", "bulut", "klaud"],
+    ["wind", "rüzgâr", "uind"],
+    ["sky", "gökyüzü", "skay"],
+    ["storm", "fırtına", "storm"],
+    ["warm", "ılık", "uorm"],
+    ["umbrella", "şemsiye", "am·BRE·lı"] ] },
+  { ad: "Deniz ve Dağ Adası", ik: "mountain", renk: "#63BE9A", p: 65, k: [
+    ["sea", "deniz", "sii"],
+    ["river", "nehir", "Rİ·vır"],
+    ["mountain", "dağ", "MAUN·tin"],
+    ["island", "ada", "AY·lınd"],
+    ["forest", "orman", "FO·rist"],
+    ["grass", "çimen", "gres"],
+    ["stone", "taş", "stoun"],
+    ["fire", "ateş, alev", "FAY·ır"],
+    ["boat", "tekne", "bout"],
+    ["beach", "plaj", "biiç"] ] },
+  { ad: "Mutfak Adası", ik: "spoon", renk: "#E9A55C", p: 66, k: [
+    ["kitchen", "mutfak", "Kİ·çın"],
+    ["spoon", "kaşık", "spuun"],
+    ["fork", "çatal", "fork"],
+    ["knife", "bıçak", "nayf"],
+    ["plate", "tabak", "pleyt"],
+    ["cup", "fincan, bardak", "kap"],
+    ["bottle", "şişe", "BA·dıl"],
+    ["fridge", "buzdolabı", "fric"],
+    ["sugar", "şeker", "ŞU·gır"],
+    ["salt", "tuz", "solt"] ] },
+  { ad: "Sofra Adası", ik: "tomato", renk: "#EF7D63", p: 67, k: [
+    ["tomato", "domates", "tı·MEY·dou"],
+    ["potato", "patates", "pı·TEY·dou"],
+    ["rice", "pilav, pirinç", "rays"],
+    ["soup", "çorba", "suup"],
+    ["fruit", "meyve", "fruut"],
+    ["chocolate", "çikolata", "ÇA·klıt"],
+    ["cookie", "kurabiye", "KU·ki"],
+    ["butter", "tereyağı", "BA·dır"],
+    ["honey", "bal", "HA·ni"],
+    ["salad", "salata", "SE·lıd"] ] },
+  { ad: "Orman Hayvanları Adası", ik: "elephant", renk: "#86C46A", p: 68, k: [
+    ["elephant", "fil", "E·li·fınt"],
+    ["duck", "ördek", "dak"],
+    ["mouse", "fare", "maus"],
+    ["snake", "yılan", "sneyk"],
+    ["frog", "kurbağa", "frag"],
+    ["bee", "arı", "bii"],
+    ["tiger", "kaplan", "TAY·gır"],
+    ["butterfly", "kelebek", "BA·dır·flay"],
+    ["turtle", "kaplumbağa", "TÖR·dıl"],
+    ["animal", "hayvan", "E·ni·mıl"] ] },
+  { ad: "Yeni Zıtlar Adası", ik: "angry", renk: "#C58BE0", p: 69, k: [
+    ["fast", "hızlı", "fest"],
+    ["slow", "yavaş", "slou"],
+    ["clean", "temiz", "kliin"],
+    ["dirty", "kirli", "DÖR·di"],
+    ["sad", "üzgün", "sed"],
+    ["angry", "kızgın", "EN·gri"],
+    ["strong", "güçlü", "strong"],
+    ["empty", "boş", "EMP·ti"],
+    ["wet", "ıslak", "uet"],
+    ["dry", "kuru", "dray"] ] },
+  { ad: "Neşe Adası", ik: "laugh", renk: "#F4BE4A", p: 70, k: [
+    ["cook", "yemek pişirmek", "kuk"],
+    ["wash", "yıkamak", "uaş"],
+    ["laugh", "gülmek", "lef"],
+    ["cry", "ağlamak", "kray"],
+    ["climb", "tırmanmak", "klaym"],
+    ["throw", "fırlatmak", "trou"],
+    ["catch", "yakalamak", "keç"],
+    ["push", "itmek", "puş"],
+    ["paint", "boyamak", "peynt"],
+    ["smile", "gülümsemek", "smayl"] ] },
+  { ad: "Kibar Adası", ik: "welcome", renk: "#F2B84B", p: 21, k: [
     ["hi", "selam (kısa)", "hay", "[Hi], how are you?", "Selam, nasılsın?", ["Who", "His"]],
     ["hey", "hey, baksana", "hey", "[Hey], how are you?", "Selam, nasılsın?", ["He", "Of"]],
     ["thank", "teşekkür etmek", "tenk", "[Thank] you for your help.", "Yardımınız için teşekkür ederim.", ["Thanks", "Think"]],
@@ -231,7 +320,7 @@ const ADALAR = [
     ["fine", "iyiyim, sorun yok", "fayn", "That's [fine].", "Olur. / Sorun değil.", ["fines", "very"]],
     ["dear", "canım, sayın", "dir", "Oh [dear], I'm so sorry.", "Eyvah, çok özür dilerim.", ["dears", "pull"]],
     ["sure", "emin", "şur", "I'm not [sure].", "Emin değilim.", ["of", "too"]] ] },
-  { ad: "Kişi Adası", ik: "you", renk: "#E98FB0", k: [
+  { ad: "Kişi Adası", ik: "you", renk: "#E98FB0", p: 22, k: [
     ["I", "ben", "ay", "[I] am sorry.", "Özür dilerim.", ["You", "It"]],
     ["you", "sen, siz", "yuu", "Thank [you].", "Teşekkür ederim.", ["I", "we"]],
     ["he", "o (erkek)", "hii", "[He] is here.", "O burada.", ["Him", "We"]],
@@ -242,7 +331,7 @@ const ADALAR = [
     ["everyone", "hepiniz, herkes", "EV·ri·uan", "Hello, [everyone]!", "Herkese merhaba!", ["every", "such"]],
     ["somebody", "birisi", "SAM·ba·di", "[Somebody] help me!", "Biri bana yardım etsin!", ["Anything", "Nothing"]],
     ["nobody", "hiç kimse", "NOU·ba·di", "[Nobody] knows.", "Kimse bilmiyor.", ["Any", "Every"]] ] },
-  { ad: "Gün Adası", ik: "weekend", renk: "#7FB2F0", k: [
+  { ad: "Gün Adası", ik: "weekend", renk: "#7FB2F0", p: 23, k: [
     ["Monday", "pazartesi", "MAN·dey", "See you on [Monday]!", "Pazartesi görüşürüz!", ["Tuesday", "Wednesday"]],
     ["Tuesday", "salı", "TUUZ·dey", "I arrive on [Tuesday].", "Salı günü geliyorum.", ["Thursday", "Monday"]],
     ["Wednesday", "çarşamba", "UENZ·dey", "The meeting is on [Wednesday].", "Toplantı çarşamba günü.", ["Monday", "Tuesday"]],
@@ -253,7 +342,7 @@ const ADALAR = [
     ["weekend", "hafta sonu", "Uİİ·kend", "Have a nice [weekend]!", "İyi hafta sonları!", ["yesterday", "ago"]],
     ["afternoon", "öğleden sonra", "ef·tır·NUUN", "Good [afternoon]!", "Tünaydın! (İyi günler!)", ["yesterday", "tomorrow"]],
     ["tonight", "bu gece", "tı·NAYT", "Do you have a room for [tonight]?", "Bu gece için odanız var mı?", ["night", "ago"]] ] },
-  { ad: "Yön Adası", ik: "left", renk: "#F08A5D", k: [
+  { ad: "Yön Adası", ik: "left", renk: "#F08A5D", p: 24, k: [
     ["left", "sol", "left", "Turn [left] at the light.", "Işıklardan sola dönün.", ["straight", "corner"]],
     ["right", "sağ, doğru", "rayt", "That's [right].", "Doğru.", ["the", "a"]],
     ["straight", "dümdüz", "streyt", "Go [straight] ahead.", "Dümdüz ilerleyin.", ["left", "corner"]],
@@ -264,7 +353,7 @@ const ADALAR = [
     ["back", "arka, geri", "bek", "My [back] hurts.", "Sırtım ağrıyor.", ["up", "out"]],
     ["around", "etrafında", "ı·RAUND", "Is there a pharmacy [around] here?", "Buralarda eczane var mı?", ["with", "of"]],
     ["line", "sıra, kuyruk", "layn", "Is this the [line]?", "Sıra bu mu?", ["lines", "lined"]] ] },
-  { ad: "Konum Adası", ik: "in", renk: "#6CC5B0", k: [
+  { ad: "Konum Adası", ik: "in", renk: "#6CC5B0", p: 25, k: [
     ["in", "içinde", "in", "Come [in], please.", "Girin, lütfen.", ["of", "the"]],
     ["on", "üstünde", "on", "Come [on]!", "Hadi!", ["of", "the"]],
     ["under", "altında", "AN·dır", "It's [under] the table.", "Masanın altında.", ["than", "since"]],
@@ -275,7 +364,7 @@ const ADALAR = [
     ["up", "yukarı", "ap", "What's [up]?", "Naber?", ["of", "so"]],
     ["down", "aşağı", "daun", "Slow [down], please.", "Yavaşlayın, lütfen.", ["in", "out"]],
     ["at", "-de (tam o yerde)", "et", "I'm [at] the hotel.", "Oteldeyim.", ["of", "to"]] ] },
-  { ad: "Akraba Adası", ik: "daughter", renk: "#C79BE6", k: [
+  { ad: "Akraba Adası", ik: "daughter", renk: "#C79BE6", p: 26, k: [
     ["husband", "koca, eş", "HAZ·bınd", "This is my [husband].", "Bu benim eşim. (kocam)", ["son", "daughter"]],
     ["wife", "karı, eş", "uayf", "This is my [wife].", "Bu benim eşim.", ["wives", "happy"]],
     ["son", "oğul", "san", "He's my [son].", "O benim oğlum.", ["daughter", "husband"]],
@@ -286,7 +375,7 @@ const ADALAR = [
     ["child", "çocuk", "çayld", "Two adults and one [child].", "İki yetişkin, bir çocuk. (bilet alırken)", ["children", "kids"]],
     ["family", "aile", "FE·mi·li", "My [family] is in Turkey.", "Ailem Türkiye'de.", ["families", "many"]],
     ["guy", "adam (samimi)", "gay", "He's a nice [guy].", "İyi biridir.", ["guys", "people"]] ] },
-  { ad: "Onlu Sayılar Adası", ik: "twelve", renk: "#5FB3E6", k: [
+  { ad: "Onlu Sayılar Adası", ik: "twelve", renk: "#5FB3E6", p: 27, k: [
     ["zero", "sıfır", "Zİ·ı·rou", "It's [zero] degrees outside.", "Dışarısı sıfır derece.", ["eleven", "thirteen"]],
     ["eleven", "on bir", "i·LE·vın", "Checkout is at [eleven].", "Otelden çıkış saat on birde.", ["twelve", "zero"]],
     ["twelve", "on iki", "tuelv", "It's [twelve] dollars.", "On iki dolar.", ["one", "a"]],
@@ -297,7 +386,7 @@ const ADALAR = [
     ["seventeen", "on yedi", "se·vın·TİİN", "It's [seventeen] dollars and fifty cents.", "On yedi dolar elli sent.", ["seventy", "sixteen"]],
     ["eighteen", "on sekiz", "ey·TİİN", "You have to be [eighteen].", "On sekiz yaşında olmanız gerekiyor.", ["eighty", "seventeen"]],
     ["nineteen", "on dokuz", "nayn·TİİN", "It's [nineteen] dollars each.", "Tanesi on dokuz dolar.", ["one", "a"]] ] },
-  { ad: "Uçuş Adası", ik: "flight", renk: "#7DA7E8", k: [
+  { ad: "Uçuş Adası", ik: "flight", renk: "#7DA7E8", p: 28, k: [
     ["flight", "uçuş", "flayt", "My [flight] is delayed.", "Uçağım rötar yaptı.", ["airport", "gate"]],
     ["gate", "biniş kapısı", "geyt", "Which [gate] is it?", "Hangi kapı? (havalimanında)", ["flight", "airport"]],
     ["seat", "koltuk", "siit", "Is this [seat] taken?", "Bu koltuk dolu mu?", ["gate", "flight"]],
@@ -308,7 +397,7 @@ const ADALAR = [
     ["insurance", "sigorta", "in·ŞU·rıns", "Do you have [insurance]?", "Sigortanız var mı?", ["police", "appointment"]],
     ["date", "tarih (gün, ay)", "deyt", "What's the [date] today?", "Bugün ayın kaçı?", ["rent", "bill"]],
     ["name", "ad, isim", "neym", "Can I have your [name], please?", "Adınızı alabilir miyim, lütfen?", ["named", "who"]] ] },
-  { ad: "Gidiş Adası", ik: "go", renk: "#7BC47F", k: [
+  { ad: "Gidiş Adası", ik: "go", renk: "#7BC47F", p: 29, k: [
     ["go", "gitmek", "gou", "Let's [go].", "Hadi gidelim.", ["goes", "went"]],
     ["come", "gelmek", "kam", "Where do you [come] from?", "Nerelisin?", ["comes", "came"]],
     ["get", "edinmek, varmak", "get", "I [get] it.", "Anladım.", ["gets", "is"]],
@@ -319,7 +408,7 @@ const ADALAR = [
     ["turn", "dönmek", "törn", "It's your [turn].", "Sıra sende.", ["turns", "turned"]],
     ["follow", "takip etmek", "FA·lou", "[Follow] me, please.", "Beni takip edin, lütfen.", ["Follows", "Followed"]],
     ["pull", "çekmek", "pul", "Do I push or [pull]?", "İteyim mi, çekeyim mi?", ["pulls", "pulled"]] ] },
-  { ad: "Kasa Adası", ik: "cash", renk: "#8CCB6B", k: [
+  { ad: "Kasa Adası", ik: "cash", renk: "#8CCB6B", p: 30, k: [
     ["cash", "nakit para", "keş", "Can I pay in [cash]?", "Nakit ödeyebilir miyim?", ["price", "store"]],
     ["discount", "indirim", "DİS·kaunt", "Can I get a [discount]?", "İndirim yapabilir misiniz?", ["cheap", "expensive"]],
     ["size", "beden, boy", "sayz", "What [size] are you?", "Kaç beden giyiyorsunuz?", ["receipt", "sale"]],
@@ -330,7 +419,7 @@ const ADALAR = [
     ["tip", "bahşiş", "tip", "Is the [tip] included?", "Bahşiş dahil mi?", ["tax", "free"]],
     ["bill", "fatura", "bil", "I have to pay the phone [bill].", "Telefon faturasını ödemem gerekiyor.", ["bank", "apartment"]],
     ["rent", "kira", "rent", "How much is the [rent]?", "Kira ne kadar?", ["bill", "bank"]] ] },
-  { ad: "Onluklar Adası", ik: "hundred", renk: "#4FA9D8", k: [
+  { ad: "Onluklar Adası", ik: "hundred", renk: "#4FA9D8", p: 31, k: [
     ["twenty", "yirmi", "TUEN·ti", "I'm [twenty] years old.", "Yirmi yaşındayım.", ["twentieth", "a"]],
     ["thirty", "otuz", "TÖR·di", "It takes [thirty] minutes.", "Otuz dakika sürüyor.", ["third", "thirtieth"]],
     ["forty", "kırk", "FOR·di", "It's [forty] dollars.", "Kırk dolar.", ["one", "a"]],
@@ -341,7 +430,7 @@ const ADALAR = [
     ["ninety", "doksan", "NAYN·ti", "It's [ninety] dollars.", "Doksan dolar.", ["one", "a"]],
     ["hundred", "yüz (100)", "HAN·drid", "It's a [hundred] dollars.", "Yüz dolar.", ["hundreds", "one"]],
     ["thousand", "bin (1000)", "TAU·zınd", "It's two [thousand] dollars.", "İki bin dolar.", ["thousands", "thousandth"]] ] },
-  { ad: "Adres Adası", ik: "elevator", renk: "#E5A663", k: [
+  { ad: "Adres Adası", ik: "elevator", renk: "#E5A663", p: 32, k: [
     ["address", "adres", "ı·DRES", "What's your [address]?", "Adresiniz nedir?", ["floor", "elevator"]],
     ["street", "sokak, cadde", "striit", "It's across the [street].", "Caddenin karşısında.", ["address", "station"]],
     ["station", "istasyon", "STEY·şın", "Get off at the next [station].", "Bir sonraki istasyonda inin.", ["street", "address"]],
@@ -352,7 +441,7 @@ const ADALAR = [
     ["room", "oda", "ruum", "I'd like a [room] for two nights.", "İki gecelik bir oda istiyorum.", ["rooms", "much"]],
     ["bathroom", "tuvalet, banyo", "BE·trum", "Does the room have a [bathroom]?", "Odada banyo var mı?", ["key", "hotel"]],
     ["home", "ev, yuva", "houm", "I'm going [home].", "Eve gidiyorum.", ["homes", "at"]] ] },
-  { ad: "Konuşma Adası", ik: "call", renk: "#F0997D", k: [
+  { ad: "Konuşma Adası", ik: "call", renk: "#F0997D", p: 33, k: [
     ["say", "demek, söylemek", "sey", "Can you [say] that again?", "Tekrar söyler misiniz?", ["says", "said"]],
     ["tell", "anlatmak", "tel", "Can you [tell] me where it is?", "Nerede olduğunu söyler misiniz?", ["say", "told"]],
     ["ask", "sormak", "esk", "Can I [ask] a question?", "Bir soru sorabilir miyim?", ["asks", "asked"]],
@@ -363,7 +452,7 @@ const ADALAR = [
     ["send", "göndermek", "send", "Can you [send] me the address?", "Bana adresi gönderebilir misiniz?", ["sent", "sends"]],
     ["repeat", "tekrar etmek", "ri·PİİT", "Can you [repeat] that, please?", "Onu tekrar eder misiniz, lütfen?", ["excuse", "enjoy"]],
     ["spell", "harf harf söylemek", "spel", "How do you [spell] that?", "O nasıl yazılıyor?", ["enjoy", "slowly"]] ] },
-  { ad: "Ay Adası", ik: "July", renk: "#F2A2C0", k: [
+  { ad: "Ay Adası", ik: "July", renk: "#F2A2C0", p: 34, k: [
     ["January", "ocak ayı", "CEN·yu·e·ri", "I was born in [January].", "Ocakta doğdum.", ["February", "March"]],
     ["February", "şubat", "FE·bru·e·ri", "It's very cold in [February].", "Şubatta hava çok soğuk.", ["January", "March"]],
     ["March", "mart", "març", "I'm coming back in [March].", "Martta geri geliyorum.", ["May", "January"]],
@@ -374,7 +463,7 @@ const ADALAR = [
     ["August", "ağustos", "O·gıst", "I'm on vacation in [August].", "Ağustosta tatildeyim.", ["April", "July"]],
     ["September", "eylül", "sep·TEM·bır", "My lease ends in [September].", "Kira sözleşmem eylülde bitiyor.", ["October", "August"]],
     ["October", "ekim ayı", "ak·TOU·bır", "I have an appointment in [October].", "Ekimde randevum var.", ["September", "November"]] ] },
-  { ad: "Usta Adası", ik: "build", renk: "#E3B04B", k: [
+  { ad: "Usta Adası", ik: "build", renk: "#E3B04B", p: 35, k: [
     ["make", "hazırlamak", "meyk", "I'd like to [make] a reservation.", "Rezervasyon yaptırmak istiyorum.", ["do", "makes"]],
     ["do", "yapmak", "duu", "[Do] you speak English?", "İngilizce konuşuyor musunuz?", ["Is", "Have"]],
     ["use", "kullanmak", "yuuz", "Can I [use] the bathroom?", "Tuvaleti kullanabilir miyim?", ["uses", "used"]],
@@ -385,7 +474,7 @@ const ADALAR = [
     ["cover", "örtmek", "KA·vır", "Does my insurance [cover] this?", "Sigortam bunu karşılıyor mu?", ["covers", "covered"]],
     ["hold", "tutmak", "hould", "[Hold] on, please.", "Bir saniye, lütfen. (hatta kalın)", ["Held", "Holds"]],
     ["pick", "seçmek", "pik", "Can you [pick] me up?", "Beni (arabayla) alabilir misin?", ["picks", "picked"]] ] },
-  { ad: "Az Çok Adası", ik: "more", renk: "#8BC27A", k: [
+  { ad: "Az Çok Adası", ik: "more", renk: "#8BC27A", p: 36, k: [
     ["more", "daha fazla", "mor", "[More] water, please.", "Biraz daha su, lütfen.", ["Very", "So"]],
     ["less", "daha az", "les", "A little [less], please.", "Biraz daha az, lütfen.", ["least", "few"]],
     ["most", "çoğu, en çok", "moust", "[Most] people speak English here.", "Burada çoğu insan İngilizce konuşuyor.", ["Much", "Lot"]],
@@ -396,7 +485,7 @@ const ADALAR = [
     ["little", "azıcık", "Lİ·dıl", "I speak a [little] English.", "Biraz İngilizce konuşuyorum.", ["very", "some"]],
     ["enough", "yeterli", "i·NAF", "That's [enough], thanks.", "Bu kadarı yeter, teşekkürler.", ["lot", "very"]],
     ["all", "hepsi, bütün", "ol", "That's [all].", "Hepsi bu. / Bu kadar.", ["the", "of"]] ] },
-  { ad: "Takvim Adası", ik: "minute", renk: "#9CA9EC", k: [
+  { ad: "Takvim Adası", ik: "minute", renk: "#9CA9EC", p: 37, k: [
     ["November", "kasım ayı", "nou·VEM·bır", "It gets dark early in [November].", "Kasımda hava erken kararıyor.", ["October", "December"]],
     ["December", "aralık ayı", "di·SEM·bır", "I'm going home in [December].", "Aralıkta eve dönüyorum.", ["November", "October"]],
     ["soon", "birazdan", "suun", "See you [soon]!", "Yakında görüşürüz!", ["soonest", "ago"]],
@@ -407,7 +496,7 @@ const ADALAR = [
     ["second", "saniye, ikinci", "SE·kınd", "Just a [second].", "Bir saniye.", ["seconds", "two"]],
     ["minute", "dakika", "Mİ·nit", "Wait a [minute].", "Bir dakika bekle.", ["minutes", "time"]],
     ["year", "yıl", "yir", "I'm here for a [year].", "Bir yıllığına buradayım.", ["years", "days"]] ] },
-  { ad: "Sıklık Adası", ik: "always", renk: "#6FBFC9", k: [
+  { ad: "Sıklık Adası", ik: "always", renk: "#6FBFC9", p: 38, k: [
     ["always", "her zaman", "OL·ueyz", "I [always] take the bus.", "Hep otobüse binerim.", ["very", "much"]],
     ["never", "asla", "NE·vır", "[Never] mind.", "Boş ver. / Önemli değil.", ["Not", "No"]],
     ["sometimes", "bazen", "SAM·taymz", "I [sometimes] work from home.", "Bazen evden çalışırım.", ["some", "times"]],
@@ -418,7 +507,7 @@ const ADALAR = [
     ["again", "yine, tekrar", "ı·GEN", "Please try [again] later.", "Lütfen daha sonra tekrar deneyin.", ["still", "than"]],
     ["once", "bir kez", "uans", "Take it [once] a day.", "Günde bir kez alın. (ilaç)", ["one", "first"]],
     ["until", "-e kadar", "an·TİL", "We're open [until] ten.", "Saat ona kadar açığız.", ["while", "than"]] ] },
-  { ad: "Yetenek Adası", ik: "can", renk: "#F3A53C", k: [
+  { ad: "Yetenek Adası", ik: "can", renk: "#F3A53C", p: 39, k: [
     ["can", "-ebilmek", "ken", "[Can] I help you?", "Yardımcı olabilir miyim?", ["Is", "Are"]],
     ["could", "-ebilir misin", "kud", "[Could] you help me?", "Bana yardım edebilir misiniz?", ["Is", "Are"]],
     ["will", "-ecek (gelecek)", "uil", "I [will] call you.", "Seni arayacağım.", ["is", "to"]],
@@ -429,7 +518,7 @@ const ADALAR = [
     ["might", "belki olur", "mayt", "I [might] be late.", "Geç kalabilirim.", ["am", "have"]],
     ["able", "yapabilecek durumda", "EY·bıl", "I won't be [able] to come.", "Gelemeyeceğim.", ["can", "could"]],
     ["not", "değil", "nat", "[Not] bad.", "Fena değil.", ["Of", "It"]] ] },
-  { ad: "Yaşam Adası", ik: "live", renk: "#74C08A", k: [
+  { ad: "Yaşam Adası", ik: "live", renk: "#74C08A", p: 40, k: [
     ["live", "yaşamak", "liv", "Where do you [live]?", "Nerede oturuyorsun?", ["lived", "living"]],
     ["stay", "kalmak", "stey", "Can I [stay] one more night?", "Bir gece daha kalabilir miyim?", ["stays", "stayed"]],
     ["meet", "tanışmak, buluşmak", "miit", "Where should we [meet]?", "Nerede buluşalım?", ["met", "meets"]],
@@ -440,7 +529,7 @@ const ADALAR = [
     ["wear", "giymek", "uer", "What should I [wear]?", "Ne giymeliyim?", ["wears", "wore"]],
     ["teach", "öğretmek", "tiiç", "Can you [teach] me?", "Bana öğretir misin?", ["teaches", "taught"]],
     ["try", "denemek", "tray", "Can I [try] it on?", "Deneyebilir miyim? (giysi)", ["tries", "tried"]] ] },
-  { ad: "İşaret Adası", ik: "this", renk: "#EE9F9F", k: [
+  { ad: "İşaret Adası", ik: "this", renk: "#EE9F9F", p: 41, k: [
     ["a", "bir (herhangi)", "ey", "Just [a] minute.", "Bir dakika.", ["of", "to"]],
     ["the", "o belli olan", "dı", "Where is [the] bathroom?", "Tuvalet nerede?", ["of", "to"]],
     ["this", "bu", "dis", "What is [this]?", "Bu ne?", ["the", "a"]],
@@ -451,7 +540,7 @@ const ADALAR = [
     ["such", "böylesi, öyle", "saç", "You've been [such] a help.", "Çok yardımcı oldunuz.", ["so", "very"]],
     ["same", "aynı", "seym", "[Same] here.", "Ben de öyle.", ["Other", "Very"]],
     ["different", "farklı", "Dİ·frınt", "Do you have a [different] size?", "Başka bedeniniz var mı?", ["other", "another"]] ] },
-  { ad: "Bağlaç Adası", ik: "and", renk: "#A6B5F2", k: [
+  { ad: "Bağlaç Adası", ik: "and", renk: "#A6B5F2", p: 42, k: [
     ["and", "ve", "end", "I'm fine, [and] you?", "İyiyim, ya sen?", ["the", "of"]],
     ["or", "veya", "or", "Tea [or] coffee?", "Çay mı kahve mi?", ["but", "of"]],
     ["but", "ama", "bat", "Yes, [but] not now.", "Evet ama şimdi değil.", ["the", "of"]],
@@ -462,7 +551,7 @@ const ADALAR = [
     ["though", "gerçi", "dou", "It's nice, [though].", "Gerçi güzel. / Güzel ama.", ["through", "thought"]],
     ["while", "-ken, bir süre", "uayl", "It's been a [while]!", "Görüşmeyeli epey oldu!", ["when", "whole"]],
     ["whether", "olup olmadığı", "UE·dır", "I don't know [whether] it's open.", "Açık olup olmadığını bilmiyorum.", ["either", "rather"]] ] },
-  { ad: "Hesap Adası", ik: "dollar", renk: "#7CC36A", k: [
+  { ad: "Hesap Adası", ik: "dollar", renk: "#7CC36A", p: 43, k: [
     ["million", "milyon", "Mİ·li·ın", "Thanks a [million]!", "Çok teşekkürler! (deyim)", ["millions", "zero"]],
     ["percent", "yüzde", "pır·SENT", "A twenty [percent] tip is normal.", "Yüzde yirmi bahşiş normaldir.", ["percents", "hundred"]],
     ["half", "yarım", "hef", "[Half] an hour.", "Yarım saat.", ["Halves", "Both"]],
@@ -473,7 +562,7 @@ const ADALAR = [
     ["both", "ikisi de", "bout", "I'll take [both].", "İkisini de alayım.", ["every", "whole"]],
     ["few", "birkaç", "fyuu", "For a [few] days.", "Birkaç günlüğüne.", ["little", "lot"]],
     ["couple", "çift, birkaç", "KA·pıl", "Give me a [couple] of minutes.", "Bana birkaç dakika verin.", ["few", "couples"]] ] },
-  { ad: "Akıl Adası", ik: "remember", renk: "#F0A7C6", k: [
+  { ad: "Akıl Adası", ik: "remember", renk: "#F0A7C6", p: 44, k: [
     ["remember", "hatırlamak", "ri·MEM·bır", "I don't [remember].", "Hatırlamıyorum.", ["remembers", "remembered"]],
     ["forget", "unutmak", "fır·GET", "Don't [forget] your bag.", "Çantanı unutma.", ["forgot", "forgets"]],
     ["believe", "inanmak", "bi·LİİV", "I can't [believe] it!", "İnanamıyorum!", ["believes", "believed"]],
@@ -484,7 +573,7 @@ const ADALAR = [
     ["decide", "karar vermek", "di·SAYD", "I can't [decide].", "Karar veremiyorum.", ["decides", "decided"]],
     ["worry", "endişelenmek", "UÖ·ri", "Don't [worry].", "Merak etme. / Endişelenme.", ["worried", "worries"]],
     ["agree", "katılmak (fikre)", "ı·GRİİ", "I [agree] with you.", "Size katılıyorum.", ["agrees", "agreeing"]] ] },
-  { ad: "Zamir Adası", ik: "mine", renk: "#D9A3E8", k: [
+  { ad: "Zamir Adası", ik: "mine", renk: "#D9A3E8", p: 45, k: [
     ["someone", "biri", "SAM·uan", "Can [someone] help me?", "Biri bana yardım edebilir mi?", ["thing", "every"]],
     ["anybody", "herhangi biri", "E·ni·ba·di", "Does [anybody] speak Turkish?", "Türkçe bilen var mı?", ["any", "every"]],
     ["everybody", "bütün herkes", "EV·ri·ba·di", "Hi, [everybody]!", "Herkese merhaba!", ["every", "some"]],
@@ -495,7 +584,7 @@ const ADALAR = [
     ["other", "öbür, diğer", "A·dır", "The [other] one, please.", "Öbürü, lütfen.", ["others", "some"]],
     ["another", "bir tane daha", "ı·NA·dır", "[Another] coffee, please.", "Bir kahve daha, lütfen.", ["Other", "Any"]],
     ["people", "insanlar", "Pİİ·pıl", "How many [people]?", "Kaç kişisiniz?", ["thing", "them"]] ] },
-  { ad: "Duygu Adası", ik: "enjoy", renk: "#F58F7C", k: [
+  { ad: "Duygu Adası", ik: "enjoy", renk: "#F58F7C", p: 46, k: [
     ["feel", "hissetmek", "fiil", "I [feel] sick.", "Kendimi hasta hissediyorum.", ["feels", "feeling"]],
     ["enjoy", "tadını çıkarmak", "en·COY", "[Enjoy] your meal!", "Afiyet olsun!", ["Excuse", "Welcome"]],
     ["miss", "özlemek", "mis", "I [miss] you.", "Seni özledim.", ["misses", "missing"]],
@@ -506,7 +595,7 @@ const ADALAR = [
     ["hear", "duymak", "hir", "I can't [hear] you.", "Sizi duyamıyorum.", ["heard", "hears"]],
     ["see", "görmek", "sii", "I [see].", "Anlıyorum.", ["sees", "seen"]],
     ["watch", "izlemek", "uaç", "[Watch] your step.", "Adımınıza dikkat edin.", ["Watches", "Watched"]] ] },
-  { ad: "İş Adası", ik: "office", renk: "#7F9FD6", k: [
+  { ad: "İş Adası", ik: "office", renk: "#7F9FD6", p: 47, k: [
     ["work", "çalışmak", "uörk", "It doesn't [work].", "Çalışmıyor. (bozuk)", ["works", "worked"]],
     ["job", "iş, meslek", "cab", "I'm looking for a [job].", "İş arıyorum.", ["work", "jobs"]],
     ["company", "şirket", "KAM·pı·ni", "It's a big [company].", "Büyük bir şirket.", ["companies", "follow"]],
@@ -517,7 +606,7 @@ const ADALAR = [
     ["group", "grup", "gruup", "We're a [group] of six.", "Altı kişilik bir grubuz.", ["groups", "grouped"]],
     ["party", "parti", "PAR·di", "Are you going to the [party]?", "Partiye gidiyor musun?", ["funny", "soon"]],
     ["person", "kişi", "PÖR·sın", "How much per [person]?", "Kişi başı ne kadar?", ["people", "persons"]] ] },
-  { ad: "Bağ Adası", ik: "with", renk: "#72C2A8", k: [
+  { ad: "Bağ Adası", ik: "with", renk: "#72C2A8", p: 48, k: [
     ["of", "-in (bir şeyin)", "av", "[Of] course.", "Tabii ki.", ["To", "And"]],
     ["for", "için", "for", "This is [for] you.", "Bu senin için.", ["of", "and"]],
     ["with", "ile", "uid", "Coffee [with] milk, please.", "Sütlü kahve, lütfen.", ["of", "to"]],
@@ -528,7 +617,7 @@ const ADALAR = [
     ["about", "hakkında", "ı·BAUT", "What [about] you?", "Ya sen?", ["for", "at"]],
     ["against", "karşı", "ı·GENST", "It's [against] the law.", "Yasalara aykırı.", ["between", "without"]],
     ["than", "-den daha", "den", "Better [than] nothing.", "Hiç yoktan iyidir.", ["then", "that"]] ] },
-  { ad: "Hizmet Adası", ik: "pay", renk: "#E9B872", k: [
+  { ad: "Hizmet Adası", ik: "pay", renk: "#E9B872", p: 49, k: [
     ["pay", "ödemek", "pey", "Where do I [pay]?", "Ödemeyi nerede yapıyorum?", ["paid", "pays"]],
     ["sell", "satmak", "sel", "Do you [sell] umbrellas?", "Şemsiye satıyor musunuz?", ["sells", "sold"]],
     ["spend", "harcamak", "spend", "How much do you want to [spend]?", "Ne kadar harcamak istiyorsunuz?", ["spends", "spent"]],
@@ -539,7 +628,7 @@ const ADALAR = [
     ["sign", "imzalamak", "sayn", "Where do I [sign]?", "Nereyi imzalıyorum?", ["signs", "signed"]],
     ["report", "bildirmek", "ri·PORT", "I want to [report] a theft.", "Bir hırsızlığı bildirmek istiyorum.", ["reports", "reported"]],
     ["change", "değiştirmek", "çeync", "Can I [change] rooms?", "Oda değiştirebilir miyim?", ["changed", "changes"]] ] },
-  { ad: "Ne Kadar Adası", ik: "very", renk: "#F2A65A", k: [
+  { ad: "Ne Kadar Adası", ik: "very", renk: "#F2A65A", p: 50, k: [
     ["really", "gerçekten", "Rİ·ı·li", "I [really] like it.", "Gerçekten çok beğendim.", ["very", "well"]],
     ["very", "çok, pek", "VE·ri", "Thank you [very] much.", "Çok teşekkürler.", ["really", "well"]],
     ["too", "fazla, de", "tuu", "Me [too].", "Ben de.", ["two", "to"]],
@@ -550,7 +639,7 @@ const ADALAR = [
     ["almost", "neredeyse", "OL·moust", "I'm [almost] ready.", "Neredeyse hazırım.", ["along", "against"]],
     ["quite", "epey", "kuayt", "It's [quite] far.", "Oldukça uzak.", ["lot", "many"]],
     ["pretty", "oldukça, sevimli", "PRİ·di", "I'm [pretty] sure.", "Oldukça eminim.", ["prettier", "prettiest"]] ] },
-  { ad: "Dünya Adası", ik: "world", renk: "#5BB6D9", k: [
+  { ad: "Dünya Adası", ik: "world", renk: "#5BB6D9", p: 51, k: [
     ["country", "ülke", "KAN·tri", "What [country] are you from?", "Hangi ülkedensiniz?", ["person", "young"]],
     ["world", "dünya", "uörld", "It's a small [world]!", "Dünya küçük!", ["worlds", "would"]],
     ["town", "kasaba", "taun", "I'm from a small [town].", "Küçük bir kasabadanım.", ["towns", "almost"]],
@@ -561,7 +650,7 @@ const ADALAR = [
     ["away", "uzağa", "ı·UEY", "Go [away]!", "Git buradan!", ["way", "of"]],
     ["out", "dışarı", "aut", "Watch [out]!", "Dikkat et!", ["in", "on"]],
     ["off", "kapalı (cihaz)", "of", "Where do I get [off]?", "Nerede inmeliyim? (otobüste)", ["of", "with"]] ] },
-  { ad: "Başla Bitir Adası", ik: "win", renk: "#F19C62", k: [
+  { ad: "Başla Bitir Adası", ik: "win", renk: "#F19C62", p: 52, k: [
     ["start", "başlamak", "start", "What time does it [start]?", "Saat kaçta başlıyor?", ["starts", "started"]],
     ["begin", "başlamak (resmî)", "bi·GİN", "When does it [begin]?", "Ne zaman başlıyor?", ["begins", "began"]],
     ["finish", "bitirmek", "Fİ·niş", "What time do you [finish]?", "İşiniz saat kaçta bitiyor?", ["finishes", "finished"]],
@@ -572,7 +661,7 @@ const ADALAR = [
     ["win", "kazanmak", "uin", "You [win]!", "Sen kazandın!", ["wins", "winning"]],
     ["hit", "vurmak", "hit", "I [hit] my head.", "Kafamı çarptım.", ["hits", "hitting"]],
     ["fall", "düşmek", "fol", "Be careful, don't [fall].", "Dikkat et, düşme.", ["falls", "fell"]] ] },
-  { ad: "Parça Adası", ik: "piece", renk: "#C3B1F0", k: [
+  { ad: "Parça Adası", ik: "piece", renk: "#C3B1F0", p: 53, k: [
     ["bit", "azıcık parça", "bit", "It's a [bit] expensive.", "Biraz pahalı.", ["bits", "much"]],
     ["whole", "tamamı", "houl", "I ate the [whole] thing!", "Hepsini yedim!", ["all", "every"]],
     ["piece", "dilim, parça", "piis", "A [piece] of cake, please.", "Bir dilim pasta, lütfen.", ["pieces", "pieced"]],
@@ -583,7 +672,7 @@ const ADALAR = [
     ["anything", "herhangi bir şey", "E·ni·ting", "[Anything] else?", "Başka bir şey?", ["Thing", "Any"]],
     ["nothing", "hiçbir şey", "NA·ting", "It's [nothing].", "Bir şey değil, önemli değil.", ["anything", "no"]],
     ["everything", "her şey", "EV·ri·ting", "Is [everything] okay?", "Her şey yolunda mı?", ["every", "thing"]] ] },
-  { ad: "Sıfat Adası", ik: "great", renk: "#F0C04F", k: [
+  { ad: "Sıfat Adası", ik: "great", renk: "#F0C04F", p: 54, k: [
     ["nice", "hoş, kibar", "nays", "That's [nice].", "Ne güzel.", ["nicest", "very"]],
     ["great", "harika", "greyt", "That's [great]!", "Harika!", ["greatest", "very"]],
     ["real", "gerçek", "Rİİ·ıl", "Is this [real] leather?", "Bu hakiki deri mi?", ["very", "lot"]],
@@ -594,7 +683,7 @@ const ADALAR = [
     ["ready", "hazır", "RE·di", "I'm not [ready] yet.", "Henüz hazır değilim.", ["already", "readies"]],
     ["clear", "net, açık", "klir", "Is that [clear]?", "Anlaşıldı mı?", ["clears", "since"]],
     ["careful", "dikkatli", "KER·fıl", "[Careful], it's hot!", "Dikkat, sıcak!", ["Tired", "Password"]] ] },
-  { ad: "Sıra Adası", ik: "first", renk: "#EFA94A", k: [
+  { ad: "Sıra Adası", ik: "first", renk: "#EFA94A", p: 55, k: [
     ["first", "ilk, birinci", "först", "It's my [first] time here.", "Buraya ilk gelişim.", ["a", "the"]],
     ["last", "son, geçen", "lest", "When is the [last] bus?", "Son otobüs ne zaman?", ["lasts", "much"]],
     ["next", "sonraki", "nekst", "See you [next] week!", "Haftaya görüşürüz!", ["then", "after"]],
@@ -605,7 +694,7 @@ const ADALAR = [
     ["round", "yuvarlak, tur", "raund", "A [round]-trip ticket, please.", "Gidiş-dönüş bileti, lütfen.", ["rounds", "around"]],
     ["top", "en üst", "tap", "It's on the [top] floor.", "En üst katta.", ["tops", "topping"]],
     ["level", "seviye", "LE·vıl", "Parking is on [level] two.", "Otopark ikinci katta.", ["levels", "leveled"]] ] },
-  { ad: "Fikir Adası", ik: "idea", renk: "#F4C95D", k: [
+  { ad: "Fikir Adası", ik: "idea", renk: "#F4C95D", p: 56, k: [
     ["problem", "sorun", "PRA·blım", "What's the [problem]?", "Sorun ne?", ["problems", "happen"]],
     ["issue", "mesele, konu", "İ·şu", "Is there an [issue]?", "Bir sorun mu var?", ["issues", "issued"]],
     ["question", "soru", "KUES·çın", "I have a quick [question].", "Kısa bir sorum var.", ["questions", "asked"]],
@@ -616,7 +705,7 @@ const ADALAR = [
     ["story", "hikâye", "STO·ri", "It's a long [story].", "Uzun hikâye.", ["stories", "person"]],
     ["way", "yol, yöntem", "uey", "I'm on my [way].", "Yoldayım, geliyorum.", ["ways", "thing"]],
     ["case", "durum, kutu", "keys", "Just in [case].", "Ne olur ne olmaz.", ["cases", "way"]] ] },
-  { ad: "Belki Adası", ik: "maybe", renk: "#9DC0EE", k: [
+  { ad: "Belki Adası", ik: "maybe", renk: "#9DC0EE", p: 57, k: [
     ["maybe", "belki", "MEY·bi", "[Maybe] later.", "Belki sonra.", ["Very", "Too"]],
     ["perhaps", "belki (resmî)", "pır·HEPS", "[Perhaps] another time.", "Belki başka zaman.", ["Exactly", "Already"]],
     ["probably", "muhtemelen", "PRA·bı·bli", "[Probably] not.", "Muhtemelen hayır.", ["Very", "Ever"]],
@@ -627,7 +716,7 @@ const ADALAR = [
     ["obviously", "belli ki", "AB·vi·ıs·li", "[Obviously], I was wrong.", "Belli ki yanılmışım.", ["Along", "Against"]],
     ["anyway", "neyse", "E·ni·uey", "Thanks [anyway].", "Yine de teşekkürler.", ["still", "even"]],
     ["rather", "tercihen", "RE·dır", "I'd [rather] stay here.", "Burada kalmayı tercih ederim.", ["quite", "either"]] ] },
-  { ad: "Hâl Adası", ik: "be", renk: "#89BFA0", k: [
+  { ad: "Hâl Adası", ik: "be", renk: "#89BFA0", p: 58, k: [
     ["let", "izin vermek", "let", "[Let] me check.", "Bir bakayım. / Kontrol edeyim.", ["Lets", "Get"]],
     ["have", "sahip olmak", "hev", "I [have] a question.", "Bir sorum var.", ["has", "is"]],
     ["be", "olmak", "bii", "How [are] you?", "Nasılsın?", ["is", "am"]],
@@ -638,7 +727,7 @@ const ADALAR = [
     ["pass", "geçmek, uzatmak", "pes", "Can you [pass] the salt?", "Tuzu uzatır mısınız?", ["passes", "passed"]],
     ["set", "kurmak, ayarlamak", "set", "You're all [set].", "İşleminiz tamam. / Her şey hazır.", ["sets", "setting"]],
     ["stick", "yapışmak", "stik", "Let's [stick] to the plan.", "Plana bağlı kalalım.", ["sticks", "stuck"]] ] },
-  { ad: "Bilgi Adası", ik: "password", renk: "#7E9BE0", k: [
+  { ad: "Bilgi Adası", ik: "password", renk: "#7E9BE0", p: 59, k: [
     ["information", "bilgi", "in·fır·MEY·şın", "Where is the [information] desk?", "Danışma nerede?", ["almost", "against"]],
     ["system", "sistem", "SİS·tım", "The [system] is down.", "Sistem çalışmıyor.", ["systems", "almost"]],
     ["password", "şifre", "PES·uörd", "What's the wifi [password]?", "Wifi şifresi ne?", ["tea", "coffee"]],
@@ -649,7 +738,7 @@ const ADALAR = [
     ["sense", "mantık, anlam", "sens", "That makes [sense].", "Mantıklı. / Anladım.", ["senses", "sensed"]],
     ["point", "nokta, mesele", "poynt", "That's a good [point].", "Haklısın, iyi bir nokta.", ["points", "pointed"]],
     ["kind", "tür, nazik", "kaynd", "What [kind] of food is this?", "Bu ne tür bir yemek?", ["kinds", "thing"]] ] },
-  { ad: "Kısa Söz Adası", ik: "together", renk: "#E7A0B8", k: [
+  { ad: "Kısa Söz Adası", ik: "together", renk: "#E7A0B8", p: 60, k: [
     ["high", "yüksek", "hay", "I have a [high] fever.", "Yüksek ateşim var.", ["highs", "highest"]],
     ["slowly", "yavaşça", "SLOU·li", "Please speak [slowly].", "Lütfen yavaş konuşun.", ["repeat", "enjoy"]],
     ["together", "birlikte", "tı·GE·dır", "[Together] or separate?", "Hesap birlikte mi, ayrı mı?", ["With", "All"]],
@@ -660,7 +749,7 @@ const ADALAR = [
     ["yeah", "evet (samimi)", "yea", "[Yeah], I know.", "Evet, biliyorum.", ["Of", "At"]],
     ["oh", "aa!, haa!", "ou", "[Oh], I see.", "Haa, anlıyorum.", ["Of", "At"]],
     ["as", "olarak, gibi", "ez", "I'm here [as] a tourist.", "Buraya turist olarak geldim.", ["of", "so"]] ] },
-  { ad: "Hayat Adası", ik: "life", renk: "#76C6A4", k: [
+  { ad: "Hayat Adası", ik: "life", renk: "#76C6A4", p: 61, k: [
     ["life", "hayat", "layf", "How's [life]?", "Hayat nasıl gidiyor?", ["lives", "live"]],
     ["chance", "şans, fırsat", "çens", "Give me one more [chance].", "Bana bir şans daha ver.", ["chances", "chanced"]],
     ["interest", "ilgi, faiz", "İN·trest", "I'm not [interested], thanks.", "İlgilenmiyorum, teşekkürler.", ["interest", "interests"]],
@@ -671,7 +760,7 @@ const ADALAR = [
     ["concern", "kaygı", "kın·SÖRN", "Thank you for your [concern].", "İlginiz için teşekkürler.", ["concerned", "concerning"]],
     ["matter", "önemi olmak", "ME·dır", "It doesn't [matter].", "Fark etmez. / Önemli değil.", ["matters", "mattered"]],
     ["fun", "eğlence", "fan", "Have [fun]!", "İyi eğlenceler!", ["funny", "funnier"]] ] },
-  { ad: "Son Ada", ik: "time", renk: "#F18FA8", k: [
+  { ad: "Son Ada", ik: "time", renk: "#F18FA8", p: 62, k: [
     ["time", "zaman", "taym", "What [time] does it open?", "Saat kaçta açılıyor?", ["now", "up"]],
     ["sound", "ses", "saund", "How does that [sound]?", "Nasıl, uyar mı? (bir öneriden sonra)", ["sounds", "sounding"]],
     ["ring", "yüzük, çalmak", "ring", "I lost my [ring].", "Yüzüğümü kaybettim.", ["rang", "ringing"]],
@@ -684,4 +773,4 @@ const ADALAR = [
     ["well", "iyi, sağlıklı", "uel", "Get [well] soon.", "Geçmiş olsun.", ["so", "of"]] ] }
 ];
 // Türkçesi birbirine çok yakın kelimeler: aynı soruda yan yana gelmez
-const YAKIN = {"May": ["may"], "a": ["one"], "able": ["can", "could"], "about": ["around"], "absolutely": ["certainly", "course", "exactly", "sure"], "actually": ["fact"], "after": ["next", "then"], "again": ["repeat"], "ago": ["before", "first", "past"], "all": ["everybody", "everyone", "everything", "whole"], "along": ["together", "with"], "alright": ["fine", "okay"], "also": ["either", "too"], "another": ["different", "else", "more", "other"], "any": ["anything", "ever", "never", "no"], "anybody": ["nobody", "somebody", "someone"], "anything": ["any", "nothing", "something", "thing", "whatever"], "anyway": ["still", "though"], "area": ["place"], "around": ["about"], "as": ["until"], "ask": ["want"], "away": ["far"], "be": ["become", "happen"], "become": ["be", "happen"], "before": ["ago", "first"], "begin": ["start"], "between": ["through"], "big": ["great"], "bit": ["little", "piece", "some"], "both": ["couple", "either"], "boy": ["child", "kid", "man", "son"], "break": ["rest"], "business": ["company", "job", "work"], "but": ["though"], "buy": ["get", "pick"], "by": ["side", "with"], "can": ["able", "could", "may", "might"], "card": ["pass"], "care": ["concern"], "certainly": ["absolutely", "course", "obviously", "sure"], "child": ["boy", "daughter", "kid", "son"], "city": ["town"], "class": ["course"], "clear": ["obviously"], "close": ["cover", "off"], "company": ["business"], "concern": ["care", "interest", "worry"], "cost": ["hold", "keep", "pay", "price"], "could": ["able", "can", "may", "might", "would"], "country": ["state"], "couple": ["both", "few", "two"], "course": ["absolutely", "certainly", "class", "sure"], "cover": ["close"], "dad": ["father"], "daughter": ["child", "girl"], "die": ["kill"], "different": ["another", "else", "other"], "discount": ["sale"], "do": ["make"], "door": ["gate"], "each": ["every", "one"], "eat": ["food"], "either": ["also", "both", "too"], "else": ["another", "different", "other"], "end": ["finish", "last", "over"], "enjoy": ["like"], "evening": ["tonight"], "ever": ["any", "no"], "every": ["each", "everybody"], "everybody": ["all", "every", "everyone"], "everyone": ["all", "everybody"], "everything": ["all"], "exactly": ["absolutely"], "excuse": ["sorry"], "expect": ["guess", "hope", "wait"], "face": ["hundred"], "fact": ["actually", "real"], "far": ["away"], "father": ["dad"], "feel": ["sense"], "few": ["couple", "some"], "figure": ["number", "understand"], "fine": ["alright", "good", "okay", "well"], "finish": ["end"], "first": ["ago", "before"], "follow": ["watch"], "food": ["eat"], "friend": ["guy"], "from": ["of", "since", "than"], "fun": ["funny"], "funny": ["fun"], "gate": ["door"], "get": ["buy", "pick", "take"], "girl": ["daughter"], "go": ["head", "leave"], "good": ["fine", "nice", "okay", "well"], "great": ["big"], "group": ["party"], "guess": ["expect", "suppose", "think"], "guy": ["friend", "man"], "happen": ["be", "become"], "have": ["must", "need", "own", "should"], "he": ["man"], "head": ["go"], "hello": ["hey", "hi"], "hey": ["hello", "hi"], "hi": ["hello", "hey"], "hold": ["cost", "keep", "wait"], "home": ["house"], "hope": ["expect", "wish"], "hour": ["time"], "house": ["home"], "hundred": ["face", "percent"], "hurt": ["pain"], "husband": ["wife"], "if": ["whether"], "important": ["matter"], "in": ["into", "through"], "interest": ["concern"], "into": ["in", "through"], "issue": ["matter", "point", "problem"], "job": ["business", "work"], "just": ["only"], "keep": ["cost", "hold", "save"], "kid": ["boy", "child"], "kill": ["die"], "kind": ["nice", "sort", "type"], "know": ["meet"], "last": ["end", "past"], "least": ["less"], "leave": ["go", "let"], "less": ["least"], "let": ["leave"], "like": ["enjoy", "love"], "line": ["turn"], "little": ["bit", "small", "some"], "live": ["sit"], "look": ["seem", "watch"], "lot": ["many", "more", "much", "so", "too", "very"], "love": ["like"], "make": ["do"], "man": ["boy", "guy", "he"], "many": ["lot", "much", "so", "very"], "matter": ["important", "issue", "point"], "may": ["May", "can", "could", "might"], "maybe": ["might", "perhaps", "probably"], "mean": ["say", "sense", "understand"], "meet": ["know"], "might": ["can", "could", "may", "maybe"], "mind": ["sense"], "more": ["another", "lot", "much", "too"], "much": ["lot", "many", "more", "so", "too", "very"], "must": ["have", "should"], "myself": ["own", "yourself"], "near": ["soon"], "need": ["have"], "never": ["any", "no"], "next": ["after", "side", "then"], "nice": ["good", "kind", "pretty"], "night": ["tonight"], "no": ["any", "ever", "never"], "nobody": ["anybody"], "nothing": ["anything"], "number": ["figure"], "obviously": ["certainly", "clear"], "of": ["from", "than"], "off": ["close"], "okay": ["alright", "fine", "good", "sure", "well"], "on": ["open", "over", "work"], "once": ["one", "time"], "one": ["a", "each", "once"], "only": ["just"], "open": ["on"], "other": ["another", "different", "else"], "out": ["outside"], "outside": ["out"], "over": ["end", "on"], "own": ["have", "myself", "yourself"], "pain": ["hurt"], "part": ["piece"], "party": ["group"], "pass": ["card", "past"], "past": ["ago", "last", "pass"], "pay": ["cost"], "people": ["person"], "percent": ["hundred"], "perhaps": ["maybe", "probably"], "person": ["people"], "pick": ["buy", "get", "take"], "piece": ["bit", "part"], "place": ["area", "room"], "play": ["ring"], "point": ["issue", "matter", "show", "sign"], "pretty": ["nice", "quite", "rather"], "price": ["cost"], "probably": ["maybe", "perhaps"], "problem": ["issue"], "quite": ["pretty", "rather", "very"], "rather": ["pretty", "quite"], "ready": ["set"], "real": ["fact", "really", "true"], "really": ["real", "very"], "reason": ["why"], "record": ["save"], "repeat": ["again"], "rest": ["break"], "right": ["true"], "ring": ["play"], "road": ["street", "way"], "room": ["place"], "sale": ["discount"], "save": ["keep", "record"], "say": ["mean", "tell"], "see": ["understand", "watch"], "seem": ["look", "sound"], "sense": ["feel", "mean", "mind"], "set": ["ready"], "she": ["woman"], "should": ["have", "must"], "show": ["point"], "side": ["by", "next"], "sign": ["point"], "since": ["from"], "sit": ["live"], "small": ["little"], "so": ["lot", "many", "much", "such", "too", "very"], "some": ["bit", "few", "little"], "somebody": ["anybody", "someone"], "someone": ["anybody", "somebody"], "something": ["anything", "thing"], "son": ["boy", "child"], "soon": ["near"], "sorry": ["excuse"], "sort": ["kind", "type"], "sound": ["seem"], "speak": ["talk"], "stand": ["stop"], "start": ["begin"], "state": ["country"], "still": ["anyway", "though"], "stop": ["stand"], "street": ["road"], "stuff": ["thing"], "such": ["so", "very"], "suppose": ["guess", "think"], "sure": ["absolutely", "certainly", "course", "okay"], "take": ["get", "pick"], "talk": ["speak"], "tell": ["say"], "than": ["from", "of"], "then": ["after", "next"], "thing": ["anything", "something", "stuff"], "think": ["guess", "suppose"], "though": ["anyway", "but", "still"], "through": ["between", "in", "into"], "time": ["hour", "once"], "to": ["until"], "together": ["along", "with"], "tonight": ["evening", "night"], "too": ["also", "either", "lot", "more", "much", "so", "very"], "town": ["city"], "true": ["real", "right"], "turn": ["line"], "two": ["couple"], "type": ["kind", "sort", "write"], "understand": ["figure", "mean", "see"], "until": ["as", "to"], "very": ["lot", "many", "much", "quite", "really", "so", "such", "too"], "wait": ["expect", "hold"], "want": ["ask", "wish"], "watch": ["follow", "look", "see"], "way": ["road"], "well": ["fine", "good", "okay"], "what": ["which"], "whatever": ["anything"], "when": ["while"], "whether": ["if"], "which": ["what"], "while": ["when"], "whole": ["all"], "why": ["reason"], "wife": ["husband"], "wish": ["hope", "want"], "with": ["along", "by", "together"], "woman": ["she"], "work": ["business", "job", "on"], "worry": ["concern"], "would": ["could"], "write": ["type"], "yeah": ["yes"], "yes": ["yeah"], "yourself": ["myself", "own"]};
+const YAKIN = {"May": ["may"], "a": ["one"], "able": ["can", "could"], "about": ["around"], "absolutely": ["certainly", "course", "exactly", "sure"], "actually": ["fact"], "after": ["next", "then"], "again": ["repeat"], "ago": ["before", "first", "past"], "all": ["everybody", "everyone", "everything", "whole"], "along": ["together", "with"], "alright": ["fine", "okay"], "also": ["either", "too"], "animal": ["cat", "dog", "elephant", "lion"], "another": ["different", "else", "more", "other"], "any": ["anything", "ever", "never", "no"], "anybody": ["nobody", "somebody", "someone"], "anything": ["any", "nothing", "something", "thing", "whatever"], "anyway": ["still", "though"], "area": ["place"], "around": ["about"], "as": ["until"], "ask": ["want"], "autumn": ["fall"], "away": ["far"], "be": ["become", "happen"], "become": ["be", "happen"], "before": ["ago", "first"], "begin": ["start"], "between": ["through"], "big": ["great"], "bit": ["little", "piece", "some"], "both": ["couple", "either"], "boy": ["child", "kid", "man", "son"], "bread": ["butter"], "break": ["rest"], "business": ["company", "job", "work"], "but": ["though"], "butter": ["bread"], "buy": ["get", "pick"], "by": ["side", "with"], "can": ["able", "could", "may", "might"], "card": ["pass"], "care": ["concern"], "cat": ["animal"], "catch": ["hold", "take"], "certainly": ["absolutely", "course", "obviously", "sure"], "child": ["boy", "daughter", "kid", "son"], "city": ["town"], "class": ["course"], "clean": ["clear"], "clear": ["clean", "obviously"], "close": ["cover", "off"], "cloud": ["sky"], "coat": ["cover"], "cold": ["winter"], "company": ["business"], "concern": ["care", "interest", "worry"], "cook": ["eat", "make"], "cost": ["hold", "keep", "pay", "price"], "could": ["able", "can", "may", "might", "would"], "country": ["state"], "couple": ["both", "few", "two"], "course": ["absolutely", "certainly", "class", "sure"], "cover": ["close", "coat"], "cry": ["sad"], "cup": ["drink"], "dad": ["father"], "daughter": ["child", "girl"], "die": ["kill"], "different": ["another", "else", "other"], "discount": ["sale"], "do": ["make"], "dog": ["animal"], "door": ["gate"], "draw": ["paint"], "dress": ["wear"], "drink": ["cup"], "each": ["every", "one"], "early": ["fast"], "eat": ["cook", "food"], "either": ["also", "both", "too"], "elephant": ["animal"], "else": ["another", "different", "other"], "empty": ["free"], "end": ["finish", "last", "over"], "enjoy": ["like"], "evening": ["tonight"], "ever": ["any", "no"], "every": ["each", "everybody"], "everybody": ["all", "every", "everyone"], "everyone": ["all", "everybody"], "everything": ["all"], "exactly": ["absolutely"], "excuse": ["sorry"], "expect": ["guess", "hope", "wait"], "face": ["hundred"], "fact": ["actually", "real"], "fall": ["autumn"], "far": ["away"], "fast": ["early"], "father": ["dad"], "feel": ["sense"], "few": ["couple", "some"], "figure": ["number", "understand"], "fine": ["alright", "good", "okay", "well"], "finish": ["end"], "fire": ["hot"], "first": ["ago", "before"], "follow": ["watch"], "food": ["eat", "plate"], "free": ["empty"], "friend": ["guy"], "from": ["of", "since", "than"], "fun": ["funny"], "funny": ["fun", "laugh"], "gate": ["door"], "get": ["buy", "pick", "take"], "girl": ["daughter"], "glasses": ["see"], "go": ["head", "leave"], "good": ["fine", "nice", "okay", "well"], "great": ["big"], "group": ["party"], "guess": ["expect", "suppose", "think"], "guy": ["friend", "man"], "happen": ["be", "become"], "hard": ["strong"], "have": ["must", "need", "own", "should"], "he": ["man"], "head": ["go"], "hello": ["hey", "hi"], "hey": ["hello", "hi"], "hi": ["hello", "hey"], "hold": ["catch", "cost", "keep", "wait"], "home": ["house"], "hope": ["expect", "wish"], "hot": ["fire", "summer", "warm"], "hour": ["time"], "house": ["home"], "hundred": ["face", "percent"], "hurt": ["pain"], "husband": ["wife"], "if": ["whether"], "important": ["matter"], "in": ["into", "through"], "interest": ["concern"], "into": ["in", "through"], "issue": ["matter", "point", "problem"], "job": ["business", "work"], "just": ["only"], "keep": ["cost", "hold", "save"], "kid": ["boy", "child"], "kill": ["die"], "kind": ["nice", "sort", "type"], "know": ["meet"], "last": ["end", "past"], "laugh": ["funny", "smile"], "least": ["less"], "leave": ["go", "let"], "less": ["least"], "let": ["leave"], "like": ["enjoy", "love"], "line": ["turn"], "lion": ["animal"], "little": ["bit", "mouse", "small", "some"], "live": ["sit"], "look": ["seem", "watch"], "lot": ["many", "more", "much", "so", "too", "very"], "love": ["like"], "make": ["cook", "do"], "man": ["boy", "guy", "he"], "many": ["lot", "much", "so", "very"], "matter": ["important", "issue", "point", "stone"], "may": ["May", "can", "could", "might"], "maybe": ["might", "perhaps", "probably"], "mean": ["say", "sense", "understand"], "meet": ["know"], "might": ["can", "could", "may", "maybe"], "mind": ["sense"], "month": ["spring"], "more": ["another", "lot", "much", "too"], "mouse": ["little"], "much": ["lot", "many", "more", "sea", "so", "too", "very"], "must": ["have", "should"], "myself": ["own", "yourself"], "near": ["soon"], "need": ["have"], "never": ["any", "no"], "next": ["after", "side", "then"], "nice": ["good", "kind", "pretty"], "night": ["tonight"], "no": ["any", "ever", "never"], "nobody": ["anybody"], "nothing": ["anything"], "number": ["figure"], "obviously": ["certainly", "clear"], "of": ["from", "than"], "off": ["close"], "okay": ["alright", "fine", "good", "sure", "well"], "on": ["open", "over", "work"], "once": ["one", "time"], "one": ["a", "each", "once"], "only": ["just"], "open": ["on"], "other": ["another", "different", "else"], "out": ["outside"], "outside": ["out"], "over": ["end", "on"], "own": ["have", "myself", "yourself"], "pain": ["hurt"], "paint": ["draw"], "part": ["piece"], "party": ["group"], "pass": ["card", "past"], "past": ["ago", "last", "pass"], "pay": ["cost"], "people": ["person"], "percent": ["hundred"], "perhaps": ["maybe", "probably"], "person": ["people"], "pick": ["buy", "get", "take"], "piece": ["bit", "part"], "place": ["area", "room"], "plate": ["food"], "play": ["ring"], "point": ["issue", "matter", "show", "sign"], "pretty": ["nice", "quite", "rather"], "price": ["cost"], "probably": ["maybe", "perhaps"], "problem": ["issue"], "pull": ["push"], "push": ["pull"], "quite": ["pretty", "rather", "very"], "rain": ["storm"], "rather": ["pretty", "quite"], "ready": ["set"], "real": ["fact", "really", "true"], "really": ["real", "very"], "reason": ["why"], "record": ["save"], "repeat": ["again"], "rest": ["break"], "right": ["true"], "ring": ["play"], "road": ["street", "way"], "room": ["place"], "sad": ["cry", "sorry"], "sale": ["discount"], "save": ["keep", "record"], "say": ["mean", "tell"], "sea": ["much"], "see": ["glasses", "understand", "watch"], "seem": ["look", "sound"], "sense": ["feel", "mean", "mind"], "set": ["ready"], "she": ["woman"], "should": ["have", "must"], "show": ["point"], "side": ["by", "next"], "sign": ["point"], "since": ["from"], "sit": ["live"], "sky": ["cloud"], "slow": ["slowly"], "slowly": ["slow"], "small": ["little"], "smile": ["laugh"], "so": ["lot", "many", "much", "such", "too", "very"], "some": ["bit", "few", "little"], "somebody": ["anybody", "someone"], "someone": ["anybody", "somebody"], "something": ["anything", "thing"], "son": ["boy", "child"], "soon": ["near"], "sorry": ["excuse", "sad"], "sort": ["kind", "type"], "sound": ["seem"], "speak": ["talk"], "spring": ["month"], "stand": ["stop"], "start": ["begin"], "state": ["country"], "still": ["anyway", "though"], "stone": ["matter"], "stop": ["stand"], "storm": ["rain"], "street": ["road"], "strong": ["hard"], "stuff": ["thing"], "such": ["so", "very"], "summer": ["hot"], "suppose": ["guess", "think"], "sure": ["absolutely", "certainly", "course", "okay"], "take": ["catch", "get", "pick"], "talk": ["speak"], "tell": ["say"], "than": ["from", "of"], "then": ["after", "next"], "thing": ["anything", "something", "stuff"], "think": ["guess", "suppose"], "though": ["anyway", "but", "still"], "through": ["between", "in", "into"], "time": ["hour", "once"], "to": ["until"], "together": ["along", "with"], "tonight": ["evening", "night"], "too": ["also", "either", "lot", "more", "much", "so", "very"], "town": ["city"], "true": ["real", "right"], "turn": ["line"], "two": ["couple"], "type": ["kind", "sort", "write"], "understand": ["figure", "mean", "see"], "until": ["as", "to"], "very": ["lot", "many", "much", "quite", "really", "so", "such", "too"], "wait": ["expect", "hold"], "want": ["ask", "wish"], "warm": ["hot"], "watch": ["follow", "look", "see"], "way": ["road"], "wear": ["dress"], "well": ["fine", "good", "okay"], "what": ["which"], "whatever": ["anything"], "when": ["while"], "whether": ["if"], "which": ["what"], "while": ["when"], "whole": ["all"], "why": ["reason"], "wife": ["husband"], "winter": ["cold"], "wish": ["hope", "want"], "with": ["along", "by", "together"], "woman": ["she"], "work": ["business", "job", "on"], "worry": ["concern"], "would": ["could"], "write": ["type"], "yeah": ["yes"], "yes": ["yeah"], "yourself": ["myself", "own"]};
