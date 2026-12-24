@@ -78,7 +78,7 @@ const fxs = {
 let NO = 0; const iptal = new Set(); const IPTAL = { iptal: 1 };
 const bekle = f => new Promise((t, x) => { const n = NO; iptal.add(x); f(v => { iptal.delete(x); if (n === NO) t(v); }); });
 const dur = ms => bekle(t => setTimeout(t, ms));
-const durdur = () => { NO++; const a = [...iptal]; iptal.clear(); a.forEach(x => x(IPTAL)); };
+const durdur = () => { NO++; Kulak.kapat(); const a = [...iptal]; iptal.clear(); a.forEach(x => x(IPTAL)); };
 const oynat = f => { durdur(); f().catch(e => { if (e !== IPTAL) { if (!e.ag) console.error(e); harita(); tost(e.ag ? 'İnternete ulaşılamadı. Bağlantıyı açıp yeniden dene.' : 'Bir şey ters gitti. Haritaya dönüldü.'); } }); };
 function dongu(f) { const n = NO; let don = false, o = performance.now(); const g = t => { if (don || n !== NO) return; f(Math.min(.05, (t - o) / 1000)); o = t; requestAnimationFrame(g); }; requestAnimationFrame(g); return () => { don = true; }; }
 const oyna = (e, k, o) => e.animate(k, { easing: 'ease-out', ...o, duration: RM ? 1 : o.duration });
@@ -178,13 +178,54 @@ async function onYukle() { const n = biten(); if (S.cik.length) paket('c').then(
 
 /* ===== tanışma: gör, dinle, söyle, bavula koy ===== */
 async function tanis(l) {
-  let i = 0;
+  let i = 0; await mikHazir();
   for (const w of l) {
-    alan.innerHTML = `<div class="nokta">${l.map((_, j) => `<i class="${j <= i ? 't' : ''}"></i>`).join('')}</div><div class="kk hop">${res(w)}<div class="en">${w}</div><div class="ok">okunuşu: ${W[w].o}</div><div class="tr">${W[w].t}</div>${W[w].c ? `<button class="cml" aria-label="Cümleyi dinle">${SES_SVG}<span><b>${W[w].c.replace('[', '<mark>').replace(']', '</mark>')}</b><br>${W[w].ct}</span></button>` : '<div style="height:10px"></div>'}${sesDgm}</div><p class="yonerge">Dinle, yüksek sesle söyle, sonra bavula koy.</p><div class="tnalt"><div class="bv">${bavi('ac', takim())}</div><button class="dgm" id="kn" disabled>Söyledim, bavula koy</button></div>`;
+    const dl = dinler(); alan.innerHTML = `<div class="nokta">${l.map((_, j) => `<i class="${j <= i ? 't' : ''}"></i>`).join('')}</div><div class="kk hop">${res(w)}<div class="en">${w}</div><div class="ok">okunuşu: ${W[w].o}</div><div class="tr">${W[w].t}</div>${W[w].c ? `<button class="cml" aria-label="Cümleyi dinle">${SES_SVG}<span><b>${W[w].c.replace('[', '<mark>').replace(']', '</mark>')}</b><br>${W[w].ct}</span></button>` : '<div style="height:10px"></div>'}${sesDgm}</div><p class="yonerge">${dl ? 'Dinle, sonra sen söyle.' : 'Dinle, yüksek sesle söyle, sonra bavula koy.'}</p><div class="tnalt"><div class="bv">${bavi('ac', takim())}</div><div class="tns"><button class="dgm" id="kn" disabled>${dl ? 'Dinle' : 'Söyledim, bavula koy'}</button></div></div>`;
     const kk = $('.kk', alan), b = $('#kn'); oyna(kk, [{ transform: 'translateY(40px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260 });
-    if (W[w].c) { kk.classList.add('c'); $('.cml', kk).onclick = () => soyle('#' + w); } $('.ses', alan).onclick = () => soyle(w); setTimeout(async () => { const n = NO; await soyle(w); if (W[w].c && n === NO && kk.isConnected && !b.dataset.g) { await new Promise(t => setTimeout(t, 250)); if (n === NO && kk.isConnected && !b.dataset.g) soyle('#' + w); } }, 260); setTimeout(() => b.disabled = false, 900);
-    await bekle(t => b.onclick = t); b.disabled = true; b.dataset.g = 1; const im = $('img', kk), bv = $('.bavi', alan), [x, y] = orta(bv); im.style.visibility = 'hidden';
+    if (W[w].c) { kk.classList.add('c'); $('.cml', kk).onclick = () => soyle('#' + w); } $('.ses', alan).onclick = () => soyle(w); setTimeout(async () => { const n = NO; await soyle(w); if (W[w].c && n === NO && kk.isConnected && !b.dataset.g) { await new Promise(t => setTimeout(t, 250)); if (n === NO && kk.isConnected && !b.dataset.g) soyle('#' + w); } }, 260); if (!dl) setTimeout(() => b.disabled = false, 900);
+    if (dl) { await dur(1000); b.dataset.g = 1; await tekrarla(w, $('.tns', alan), $('.yonerge', alan), 2); } else await bekle(t => b.onclick = t); b.disabled = true; b.dataset.g = 1; const im = $('img', kk), bv = $('.bavi', alan), [x, y] = orta(bv); im.style.visibility = 'hidden';
     await ucur(im.src, orta(im), [x, y - 6], 430, 120); fxs.ham(); bv.classList.remove('ac'); bv.classList.add('ye'); sac(x, y - 10, 8, 160); await dur(420); i++;
+  }
+}
+
+/* ===== söyleyerek: mikrofon kelimeyi dinler, doğru mu oyun karar verir ===== */
+const MIK_SVG = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22"/></svg>';
+let susk = false;      // "Şimdi konuşamam": sayfa yenilenene kadar
+const dinler = () => Kulak.VAR && S.mik !== 0 && !susk && Kulak.hazir;
+const olur = p => bekle(t => p.then(v => t({ v }), h => t({ h })));
+const adasi = w => ADALAR[W[w].ada].k.map(k => k[0]);
+/* İlk seferde izin ister, motoru indirir. Sonra: dinleme hazırsa true. */
+async function mikHazir() {
+  if (!Kulak.VAR || S.mik === 0 || susk) return false; if (S.mik === 1 && Kulak.hazir) return true;
+  const m = document.createElement('div'); m.className = 'mko'; alan.append(m); const son = v => { m.remove(); return v; };
+  if (S.mik !== 1) {
+    m.innerHTML = `<div class="mkk hop"><div class="bv">${bavi('ac', takim())}</div><h2>Bavi seni dinlesin mi?</h2><p>Kelimeyi sen söyle, doğru mu oyun baksın. Sesin bu cihazdan çıkmaz, kaydedilmez.</p><button class="dgm" data-m="1">${MIK_SVG}Mikrofonu aç</button><button class="mkl" data-m="0">Şimdi konuşamam</button></div>`;
+    if (await bekle(t => $$('button', m).forEach(b => b.onclick = () => t(b.dataset.m === '0')))) { susk = true; return son(false); }
+    $('p', m).textContent = 'Tarayıcı sorarsa mikrofona izin ver.'; $$('button', m).forEach(b => b.disabled = true); const r = await olur(Kulak.izin()); Kulak.kapat();
+    if (r.h) { susk = true; son(); tost(r.h.name === 'NotFoundError' ? 'Bu cihazda mikrofon bulunamadı. Harflerle devam edelim.' : 'Mikrofon izni verilmedi. Harflerle devam edelim.'); return false; }
+    S.mik = 1; kaydet();
+  }
+  if (Kulak.hazir) return son(true);
+  m.innerHTML = `<div class="mkk"><div class="bv">${bavi('', takim())}</div><h2>Bavi kulaklarını açıyor</h2><div class="cbk"><i></i></div><p>Yalnız ilk seferde iner, yaklaşık 8 MB.</p><button class="mkl">Beklemeden devam et</button></div>`; const ci = $('.cbk i', m), z = setInterval(() => m.isConnected ? ci.style.width = Kulak.yuzde + '%' : clearInterval(z), 200);
+  const r = await bekle(t => { $('button', m).onclick = () => t({ v: false }); Kulak.yukle().then(() => t({ v: true }), h => t({ h })); }); clearInterval(z); son();
+  if (r.h) { susk = true; console.warn(r.h); tost('Dinleme bölümü inemedi. Şimdilik harflerle devam edelim.'); return false; } return r.v;
+}
+/* Tek deneme. Döner: { d: 'dogru' | 'yanlis' | 'sessiz' | 'gec' | 'kapat', duydum } */
+async function soylet(w, kutu, hak, gec) {
+  kutu.innerHTML = `<div class="mkt"><button class="dgm mkb">${MIK_SVG}<b>Bas ve söyle</b></button><div class="mka">${gec ? '<button class="mkl" data-m="gec">Bilemedim</button>' : ''}<button class="mkl" data-m="kapat">Şimdi konuşamam</button></div></div>`; const b = $('.mkb', kutu), y = $('b', b), alt = $$('.mkl', kutu); b.focus({ preventScroll: true });
+  const s = await bekle(t => { b.onclick = () => t('ses'); alt.forEach(x => x.onclick = () => t(x.dataset.m)); }); if (s !== 'ses') { if (s === 'kapat') susk = true; return { d: s }; }
+  if (calan) try { calan.stop(); } catch (e) {} b.classList.add('d'); y.textContent = 'Dinliyorum'; alt.forEach(x => x.disabled = true); b.onclick = () => Kulak.tamam(); await dur(140);
+  const r = await olur(Kulak.dinle(ac(), v => b.style.setProperty('--d', v), () => {})); b.classList.remove('d'); b.onclick = null;
+  if (r.h) { susk = true; tost('Mikrofon açılamadı. Harflerle devam edelim.'); return { d: 'kapat' }; } if (typeof r.v === 'string') return { d: 'sessiz' };
+  b.disabled = true; y.textContent = 'Bakıyorum'; const k = await olur(Kulak.bak(r.v, w, adasi(w), hak)); if (k.h) { console.warn(k.h); susk = true; tost('Dinleme bölümü durdu. Harflerle devam edelim.'); return { d: 'kapat' }; }
+  return { d: k.v.ok ? 'dogru' : k.v.sessiz ? 'sessiz' : 'yanlis', duydum: k.v.duydum };
+}
+const DUYMADIM = 'Sesini duyamadım. Biraz yaklaş, daha yüksek söyle.';
+/* Yeni kelimeyi duyup tekrar etme: iki denemede olmazsa takılmadan geçer. */
+async function tekrarla(w, kutu, yon, hakki) {
+  let y = 0, z = 0; for (;;) {
+    const r = await soylet(w, kutu, y || hakki < 2 ? 1 : 0, false); if (r.d === 'kapat') return; if (r.d === 'dogru') { yon.textContent = 'Doğru söyledin!'; S.para++; R.para++; fxs.dogru(3); const [a, b] = orta(kutu); sac(a, b, 14, 260); await dur(420); return; }
+    if (r.d === 'sessiz') { if (++z > 2) return; yon.textContent = DUYMADIM; continue; } if (++y >= hakki) { yon.textContent = 'Olsun, birazdan yine deneriz.'; await dur(900); return; } yon.textContent = 'Tam olmadı. Dinle, bir daha söyle.'; $$('button', kutu).forEach(x => x.disabled = true); await olur(soyle(w));
   }
 }
 
@@ -356,12 +397,16 @@ async function liste(l) {
 async function perde(l) {
   alan.innerHTML = `<div class="sor hop"></div><p class="yonerge"></p><div class="oyun prd"><div class="shn"><div class="yzi"></div><i class="sl"></i><i class="sg"></i><b class="kr"></b></div><div class="bv">${bavi('', takim())}</div></div><div class="pdg"></div>`;
   const sor = $('.sor', alan), yon = $('.yonerge', alan), sh = $('.shn', alan), yz = $('.yzi', alan), dg = $('.pdg', alan), bv = $('.bavi', alan);
+  await mikHazir(); const dus = new Set();
   await sirala(l, async w => {
-    sh.classList.remove('ac'); await dur(RM ? 20 : 260); sor.innerHTML = `${res(w)}<b class="${W[w].t.length > 11 ? 'uz' : ''}">${W[w].t}</b>`; yon.textContent = 'İngilizcesini yüksek sesle söyle, sonra perdeyi aç.'; yz.innerHTML = `<b style="${w.length > 9 ? 'font-size:32px' : ''}">${w}</b><span>okunuşu: ${W[w].o}</span>`;
-    oyna(sor, [{ transform: 'scale(.8)' }, { transform: 'scale(1.05)' }, { transform: 'none' }], { duration: 240 }); dg.innerHTML = '<button class="dgm" disabled>Söyledim, perdeyi aç</button>'; const b = $('button', dg); setTimeout(() => b.disabled = false, 900); await bekle(t => b.onclick = t);
-    sh.classList.add('ac'); [0, .06, .12].forEach((t, i) => ton(300 + i * 120, t, .1, 'sine', .1)); soyle(w); yon.textContent = 'Söylediğin aynı mıydı? Dürüst ol, bilemediğin birazdan yine gelir.'; dg.innerHTML = '<button class="dgm beyaz" data-c="0">Bilemedim</button><button class="dgm" data-c="1">Bildim</button>';
-    const s = await bekle(t => $$('button', dg).forEach(x => x.onclick = () => t(x))), ok = s.dataset.c === '1'; dg.innerHTML = ''; puan(w, ok);
-    if (ok) { const [x, y] = orta(sh); sac(x, y, 26, 380); [0, .09, .16, .25, .31].forEach(t => ton(1500 + Math.random() * 900, t, .05, 'square', .025)); oyna(bv, [{ transform: 'none' }, { transform: 'translateY(-26px) rotate(-8deg)' }, { transform: 'none' }], { duration: 380 }); await dur(620); } else { soyle(w); await dur(1300); }
+    const ses = dinler() && !dus.has(w); sh.classList.remove('ac'); dg.classList.toggle('hd', !ses); dg.innerHTML = ''; await dur(RM ? 20 : 260); sor.innerHTML = `${res(w)}<b class="${W[w].t.length > 11 ? 'uz' : ''}">${W[w].t}</b>`; yz.innerHTML = `<b style="${w.length > 9 ? 'font-size:32px' : ''}">${w}</b><span>okunuşu: ${W[w].o}</span>`;
+    oyna(sor, [{ transform: 'scale(.8)' }, { transform: 'scale(1.05)' }, { transform: 'none' }], { duration: 240 }); let ok = null;
+    if (ses) { let y = 0, z = 0; yon.textContent = 'İngilizcesi neydi? Bas ve söyle, Bavi dinliyor.';
+      while (ok === null) { const r = await soylet(w, dg, y, true); if (r.d === 'dogru') ok = true; else if (r.d === 'gec') ok = false; else if (r.d === 'kapat' || r.d === 'sessiz' && ++z > 2) break; else if (r.d === 'sessiz') yon.textContent = DUYMADIM; else if (++y > 1) { ok = false; dus.add(w); } else { fxs.yanlis(); oyna(sh, [{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: 260 }); yon.textContent = (r.duydum ? `“${r.duydum}” duydum. ` : 'Bu değil gibi. ') + 'Bir daha düşün, bir daha söyle.'; } }
+    }
+    if (ok === null) { yon.textContent = 'İngilizcesini harflerden kur, perde açılsın.'; dg.classList.add('hd'); dg.innerHTML = '<div class="duz"><div class="vagonlar"></div></div><div class="harfler"></div>'; ok = await harfKur(w, $('.vagonlar', dg), $('.harfler', dg), w.length > 7 ? 0 : w.length > 5 ? 1 : 2) < 2; }
+    dg.innerHTML = ''; sh.classList.add('ac'); [0, .06, .12].forEach((t, i) => ton(300 + i * 120, t, .1, 'sine', .1)); soyle(w); yon.textContent = ok ? ses && !dg.classList.contains('hd') ? 'Doğru söyledin!' : 'Doğru!' : 'Cevap buydu. Dinle, birazdan yine soracağım.'; puan(w, ok);
+    if (ok) { const [x, y] = orta(sh); sac(x, y, 26, 380); [0, .09, .16, .25, .31].forEach(t => ton(1500 + Math.random() * 900, t, .05, 'square', .025)); oyna(bv, [{ transform: 'none' }, { transform: 'translateY(-26px) rotate(-8deg)' }, { transform: 'none' }], { duration: 380 }); await dur(900); } else await dur(2100);
     return ok;
   });
 }
@@ -426,7 +471,7 @@ async function soruSor(w, tur) {
   cv.innerHTML = `<div class="sec">${kar([w, ...celdir(w, 3)]).map(o => `<button data-w="${o}">${tur ? `${res(o)}${et(o)}` : o}</button>`).join('')}</div>`;
   const b = await bekle(t => $$('.sec button', cv).forEach(b => b.onclick = () => t(b))); $$('.sec button', cv).forEach(x => { x.onclick = null; if (x.dataset.w === w) x.classList.add('dgr'); }); if (b.dataset.w !== w) { b.classList.add('yns'); await dur(600); return false; } return true;
 }
-async function ogret(w) { const sor = $('.sor', alan), cv = $('.cv', alan); sor.innerHTML = `${res(w)}<div><b>${w}</b><div style="font-weight:700;line-height:1.15">${W[w].t}<br><span style="color:var(--soluk)">okunuşu: ${W[w].o}</span></div></div>${sesDgm}`; $('.ses', sor).onclick = () => soyle(w); $('.y2', alan).textContent = 'Yüksek sesle söyle. Bu kelime birazdan yine gelecek.'; cv.innerHTML = '<button class="dgm" style="width:100%">Aklıma yazdım</button>'; soyle(w); await dur(700); await bekle(t => $('button', cv).onclick = t); }
+async function ogret(w) { const sor = $('.sor', alan), cv = $('.cv', alan); sor.innerHTML = `${res(w)}<div><b>${w}</b><div style="font-weight:700;line-height:1.15">${W[w].t}<br><span style="color:var(--soluk)">okunuşu: ${W[w].o}</span></div></div>${sesDgm}`; $('.ses', sor).onclick = () => soyle(w); $('.y2', alan).textContent = 'Yüksek sesle söyle. Bu kelime birazdan yine gelecek.'; cv.innerHTML = `<button class="dgm" style="width:100%"${dinler() ? ' disabled>Dinle' : '>Aklıma yazdım'}</button>`; soyle(w); await dur(700); if (dinler()) { $('.y2', alan).textContent = 'Dinle, sonra sen söyle. Bu kelime birazdan yine gelecek.'; await tekrarla(w, cv, $('.y2', alan), 1); } else await bekle(t => $('button', cv).onclick = t); }
 
 /* ===== Unutkan'la düello: önce seçerek ve duyarak, kızınca harf harf akıldan ===== */
 const LAF = ['Unuttun işte!', 'O kelime benim!', 'Hah, kaptım!', 'Aklından uçtu!'];
@@ -449,7 +494,7 @@ async function duello(l, harf) {
 const DIZI = [[balon, liste, kosu, topla], [besle, kayip, kosu, hafiza], [hafiza, balon, kosu, topla], [kayip, besle, kosu, liste], [balon, topla, kosu, kayip]], DIZI2 = [[cumle, balon, kosu, cumleKur], [hafiza, cumle, topla, cumleKur], [cumle, kosu, kayip, cumleKur], [besle, cumle, liste, cumleKur], [cumle, topla, kosu, cumleKur]];      // oyunlar adadan adaya değişir
 function adaOyna(i, st, tekrar) { oynat(async () => {
   const a = ADALAR[i], ks = a.k.map(k => k[0]), G = [ks.slice(0, 4), ks.slice(4, 7), ks.slice(7)], dz = cumleli(i) ? DIZI2[i % DIZI2.length] : DIZI[i % DIZI.length], du = DURAK(i); R = yeniR(); R.esk = eskiler(8, ks); sahneAc(a.renk, 'gun', du.length);
-  alan.innerHTML = `<div class="sonuc"><h2>${a.ad}</h2><div class="bv">${bavi('dans', takim())}</div><p>10 kelime seni bekliyor</p></div>`; await Promise.all([hazirla([...ks, ...R.esk], i), dur(1100)]); let hr = [];
+  alan.innerHTML = `<div class="sonuc"><h2>${a.ad}</h2><div class="bv">${bavi('dans', takim())}</div><p>10 kelime seni bekliyor</p></div>`; if (Kulak.VAR && S.mik === 1 && !susk) Kulak.yukle().catch(() => {}); await Promise.all([hazirla([...ks, ...R.esk], i), dur(1100)]); let hr = [];
   for (let s = Math.max(0, du.indexOf(st)); s < du.length; s++) {
     const k = du[s]; if (!tekrar) { S.cur = { ada: i, st: k }; kaydet(); } adim(s); R.gor = ks;
     if (k === 'k') { R.gor = []; if (R.esk.length > 3) await kopru(R.esk.slice(0, 5)); }
@@ -525,16 +570,17 @@ function yedekYukle(m) { const [k, lv, o] = JSON.parse(decodeURIComponent(escape
 let kurulum = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); kurulum = e; });
 const SITE = /github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname) && 'serviceWorker' in navigator;
 function ayarlar() {
-  pencere('Ayarlar', `<button class="dgm beyaz ay" id="y1">${S.ses ? SES_SVG : SESSIZ_SVG}Ses: ${S.ses ? 'açık' : 'kapalı'}</button>${kurulum ? '<button class="dgm ay" id="y6">Telefona uygulama olarak kur</button>' : ''}${SITE ? '<button class="dgm beyaz ay" id="y5">İnternetsiz oynamak için hepsini indir</button><p id="ind">Yaklaşık 18 MB. İndikten sonra uçak modunda da oynanır.</p>' : ''}
+  pencere('Ayarlar', `<button class="dgm beyaz ay" id="y1">${S.ses ? SES_SVG : SESSIZ_SVG}Ses: ${S.ses ? 'açık' : 'kapalı'}</button>${Kulak.VAR ? `<button class="dgm beyaz ay" id="y7">${MIK_SVG}Mikrofon: ${S.mik === 0 || susk ? 'kapalı' : 'açık'}</button><p>Bavi söylediğin kelimeyi dinler, doğru mu diye bakar. Sesin bu cihazdan çıkmaz, kaydedilmez.</p>` : ''}${kurulum ? '<button class="dgm ay" id="y6">Telefona uygulama olarak kur</button>' : ''}${SITE ? '<button class="dgm beyaz ay" id="y5">İnternetsiz oynamak için hepsini indir</button><p id="ind">Yaklaşık ' + (Kulak.VAR ? 26 : 18) + ' MB. İndikten sonra uçak modunda da oynanır.</p>' : ''}
   <h3>İlerlemeni yedekle</h3><p>İlerlemen yalnız bu cihazda durur. Telefon değişirse ya da tarayıcı temizlenirse kaybolmasın diye kodu kopyala, kendine WhatsApp'tan gönder.</p><button class="dgm beyaz ay" id="y2">Yedek kodunu kopyala</button><textarea id="yk" rows="3" placeholder="Yedek kodunu buraya yapıştır" aria-label="Yedek kodu"></textarea><button class="dgm beyaz ay" id="y3">Yedeği geri yükle</button>
   <h3>Baştan başla</h3><p>Bütün kelimeler, altınlar ve çıkartmalar silinir.</p><button class="dgm beyaz ay" id="y4">Her şeyi sil</button>
-  <h3>Kaynaklar</h3><p class="kyn">Kelimelerin bir bölümü New General Service List - Spoken 1.2 (Browne ve Culligan, CC BY-SA 4.0) ve SUBTLEX-US sıklık listelerinden seçildi. Resimler Microsoft Fluent Emoji (MIT), yazı tipi Baloo 2 (OFL 1.1), sesler Kokoro ses motoru (Apache 2.0). Hesap istenmez, hiçbir bilgi toplanmaz.</p>`);
+  <h3>Kaynaklar</h3><p class="kyn">Kelimelerin bir bölümü New General Service List - Spoken 1.2 (Browne ve Culligan, CC BY-SA 4.0) ve SUBTLEX-US sıklık listelerinden seçildi. Resimler Microsoft Fluent Emoji (MIT), yazı tipi Baloo 2 (OFL 1.1), sesler Kokoro ses motoru (Apache 2.0), dinleme sherpa-onnx küçük zipformer modeli (Apache 2.0) ve ONNX Runtime (MIT). Hesap istenmez, hiçbir bilgi toplanmaz.</p>`);
+  if ($('#y7')) $('#y7').onclick = () => { if (S.mik === 0 || susk) { susk = false; if (S.mik === 0) S.mik = 1; } else S.mik = 0; kaydet(); ayarlar(); };
   $('#y1').onclick = () => { S.ses = !S.ses; kaydet(); ayarlar(); if (S.ses) ton(700); };
   $('#y2').onclick = async () => { const k = yedekAl(); try { await navigator.clipboard.writeText(k); tost('Kod kopyalandı. Şimdi bir yere yapıştırıp sakla.'); } catch (e) { const t = $('#yk'); t.value = k; t.focus(); t.select(); tost('Kod kutuya yazıldı. Basılı tutup kopyala.'); } };
   $('#y3').onclick = () => { const m = $('#yk').value; if (!m.trim()) return tost('Önce kodu kutuya yapıştır'); try { yedekYukle(m); $('#pen').hidden = true; harita(); tost('Yedek yüklendi'); } catch (e) { tost('Bu kod okunamadı. Baştan sona eksiksiz yapıştır.'); } };
   let em = 0; $('#y4').onclick = e => { if (!em++) { e.currentTarget.textContent = 'Emin misin? Silmek için bir daha dokun'; return; } S = { ...BOS, w: {}, lv: {}, mallar: [], cik: [] }; kaydet(); $('#pen').hidden = true; harita(); acilis(); };
   if ($('#y6')) $('#y6').onclick = () => { kurulum.prompt(); kurulum = null; ayarlar(); };
-  if ($('#y5')) $('#y5').onclick = async e => { const b = e.currentTarget, u = [...ADALAR.map(a => `p/a${a.p}.json`), ...ADALAR.filter(a => a.k[0][3]).map(a => `p/b${a.p}.json`), 'p/c.json', 'p/c2.json']; b.disabled = true; let n = 0, k = 0; for (const x of u) { try { const r = await fetch(x); if (!r.ok) throw 0; await r.arrayBuffer(); n++; } catch (h) { k++; } if ($('#ind')) $('#ind').textContent = `İndiriliyor: ${n} / ${u.length}`; } b.disabled = false; if ($('#ind')) $('#ind').textContent = k ? `${k} parça inemedi. İnterneti denetleyip yeniden dokun.` : 'Hepsi indi. Artık internetsiz de oynanır.'; };
+  if ($('#y5')) $('#y5').onclick = async e => { const b = e.currentTarget, u = [...ADALAR.map(a => `p/a${a.p}.json`), ...ADALAR.filter(a => a.k[0][3]).map(a => `p/b${a.p}.json`), 'p/c.json', 'p/c2.json', ...(Kulak.VAR ? Kulak.DOSYA : [])]; b.disabled = true; let n = 0, k = 0; for (const x of u) { try { const r = await fetch(x); if (!r.ok) throw 0; await r.arrayBuffer(); n++; } catch (h) { k++; } if ($('#ind')) $('#ind').textContent = `İndiriliyor: ${n} / ${u.length}`; } b.disabled = false; if ($('#ind')) $('#ind').textContent = k ? `${k} parça inemedi. İnterneti denetleyip yeniden dokun.` : 'Hepsi indi. Artık internetsiz de oynanır.'; };
 }
 
 /* ===== pencereler ===== */
@@ -563,6 +609,7 @@ function hikaye() {
 /* ===== başlat ===== */
 $('#cik').onclick = () => { harita(); if (S.cur) tost(kayitVar ? 'Kaldığın durak saklandı' : 'Bu tarayıcı ilerlemeyi saklamıyor'); };
 let boyZ; addEventListener('resize', () => { boy(); clearTimeout(boyZ); boyZ = setTimeout(() => { if (!$('#harita').hidden) { haritaCiz(); acilis(); } }, 150); });
+addEventListener('visibilitychange', () => { if (document.hidden) Kulak.kapat(); });
 addEventListener('visibilitychange', () => { if (!document.hidden && !$('#harita').hidden) { haritaCiz(); acilis(); } });
 $('#unuK').innerHTML = unutkan(); boy();
 let basladi = false;
