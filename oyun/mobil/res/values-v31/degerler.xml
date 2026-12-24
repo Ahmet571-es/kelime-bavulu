@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Oyun" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/gunes</item>
+        <item name="android:colorPrimary">@color/deniz</item>
+        <item name="android:colorAccent">@color/deniz</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="android:windowSplashScreenBackground">@color/gunes</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/bavi</item>
+    </style>
+</resources>

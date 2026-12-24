@@ -1,0 +1,6 @@
+/* Çentik payı */
+:root{--ust:0px;--alt:0px}
+#hud{top:var(--ust)}#gorB{top:calc(62px + var(--ust))}#tost.ust{top:calc(62px + var(--ust))}
+#kapak{height:calc(318px + var(--ust))}#kapak .ic{height:318px;top:var(--ust)}
+#ust{padding-top:calc(10px + var(--ust))}#pen header{padding-top:calc(12px + var(--ust))}#hik{padding-top:calc(18px + var(--ust));padding-bottom:calc(24px + var(--alt))}
+#alt{padding-bottom:calc(12px + var(--alt))}#alan{padding-bottom:calc(14px + var(--alt))}

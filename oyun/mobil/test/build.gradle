@@ -1,0 +1,6 @@
+plugins { id 'java' }
+repositories { mavenCentral(); maven { url 'https://dl.google.com/dl/android/maven2' } }
+def ROBO = '4.16.1'
+dependencies { compileOnly files('../arac/android-all.jar'); testImplementation files('../arac/android-all.jar'); testImplementation("org.robolectric:robolectric:$ROBO") { exclude module: "nativeruntime-dist-compat" }; testImplementation 'junit:junit:4.13.2'; testRuntimeOnly files('../arac/monitor-1.8.0.jar','../arac/tracing-1.1.0.jar') }
+sourceSets { main { java { srcDirs = ['../src', '/tmp/apk/gen'] } } }
+test { maxHeapSize = '3g'; systemProperty 'robolectric.offline', 'true'; systemProperty 'robolectric.usePreinstrumentedJars', 'false'; systemProperty 'robolectric.dependency.dir', '/home/claude/mobil/dep'; systemProperty 'robolectric.graphicsMode', 'LEGACY'; systemProperty 'robolectric.sqliteMode', 'LEGACY'; testLogging { events 'passed', 'failed'; exceptionFormat 'full'; showStandardStreams = true } }

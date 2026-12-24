@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.ahmet571_es.bavi">
+    <!-- İnternet izni bilerek yok: oyunun tamamı paketin içindedir. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <application
+        android:label="@string/ad"
+        android:icon="@mipmap/simge"
+        android:theme="@style/Oyun"
+        android:appCategory="game"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/yedek"
+        android:dataExtractionRules="@xml/yedek31"
+        android:enableOnBackInvokedCallback="true"
+        android:hasCode="true"
+        android:supportsRtl="false">
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+        <activity
+            android:name=".Oyun"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
