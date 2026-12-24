@@ -1,0 +1,11 @@
+name: b2-ses-deneme
+on:
+  push:
+    branches: [b2-ses]
+permissions:
+  contents: write
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    steps:
+      - run: nproc && free -g
