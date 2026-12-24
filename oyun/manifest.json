@@ -1,0 +1,26 @@
+{
+ "name": "Bavi ve Unutkan",
+ "short_name": "Bavi",
+ "description": "620 İngilizce kelimeyi oyunla ezberle",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffb36b",
+ "theme_color": "#ffb36b",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
