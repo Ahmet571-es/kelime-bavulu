@@ -399,3 +399,4 @@ gerçek telefonda denenmediği. Sıradaki sohbet için bir sonraki istemi hazır
   Aynı gün 700 kelimeye çıktı (Mehmet: "bir tık daha eğlenceli, ezber kısmına bir tık daha odaklan"): 20. adadan sonra 8 resimli ada (80 kelime), Perde, Bavulumu topladım, günün görevleri, altın ada, Bavi'ye dokununca soru.
   Yayın: gh-pages `0f5158c`, derleme bavi-309334765d. Eski kayıtlar ve yedek kodları kendiliğinden taşınır. Botlarla denendi; gerçek telefonda ve kulakla denenmedi.
 - **24 Aralık 2026 — Android uygulaması:** Mehmet "mobil uygulamaya çevirebilir misin" dedi; Bavi ve Unutkan 1.0 paketi üretildi. Kaynak ve kurallar `oyun/mobil/MOBIL.md`. İmza anahtarı depoda değil, Mehmet'te.
+  Aynı gün dinleme eklendi: oyuncunun söylediği kelimeyi cihaz içindeki küçük model değerlendirir (`oyun/OYUN.md` "Dinleme"). Yayın derlemesi bavi-1877df2060, Android paketi 1.1.

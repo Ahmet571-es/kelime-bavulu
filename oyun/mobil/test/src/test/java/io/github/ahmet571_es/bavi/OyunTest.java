@@ -19,9 +19,15 @@ public class OyunTest {
   @Test public void dosyalar() throws Exception {
     File kok = new File("/tmp/apk/assets/www"); int n = 0; Deque<File> q = new ArrayDeque<>(List.of(kok));
     while (!q.isEmpty()) for (File f : q.pop().listFiles()) { if (f.isDirectory()) { q.push(f); continue; }
-      WebResourceResponse r = Oyun.dosya(o.getAssets(), Uri.parse("https://" + Oyun.EV + f.getPath().substring(kok.getPath().length()))); assertEquals(f.getPath(), 200, r.getStatusCode()); assertNotEquals("application/octet-stream", r.getMimeType()); if (n % 25 == 0) assertArrayEquals(java.nio.file.Files.readAllBytes(f.toPath()), r.getData().readAllBytes()); r.getData().close(); n++; }
+      WebResourceResponse r = Oyun.dosya(o.getAssets(), Uri.parse("https://" + Oyun.EV + f.getPath().substring(kok.getPath().length()))); assertEquals(f.getPath(), 200, r.getStatusCode()); assertEquals(f.getPath(), f.getName().endsWith(".bin"), "application/octet-stream".equals(r.getMimeType())); if (n % 25 == 0) assertArrayEquals(java.nio.file.Files.readAllBytes(f.toPath()), r.getData().readAllBytes()); r.getData().close(); n++; }
     System.out.println("SDK " + Build.VERSION.SDK_INT + " dosya " + n); assertTrue(n > 200); assertEquals("text/css", Oyun.dosya(o.getAssets(), Uri.parse(Oyun.BASLA.replace("index.html", "uyg.css"))).getMimeType());
     for (String u : new String[]{"https://" + Oyun.EV + "/yok.js", "https://" + Oyun.EV + "/../AndroidManifest.xml", "https://ornek.com/index.html"}) assertEquals(u, 404, Oyun.dosya(o.getAssets(), Uri.parse(u)).getStatusCode());
+  }
+  static class Istek extends PermissionRequest { final String ev; final String[] k; String s = ""; Istek(String e, String... k) { ev = e; this.k = k; } public Uri getOrigin() { return Uri.parse(ev); } public String[] getResources() { return k; } public void grant(String[] r) { s += "ver " + String.join(",", r); } public void deny() { s += "ret"; } }
+  @Test public void mikrofonIzni() throws Exception {
+    String M = PermissionRequest.RESOURCE_AUDIO_CAPTURE, E = "https://" + Oyun.EV; Istek a = new Istek("https://ornek.com", M), b = new Istek(E, PermissionRequest.RESOURCE_VIDEO_CAPTURE), d = new Istek(E, M), e = new Istek(E, M), f = new Istek(E, M);
+    o.mikrofon(a); o.mikrofon(b); assertEquals("ret", a.s); assertEquals("ret", b.s); o.mikrofon(d); assertEquals("", d.s); o.onRequestPermissionsResult(1, new String[]{android.Manifest.permission.RECORD_AUDIO}, new int[]{-1}); assertEquals("ret", d.s);
+    ac(); o.mikrofon(e); assertEquals("", e.s); o.onRequestPermissionsResult(1, new String[]{android.Manifest.permission.RECORD_AUDIO}, new int[]{0}); assertEquals("ver " + M, e.s); Shadows.shadowOf(o).grantPermissions(android.Manifest.permission.RECORD_AUDIO); o.mikrofon(f); assertEquals("ver " + M, f.s);
   }
   @Test public void geriTusu() throws Exception {
     o.onBackPressed(); ShadowLooper.idleMainLooper(); assertTrue(String.valueOf(Shadows.shadowOf(w).getLastEvaluatedJavascript()).contains("geri()"));

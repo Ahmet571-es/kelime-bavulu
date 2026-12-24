@@ -1,10 +1,12 @@
 package io.github.ahmet571_es.bavi;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
 import android.graphics.Insets;
 import android.media.AudioManager;
@@ -17,6 +19,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -29,6 +32,7 @@ import android.window.OnBackInvokedDispatcher;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
@@ -44,6 +48,7 @@ public final class Oyun extends Activity {
     private WebView web;
     private boolean yuklendi;
     private int ust, alt;
+    private PermissionRequest bekleyen;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -77,7 +82,13 @@ public final class Oyun extends Activity {
         a.setTextZoom(100);                     // oyun düzeni sabit; telefonun yazı büyütmesi kutuları taşırmasın
         a.setSupportZoom(false);
         web.addJavascriptInterface(new Kopru(), "Telefon");
-        web.setWebChromeClient(new WebChromeClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest r) { runOnUiThread(() -> mikrofon(r)); }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest r) { if (r == bekleyen) bekleyen = null; }
+        });
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return dosya(getAssets(), r.getUrl()); }
@@ -94,6 +105,25 @@ public final class Oyun extends Activity {
         kok.addView(web, new FrameLayout.LayoutParams(-1, -1));
     }
 
+    /** Yalnız oyunun kendi sayfasına ve yalnız mikrofon verilir; telefonun izni yoksa önce o sorulur. */
+    void mikrofon(PermissionRequest r) {
+        if (!EV.equals(r.getOrigin().getHost()) || !Arrays.asList(r.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) { r.deny(); return; }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE}); return; }
+        if (bekleyen != null) bekleyen.deny();
+        bekleyen = r;
+        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int kod, String[] izinler, int[] sonuc) {
+        super.onRequestPermissionsResult(kod, izinler, sonuc);
+        PermissionRequest r = bekleyen;
+        bekleyen = null;
+        if (kod != 1 || r == null) return;
+        if (sonuc.length > 0 && sonuc[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else r.deny();
+    }
+
     /** Paketteki dosyayı döndürür; paket dışındaki her istek 404 olur. */
     static WebResourceResponse dosya(AssetManager paket, Uri u) {
         String yol = u.getPath();
@@ -107,7 +137,7 @@ public final class Oyun extends Activity {
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", BASLIK, new ByteArrayInputStream(new byte[0]));
     }
 
-    private static boolean metin(String y) { return !y.endsWith(".webp") && !y.endsWith(".woff2"); }
+    private static boolean metin(String y) { return !y.endsWith(".webp") && !y.endsWith(".woff2") && !y.endsWith(".bin"); }
 
     private static String tur(String y) {
         switch (y.substring(y.lastIndexOf('.') + 1)) {
@@ -117,7 +147,7 @@ public final class Oyun extends Activity {
             case "json": return "application/json";
             case "webp": return "image/webp";
             case "woff2": return "font/woff2";
-            default: return "application/octet-stream";
+            default: return "application/octet-stream";      // .bin: dinleme motoru
         }
     }
 

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.ahmet571_es.bavi">
-    <!-- İnternet izni bilerek yok: oyunun tamamı paketin içindedir. -->
+    <!-- İnternet izni bilerek yok: oyunun tamamı paketin içindedir, mikrofon sesi cihazdan çıkamaz. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <application

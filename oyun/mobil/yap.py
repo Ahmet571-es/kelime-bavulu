@@ -1,12 +1,12 @@
 # Bavi ve Unutkan — Android paketi. Kullanım: python3 yap.py [deneme]   ("deneme" = hata ayıklanabilir kopya, dağıtılmaz)
 import os,re,shutil,subprocess,sys,zipfile,glob
 JH=os.path.dirname(os.path.dirname(os.path.realpath(shutil.which('javac')))); B='/home/claude/mobil'; O='/home/claude/oyun'; A=B+'/arac'; os.chdir(B)
-SURUM_NO,SURUM='1','1.0'; deneme='deneme' in sys.argv; T='/tmp/apk'+('d' if deneme else ''); shutil.rmtree(T,ignore_errors=True)
+SURUM_NO,SURUM='2','1.1'; deneme='deneme' in sys.argv; T='/tmp/apk'+('d' if deneme else ''); shutil.rmtree(T,ignore_errors=True)
 def r(*k,**e):
     p=subprocess.run(k,capture_output=True,text=True,**e); c='\n'.join(l for l in (p.stdout+p.stderr).splitlines() if not l.startswith('Picked up'))
     if p.returncode: sys.exit(' '.join(map(str,k[:4]))+'\n'+c[-4000:])
     return c
-W=T+'/assets/www'; os.makedirs(W); [shutil.copy(O+'/'+f,W) for f in ('kelimeler.js','cizim.js','oyun.js')]; [shutil.copytree(O+'/'+d,W+'/'+d) for d in 'fip']; [shutil.copy(f,W) for f in ('uyg.js','uyg.css')]
+W=T+'/assets/www'; os.makedirs(W); [shutil.copy(O+'/'+f,W) for f in ('kelimeler.js','cizim.js','kulak.js','oyun.js')]; [shutil.copytree(O+'/'+d,W+'/'+d) for d in 'fips']; [shutil.copy(f,W) for f in ('uyg.js','uyg.css')]
 s=open(O+'/index.html').read()
 o=open(W+'/oyun.js').read(); e='Telefon değişirse ya da tarayıcı temizlenirse kaybolmasın diye'; assert o.count(e)==1; open(W+'/oyun.js','w').write(o.replace(e,'Telefon değişirse ya da uygulama silinirse kaybolmasın diye'))
 def d(a,b):

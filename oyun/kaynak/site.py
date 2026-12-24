@@ -9,10 +9,10 @@ bas=f'''<meta name="description" content="700 İngilizce kelimeyi oyunla ezberle
 <link rel="canonical" href="{URL}"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffb36b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bavi">'''
 h=open(D+'index.html').read(); assert '<!--SITE-->' in h; h=h.replace('<!--SITE-->',bas); open(D+'index.html','w').write(h)
 json.dump({'name':'Bavi ve Unutkan','short_name':'Bavi','description':'700 İngilizce kelimeyi oyunla ezberle','lang':'tr','start_url':'./','scope':'./','display':'standalone','orientation':'portrait','background_color':'#ffb36b','theme_color':'#ffb36b','icons':[{'src':'icon-192.png','sizes':'192x192','type':'image/png','purpose':'any'},{'src':'icon-512.png','sizes':'512x512','type':'image/png','purpose':'any maskable'}]},open(D+'manifest.json','w'),ensure_ascii=False,indent=1)
-cek=['index.html','kelimeler.js','cizim.js','oyun.js','manifest.json','icon-192.png']+['f/'+x for x in sorted(os.listdir(D+'f'))]+['i/'+x for x in sorted(os.listdir(D+'i'))]; pk=['p/'+x for x in sorted(os.listdir(D+'p'))]
+cek=['index.html','kelimeler.js','cizim.js','kulak.js','oyun.js','s/motor.js','s/parca.json','manifest.json','icon-192.png']+['f/'+x for x in sorted(os.listdir(D+'f'))]+['i/'+x for x in sorted(os.listdir(D+'i'))]; pk=['p/'+x for x in sorted(os.listdir(D+'p'))]
 oz=lambda l: hashlib.sha256(b''.join(open(D+x,'rb').read() for x in l)).hexdigest()[:10]
 sw=f'''const V = "bavi-{oz(cek)}", P = "bavi-paket-2fe98624c4";
-/* Bavi ve Unutkan çevrimdışı dosyası (work: kaynak/site.py yazar). Çekirdek dosyalar kurulumda, ada paketleri (p/) ilk kullanımda cihaza iner.
+/* Bavi ve Unutkan çevrimdışı dosyası (work: kaynak/site.py yazar). Çekirdek dosyalar kurulumda, ada paketleri (p/) ve dinleme motoru (s/*.bin, s/ort.js; içerikleri değişmez) ilk kullanımda cihaza iner.
    Paket adları değişmez (yeni ada = yeni numara), bu yüzden paket önbelleği sürümler arasında korunur; bir paketin İÇERİĞİ değişirse P değiştirilmeli.
    Yalnız "bavi-" ile başlayan önbelleklere dokunur; aynı adresteki öteki uygulamaların (Kelime Bavulu) önbelleklerine karışmaz. */
 const CEK = {json.dumps(['./']+cek[1:])};
@@ -22,7 +22,7 @@ const KOK = new URL("./", location).pathname;
 self.addEventListener("fetch", e => {{
   const r = e.request, u = new URL(r.url); if (r.method !== "GET" || u.origin !== location.origin || !u.pathname.startsWith(KOK)) return;
   const y = u.pathname.slice(KOK.length);
-  if (y.startsWith("p/")) return e.respondWith(caches.open(P).then(c => c.match(u.pathname).then(m => m || fetch(u.pathname, {{cache: "no-cache"}}).then(s => {{ if (s.status === 200) c.put(u.pathname, s.clone()).catch(() => {{}}); return s; }}))));
+  if (y.startsWith("p/") || y.startsWith("s/") && !CEK.includes(y)) return e.respondWith(caches.open(P).then(c => c.match(u.pathname).then(m => m || fetch(u.pathname, {{cache: "no-cache"}}).then(s => {{ if (s.status === 200) c.put(u.pathname, s.clone()).catch(() => {{}}); return s; }}))));
   const ana = r.mode === "navigate" || y === "" || y === "index.html";
   e.respondWith(caches.open(V).then(c => c.match(ana ? "./" : r, {{ignoreSearch: true}})).then(m => m || fetch(r)).catch(() => fetch(r)));
 }});

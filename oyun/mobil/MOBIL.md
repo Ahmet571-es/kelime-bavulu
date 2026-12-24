@@ -1,6 +1,6 @@
 # Bavi ve Unutkan — Android uygulaması (24 Aralık 2026)
 
-Oyunun aynısı, bütün dosyaları paketin içinde (yaklaşık 10 MB). İnternet izni yoktur; tek izni titreşimdir. Android 8 ve üstü (min 26, hedef 36).
+Oyunun aynısı, bütün dosyaları paketin içinde (yaklaşık 17 MB). İnternet izni yoktur; izinleri titreşim ve (1.1 sürümünden beri) mikrofondur. Mikrofon izni yalnız oyunun kendi sayfasına verilir (`Oyun.mikrofon`). Android 8 ve üstü (min 26, hedef 36).
 
 **Değişmeyecekler:** paket adı `io.github.ahmet571_es.bavi`, `Oyun.EV` adresi (kayıt ona bağlı), imza anahtarı. **Anahtar ve şifresi bu depoda YOKTUR ve konmamalıdır** (depo herkese açık);
 Mehmet'e "Bavi ve Unutkan imza anahtarı.zip" olarak verildi. Yeni sürüm için ondan istenir. İmzanın SHA-256'sı `DB:C2:FE:08:…:65:AB:42`.
@@ -12,4 +12,4 @@ Betiklerdeki `/home/claude/...` yolları klasöre göre düzeltilir. Araçlar (`
 
 **Denemeler:** `web_dene.py` ve `paket_d2.py` paketin içindeki oyunu Chromium'da internetsiz oynatır; `test/` (`gradle test`) uygulamayı Android 8, 13 ve 16 sistem koduyla açar. Gerçek telefonda denenmedi.
 
-**Play Store (yapılmadı):** `.aab` paketi, mağaza metinleri ve görselleri gerekir; hesap ve ücret Mehmet'te.
+**Play Store (yapılmadı):** `.aab` paketi, mağaza metinleri ve görselleri gerekir; hesap ve ücret Mehmet'te. Mikrofon izni olduğu için gizlilik politikası sayfası da istenir.
