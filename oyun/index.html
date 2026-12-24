@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bavi ve Unutkan</title>
-<meta name="description" content="620 İngilizce kelimeyi oyunla ezberleten ücretsiz oyun. Çocuk, yetişkin herkes için. Üyelik yok, reklam yok, internetsiz de oynanır.">
-<meta property="og:type" content="website"><meta property="og:title" content="Bavi ve Unutkan: İngilizce kelime oyunu"><meta property="og:description" content="620 İngilizce kelimeyi oynayarak ezberle. Ücretsiz, üyelik yok.">
+<meta name="description" content="700 İngilizce kelimeyi oyunla ezberleten ücretsiz oyun. Çocuk, yetişkin herkes için. Üyelik yok, reklam yok, internetsiz de oynanır.">
+<meta property="og:type" content="website"><meta property="og:title" content="Bavi ve Unutkan: İngilizce kelime oyunu"><meta property="og:description" content="700 İngilizce kelimeyi oynayarak ezberle. Ücretsiz, üyelik yok.">
 <meta property="og:url" content="https://ahmet571-es.github.io/kelime-bavulu/oyun/"><meta property="og:image" content="https://ahmet571-es.github.io/kelime-bavulu/oyun/kapak.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ahmet571-es.github.io/kelime-bavulu/oyun/"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffb36b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bavi">
-<meta name="claude:search" content="Bavi ve Unutkan is a Turkish-language game for memorising everyday English words, for children and adults. A grumpy cloud called Unutkan has stolen 620 words from 62 islands, and the player wins them back with Bavi, a living suitcase, by popping balloons, running through gates, spotting which word was stolen, repeating spoken lists, feeding Bavi from a conveyor belt, matching cards, spelling words on a train, completing sentences and beating the cloud in a duel. Words come back for review on later days. It looks like an illustrated sea map with 3D pictures and spoken words. Also: vocabulary game, spaced repetition, kelime ezberleme oyunu.">
+<meta name="claude:search" content="Bavi ve Unutkan is a Turkish-language game for memorising everyday English words, for children and adults. A grumpy cloud called Unutkan has stolen 700 words from 70 islands, and the player wins them back with Bavi, a living suitcase, by popping balloons, running through gates, spotting which word was stolen, repeating spoken lists, feeding Bavi from a conveyor belt, matching cards, spelling words on a train, completing sentences and beating the cloud in a duel. Words come back for review on later days. It looks like an illustrated sea map with 3D pictures and spoken words. Also: vocabulary game, spaced repetition, kelime ezberleme oyunu.">
 <style>
 @font-face{font-family:Baloo;font-weight:500;src:url(f/latin-500.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+2013-2014,U+2018-201D,U+2022,U+2026;font-display:swap}
 @font-face{font-family:Baloo;font-weight:500;src:url(f/latin-ext-500.woff2) format("woff2");unicode-range:U+100-130,U+132-24F;font-display:swap}
@@ -47,9 +47,9 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}[hidden]{display:no
 #kapak{position:relative;height:318px;overflow:hidden;background:linear-gradient(#ffb36b,#ffd98f 62%,#ffeab8)}
 #kapak .ic{position:relative;max-width:620px;height:100%;margin:auto}
 #kapak svg.man{position:absolute;inset:0;width:100%;height:100%}
-#kapak h1{position:absolute;left:18px;top:66px;font-size:clamp(40px,12vw,58px);line-height:.92;color:var(--ink);width:min-content}
+#kapak h1{position:absolute;left:86px;top:62px;font-size:clamp(34px,10.4vw,58px);line-height:.92;color:var(--ink);width:min-content}
 #kapak p{position:absolute;left:18px;top:178px;width:min(46%,250px);font-weight:700;font-size:16px;line-height:1.2}
-#kapak .unu{position:absolute;right:2px;top:92px;width:min(47%,260px)}
+#kapak .unu{position:absolute;right:0;top:112px;width:min(47%,260px)}
 #dunya{position:relative;max-width:620px;margin:0 auto}
 #dunya>svg.rota{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ada{position:absolute;width:168px;margin-left:-84px;text-align:center}
@@ -63,7 +63,10 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}[hidden]{display:no
 .ada.sira b{background:var(--sari)}
 @keyframes hop{50%{transform:translateY(-10px)}}
 .sus{position:absolute;width:62px;opacity:.95}
-#bavH{position:absolute;width:92px;pointer-events:none;transition:left .6s,top .6s}
+#gorB{position:absolute;left:14px;top:62px;z-index:5;width:60px;padding:5px 0 1px;border-radius:18px;background:var(--krem);box-shadow:0 3px 0 rgba(44,31,69,.28);font-size:14px;line-height:1.3}#gorB img{width:34px;height:34px;margin:0 auto}#gorB b{font-weight:800}#gorB.hzr{background:var(--sari);animation:hop 1.1s infinite}
+.ada.altin b{background:linear-gradient(#ffe37a,#ffc21f);box-shadow:0 0 0 3px #fff6d0}.ada.altin .kara{filter:drop-shadow(0 0 9px #ffe27a)}
+#bavS{position:absolute;z-index:6;width:250px;padding:11px 12px 12px;text-align:left}#bavS p{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;line-height:1.2;color:var(--soluk)}#bavS p b{display:block;font-weight:800;font-size:21px;color:var(--ink)}#bavS img{width:52px;height:52px;flex:none}#bavS div{display:grid;gap:7px;margin-top:9px}#bavS button{min-height:46px;border-radius:14px;background:#fff;box-shadow:0 4px 0 #eadfc6;font-weight:800;font-size:19px;padding-top:3px}#bavS .dgr{background:#bdeec4;box-shadow:0 4px 0 #6fbf80}#bavS .yns{background:#e3d7f3;opacity:.7}
+#bavH{position:absolute;width:92px;cursor:pointer;z-index:2;transition:left .6s,top .6s}
 #alt{position:relative;z-index:4;background:var(--krem);padding:14px max(14px,calc(50% - 296px)) 12px;box-shadow:0 -5px 0 rgba(44,31,69,.14)}
 #ana{width:100%;min-height:66px;flex-direction:column;gap:0;font-size:25px}#ana small{font-size:15px;font-weight:700;opacity:.8}
 #ana.savun{background:#7b58bd;color:#fff;box-shadow:0 6px 0 #4c3280}
@@ -76,12 +79,13 @@ img{display:block;-webkit-user-drag:none;pointer-events:none}[hidden]{display:no
 </style>
 <div id="harita">
   <div id="hud"></div>
+  <button id="gorB" aria-label="Günün görevleri"></button>
   <div id="kaydir">
     <div id="kapak"><svg class="man" viewBox="0 0 620 318" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <circle cx="372" cy="262" r="96" fill="#fff3c9" opacity=".55"/><circle cx="372" cy="262" r="68" fill="#fffbe6"/>
       <path d="M-300 262c140-50 240-50 360-14s180 26 280-6 200-30 300 8 160 20 280-20v90H-300z" fill="#f59a63" opacity=".5"/>
       <path d="M-300 290c120-34 220-34 330-8s190 8 290-10 210-16 310 8 180 14 300-6v44H-300z" fill="#e67c56" opacity=".7"/>
-      <path d="M-300 302h1240v20H-300z" fill="#1aa3b1"/></svg><div class="ic"><h1>Bavi ve Unutkan</h1><p>Unutkan 620 kelimeyi çaldı. Hatırla, bavuluna geri koy.</p><div class="unu" id="unuK"></div></div></div>
+      <path d="M-300 302h1240v20H-300z" fill="#1aa3b1"/></svg><div class="ic"><h1>Bavi ve Unutkan</h1><p>Unutkan 700 kelimeyi çaldı. Hatırla, bavuluna geri koy.</p><div class="unu" id="unuK"></div></div></div>
     <div id="deniz"><div id="dunya"></div></div>
   </div>
   <div id="alt"><button id="kalan" hidden></button><button class="dgm" id="ana"></button>
@@ -197,6 +201,15 @@ small.u{font-size:12px!important;line-height:1!important}
 .izg.bek{opacity:.55}.lalt{display:flex;align-items:flex-end;gap:12px;margin-top:auto}.lalt .bv{width:clamp(78px,13vh,120px);flex:none}.lalt .dgm{flex:1;margin-bottom:6px}
 .kutu img{width:min(230px,56vw);height:auto}.kutu{animation:hop 1.1s infinite;margin:20px 0}.cks{width:min(180px,44vw);height:auto}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:9px;margin-top:8px}.album div{background:#fff;border-radius:16px;padding:9px 4px 5px;text-align:center;font-weight:700;font-size:14px;line-height:1.1}.album img{width:52px;height:52px;margin:0 auto 4px}.album .yok{background:#efe3c8;color:var(--soluk)}.album .yok img{filter:brightness(0);opacity:.16}
+/* perde */
+.prd{display:flex;align-items:center;justify-content:center}.shn{position:relative;width:min(100%,430px);height:min(100%,250px);min-height:130px;border-radius:20px 20px 10px 10px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff6cf,#ffd98a);box-shadow:0 0 0 8px #8a4a2b,0 14px 0 4px #6b3518;margin:14px 10px 26px}
+.shn i{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#d6323f 0 16px,#b81f31 16px 30px);transition:transform .5s cubic-bezier(.6,0,.3,1)}.shn .sl{left:0}.shn .sg{right:0}.shn.ac .sl{transform:translateX(-84%)}.shn.ac .sg{transform:translateX(84%)}.shn .kr{position:absolute;left:0;right:0;top:0;height:30px;background:radial-gradient(circle at 22px 0,#e8424e 21px,transparent 22px) 0 0/44px 30px,linear-gradient(#ffd043 7px,transparent 7px)}
+.yzi{position:absolute;inset:26px 8% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.yzi b{font-weight:800;font-size:clamp(38px,12vw,56px);line-height:1}.yzi span{font-weight:700;font-size:18px;color:#7a5a2a}.prd .bv{position:absolute;left:0;bottom:0;width:min(104px,13vh)}
+.pdg{display:flex;gap:11px;min-height:66px}.pdg .dgm{flex:1}
+/* bavulumu topladım */
+.tpl{display:flex;flex-direction:column;align-items:center;gap:6px}.tpl .yuva{gap:6px;min-height:84px}.tpl .yuva span{width:clamp(56px,17vw,76px);height:82px;border-radius:15px}.tpl .yuva span:not(.d)::after{content:"?";font-weight:800;font-size:30px;color:rgba(44,31,69,.3)}.tpl .yuva img{width:42px;height:42px}.tpl .yuva b{font-size:14px}
+.tb{width:min(190px,22vh);flex:none}.tpl .cv{width:100%;align-items:stretch}.kp{display:flex;align-items:center;gap:14px;padding:12px 26px 9px 18px;margin:auto}.kp img{width:90px;height:90px}.kp b{display:block;font-weight:800;font-size:34px;line-height:1}.kp span{font-weight:700;color:var(--soluk);font-size:19px}
+.sec.uc button{min-height:clamp(54px,8.6vh,76px);font-size:clamp(19px,5.6vw,25px)}.sec .git{opacity:.25;pointer-events:none}
 /* cümle */
 .cum,.ckr{display:flex;flex-direction:column;gap:12px}.ctr{padding:12px 18px 9px;text-align:center;font-weight:800;font-size:21px;line-height:1.2}.cbl{position:relative;background:#fff;border-radius:24px;padding:18px 18px 13px;font-weight:800;font-size:27px;line-height:1.45;text-align:center;box-shadow:0 6px 0 rgba(44,31,69,.16)}.cbl::after{content:"";position:absolute;left:19%;bottom:-16px;border:17px solid transparent;border-bottom:0;border-top-color:#fff}
 .bslk{display:inline-block;border-radius:10px;background:#e3d7f3;padding:0 8px;line-height:1.25}.bslk.d{background:var(--sari)}.bslk.y{background:#ffc9bd}
@@ -233,6 +246,8 @@ small.u{font-size:12px!important;line-height:1!important}
 .guc{display:flex;gap:3px;justify-content:center;margin-top:5px}.guc i{width:12px;height:6px;border-radius:3px;background:#e6dbc4}.guc i.v{background:var(--yesil)}
 .ay{width:100%;min-height:54px;font-size:18px;margin-bottom:14px}.ay svg{width:26px;height:26px}#penic textarea{width:100%;border:3px solid #eadfc6;border-radius:16px;background:#fff;font:500 16px/1.35 Baloo,sans-serif;color:var(--ink);padding:10px 12px;margin-bottom:12px;resize:none}#penic .kyn{font-weight:500;font-size:14px}#penic h3+p{margin-bottom:12px}
 details{background:#fff;border-radius:18px;margin-top:10px;box-shadow:0 4px 0 #eadfc6}summary{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;list-style:none;min-height:56px}summary::-webkit-details-marker{display:none}summary img{width:38px;height:38px}summary b{flex:1;font-weight:800;font-size:18px}summary .guc{margin:0}details .kel{padding:4px 10px 14px}details .kel button{background:#fdf6e6}
+.grv{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:13px 16px 10px;margin-top:11px;box-shadow:0 4px 0 #eadfc6}.grv>div{flex:1}.grv b{font-weight:800;font-size:18px;line-height:1.15}.grv>span{font-weight:800;color:var(--soluk);white-space:nowrap}.grv.ok{background:#e2f6e4}.grv.ok>span{color:var(--yesil)}.cub{height:12px;border-radius:6px;background:#efe3c8;margin-top:8px;overflow:hidden}.cub i{display:block;height:100%;border-radius:6px;background:var(--sari)}.grv.ok .cub i{background:var(--yesil)}
+.kutu2{display:block;width:100%;margin-top:22px;font-weight:800;font-size:19px;text-align:center}.kutu2 img{width:130px;height:130px;margin:0 auto 8px}.kutu2:disabled{color:var(--soluk)}.kutu2:disabled img{filter:grayscale(.7);opacity:.6}.kutu2:not(:disabled) img{animation:hop 1s infinite}
 .vitrin{width:min(210px,50vw);margin:0 auto 6px}
 .mal{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .mal button{background:#fff;border-radius:18px;padding:10px 6px 7px;box-shadow:0 5px 0 #eadfc6;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700;font-size:15px;line-height:1.1}
@@ -241,6 +256,7 @@ details{background:#fff;border-radius:18px;margin-top:10px;box-shadow:0 4px 0 #e
 #hik .r{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}#hik .r>div{width:min(300px,72vw,42vh)}
 #hik h2{font-size:clamp(32px,9vw,42px)}#hik p{font-weight:700;font-size:20px;line-height:1.3;margin:10px 0 22px;min-height:5.2em}#hik .dgm{width:100%;color:var(--ink)}
 #tost{position:fixed;left:50%;bottom:190px;z-index:60;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;padding:9px 20px 7px;border-radius:18px;width:max-content;max-width:88vw;text-align:center;pointer-events:none}
+#tost.ust{bottom:auto;top:62px}
 </style>
 <div id="pen" hidden><header><h2 id="penb"></h2><button class="yuv" id="penk" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="penic"></div></div>
 <div id="hik" hidden></div>
